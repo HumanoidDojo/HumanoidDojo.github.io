@@ -1,262 +1,382 @@
-/* HumanoidDojo — task grid, leaderboard table, small interactions. */
-(function () {
-  'use strict';
+/* ==========================================================================
+   HumanoidDojo — RoboDojo 1:1 Interactive Controller
+   ========================================================================== */
 
-  var D = window.HUMANOIDDOJO_DATA || {};
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var esc = function (s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+(function () {
+  const DATA = window.HUMANOIDDOJO_DATA;
+
+  const state = {
+    heroIndex: 0,
+    heroTimer: null,
+    track: 'sim',
+    rankBy: 'score',
+    sortKey: 'score',
+    sortDir: 'desc',
+    typeFilter: 'ALL',
+    searchQuery: '',
+    highlightedModelId: null
   };
 
-  /* ------------------------------------------------------------------ tasks */
-  var allTasks = [].concat(D.tasksRow1 || [], D.tasksRow2 || [], D.tasksRow3 || []);
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const copy = DATA.i18n.en;
 
-  function taskCard(t, i) {
-    var parts = String(t.id || '').split(' · ');
-    var code = parts[0] || '';
-    var title = parts[1] || code;
-    var media = '<img src="' + esc(t.img) + '" alt="' + esc(title) + '" loading="lazy" decoding="async" />';
-    if (t.video) {
-      media += '<video src="' + esc(t.video) + '" muted loop playsinline preload="none" tabindex="-1"></video>';
-    }
-    return '' +
-      '<article class="tcard" data-cat="' + esc(t.cat) + '">' +
-        '<div class="tcard__media">' + media + '</div>' +
-        '<div class="tcard__body">' +
-          '<span class="tcard__id">' + esc(code) + '</span>' +
-          '<h3 class="tcard__title">' + esc(title) + '</h3>' +
-          '<p class="tcard__desc">' + esc(t.en) + '</p>' +
-          '<div class="tcard__foot">' +
-            '<span class="tbadge">' + esc(t.cat) + '</span>' +
-            '<span class="tbadge tbadge--diff">' + esc(t.diff) + ' difficulty</span>' +
-            '<span class="tbadge">' + esc(t.horizon) + '</span>' +
-          '</div>' +
-        '</div>' +
-      '</article>';
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  /* ------------------------------------------------------------------------
+     1. RoboDojo Peek Hero Carousel
+     ------------------------------------------------------------------------ */
+  function renderHero() {
+    const slides = copy.hero;
+    $('#hero-slides').innerHTML = slides
+      .map((s, idx) => `
+        <div class="hero-slide ${idx === state.heroIndex ? 'active' : ''}">
+          <img src="${s.image}" alt="${s.alt}" />
+          <div class="hero-scrim"></div>
+          <div class="hero-overlay-copy">
+            <h1 class="hero-title">${s.title}</h1>
+            <p class="hero-subtitle">${s.subtitle}</p>
+            <p class="hero-kicker">${s.badge}</p>
+            <a class="hero-learn-btn" href="#home-paper">Learn more →</a>
+          </div>
+        </div>`)
+      .join('');
+
+    $('#hero-dots').innerHTML = slides
+      .map((_, idx) => `<button class="carousel-dot ${idx === state.heroIndex ? 'active' : ''}" data-dot="${idx}" aria-label="Slide ${idx + 1}" type="button"></button>`)
+      .join('');
+
+    $$('[data-dot]').forEach(dot => {
+      dot.addEventListener('click', () => {
+        state.heroIndex = Number(dot.dataset.dot);
+        updateHeroActive();
+        resetHeroTimer();
+      });
+    });
+
+    updateHeroActive();
+  }
+
+  function updateHeroActive() {
+    const slides = copy.hero;
+    const len = slides.length;
+    $$('.hero-slide').forEach((el, idx) => el.classList.toggle('active', idx === state.heroIndex));
+    $$('.carousel-dot').forEach((el, idx) => el.classList.toggle('active', idx === state.heroIndex));
+
+    const prevIdx = (state.heroIndex - 1 + len) % len;
+    const nextIdx = (state.heroIndex + 1) % len;
+    $('#peek-left-img').src = slides[prevIdx].image;
+    $('#peek-right-img').src = slides[nextIdx].image;
+  }
+
+  function stepHero(delta) {
+    const len = copy.hero.length;
+    state.heroIndex = (state.heroIndex + delta + len) % len;
+    updateHeroActive();
+    resetHeroTimer();
+  }
+
+  function resetHeroTimer() {
+    clearInterval(state.heroTimer);
+    state.heroTimer = setInterval(() => stepHero(1), 6500);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Paper Metadata, Authors, 15 Affiliations & News
+     ------------------------------------------------------------------------ */
+  function renderStaticSections() {
+    $('#authors-list').innerHTML = DATA.authors.join(', &nbsp;');
+    $('#uni-grid').innerHTML = DATA.universities
+      .map((f, i) => `<img class="uni-logo" src="assets/universities/${f}" alt="Institution ${i + 1}" loading="lazy" />`)
+      .join('');
+    $('#affil-text').innerHTML = DATA.affiliations.en.join(' &nbsp;·&nbsp; ');
+
+    // RoboDojo-style News with stacked Month Day / Year
+    $('#news-list').innerHTML = DATA.news
+      .map(n => {
+        const d = new Date(n.date + 'T00:00:00');
+        const monthDay = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const yr = d.getFullYear();
+        return `
+          <div class="news-item ${n.latest ? 'latest' : ''}">
+            <div>
+              <div class="news-date-main">${monthDay}</div>
+              <div class="news-date-yr">${yr}</div>
+            </div>
+            <div class="news-track"><span class="news-dot"></span></div>
+            <div class="news-body">${n.en}</div>
+          </div>`;
+      })
+      .join('');
+
+    $('#arena-specs').innerHTML = copy.arena.specs
+      .map(sp => `
+        <div class="spec-tile">
+          <div class="spec-tile-label">${sp.label}</div>
+          <div class="spec-tile-val">${sp.val}</div>
+          <div class="spec-tile-sub">${sp.sub}</div>
+        </div>`)
+      .join('');
+
+    $('#pill-wall').innerHTML = DATA.ecosystemPills
+      .map(p => `<span class="eco-pill">${p}</span>`)
+      .join('');
+
+    $('#bibtex-code').textContent = DATA.bibtex;
+
+    // Sync <dojo-bot> English messages
+    [$('#inline-dojo-bot'), $('#floating-dojo-bot')].forEach(bot => {
+      if (bot && typeof bot.setMessages === 'function') {
+        bot.setMessages(DATA.mascotQuips.en);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. 3-Row Video Task Marquee (Hover Pause + 1.52x Spotlight Zoom)
+     ------------------------------------------------------------------------ */
+  function buildTaskCards(items) {
+    const doubled = [...items, ...items];
+    return doubled
+      .map(item => `
+        <button class="task-card" data-task-id="${item.id}" type="button">
+          ${
+            item.video
+              ? `<video class="task-card-img" autoplay loop muted playsinline preload="metadata" poster="${item.img}"><source src="${item.video}" type="video/mp4" /></video>`
+              : `<img class="task-card-img" src="${item.img}" alt="${item.id}" loading="lazy" />`
+          }
+          <div class="task-card-overlay">
+            <span class="task-cat">${item.cat}</span>
+            <div class="task-name">${item.id}</div>
+          </div>
+        </button>`)
+      .join('');
   }
 
   function renderTasks() {
-    var host = $('#taskgrid');
-    if (!host) return;
-    host.innerHTML = allTasks.map(taskCard).join('');
+    $('#marquee-row-1').innerHTML = buildTaskCards(DATA.tasksRow1);
+    $('#marquee-row-2').innerHTML = buildTaskCards(DATA.tasksRow2);
+    $('#marquee-row-3').innerHTML = buildTaskCards(DATA.tasksRow3);
 
-    $$('.tcard', host).forEach(function (card) {
-      var v = $('video', card);
-      if (!v) return;
-      card.addEventListener('mouseenter', function () { v.play().catch(function () {}); });
-      card.addEventListener('mouseleave', function () { v.pause(); v.currentTime = 0; });
-    });
-  }
-
-  function initFilters() {
-    var bar = $('#filters');
-    if (!bar) return;
-    var chips = $$('.chip', bar);
-
-    // annotate counts
-    chips.forEach(function (chip) {
-      var f = chip.dataset.filter;
-      if (f === 'all' || chip.querySelector('.chip__n')) return;
-      var n = allTasks.filter(function (t) { return t.cat === f; }).length;
-      if (n) chip.insertAdjacentHTML('beforeend', ' <span class="chip__n">' + n + '</span>');
-    });
-
-    bar.addEventListener('click', function (e) {
-      var chip = e.target.closest('.chip');
-      if (!chip) return;
-      chips.forEach(function (c) {
-        var on = c === chip;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-selected', String(on));
-      });
-      var f = chip.dataset.filter;
-      $$('.tcard').forEach(function (card) {
-        card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+    const allTasks = [...DATA.tasksRow1, ...DATA.tasksRow2, ...DATA.tasksRow3];
+    $$('.task-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const task = allTasks.find(x => x.id === btn.dataset.taskId);
+        if (task) openTaskModal(task);
       });
     });
   }
 
-  /* ------------------------------------------------------------ leaderboard */
-  var LB = D.leaderboard || {};
-  var NUM_KEYS = ['sr', 'score', 'loco', 'dex', 'long', 'sim2real'];
-
-  var COLS = {
-    sim: [
-      { key: 'rank', label: '#' },
-      { key: 'model', label: 'Model', cls: 'c-model' },
-      { key: 'type', label: 'Type', cls: 'c-type' },
-      { key: 'sr', label: 'SR (%)' },
-      { key: 'score', label: 'PS' },
-      { key: 'loco', label: 'Loco' },
-      { key: 'dex', label: 'Dex' },
-      { key: 'long', label: 'Long' },
-      { key: 'sim2real', label: 'S2R' }
-    ],
-    wbc: [
-      { key: 'rank', label: '#' },
-      { key: 'model', label: 'Model', cls: 'c-model' },
-      { key: 'type', label: 'Type', cls: 'c-type' },
-      { key: 'sr', label: 'SR (%)' },
-      { key: 'score', label: 'PS' }
-    ],
-    real: [
-      { key: 'rank', label: '#' },
-      { key: 'model', label: 'Model', cls: 'c-model' },
-      { key: 'type', label: 'Type', cls: 'c-type' },
-      { key: 'sr', label: 'SR (%)' },
-      { key: 'score', label: 'PS' }
-    ]
-  };
-
-  var state = { tab: 'sim', sortKey: 'sr', dir: -1 };
-
-  function rowsFor(tab) {
-    var rows = (LB[tab] || []).slice();
-    if (tab === 'sim') rows.sort(function (a, b) { return b.sr - a.sr; });
-    return rows;
+  function openTaskModal(task) {
+    $('#modal-title').textContent = task.id;
+    $('#modal-img-wrap').innerHTML = task.video
+      ? `<video autoplay loop muted playsinline controls poster="${task.img}" style="width:100%;display:block;background:#0f172a;"><source src="${task.video}" type="video/mp4" /></video>`
+      : `<img src="${task.img}" alt="${task.id}" style="width:100%;display:block;" />`;
+    $('#modal-desc').textContent = task.en;
+    $('#modal-meta').innerHTML = `
+      <div class="spec-tile"><div class="spec-tile-label">Environment</div><div class="spec-tile-val">${task.cat}</div></div>
+      <div class="spec-tile"><div class="spec-tile-label">Difficulty</div><div class="spec-tile-val">${task.diff}</div></div>
+      <div class="spec-tile"><div class="spec-tile-label">Scoring Stages</div><div class="spec-tile-val">${task.horizon}</div></div>
+      <div class="spec-tile"><div class="spec-tile-label">Completion Condition</div><div class="spec-tile-val" style="font-size:12.5px">${task.metrics}</div></div>
+    `;
+    $('#task-modal').classList.add('open');
   }
 
-  function sorted(rows) {
-    var k = state.sortKey, d = state.dir;
-    if (k === 'rank') return rows;
-    return rows.slice().sort(function (a, b) {
-      if (k === 'model' || k === 'type') {
-        return d * String(a[k] || '').localeCompare(String(b[k] || ''));
-      }
-      return d * ((Number(a[k]) || 0) - (Number(b[k]) || 0));
-    });
-  }
-
-  function meter(v) {
-    var w = Math.max(0, Math.min(100, Number(v) || 0));
-    return '<span class="meter"><i style="width:' + w + '%"></i></span>';
+  /* ------------------------------------------------------------------------
+     4. Summit Ascent Mountain + Sortable Leaderboard Table
+     ------------------------------------------------------------------------ */
+  function getFilteredRows() {
+    const raw = DATA.leaderboard[state.track] || [];
+    const q = state.searchQuery.trim().toLowerCase();
+    return raw
+      .filter(r => {
+        if (state.typeFilter !== 'ALL' && r.type !== state.typeFilter) return false;
+        if (q && !r.model.toLowerCase().includes(q) && !r.contributor.toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => (state.sortDir === 'desc' ? b[state.sortKey] - a[state.sortKey] : a[state.sortKey] - b[state.sortKey]));
   }
 
   function renderLeaderboard() {
-    var head = $('#lbhead'), body = $('#lbbody');
-    if (!head || !body) return;
+    const rows = getFilteredRows();
+    $('#mountain-count').textContent = `${rows.length} models`;
 
-    var cols = COLS[state.tab] || COLS.sim;
-    var rows = sorted(rowsFor(state.tab));
+    const metric = state.rankBy;
+    const sorted = [...rows].sort((a, b) => b[metric] - a[metric]);
+    const xLanes = [50, 31, 69, 18, 82, 41, 59, 13];
+    const placed = [];
 
-    head.innerHTML = cols.map(function (c) {
-      var cls = (c.cls || '') + (state.sortKey === c.key ? ' is-sorted' : '');
-      var arrow = state.sortKey === c.key ? (state.dir < 0 ? ' ↓' : ' ↑') : '';
-      return '<th class="' + cls + '" data-key="' + c.key + '">' + esc(c.label) + arrow + '</th>';
-    }).join('');
+    $('#mountain-pins').innerHTML = sorted
+      .map((row, idx) => {
+        const val = row[metric];
+        const xPct = xLanes[idx % xLanes.length];
+        let yPct = Math.max(20, Math.min(82, 92 - val * 0.95));
+        for (const p of placed) {
+          if (Math.abs(p.x - xPct) < 16 && Math.abs(p.y - yPct) < 14) {
+            yPct = Math.min(85, p.y + 15);
+          }
+        }
+        placed.push({ x: xPct, y: yPct });
+        const rankClass = idx < 3 ? `rank-${idx + 1}` : '';
+        const label = row.model.split(' ')[0];
+        return `
+          <button class="mountain-pin ${rankClass}" style="left:${xPct}%;top:${yPct.toFixed(1)}%;" data-pin-id="${row.id}" type="button">
+            <span class="pin-bubble">${row.short}</span>
+            <span class="pin-label">${label} · ${val.toFixed(1)}</span>
+          </button>`;
+      })
+      .join('');
 
-    body.innerHTML = rows.map(function (r, i) {
-      var cells = cols.map(function (c) {
-        var v = r[c.key];
-        if (c.key === 'rank') {
-          return '<td class="c-rank">' + String(i + 1).padStart(2, '0') + '</td>';
-        }
-        if (c.key === 'model') {
-          var sub = r.contributor ? '<small>' + esc(r.contributor) + '</small>' : '';
-          return '<td class="c-model">' + esc(v || '') + sub + '</td>';
-        }
-        if (c.key === 'type') {
-          return '<td class="c-type">' + esc(v || '—') + '</td>';
-        }
-        if (c.key === 'sr') {
-          return '<td class="c-sr">' + meter(v) + Number(v).toFixed(1) + '</td>';
-        }
-        return '<td>' + (v == null || v === '' ? '—' : Number(v).toFixed(1)) + '</td>';
-      }).join('');
-      var top = state.tab === 'sim' && i === 0 ? ' class="is-top"' : '';
-      return '<tr' + top + '>' + cells + '</tr>';
-    }).join('');
+    $$('.mountain-pin').forEach(pin => {
+      pin.addEventListener('click', () => {
+        state.highlightedModelId = pin.dataset.pinId;
+        renderTable(rows);
+        const tr = $(`tr[data-row-id="${state.highlightedModelId}"]`);
+        if (tr) tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
 
-    $$('th', head).forEach(function (th) {
-      th.addEventListener('click', function () {
-        var k = th.dataset.key;
-        if (k === 'rank') return;
-        if (state.sortKey === k) state.dir = -state.dir;
-        else { state.sortKey = k; state.dir = NUM_KEYS.indexOf(k) >= 0 ? -1 : 1; }
+    renderTable(rows);
+  }
+
+  function renderTable(rows) {
+    const cols = [
+      { key: null, label: 'Rank' },
+      { key: null, label: 'Model' },
+      { key: null, label: 'Type' },
+      { key: null, label: 'Setting' },
+      { key: 'score', label: 'Avg PS' },
+      { key: 'sr', label: 'Avg SR' },
+      { key: 'loco', label: 'Apartment' },
+      { key: 'dex', label: 'Office' },
+      { key: 'long', label: 'Retail' },
+      { key: 'sim2real', label: 'Industry' }
+    ];
+
+    $('#lb-thead').innerHTML = `<tr>${cols
+      .map(c => {
+        if (!c.key) return `<th>${c.label}</th>`;
+        const isSorted = state.sortKey === c.key;
+        const arrow = isSorted ? (state.sortDir === 'desc' ? ' ↓' : ' ↑') : '';
+        return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-sort="${c.key}">${c.label}${arrow}</th>`;
+      })
+      .join('')}</tr>`;
+
+    $$('#lb-thead th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.sort;
+        if (state.sortKey === key) state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+        else { state.sortKey = key; state.sortDir = 'desc'; }
         renderLeaderboard();
       });
     });
+
+    const medals = ['🥇', '🥈', '🥉'];
+    $('#lb-tbody').innerHTML = rows
+      .map((r, i) => `
+        <tr data-row-id="${r.id}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}">
+          <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
+          <td class="model-cell">${r.model}</td>
+          <td><span class="type-badge type-${r.type}">${r.type}</span></td>
+          <td style="color:var(--muted)">${r.contributor}</td>
+          <td class="score-cell">${r.score.toFixed(1)}</td>
+          <td class="metric-cell">${r.sr.toFixed(1)}%</td>
+          <td class="metric-cell">${r.loco.toFixed(1)}</td>
+          <td class="metric-cell">${r.dex.toFixed(1)}</td>
+          <td class="metric-cell">${r.long.toFixed(1)}</td>
+          <td class="metric-cell">${r.sim2real.toFixed(1)}</td>
+        </tr>`)
+      .join('');
   }
 
-  function initTabs() {
-    var bar = $('#lbtabs');
-    if (!bar) return;
-    bar.addEventListener('click', function (e) {
-      var tab = e.target.closest('.tab');
-      if (!tab) return;
-      $$('.tab', bar).forEach(function (t) {
-        var on = t === tab;
-        t.classList.toggle('is-active', on);
-        t.setAttribute('aria-selected', String(on));
-      });
-      state.tab = tab.dataset.tab;
-      state.sortKey = 'sr';
-      state.dir = -1;
-      renderLeaderboard();
-    });
-  }
+  /* ------------------------------------------------------------------------
+     5. Scroll Morph Navbar + Scroll Spy
+     ------------------------------------------------------------------------ */
+  function setupScroll() {
+    const header = $('#site-header');
+    const backBtn = $('#back-to-top');
+    const navLinks = $$('.nav-center .nav-link');
+    const sections = ['hero', 'home-paper', 'benchmark', 'leaderboard', 'eval', 'cite'];
 
-  /* ---------------------------------------------------------------- copy */
-  function initCopy() {
-    $$('[data-copy]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var el = $(btn.dataset.copy);
-        if (!el) return;
-        var text = el.textContent;
-        var done = function () {
-          var old = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(function () { btn.textContent = old; }, 1600);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () {});
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = text; document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); done(); } catch (e) {}
-          document.body.removeChild(ta);
-        }
-      });
-    });
-  }
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 40);
+      backBtn.classList.toggle('visible', y > 420);
 
-  /* ------------------------------------------------------------- IP helper */
-  function initHelper() {
-    var fab = $('#ipfab'), card = $('#ipcard'), close = $('#ipclose');
-    if (!fab || !card) return;
-    var q0 = D.mascotQuips || {};
-    var quips = (Array.isArray(q0) ? q0 : q0.en) || null;
-    if (quips && !quips.length) quips = null;
-    var i = 0;
-    fab.addEventListener('click', function () {
-      var open = card.hasAttribute('hidden');
-      if (open && quips) {
-        var q = quips[i % quips.length];
-        var txt = $('#iptext');
-        if (txt) txt.textContent = typeof q === 'string' ? q : (q.en || q.text || '');
-        i += 1;
+      let activeId = 'hero';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop - 160 <= y) activeId = id;
       }
-      card.toggleAttribute('hidden', !open);
-    });
-    if (close) close.addEventListener('click', function () { card.setAttribute('hidden', ''); });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
+    }, { passive: true });
+
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
-  /* ----------------------------------------------------------------- init */
-  function onReady() {
+  /* ------------------------------------------------------------------------
+     Init
+     ------------------------------------------------------------------------ */
+  document.addEventListener('DOMContentLoaded', () => {
+    renderHero();
+    renderStaticSections();
     renderTasks();
-    initFilters();
     renderLeaderboard();
-    initTabs();
-    initCopy();
-    initHelper();
-  }
+    setupScroll();
+    resetHeroTimer();
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', onReady);
-  } else {
-    onReady();
-  }
+    $('#hero-prev').addEventListener('click', () => stepHero(-1));
+    $('#hero-next').addEventListener('click', () => stepHero(1));
+    $('#hero-peek-left').addEventListener('click', () => stepHero(-1));
+    $('#hero-peek-right').addEventListener('click', () => stepHero(1));
+
+    $$('.track-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.track = tab.dataset.track;
+        state.highlightedModelId = null;
+        $$('.track-tab').forEach(x => x.classList.toggle('active', x === tab));
+        renderLeaderboard();
+      });
+    });
+
+    $$('[data-rankby]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.rankBy = btn.dataset.rankby;
+        state.sortKey = state.rankBy;
+        state.sortDir = 'desc';
+        $$('[data-rankby]').forEach(x => x.classList.toggle('active', x === btn));
+        renderLeaderboard();
+      });
+    });
+
+    $('#lb-type-select').addEventListener('change', e => { state.typeFilter = e.target.value; renderLeaderboard(); });
+    $('#lb-search').addEventListener('input', e => { state.searchQuery = e.target.value; renderLeaderboard(); });
+
+    $('#copy-bibtex-btn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(DATA.bibtex); } catch {}
+      showToast('Copied BibTeX to clipboard!');
+      const floatBot = $('#floating-dojo-bot');
+      if (floatBot && typeof floatBot.hop === 'function') {
+        floatBot.setExpression('happy', 2400);
+        floatBot.hop();
+        floatBot.say('BibTeX copied! Thanks for citing ✨', 2600);
+      }
+    });
+
+    const closeModal = () => $('#task-modal').classList.remove('open');
+    $('#modal-close-btn').addEventListener('click', closeModal);
+    $('#task-modal').addEventListener('click', e => { if (e.target === $('#task-modal')) closeModal(); });
+
+    const drawer = $('#mobile-drawer');
+    $('#mobile-menu-btn').addEventListener('click', () => drawer.classList.toggle('open'));
+    $$('a', drawer).forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+  });
 })();
