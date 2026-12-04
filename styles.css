@@ -838,30 +838,39 @@ button {
 }
 
 /* ==========================================================================
-   RoboDojo Task Marquee Showcase
+   RoboDojo Video Task Marquee Showcase (Hover Pause + Spotlight Zoom)
    ========================================================================== */
 .marquee-wrapper {
   position: relative;
-  overflow: hidden;
-  padding: 8px 0;
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding: 24px 0 32px;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 
 .marquee-track {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   width: max-content;
-  margin-bottom: 16px;
-  animation: marqueeLeft 42s linear infinite;
+  padding: 14px 0;
+  margin-bottom: 2px;
+  animation: marqueeLeft 46s linear infinite;
 }
 
 .marquee-track.reverse {
-  animation: marqueeRight 46s linear infinite;
+  animation: marqueeRight 50s linear infinite;
 }
 
-.marquee-wrapper:hover .marquee-track {
+.marquee-track:hover {
   animation-play-state: paused;
+  z-index: 30;
+  position: relative;
+}
+
+.marquee-track:hover .task-card:not(:hover) {
+  opacity: 0.72;
+  filter: saturate(0.85);
 }
 
 @keyframes marqueeLeft {
@@ -874,7 +883,7 @@ button {
   100% { transform: translateX(0); }
 }
 
-/* RoboDojo-style Visual Task Marquee Cards */
+/* RoboDojo-style Visual Video Task Marquee Cards */
 .task-card {
   position: relative;
   width: 296px;
@@ -886,24 +895,22 @@ button {
   padding: 0;
   overflow: hidden;
   text-align: left;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease, opacity 0.25s ease, filter 0.25s ease;
 }
 
 .task-card:hover {
-  transform: translateY(-4px);
+  transform: scale(1.24) translateY(-6px);
+  z-index: 50;
   border-color: var(--accent-blue);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
 }
 
 .task-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.task-card:hover .task-card-img {
-  transform: scale(1.06);
+  display: block;
 }
 
 .task-card-overlay {

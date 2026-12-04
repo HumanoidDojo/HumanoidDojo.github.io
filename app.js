@@ -290,7 +290,11 @@
       .map(
         item => `
         <button class="task-card" data-task-id="${item.id}" type="button">
-          <img class="task-card-img" src="${item.img}" alt="${item.id}" loading="lazy" />
+          ${
+            item.video
+              ? `<video class="task-card-img" autoplay loop muted playsinline preload="metadata" poster="${item.img}"><source src="${item.video}" type="video/mp4" /></video>`
+              : `<img class="task-card-img" src="${item.img}" alt="${item.id}" loading="lazy" />`
+          }
           <div class="task-card-overlay">
             <div class="task-card-top">
               <span class="task-cat ${item.cls}">${item.cat}</span>
@@ -322,7 +326,9 @@
   function openTaskModal(task) {
     const m = t().modal;
     $('#modal-title').textContent = task.id;
-    $('#modal-img-wrap').innerHTML = `<img src="${task.img}" alt="${task.id}" style="width:100%;display:block;" />`;
+    $('#modal-img-wrap').innerHTML = task.video
+      ? `<video autoplay loop muted playsinline controls poster="${task.img}" style="width:100%;display:block;background:#0f172a;"><source src="${task.video}" type="video/mp4" /></video>`
+      : `<img src="${task.img}" alt="${task.id}" style="width:100%;display:block;" />`;
     $('#modal-desc').textContent = task.en;
     $('#modal-meta').innerHTML = `
       <div class="spec-tile"><div class="spec-tile-label">${m.category}</div><div class="spec-tile-val">${task.cat}</div></div>
