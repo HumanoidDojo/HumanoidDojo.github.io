@@ -6,7 +6,7 @@
   const DATA = window.HUMANOIDDOJO_DATA;
 
   const state = {
-    lang: 'zh',
+    lang: 'en',
     heroIndex: 0,
     heroTimer: null,
     promptIndex: 0,
@@ -619,7 +619,7 @@
 
     setupMascot();
     setupScrollBehaviors();
-    applyLanguage('zh');
+    applyLanguage('en');
     resetHeroTimer();
     tickPrompt();
   }

@@ -69,31 +69,31 @@ window.HUMANOIDDOJO_DATA = {
       },
       hero: [
         {
-          badge: '40 Main · 4 Dex (20-DoF) · 8 Tac · 4 Real · 2,000+ Demos',
+          badge: '56 Tasks · 141 Verifiable Stages · 2,400 Episodes · 6 Sim & Real Worlds',
           title: 'HumanoidDojo',
-          subtitle: 'A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks.',
+          subtitle: 'Whole-Body Coordination · Long-Horizon · Dex & Tactile — A Comprehensive Humanoid Loco-Manipulation Benchmark.',
           primaryCta: 'Explore Leaderboard',
           secondaryCta: 'Read Overview',
           image: 'assets/hero_scene_h09.png',
           alt: 'Unitree G1 humanoid stepping on trash pedal while holding bottle in HumanoidDojo apartment scene'
         },
         {
-          badge: 'Fine-Grained Stage-Wise Protocol · 129+ Verifiable Stages',
+          badge: '141 Verifiable Stages · Up to 6 Stages / Task',
           title: 'Whole-Body Long-Horizon Workflows',
-          subtitle: 'Tasks designed directly from practical Apartment, Office, Retail, and Industrial workflows preserving physical dependencies.',
+          subtitle: 'Tasks designed directly from practical Apartment, Office, Store, Retail, Industrial, and Real-World workflows.',
           primaryCta: 'Explore Task Suite',
           secondaryCta: 'See Leaderboard',
           image: 'assets/Long_Horizon_Loco_Manipulation.png',
           alt: 'HumanoidDojo I09 Long-Horizon Loco-Manipulation trajectory figure'
         },
         {
-          badge: 'Apartment · Office · Retail · Industry',
-          title: 'Four Realistic Environments',
-          subtitle: '138.2 m² apartment & 50–100 m² commercial/industrial workspaces paired with 20-DoF Wuji Hand, 24×32 TacMaps, and real G1 tests.',
+          badge: '6 Sim & Real Worlds · 2,400 Demonstration Episodes (50 / Task)',
+          title: 'Six Sim & Real Environments',
+          subtitle: 'Apartment (10·33), Office (10·28), Store (4·12), Retail (10·34), Industry (10·34), and Real-World Unitree G1 (4 tasks).',
           primaryCta: 'View Real-Eval',
           secondaryCta: 'GitHub Repo',
           image: 'assets/four_scenes_preview.jpg',
-          alt: 'HumanoidDojo four benchmark scenes preview'
+          alt: 'HumanoidDojo benchmark scenes preview'
         }
       ],
       prompts: [
@@ -104,14 +104,14 @@ window.HUMANOIDDOJO_DATA = {
       ],
       promptMeta: 'DojoAPI · Whole-Body Workflow Prompt',
       intro: {
-        eyebrow: 'ABSTRACT & MISSION',
+        eyebrow: 'OVERVIEW OF HUMANOIDDOJO',
         title: 'Hey,\nWelcome to HumanoidDojo.',
-        desc: 'Existing benchmarks mostly test isolated skills, overlooking whole-body coordination over long horizons, five-finger dexterity, and tactile perception. HumanoidDojo spans 4 settings—Main (40 tasks, 129 stages), Dex (4 tasks with 20-DoF Wuji v1 hand), Tac (8 tactile tasks), and Real (4 real-robot tasks)—backed by 2,000+ whole-body VR teleoperation demonstrations.',
+        desc: 'HumanoidDojo spans 56 tasks, 141 verifiable stages (up to 6 stages/task), and 2,400 demonstration episodes (50 episodes/task) across 6 Sim & Real worlds—Apartment (10·33), Office (10·28), Store (4·12), Retail (10·34), Industry (10·34), and Real-World Unitree G1 (4 tasks)—covering Main, Dex, Tac, and Real evaluation settings.',
         stats: [
-          { value: '40', label: 'Main Tasks (129 Stages)' },
-          { value: '4 + 8', label: 'Dex & Tac Tasks' },
-          { value: '4', label: 'Real-World Tasks' },
-          { value: '2,000+', label: 'VR Teleop Demos' }
+          { value: '56', label: 'Tasks' },
+          { value: '141', label: 'Verifiable Stages' },
+          { value: '2,400', label: 'Episodes (50/Task)' },
+          { value: '6', label: 'Sim & Real Worlds' }
         ]
       },
       slogan: 'DO REAL WORK\nIN THE REAL WORLD',
@@ -167,10 +167,10 @@ window.HUMANOIDDOJO_DATA = {
         title: 'Beyond simulation: Dexterity, Touch & Real Robots.',
         desc: 'HumanoidDojo extends evaluation to a 20-DoF five-finger Wuji v1 hand (4 dexterous tasks), contact-based 24×32 TacMaps (643 surface sampling points per hand across 8 tasks), and 4 real-world Unitree G1 loco-manipulation workflows.',
         specs: [
-          { label: 'HumanoidDojo-Main', val: '40 Tasks · 129 Stages', sub: 'Apartment, Office, Retail & Industry' },
-          { label: 'HumanoidDojo-Dex', val: '20-DoF Wuji v1 Hand', sub: '4 whole-body dexterous tasks (12 stages)' },
-          { label: 'HumanoidDojo-Tac', val: '24 × 32 TacMap', sub: '8 tasks (23 stages) w/ & w/o tactile input' },
-          { label: 'HumanoidDojo-Real', val: '4 Real-World Tasks', sub: 'Unitree G1 + SONIC real-robot benchmark' }
+          { label: 'HumanoidDojo-Main', val: '40 Tasks · 129 Stages', sub: 'Apartment (10·33), Office (10·28), Retail (10·34), Industry (10·34)' },
+          { label: 'HumanoidDojo-Dex', val: '4 Tasks · 12 Stages', sub: 'Store scene with 20-DoF Wuji v1 five-finger hand' },
+          { label: 'HumanoidDojo-Tac', val: '8 Tasks · 24×32 TacMap', sub: 'Contact-based tactile sensing across Dex3 & Wuji hands' },
+          { label: 'HumanoidDojo-Real', val: '4 Tasks · Unitree G1', sub: 'Real-world whole-body coordination & 2,400 total episodes' }
         ]
       },
       quote: {
@@ -226,27 +226,27 @@ window.HUMANOIDDOJO_DATA = {
       },
       hero: [
         {
-          badge: '40 主任务 · 4 灵巧手 · 8 触觉 · 4 真机 · 2,000+ 遥操作演示',
+          badge: '56 个任务 · 141 个可验证阶段 · 2,400 条演示 · 6 大仿真与真机世界',
           title: 'HumanoidDojo',
-          subtitle: '面向全身协调与长程任务的综合人形机器人移动操作评测基准。',
+          subtitle: '全身协调 · 长程多阶段 · 灵巧与触觉——综合人形机器人移动操作评测基准。',
           primaryCta: '查看官方榜单',
           secondaryCta: '了解基准详情',
           image: 'assets/hero_scene_h09.png',
           alt: 'Unitree G1 人形机器人在 HumanoidDojo 公寓场景中脚踩垃圾桶踏板投放瓶子'
         },
         {
-          badge: '细粒度加权阶段评分协议 · 129+ 可验证阶段',
+          badge: '141 个可验证阶段 · 单任务最高 6 阶段',
           title: '全身协调与长程工作流',
-          subtitle: '任务直接源自公寓、办公、零售与工业真实工作流，完整保留阶段依赖关系与物理约束。',
+          subtitle: '任务直接源自公寓、办公、门店、零售、工业与真机六大场景，完整保留阶段依赖与物理约束。',
           primaryCta: '浏览任务集',
           secondaryCta: '查看榜单',
           image: 'assets/Long_Horizon_Loco_Manipulation.png',
           alt: 'HumanoidDojo I09 工业长程移动操作轨迹图'
         },
         {
-          badge: '公寓 · 办公 · 零售 · 工业',
-          title: '四大高保真真实环境',
-          subtitle: '138.2 m² 五室八区公寓及 50–100 m² 商业工业空间，结合 20 自由度五指灵巧手、24×32 触觉图与真机评测。',
+          badge: '6 大仿真与真机世界 · 2,400 条演示轨迹（50 条/任务）',
+          title: '六大仿真与真机环境',
+          subtitle: '公寓（10任务·33阶段）、办公（10·28）、门店（4·12）、零售（10·34）、工业（10·34）与真机 Unitree G1（4任务）。',
           primaryCta: '查看四维评测',
           secondaryCta: 'GitHub 仓库',
           image: 'assets/four_scenes_preview.jpg',
@@ -261,14 +261,14 @@ window.HUMANOIDDOJO_DATA = {
       ],
       promptMeta: 'DojoAPI · 全身任务指令',
       intro: {
-        eyebrow: '论文摘要与愿景',
+        eyebrow: 'HUMANOIDDOJO 全景概览',
         title: 'Hey，\n这里是 HumanoidDojo。',
-        desc: '现有基准大多只评测孤立技能，忽略了长程全身协调、五指灵巧操作与触觉感知的真实挑战。HumanoidDojo 包含四大评测维度：Main（40 个主任务 / 129 阶段）、Dex（20 自由度 Wuji v1 五指灵巧手 4 任务）、Tac（8 个触觉反馈任务）以及 Real（4 个真机任务），并开源超 2,000 条全身 VR 遥操作演示数据。',
+        desc: 'HumanoidDojo 覆盖 56 个任务、141 个可验证阶段（单任务最高 6 阶段）与 2,400 条遥操作演示轨迹（50 条/任务），横跨 6 大仿真与真机世界——公寓（10任务·33阶段）、办公（10·28）、门店（4·12）、零售（10·34）、工业（10·34）与真机 Unitree G1（4任务），涵盖 Main、Dex、Tac、Real 四大评测设置。',
         stats: [
-          { value: '40 个', label: 'Main 主任务 (129 阶段)' },
-          { value: '4 + 8', label: 'Dex 灵巧 & Tac 触觉' },
-          { value: '4 个', label: 'Real 真机任务' },
-          { value: '2,000+', label: '全身 VR 遥操作演示' }
+          { value: '56 个', label: '核心任务' },
+          { value: '141 个', label: '可验证阶段' },
+          { value: '2,400 条', label: '演示轨迹 (50/任务)' },
+          { value: '6 大', label: '仿真与真机世界' }
         ]
       },
       slogan: '在真实的物理世界\n让人形机器人大干一场',
@@ -401,21 +401,21 @@ window.HUMANOIDDOJO_DATA = {
   ],
 
   tasksRow1: [
-    { id: 'H10 · Foot-Pedal Bin', cat: 'Apartment', catZh: '公寓场景', cls: 'dex', diff: 'High', horizon: '4 Stages (H10-01~04)', en: 'Pick up bottle, step on trash pedal to open lid while balancing, drop bottle, release pedal.', zh: '拿起桌上瓶子，脚踩垃圾桶踏板开盖并维持平衡，将瓶子投入桶内并松踏板复位。', metrics: '脚踏驱动开盖，指定瓶入桶且按规则复位，不计主动投放掉落。' },
-    { id: 'H09 · Pack & Carry Bin', cat: 'Apartment', catZh: '公寓场景', cls: 'dex', diff: 'High', horizon: '4 Stages (H09-01~04)', en: 'Place teddy bear into storage bin on stool, then bimanually carry bin onto study desk.', zh: '将左侧台灯桌上的小熊玩偶放入凳子上的收纳箱，再双臂抱箱放到书桌上。', metrics: '小熊留在箱内，收纳箱由书桌稳定支撑并释放 ≥1s。' },
-    { id: 'H08 · Fridge to Sink', cat: 'Apartment', catZh: '公寓场景', cls: 'dex', diff: 'Medium', horizon: '4 Stages (H08-01~04)', en: 'Open refrigerator door, grasp apple inside, walk to sink and release stably.', zh: '打开冰箱门，取出苹果并搬至厨房水池内部释放稳定。', metrics: '指定苹果从冰箱取出后位于水池内并已释放。' },
-    { id: 'O10 · Wipe Whiteboard', cat: 'Office', catZh: '办公场景', cls: '', diff: 'High', horizon: '3 Stages (O10-01~03)', en: 'Pick up eraser and continuously wipe the word "Robot" off the whiteboard.', zh: '拿起桌上的白板擦，定向建立接触并连续擦除白板上的 Robot 笔迹。', metrics: 'Robot 笔迹实际残留面积低于预设阈值。' },
-    { id: 'O06 · Push Office Chair', cat: 'Office', catZh: '办公场景', cls: '', diff: 'Medium', horizon: '3 Stages (O06-01~03)', en: 'Push wheeled ergonomic chair from window workstation to target parking zone at desk O02.', zh: '推动靠窗工位的轮式人体工学椅至另一办公桌前目标停放区停稳。', metrics: '进入目标中心 50cm 内，线速度 ≤0.08m/s 保持 ≥1s。' },
-    { id: 'O03 · Magnetic Eraser', cat: 'Office', catZh: '办公场景', cls: '', diff: 'Low', horizon: '3 Stages (O03-01~03)', en: 'Grasp whiteboard eraser and attach it magnetically onto the whiteboard surface.', zh: '抓起桌上白板擦并定向贴板，撤手后由真实磁吸机制固定于白板。', metrics: '真实磁吸固定并撤手保持。' }
+    { id: 'H10 · Foot-Pedal Bin', cat: 'Apartment', catZh: 'Apartment', cls: 'dex', diff: 'High', horizon: '4 Stages (H10-01~04)', en: 'Pick up bottle, step on trash pedal to open lid while balancing, drop bottle, release pedal.', zh: '', metrics: 'Foot pedal opens lid, target bottle enters bin, pedal released stably.' },
+    { id: 'H09 · Pack & Carry Bin', cat: 'Apartment', catZh: 'Apartment', cls: 'dex', diff: 'High', horizon: '4 Stages (H09-01~04)', en: 'Place teddy bear into storage bin on stool, then bimanually carry bin onto study desk.', zh: '', metrics: 'Teddy bear remains inside bin; bin supported on desk and released ≥1s.' },
+    { id: 'H08 · Fridge to Sink', cat: 'Apartment', catZh: 'Apartment', cls: 'dex', diff: 'Medium', horizon: '4 Stages (H08-01~04)', en: 'Open refrigerator door, grasp apple inside, walk to sink and release stably.', zh: '', metrics: 'Target apple retrieved from fridge and released stably inside sink.' },
+    { id: 'O10 · Wipe Whiteboard', cat: 'Office', catZh: 'Office', cls: '', diff: 'High', horizon: '3 Stages (O10-01~03)', en: 'Pick up eraser and continuously wipe the word "Robot" off the whiteboard.', zh: '', metrics: 'Residual ink area of "Robot" reduced below verification threshold.' },
+    { id: 'O06 · Push Office Chair', cat: 'Office', catZh: 'Office', cls: '', diff: 'Medium', horizon: '3 Stages (O06-01~03)', en: 'Push wheeled ergonomic chair from window workstation to target parking zone at desk O02.', zh: '', metrics: 'Chair enters 50 cm target zone at ≤0.08 m/s and holds ≥1s.' },
+    { id: 'O03 · Magnetic Eraser', cat: 'Office', catZh: 'Office', cls: '', diff: 'Low', horizon: '3 Stages (O03-01~03)', en: 'Grasp whiteboard eraser and attach it magnetically onto the whiteboard surface.', zh: '', metrics: 'Eraser remains magnetically attached to whiteboard after release.' }
   ],
 
   tasksRow2: [
-    { id: 'R10 · Cart Checkout', cat: 'Retail', catZh: '零售场景', cls: 'long', diff: 'High', horizon: '6 Stages (R10-01~06)', en: 'Push shopping cart to checkout dock and place both boxed items onto the counter.', zh: '将购物车推到收银台停靠区，将车内两个盒装商品取出并稳放至收银台。', metrics: '完整推把推行历史 + 两盒均由收银台承重释放 ≥1s。' },
-    { id: 'R08 · Barcode Scan', cat: 'Retail', catZh: '零售场景', cls: 'long', diff: 'Medium', horizon: '1 Stage (R08-01)', en: 'Aim barcode scanner optical axis to validly hit the top barcode on the box.', zh: '用扫码枪扫描箱子顶部条形码，光轴有效命中目标条码即锁存完成。', metrics: '本回合首次有效光学命中 HB-R11 条码。' },
-    { id: 'R07 · Freezer Bottle', cat: 'Retail', catZh: '零售场景', cls: 'long', diff: 'Medium', horizon: '4 Stages (R07-01~04)', en: 'Grasp freezer handle, open door, retrieve target beverage bottle to checkout counter R01.', zh: '抓把手打开冰柜门，取出指定饮料瓶放到 R01 收银台松手保持稳定。', metrics: '把手接触开门 + 同瓶移至 R01 台面稳定 ≥1s。' },
-    { id: 'I09 · 3-Part Cart Flow', cat: 'Industry', catZh: '工业场景', cls: 'real', diff: 'High', horizon: '6 Stages (I09-01~06)', en: 'Collect 3 parts into bin, place bin on upper cart tier, push cart to parts table.', zh: '三个零件依次入筐，筐放双层小车上层，再推车到零件桌旁目标点。', metrics: '三件入筐 + 筐载于小车上层 + 小车中心进入目标 20cm 内。' },
-    { id: 'I10 · Pallet to Conveyor', cat: 'Industry', catZh: '工业场景', cls: 'real', diff: 'High', horizon: '4 Stages (I10-01~04)', en: 'Bimanually lift medium carton from pallet, load onto cart, push and stop by conveyor.', zh: '双臂无把手抱起码垛中号纸箱放到平台车，载箱推至传送带旁制停。', metrics: '无把手合规抱箱 + 车停传送带旁且载荷稳定。' },
-    { id: 'I06 · Open & Enter Door', cat: 'Industry', catZh: '工业场景', cls: 'real', diff: 'Medium', horizon: '3 Stages (I06-01~03)', en: 'Grasp warehouse door handle, open to passable angle, walk through and stabilize inside.', zh: '抓把手将仓库门开至通行角度，受控穿越门洞全身进入仓库并稳定。', metrics: '机器人全身越过门洞进入仓库一侧并稳定。' }
+    { id: 'R10 · Cart Checkout', cat: 'Retail', catZh: 'Retail', cls: 'long', diff: 'High', horizon: '6 Stages (R10-01~06)', en: 'Push shopping cart to checkout dock and place both boxed items onto the counter.', zh: '', metrics: 'Verified cart push to dock + both boxes stably released on counter ≥1s.' },
+    { id: 'R08 · Barcode Scan', cat: 'Retail', catZh: 'Retail', cls: 'long', diff: 'Medium', horizon: '1 Stage (R08-01)', en: 'Aim barcode scanner optical axis to validly hit the top barcode on the box.', zh: '', metrics: 'First valid optical axis hit on target barcode HB-R11 latched.' },
+    { id: 'R07 · Freezer Bottle', cat: 'Retail', catZh: 'Retail', cls: 'long', diff: 'Medium', horizon: '4 Stages (R07-01~04)', en: 'Grasp freezer handle, open door, retrieve target beverage bottle to checkout counter R01.', zh: '', metrics: 'Handle contact door open + same bottle placed stably on R01 counter ≥1s.' },
+    { id: 'I09 · 3-Part Cart Flow', cat: 'Industry', catZh: 'Industry', cls: 'real', diff: 'High', horizon: '6 Stages (I09-01~06)', en: 'Collect 3 parts into bin, place bin on upper cart tier, push cart to parts table.', zh: '', metrics: 'All 3 parts in bin + bin on upper cart tier + cart within 20 cm of goal.' },
+    { id: 'I10 · Pallet to Conveyor', cat: 'Industry', catZh: 'Industry', cls: 'real', diff: 'High', horizon: '4 Stages (I10-01~04)', en: 'Bimanually lift medium carton from pallet, load onto cart, push and stop by conveyor.', zh: '', metrics: 'Handle-free bimanual carry + cart stopped at conveyor zone with stable load.' },
+    { id: 'I06 · Open & Enter Door', cat: 'Industry', catZh: 'Industry', cls: 'real', diff: 'Medium', horizon: '3 Stages (I06-01~03)', en: 'Grasp warehouse door handle, open to passable angle, walk through and stabilize inside.', zh: '', metrics: 'Full robot body crosses doorway into warehouse and stabilizes.' }
   ],
 
   /* Exact Paper Tables 1–4 Results (HumanoidDojo_V3, 2026-12-04) */
@@ -455,8 +455,8 @@ window.HUMANOIDDOJO_DATA = {
   ],
 
   mascotQuips: {
-    en: ['Balance: 99.8%!', 'SONIC WBC active!', '20-DoF Wuji Hand ready!', '2,000+ VR demos!', 'Zero falls today!'],
-    zh: ['动态平衡 99.8%！', 'SONIC 全身控制已开启！', '20 自由度五指灵巧手就绪！', '2,000+ 遥操作演示加持！', '今天零摔倒！']
+    en: ['56 Tasks · 141 Stages!', '2,400 Episodes ready!', 'SONIC WBC active!', '6 Sim & Real Worlds!', 'Zero falls today!'],
+    zh: ['56 个任务 · 141 个阶段！', '2,400 条演示数据就绪！', 'SONIC 全身控制已开启！', '6 大仿真与真机世界！', '今天零摔倒！']
   },
 
   bibtex: `@article{guo2026humanoiddojo,
