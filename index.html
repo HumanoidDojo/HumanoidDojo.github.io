@@ -61,7 +61,7 @@
 
   <main>
     <!-- ====================================================================
-         Full-Bleed Edge-to-Edge Hero (Airy Cinematic First Screen)
+         1. Full-Bleed Edge-to-Edge Hero (RoboDojo × PokeBot)
          ==================================================================== -->
     <section class="hero-section" id="hero">
       <div class="hero-stage">
@@ -77,15 +77,45 @@
     </section>
 
     <!-- ====================================================================
-         Page 1 Visual Task Showcase (RoboDojo Style — Real Trajectory Grid)
+         2. Featured Overview & Paper Summary (RoboDojo Order)
          ==================================================================== -->
-    <section class="section" id="benchmark" style="padding-top:64px;padding-bottom:52px;">
+    <section class="section" id="intro" style="padding-top:64px;padding-bottom:44px;">
       <div class="container">
         <div class="section-header centered">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="intro-eyebrow">OVERVIEW OF HUMANOIDDOJO</span></div>
+          <h2 class="section-title" id="intro-title">Whole-Body Coordination Over Long Horizons</h2>
+          <p class="section-subtitle" id="intro-desc"></p>
+          <div class="stat-pills" id="intro-stats" style="justify-content:center;margin-top:20px;"></div>
+        </div>
+        <div class="overview-figure-frame">
+          <img src="assets/overview-figure1.jpg" alt="Overview of HumanoidDojo: 56 Tasks, 141 Verifiable Stages, 2,400 Episodes, 6 Sim & Real Worlds" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. News Timeline (RoboDojo Order)
+         ==================================================================== -->
+    <section class="section" id="news" style="padding-top:32px;padding-bottom:48px;">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="news-eyebrow">NEWS & UPDATES</span></div>
+          <h2 class="section-title" id="news-title">Latest from HumanoidDojo</h2>
+          <p class="section-subtitle" id="news-subtitle"></p>
+        </div>
+        <div class="news-box" id="news-list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. Simulation Benchmark 3-Row Video Showcase (RoboDojo Order)
+         ==================================================================== -->
+    <section class="section" id="benchmark" style="padding-top:40px;padding-bottom:44px;">
+      <div class="container">
+        <div class="section-header centered" style="margin-bottom:12px;">
           <div class="eyebrow"><span class="eyebrow-dot"></span><span id="tasks-eyebrow">BENCHMARK TASK SUITE</span></div>
           <h2 class="section-title" id="tasks-title">HumanoidDojo Benchmark Tasks</h2>
           <p class="section-subtitle" id="tasks-subtitle"></p>
-          <div class="stat-pills" id="intro-stats" style="justify-content:center;margin-top:20px;"></div>
         </div>
       </div>
 
@@ -97,32 +127,23 @@
     </section>
 
     <!-- ====================================================================
-         Overview Figure 1 (Full-Width Clean Academic Presentation)
+         5. Real-World / Dex / Tac Showcase (RoboDojo Order)
          ==================================================================== -->
-    <section class="section" id="intro" style="padding-top:28px;">
+    <section class="section" id="eval">
       <div class="container">
-        <div class="section-header centered">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="intro-eyebrow">OVERVIEW OF HUMANOIDDOJO</span></div>
-          <h2 class="section-title" id="intro-title">Whole-Body Coordination Over Long Horizons</h2>
-          <p class="section-subtitle" id="intro-desc"></p>
+        <div class="poke-card">
+          <div class="arena-grid">
+            <div class="intro-media" style="aspect-ratio:16/11;">
+              <img src="assets/hero-real.jpg" alt="HumanoidDojo-Real Unitree G1 Evaluation" />
+            </div>
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span><span id="arena-eyebrow">HUMANOIDDOJO-DEX · TAC · REAL</span></div>
+              <h2 class="section-title" id="arena-title">Beyond simulation: Dexterity, Touch & Real Robots.</h2>
+              <p class="section-subtitle" id="arena-desc"></p>
+              <div class="arena-specs" id="arena-specs"></div>
+            </div>
+          </div>
         </div>
-        <div class="overview-figure-frame">
-          <img src="assets/overview-figure1.jpg" alt="Overview of HumanoidDojo: 56 Tasks, 141 Verifiable Stages, 2,400 Episodes, 6 Sim & Real Worlds" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         RoboDojo News Timeline
-         ==================================================================== -->
-    <section class="section" id="news">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="news-eyebrow">NEWS & UPDATES</span></div>
-          <h2 class="section-title" id="news-title">Latest from HumanoidDojo</h2>
-          <p class="section-subtitle" id="news-subtitle"></p>
-        </div>
-        <div class="news-box" id="news-list"></div>
       </div>
     </section>
 
@@ -259,27 +280,6 @@
             <div class="mascot-stage">
               <dojo-bot id="inline-dojo-bot" size="210" expression="idle" track-mouse="true" interactive="true" bubble="true"></dojo-bot>
               <div class="mascot-caption" id="mascot-caption">DojoBot · 移动鼠标试试眼神追踪，点击切换表情</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         HumanoidDojo-RealEval Arena Showcase
-         ==================================================================== -->
-    <section class="section" id="eval">
-      <div class="container">
-        <div class="poke-card">
-          <div class="arena-grid">
-            <div class="intro-media" style="aspect-ratio:16/11;">
-              <img src="assets/hero-real.jpg" alt="HumanoidDojo-RealEval 3m x 3m Arena" />
-            </div>
-            <div>
-              <div class="eyebrow"><span class="eyebrow-dot"></span><span id="arena-eyebrow">HUMANOIDDOJO-REALEVAL</span></div>
-              <h2 class="section-title" id="arena-title">可大规模复现的真机评测场。</h2>
-              <p class="section-subtitle" id="arena-desc"></p>
-              <div class="arena-specs" id="arena-specs"></div>
             </div>
           </div>
         </div>
