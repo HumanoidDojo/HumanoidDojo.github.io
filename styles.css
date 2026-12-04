@@ -152,33 +152,35 @@ button {
 }
 
 /* ==========================================================================
-   Sticky Floating Pill Navbar (PokeBot × RoboDojo)
+   Fixed Floating Pill Navbar Over Full-Bleed Hero
    ========================================================================== */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  padding: 18px 20px 10px;
+  padding: 18px 20px 0;
   pointer-events: none;
 }
 
 .nav-pill {
   pointer-events: auto;
-  max-width: 1080px;
+  max-width: 1040px;
   margin: 0 auto;
-  height: 66px;
-  padding: 0 14px 0 26px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 2px solid var(--border-poke);
+  height: 62px;
+  padding: 0 12px 0 24px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(215, 229, 242, 0.9);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-nav);
+  box-shadow: 0 10px 36px rgba(15, 23, 42, 0.1);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .brand-logo {
@@ -451,38 +453,42 @@ button {
 }
 
 /* ==========================================================================
-   Hero Section: RoboDojo Peek Carousel + PokeBot Prompt Overlay
+   Full-Bleed Airy Edge-to-Edge Hero (RoboDojo × PokeBot Cinematic Screen)
    ========================================================================== */
 .hero-section {
-  padding: 14px 0 42px;
+  padding: 0;
+  position: relative;
+  width: 100%;
   overflow: hidden;
 }
 
 .hero-stage {
   position: relative;
-  max-width: 1260px;
-  margin: 0 auto;
-  padding: 0 24px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
 .hero-carousel-viewport {
   position: relative;
-  border-radius: 32px;
+  border-radius: 0;
   overflow: hidden;
-  aspect-ratio: 16 / 8.5;
-  min-height: 440px;
-  max-height: 620px;
-  background: #141820;
-  box-shadow: 0 22px 60px rgba(17, 24, 39, 0.14);
-  border: 2px solid rgba(215, 226, 240, 0.7);
+  width: 100%;
+  height: 92vh;
+  min-height: 600px;
+  max-height: 880px;
+  background: #0b1120;
+  box-shadow: none;
+  border: none;
 }
 
 .hero-slide {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.025);
+  transition: opacity 0.7s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -496,7 +502,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.76) saturate(1.05);
+  filter: brightness(0.76) saturate(1.06);
 }
 
 .hero-gradient-overlay {
@@ -504,9 +510,9 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(12, 16, 24, 0.25) 0%,
-    rgba(12, 16, 24, 0.38) 50%,
-    rgba(12, 16, 24, 0.72) 100%
+    rgba(11, 17, 32, 0.32) 0%,
+    rgba(11, 17, 32, 0.22) 45%,
+    rgba(11, 17, 32, 0.68) 100%
   );
 }
 
@@ -518,7 +524,7 @@ button {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 32px 24px 86px;
+  padding: 96px 28px 92px;
   color: #ffffff;
   z-index: 2;
 }
@@ -527,40 +533,41 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 7px 18px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  margin-bottom: 18px;
+  letter-spacing: 0.03em;
+  margin-bottom: 20px;
 }
 
 .hero-title {
-  margin: 0 0 12px;
-  font-size: clamp(42px, 6.4vw, 76px);
+  margin: 0 0 14px;
+  font-size: clamp(50px, 7.2vw, 90px);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.28);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.32);
 }
 
 .hero-subtitle {
-  margin: 0 0 24px;
-  max-width: 720px;
-  font-size: clamp(16px, 2vw, 22px);
+  margin: 0 0 30px;
+  max-width: 780px;
+  font-size: clamp(17px, 2vw, 23px);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.34);
 }
 
 .hero-cta-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -568,19 +575,20 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 22px;
+  padding: 12px 26px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.45);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   transition: all 0.2s ease;
 }
 
 .hero-glass-btn:hover {
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.3);
   transform: translateY(-1px);
 }
 
@@ -594,108 +602,35 @@ button {
   background: #f1f5f9;
 }
 
-/* PokeBot-inspired Floating Prompt Overlay inside Hero */
-.hero-prompt-overlay {
-  position: absolute;
-  left: 26px;
-  bottom: 24px;
-  z-index: 4;
-  max-width: 470px;
-  width: calc(100% - 52px);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1.5px solid rgba(77, 180, 188, 0.55);
-  border-radius: 20px;
-  padding: 12px 16px;
-  box-shadow: 0 12px 32px rgba(59, 167, 240, 0.22), 0 6px 20px rgba(15, 23, 42, 0.14);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--ink-strong);
-}
-
-.prompt-pulse {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent-mint-bright);
-  box-shadow: 0 0 0 4px rgba(34, 184, 155, 0.26);
-  flex-shrink: 0;
-  animation: pulseGlow 2s infinite;
-}
-
-@keyframes pulseGlow {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.18); opacity: 0.75; }
-}
-
-.prompt-body {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
-
-.prompt-meta {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 2px;
-}
-
-.prompt-text {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-strong);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.prompt-cursor {
-  display: inline-block;
-  width: 7px;
-  height: 14px;
-  background: var(--accent-blue);
-  margin-left: 3px;
-  vertical-align: middle;
-  animation: blinkCursor 0.9s steps(2, start) infinite;
-}
-
-@keyframes blinkCursor {
-  to { visibility: hidden; }
-}
-
 .hero-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-top: 18px;
+  margin-top: 0;
 }
 
 .carousel-arrow {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--surface);
-  border: 1.5px solid var(--border-poke);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-strong);
+  color: #ffffff;
   transition: all 0.2s ease;
 }
 
 .carousel-arrow:hover {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .carousel-dots {
@@ -708,13 +643,13 @@ button {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-pill);
-  background: #cbd5e1;
+  background: rgba(255, 255, 255, 0.45);
   transition: all 0.25s ease;
 }
 
 .carousel-dot.active {
-  width: 28px;
-  background: var(--ink-strong);
+  width: 30px;
+  background: #ffffff;
 }
 
 /* ==========================================================================
@@ -939,62 +874,90 @@ button {
   100% { transform: translateX(0); }
 }
 
+/* RoboDojo-style Visual Task Marquee Cards */
 .task-card {
-  width: 248px;
+  position: relative;
+  width: 296px;
+  aspect-ratio: 16 / 9.6;
   flex-shrink: 0;
-  background: var(--surface);
+  background: #0f172a;
   border: 1.5px solid var(--border-poke);
-  border-radius: 20px;
-  padding: 16px;
+  border-radius: 18px;
+  padding: 0;
+  overflow: hidden;
   text-align: left;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .task-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--accent-blue);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+}
+
+.task-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.task-card:hover .task-card-img {
+  transform: scale(1.06);
+}
+
+.task-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.04) 40%, rgba(15, 23, 42, 0.82) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
 }
 
 .task-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
 }
 
 .task-cat {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
-  background: var(--accent-blue-soft);
-  color: var(--accent-blue-hover);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent-blue);
+  backdrop-filter: blur(6px);
 }
 
-.task-cat.dex { background: #fce7f3; color: #be185d; }
-.task-cat.long { background: #fef3c7; color: #b45309; }
-.task-cat.real { background: #d1fae5; color: #047857; }
-
-.task-diff {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-soft);
-}
+.task-cat.dex { color: #0f766e; }
+.task-cat.long { color: #1d4ed8; }
+.task-cat.real { color: #047857; }
 
 .task-name {
-  font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--ink-strong);
-  margin: 0 0 6px;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 
-.task-desc {
-  font-size: 13px;
-  color: var(--ink-muted);
-  margin: 0;
-  line-height: 1.45;
+.overview-figure-frame {
+  background: #ffffff;
+  border: 1.5px solid var(--border-poke);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  margin-top: 24px;
+}
+
+.overview-figure-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* ==========================================================================

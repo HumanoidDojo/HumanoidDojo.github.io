@@ -72,20 +72,14 @@
 
     // Hero
     renderHero();
-    $('#prompt-meta-text').textContent = copy.promptMeta;
-    state.promptChar = 0;
-    state.promptDeleting = false;
 
     // Intro
     $('#intro-eyebrow').textContent = copy.intro.eyebrow;
-    $('#intro-title').innerHTML = copy.intro.title.replace('\n', '<br>');
+    $('#intro-title').textContent = 'Whole-Body Coordination Over Long Horizons';
     $('#intro-desc').textContent = copy.intro.desc;
     $('#intro-stats').innerHTML = copy.intro.stats
       .map(s => `<span class="stat-pill"><strong>${s.value}</strong> ${s.label}</span>`)
       .join('');
-
-    // Slogan
-    $('#slogan-text').innerHTML = copy.slogan.replace('\n', '<br>');
 
     // News
     $('#news-eyebrow').textContent = copy.news.eyebrow;
@@ -288,7 +282,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Task Marquees & Modal
+     Visual Task Marquees (RoboDojo Style) & Modal
      ------------------------------------------------------------------------ */
   function buildTaskCards(items) {
     const doubled = [...items, ...items];
@@ -296,12 +290,13 @@
       .map(
         item => `
         <button class="task-card" data-task-id="${item.id}" type="button">
-          <div class="task-card-top">
-            <span class="task-cat ${item.cls}">${state.lang === 'zh' ? item.catZh : item.cat}</span>
-            <span class="task-diff">${item.diff}</span>
+          <img class="task-card-img" src="${item.img}" alt="${item.id}" loading="lazy" />
+          <div class="task-card-overlay">
+            <div class="task-card-top">
+              <span class="task-cat ${item.cls}">${item.cat}</span>
+            </div>
+            <div class="task-name">${item.id}</div>
           </div>
-          <div class="task-name">${item.id}</div>
-          <p class="task-desc">${state.lang === 'zh' ? item.zh : item.en}</p>
         </button>`
       )
       .join('');
@@ -310,10 +305,12 @@
   function renderTasks() {
     const r1 = $('#marquee-row-1');
     const r2 = $('#marquee-row-2');
+    const r3 = $('#marquee-row-3');
     r1.innerHTML = buildTaskCards(DATA.tasksRow1);
     r2.innerHTML = buildTaskCards(DATA.tasksRow2);
+    if (r3 && DATA.tasksRow3) r3.innerHTML = buildTaskCards(DATA.tasksRow3);
 
-    const allTasks = [...DATA.tasksRow1, ...DATA.tasksRow2];
+    const allTasks = [...DATA.tasksRow1, ...DATA.tasksRow2, ...(DATA.tasksRow3 || [])];
     $$('.task-card').forEach(btn => {
       btn.addEventListener('click', () => {
         const task = allTasks.find(x => x.id === btn.dataset.taskId);
@@ -325,9 +322,10 @@
   function openTaskModal(task) {
     const m = t().modal;
     $('#modal-title').textContent = task.id;
-    $('#modal-desc').textContent = state.lang === 'zh' ? task.zh : task.en;
+    $('#modal-img-wrap').innerHTML = `<img src="${task.img}" alt="${task.id}" style="width:100%;display:block;" />`;
+    $('#modal-desc').textContent = task.en;
     $('#modal-meta').innerHTML = `
-      <div class="spec-tile"><div class="spec-tile-label">${m.category}</div><div class="spec-tile-val">${state.lang === 'zh' ? task.catZh : task.cat}</div></div>
+      <div class="spec-tile"><div class="spec-tile-label">${m.category}</div><div class="spec-tile-val">${task.cat}</div></div>
       <div class="spec-tile"><div class="spec-tile-label">${m.difficulty}</div><div class="spec-tile-val">${task.diff}</div></div>
       <div class="spec-tile"><div class="spec-tile-label">${m.horizon}</div><div class="spec-tile-val">${task.horizon}</div></div>
       <div class="spec-tile"><div class="spec-tile-label">${m.metrics}</div><div class="spec-tile-val" style="font-size:13px">${task.metrics}</div></div>
@@ -621,7 +619,6 @@
     setupScrollBehaviors();
     applyLanguage('en');
     resetHeroTimer();
-    tickPrompt();
   }
 
   document.addEventListener('DOMContentLoaded', init);
