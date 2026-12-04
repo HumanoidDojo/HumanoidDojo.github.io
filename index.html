@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HumanoidDojo — Unified Sim-and-Real Benchmark for Generalist Humanoid Policies</title>
+  <meta name="description" content="HumanoidDojo: A unified simulation-and-real benchmark for comprehensive evaluation of generalist humanoid robot policies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       Sticky Floating Pill Navbar (PokeBot × RoboDojo)
+       ====================================================================== -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary">
+      <a class="brand-logo" href="#hero" aria-label="HumanoidDojo Home">
+        <video class="brand-logo-video" autoplay loop muted playsinline poster="assets/logo-light.png">
+          <source src="assets/HumanoidDojo-light.webm" type="video/webm" />
+          <img src="assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+        </video>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link active" href="#hero" data-i18n="nav.home">首页</a>
+        <a class="nav-link" href="#benchmark" data-i18n="nav.benchmark">评测基准</a>
+        <a class="nav-link" href="#leaderboard" data-i18n="nav.leaderboard">排行榜</a>
+        <a class="nav-link" href="#eval" data-i18n="nav.eval">真机环境</a>
+        <a class="nav-link" href="#cite" data-i18n="nav.cite">论文引用</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn active" data-lang="zh" type="button">CN</button>
+        </div>
+
+        <a class="btn-pill-dark" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">
+          <span class="cta-label" data-i18n="nav.github">GitHub</span>
+          <span class="btn-circle-icon" aria-hidden="true">↗</span>
+        </a>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a class="nav-link" href="#hero" data-i18n="mnav.home">首页</a>
+    <a class="nav-link" href="#benchmark" data-i18n="mnav.benchmark">评测基准</a>
+    <a class="nav-link" href="#leaderboard" data-i18n="mnav.leaderboard">排行榜</a>
+    <a class="nav-link" href="#eval" data-i18n="mnav.eval">真机环境</a>
+    <a class="nav-link" href="#cite" data-i18n="mnav.cite">论文引用</a>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         Hero Carousel + Floating Typing Prompt Overlay
+         ==================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-stage">
+        <div class="hero-carousel-viewport">
+          <div id="hero-slides"></div>
+
+          <!-- PokeBot-inspired Live Prompt Overlay -->
+          <div class="hero-prompt-overlay" aria-live="polite">
+            <span class="prompt-pulse"></span>
+            <div class="prompt-body">
+              <div class="prompt-meta">
+                <span id="prompt-meta-text">DojoAPI · 全身任务指令</span>
+              </div>
+              <div class="prompt-text">
+                <span id="prompt-typed"></span><span class="prompt-cursor"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <button class="carousel-arrow" id="hero-prev" aria-label="Previous slide" type="button">←</button>
+          <div class="carousel-dots" id="hero-dots"></div>
+          <button class="carousel-arrow" id="hero-next" aria-label="Next slide" type="button">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PokeBot-style Rounded Intro Split Card
+         ==================================================================== -->
+    <section class="section" id="intro">
+      <div class="container">
+        <div class="poke-card">
+          <div class="intro-grid">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span><span id="intro-eyebrow">项目愿景</span></div>
+              <h2 class="intro-title" id="intro-title">Hey，<br />这里是 HumanoidDojo。</h2>
+              <p class="intro-desc" id="intro-desc"></p>
+              <div class="stat-pills" id="intro-stats"></div>
+            </div>
+            <div class="intro-media" style="background:#ffffff;">
+              <img src="assets/Long_Horizon_Loco_Manipulation.png" alt="HumanoidDojo Long-Horizon Loco-Manipulation Benchmark" style="object-fit:contain;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PokeBot Floating Icon Slogan Banner
+         ==================================================================== -->
+    <section class="slogan-section">
+      <div class="container">
+        <div class="slogan-icons" aria-hidden="true">
+          <span class="slogan-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M9 10h6l1 6h-2l-1-3h-2l-1 3H8l1-6z"/><path d="M10 16l-1 5M14 16l1 5"/></svg>
+          </span>
+          <span class="slogan-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8v-2a2 2 0 1 1 4 0"/></svg>
+          </span>
+          <span class="slogan-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </span>
+          <span class="slogan-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          </span>
+          <span class="slogan-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+          </span>
+        </div>
+        <h2 class="slogan-text" id="slogan-text">在真实的物理世界<br />让人形机器人大干一场</h2>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         RoboDojo News Timeline
+         ==================================================================== -->
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="news-eyebrow">最新动态</span></div>
+          <h2 class="section-title" id="news-title">HumanoidDojo 进展速递</h2>
+          <p class="section-subtitle" id="news-subtitle"></p>
+        </div>
+        <div class="news-box" id="news-list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         RoboDojo Benchmark Task Marquee
+         ==================================================================== -->
+    <section class="section" id="benchmark">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="tasks-eyebrow">任务基准库</span></div>
+          <h2 class="section-title" id="tasks-title">HumanoidDojo 核心任务集</h2>
+          <p class="section-subtitle" id="tasks-subtitle"></p>
+        </div>
+      </div>
+
+      <div class="marquee-wrapper">
+        <div class="marquee-track" id="marquee-row-1"></div>
+        <div class="marquee-track reverse" id="marquee-row-2"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         RoboDojo Summit Ascent Mountain Leaderboard
+         ==================================================================== -->
+    <section class="section" id="leaderboard">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="lb-eyebrow">雪山登顶排行榜</span></div>
+          <h2 class="section-title" id="lb-title">Leaderboard 排行榜</h2>
+          <p class="section-subtitle" id="lb-subtitle"></p>
+        </div>
+
+        <div class="track-tabs" role="tablist">
+          <button class="track-tab active" data-track="sim" type="button">HumanoidDojo-Sim</button>
+          <button class="track-tab" data-track="real" type="button">HumanoidDojo-Real</button>
+          <button class="track-tab" data-track="wbc" type="button">Whole-Body Control</button>
+        </div>
+
+        <!-- Snowy Mountain Summit Visualization -->
+        <div class="mountain-card">
+          <div class="mountain-meta">
+            <span><strong id="mountain-count">8 models</strong> · <span id="mountain-hint"></span></span>
+            <span style="font-family:var(--font-mono);font-size:12px;">Summit: 100% 🚩</span>
+          </div>
+
+          <div class="mountain-svg-wrap">
+            <svg class="mountain-svg" viewBox="0 0 1100 430" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fbff" />
+                  <stop offset="100%" stop-color="#eef4fc" />
+                </linearGradient>
+                <linearGradient id="mtnMain" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dbe7f8" />
+                  <stop offset="45%" stop-color="#b4cae8" />
+                  <stop offset="100%" stop-color="#87a7d4" />
+                </linearGradient>
+                <linearGradient id="mtnShade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop offset="55%" stop-color="#d7e4f7" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#9fb9df" stop-opacity="0.3" />
+                </linearGradient>
+              </defs>
+
+              <rect width="1100" height="430" rx="20" fill="url(#skyGrad)" />
+
+              <!-- Subtle Altitude Contour Lines -->
+              <line x1="30" y1="100" x2="1070" y2="100" stroke="#d7e2f0" stroke-dasharray="4 6" stroke-width="1" />
+              <line x1="30" y1="200" x2="1070" y2="200" stroke="#d7e2f0" stroke-dasharray="4 6" stroke-width="1" />
+              <line x1="30" y1="300" x2="1070" y2="300" stroke="#d7e2f0" stroke-dasharray="4 6" stroke-width="1" />
+
+              <!-- Distant Ridges -->
+              <polygon points="0,430 220,210 410,330 690,195 920,310 1100,240 1100,430" fill="#e2ecf9" />
+
+              <!-- Primary Himalayan Peak -->
+              <polygon points="80,430 550,62 1020,430" fill="url(#mtnMain)" />
+              <!-- Sunlit Left Face -->
+              <polygon points="80,430 550,62 510,430" fill="url(#mtnShade)" />
+              <!-- Snow Cap -->
+              <polygon points="550,62 465,155 512,142 548,176 594,144 636,158" fill="#ffffff" />
+
+              <!-- Summit Red Flag -->
+              <line x1="550" y1="62" x2="550" y2="22" stroke="#202124" stroke-width="2.5" stroke-linecap="round" />
+              <polygon points="550,24 582,34 550,44" fill="#ea4335" />
+            </svg>
+
+            <!-- Dynamic Model Pins Layer -->
+            <div id="mountain-pins"></div>
+          </div>
+        </div>
+
+        <!-- Filterable & Sortable Table -->
+        <div class="leaderboard-card">
+          <div class="lb-toolbar">
+            <div class="lb-controls">
+              <span style="font-size:12px;font-weight:700;color:var(--ink-muted)" id="lb-rank-label">排序依据</span>
+              <div class="lb-seg">
+                <button class="active" data-rankby="score" type="button">Score</button>
+                <button data-rankby="sr" type="button">SR</button>
+              </div>
+
+              <span style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-left:6px;" id="lb-type-label">模型类型</span>
+              <select class="lb-select" id="lb-type-select" aria-label="Filter by model type">
+                <option value="ALL">All</option>
+                <option value="VLA">VLA</option>
+                <option value="WAM">WAM</option>
+                <option value="Planner">Planner</option>
+              </select>
+            </div>
+
+            <input class="lb-search" id="lb-search" type="search" placeholder="搜索模型或机构名称..." />
+          </div>
+
+          <div class="table-scroll">
+            <table class="lb-table">
+              <thead id="lb-thead"></thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="lb-footnote">
+            <span id="lb-footnote-left"></span>
+            <span id="lb-footnote-right"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Unified Architecture + PokeBot Interactive "戳一戳" Mascot
+         ==================================================================== -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="poke-card">
+          <div class="arch-grid">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span><span id="arch-eyebrow">统一评测协议</span></div>
+              <h2 class="section-title" id="arch-title">一套协议，任意本体，任意策略。</h2>
+              <p class="section-subtitle" id="arch-desc"></p>
+
+              <div style="margin-top:22px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--ink-soft);" id="arch-supported-label">
+                已支持的本体与策略生态
+              </div>
+              <div class="pill-wall" id="pill-wall"></div>
+
+              <a class="btn-pill-dark" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">
+                <span id="arch-cta-text">前往 GitHub 仓库</span>
+                <span class="btn-circle-icon" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="mascot-stage">
+              <div class="mascot-bubble" id="mascot-bubble">戳一戳</div>
+              <button class="mascot-btn" id="mascot-btn" type="button" aria-label="Poke DojoBot mascot">
+                <svg class="mascot-svg" viewBox="0 0 180 180" fill="none">
+                  <defs>
+                    <linearGradient id="blobBrand" x1="15%" y1="10%" x2="85%" y2="90%">
+                      <stop offset="0%" stop-color="#62d5b4" />
+                      <stop offset="52%" stop-color="#3ba7f0" />
+                      <stop offset="100%" stop-color="#2d5fd9" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Cute Humanoid Antenna -->
+                  <line x1="90" y1="22" x2="90" y2="38" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="90" cy="18" r="6" fill="#22b89b" />
+                  <!-- Soft Mint-to-Cobalt Body -->
+                  <rect x="28" y="38" width="124" height="114" rx="54" fill="url(#blobBrand)" />
+                  <!-- Little Side Ears/Joints -->
+                  <rect x="18" y="80" width="12" height="28" rx="6" fill="#0f172a" />
+                  <rect x="150" y="80" width="12" height="28" rx="6" fill="#0f172a" />
+                  <!-- Visor echoing the 'o' in HumanoidDojo logo -->
+                  <rect x="48" y="72" width="84" height="44" rx="22" fill="#0f172a" />
+                  <!-- Glowing Eyes -->
+                  <rect x="69" y="84" width="10" height="20" rx="5" fill="#ffffff" />
+                  <rect x="101" y="84" width="10" height="20" rx="5" fill="#ffffff" />
+                </svg>
+              </button>
+              <div class="mascot-shadow"></div>
+              <div class="mascot-caption" id="mascot-caption">DojoBot · 点击测试动态平衡</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HumanoidDojo-RealEval Arena Showcase
+         ==================================================================== -->
+    <section class="section" id="eval">
+      <div class="container">
+        <div class="poke-card">
+          <div class="arena-grid">
+            <div class="intro-media" style="aspect-ratio:16/11;">
+              <img src="assets/hero-real.jpg" alt="HumanoidDojo-RealEval 3m x 3m Arena" />
+            </div>
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span><span id="arena-eyebrow">HUMANOIDDOJO-REALEVAL</span></div>
+              <h2 class="section-title" id="arena-title">可大规模复现的真机评测场。</h2>
+              <p class="section-subtitle" id="arena-desc"></p>
+              <div class="arena-specs" id="arena-specs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PokeBot Vision Quote Card
+         ==================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="quote-text" id="quote-text"></p>
+          <div class="quote-author" id="quote-author"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Citations & Future Extensions (RoboDojo)
+         ==================================================================== -->
+    <section class="section" id="cite">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="cite-eyebrow">学术引用</span></div>
+          <h2 class="section-title" id="cite-title">引用 HumanoidDojo</h2>
+          <p class="section-subtitle" id="cite-subtitle"></p>
+        </div>
+
+        <div class="citation-card">
+          <div class="citation-head">
+            <span class="citation-title">HumanoidDojo Benchmark (2026)</span>
+            <button class="copy-btn" id="copy-bibtex-btn" type="button">
+              <span>📋</span>
+              <span id="copy-bibtex-label">复制 BibTeX</span>
+            </button>
+          </div>
+          <pre class="bibtex-pre"><code id="bibtex-code"></code></pre>
+        </div>
+
+        <div style="margin-top:56px;">
+          <div class="section-header">
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span id="ext-eyebrow">未来拓展</span></div>
+            <h2 class="section-title" id="ext-title">持续进化的 HumanoidDojo 家族。</h2>
+          </div>
+          <div class="extensions-grid" id="extensions-grid"></div>
+        </div>
+
+        <div class="uni-strip-card">
+          <div class="section-header centered" style="margin-bottom:0;">
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span id="uni-eyebrow">作者团队与 15 所联合研究机构</span></div>
+            <h3 style="margin:0;font-size:21px;font-weight:700;color:var(--ink-strong);" id="uni-title">由来自 15 所高校与研究机构的 29 位学者联合打造</h3>
+          </div>
+          <div class="authors-list" id="authors-list"></div>
+          <div class="authors-legend" id="authors-legend"></div>
+          <div class="affil-pills" id="affil-pills"></div>
+          <div class="uni-grid" id="uni-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       PokeBot Dark Rounded-Top Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand-logo" href="#hero" aria-label="HumanoidDojo Home">
+            <video class="brand-logo-video footer-logo" autoplay loop muted playsinline poster="assets/logo-dark.png">
+              <source src="assets/HumanoidDojo-dark.webm" type="video/webm" />
+              <img src="assets/logo-dark.png" alt="HumanoidDojo" class="brand-logo-video footer-logo" />
+            </video>
+          </a>
+          <p class="footer-brand-desc" id="footer-desc"></p>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footer-explore">站点导航</h4>
+          <ul>
+            <li><a href="#hero">Home / 首页</a></li>
+            <li><a href="#benchmark">Benchmark / 基准</a></li>
+            <li><a href="#leaderboard">Leaderboard / 排行榜</a></li>
+            <li><a href="#eval">Real-Eval / 真机环境</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footer-resources">开源资源</h4>
+          <ul>
+            <li><a href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="#architecture">Unified Protocol</a></li>
+            <li><a href="#cite">BibTeX Citation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footer-contact">社区交流</h4>
+          <ul>
+            <li><a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+            <li><a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener">Submit a Policy PR</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-row">
+          <a class="social-pill" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="social-pill" href="#leaderboard">Leaderboard</a>
+          <a class="social-pill" href="#cite">BibTeX</a>
+        </div>
+        <div id="footer-rights">© 2026 HumanoidDojo. Open-source under MIT License.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Task Spec Modal -->
+  <div class="modal-backdrop" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="modal-title" style="margin:0;font-family:var(--font-mono);font-size:18px;color:var(--ink-strong);"></h3>
+        <button class="btn-pill-outline" id="modal-close-btn" style="padding:6px 14px;font-size:12px;" type="button">关闭</button>
+      </div>
+      <p id="modal-desc" style="margin:0 0 18px;font-size:14.5px;color:var(--ink-muted);"></p>
+      <div class="arena-specs" id="modal-meta" style="margin-top:0;"></div>
+    </div>
+  </div>
+
+  <!-- Toast & Back to Top -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
