@@ -137,16 +137,16 @@
 
         <div class="paper-prose">
           <p>Despite significant advances in humanoid locomotion and manipulation, existing benchmarks primarily evaluate isolated skills or their sequential compositions, overlooking the demands of <strong>whole-body coordination over long horizons</strong>. Hand dexterity and tactile perception, both central to human manipulation, also remain underrepresented.</p>
-          <p>To address this gap, we introduce <strong>HumanoidDojo</strong>, spanning <strong>56 tasks</strong>, <strong>141 verifiable stages</strong> (up to 6 stages per task), and <strong>2,400 demonstration episodes</strong> (50 episodes per task) across <strong>6 Sim &amp; Real worlds</strong>: Apartment (10 tasks · 33 stages), Office (10 · 28), Store (4 · 12), Retail (10 · 34), Industry (10 · 34), and Real-World Unitree G1 (4 tasks).</p>
+          <p>To address this gap, we introduce <strong>HumanoidDojo</strong>, comprising <strong>48 unique tasks</strong> (56 across four evaluation settings), <strong>141 verifiable simulation stages</strong>, and <strong>2,400 whole-body teleoperation demonstrations</strong> (50 episodes/task): <strong>HumanoidDojo-Main</strong> (40 tasks, 129 stages across Apartment, Office, Retail, and Industry), <strong>HumanoidDojo-Dex</strong> (4 Store tasks, 12 stages with a 20-DoF Wuji Hand v1), <strong>HumanoidDojo-Tac</strong> (8 tactile tasks, 23 stages reusing 4 Main + 4 Dex tasks with contact-depth TacMaps), and <strong>HumanoidDojo-Real</strong> (4 real-world Unitree G1 tasks).</p>
         </div>
 
         <div class="overview-figure">
           <img src="assets/overview-figure1.jpg" alt="Overview of HumanoidDojo" />
         </div>
-        <div class="overview-caption">Overview of HumanoidDojo — 56 Tasks · 141 Verifiable Stages · 2,400 Episodes · 6 Sim &amp; Real Worlds</div>
+        <div class="overview-caption">Overview of HumanoidDojo — 48 Unique Tasks (56 Across 4 Settings) · 141 Verifiable Stages · 2,400 Demonstrations · 6 Sim &amp; Real Worlds</div>
 
         <div class="paper-prose" style="margin-top:0;">
-          <p>Beyond binary task success, HumanoidDojo establishes a fine-grained <strong>stage-wise evaluation protocol</strong> paired with the <strong>SONIC</strong> whole-body motion controller. We systematically benchmark representative VLA, WAM, and agentic policies—including <strong>Xiaomi-Robotics-1</strong>, <strong>Fast-WAM</strong>, <strong>π0.5</strong>, <strong>XR-1</strong>, <strong>Ψ0</strong>, and <strong>GR00T N1.7</strong>—establishing reproducible baselines across Main, Dex (20-DoF Wuji v1 hand), Tac (24×32 TacMap), and Real-World settings.</p>
+          <p>Built on <strong>MuJoCo</strong> physics, <strong>Blender</strong> 3D assets, and synchronized <strong>NVIDIA Isaac Sim</strong> photorealistic rendering, HumanoidDojo pairs binary task success with weighted stage-wise progress scores. We benchmark seven representative policies—<strong>Xiaomi-Robotics-1</strong>, <strong>Fast-WAM</strong>, <strong>π0.5</strong>, <strong>XR-1</strong>, <strong>Ψ0</strong>, <strong>GR00T N1.7</strong> (all with <strong>SONIC</strong> whole-body control), and the agentic <strong>GPT-6-Astra</strong> planner (IK + decoupled WBC)—revealing substantial room for progress toward reliable generalist humanoid autonomy.</p>
         </div>
       </div>
     </section>
@@ -162,21 +162,30 @@
     </section>
 
     <!-- ====================================================================
-         4. RoboDojo Simulation Benchmark (3-Row Video Showcase + 1.52x Hover)
+         4. RoboDojo Simulation Benchmark (3-Row Video Showcase + Domain Filter)
          ==================================================================== -->
     <section class="section" id="benchmark">
       <div class="container" style="text-align:center;">
         <h2 class="section-title" style="margin-bottom:6px;">HumanoidDojo Simulation Benchmark</h2>
+        <div class="domain-filters" id="domain-filters" role="group" aria-label="Filter tasks by environment">
+          <button class="domain-pill active" data-domain="ALL" type="button">All Worlds</button>
+          <button class="domain-pill" data-domain="Apartment" type="button">Apartment</button>
+          <button class="domain-pill" data-domain="Office" type="button">Office</button>
+          <button class="domain-pill" data-domain="Retail" type="button">Retail</button>
+          <button class="domain-pill" data-domain="Industry" type="button">Industry</button>
+        </div>
       </div>
 
-      <div class="marquee-wrapper">
+      <div class="marquee-wrapper" id="marquee-wrapper">
         <div class="marquee-track" id="marquee-row-1"></div>
         <div class="marquee-track reverse" id="marquee-row-2"></div>
         <div class="marquee-track" id="marquee-row-3"></div>
       </div>
 
+      <div class="task-filtered-grid" id="task-filtered-grid" hidden></div>
+
       <p class="task-footnote">
-        We design <strong>56 challenging tasks</strong> with <strong>141 verifiable stages</strong> across 6 Sim &amp; Real worlds. Hover any video clip to pause and inspect in 1.52× spotlight zoom; click to open full stage rubric.
+        <strong>48 unique tasks</strong> (56 across 4 settings) &amp; <strong>141 verifiable stages</strong>. Hover any video clip to pause and inspect in 1.52× spotlight zoom; click to open full stage rubric.
       </p>
     </section>
 
@@ -200,55 +209,80 @@
     </section>
 
     <!-- ====================================================================
-         6. RoboDojo Summit Ascent Leaderboard
+         6. Darkness-to-Dawn (破晓) Summit Ascent Leaderboard (Tables 1, 3, 4, 5)
          ==================================================================== -->
     <section class="section" id="leaderboard">
       <div class="container">
-        <div class="eyebrow">SIMULATION &amp; REAL LEADERBOARD</div>
+        <div class="eyebrow">SIMULATION &amp; REAL LEADERBOARD · DARKNESS TO DAWN</div>
         <h2 class="section-title">Official Benchmark Results</h2>
-        <p class="section-subtitle" style="margin-bottom:20px;">Exact results from HumanoidDojo Paper (Tables 1–4). All policies evaluated with SONIC whole-body controller over 20 episodes/task.</p>
+        <p class="section-subtitle" style="margin-bottom:20px;">Exact results from HumanoidDojo V3 (Tables 1, 3, 4 &amp; 5). Sky luminance reflects progress from Midnight (0%) toward Daybreak (100%)—hover any model or slide the Dawn preview.</p>
 
         <div class="track-tabs" role="tablist">
-          <button class="track-tab active" data-track="sim" type="button">HumanoidDojo-Main (Table 1)</button>
-          <button class="track-tab" data-track="wbc" type="button">Dex &amp; Tac (Tables 2–3)</button>
-          <button class="track-tab" data-track="real" type="button">HumanoidDojo-Real (Table 4)</button>
+          <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">HumanoidDojo-Main (Table 1)</button>
+          <button class="track-tab" data-track="wbc" role="tab" aria-selected="false" type="button">Dex &amp; Tac (Tables 3–4)</button>
+          <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">HumanoidDojo-Real (Table 5)</button>
         </div>
 
-        <div class="mountain-card">
+        <div class="mountain-card" id="dawn-mountain-card">
           <div class="mountain-meta">
-            <span><strong id="mountain-count">6 models</strong> · Progress Score (PS) &amp; Success Rate (SR) · Higher is better. The summit is still open.</span>
-            <span style="font-family:var(--font-mono);font-size:12px;">Summit: 100% 🚩</span>
+            <span><strong id="mountain-count">7 models</strong> · <span id="dawn-stage-badge" class="dawn-stage-badge">Pre-Dawn · 44.0%</span></span>
+            <div class="dawn-controls">
+              <span>0% Midnight</span>
+              <input class="dawn-slider" id="dawn-slider" type="range" min="0" max="100" value="44" aria-label="Dawn sky brightness preview" />
+              <span>100% Dawn 🌅</span>
+            </div>
           </div>
           <div class="mountain-svg-wrap">
-            <svg class="mountain-svg" viewBox="0 0 1100 410" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="mountain-svg" viewBox="0 0 1100 410" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
               <defs>
-                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f8fbff" />
-                  <stop offset="100%" stop-color="#eef4fc" />
+                <linearGradient id="dawnSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="skyStopTop" offset="0%" stop-color="#0b1530" />
+                  <stop id="skyStopMid" offset="58%" stop-color="#1e4396" />
+                  <stop id="skyStopBot" offset="100%" stop-color="#4db4bc" />
                 </linearGradient>
+                <radialGradient id="dawnSunGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.98" />
+                  <stop offset="45%" stop-color="#fde68a" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#3ba7f0" stop-opacity="0" />
+                </radialGradient>
                 <linearGradient id="mtnMain" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#dbe7f8" />
-                  <stop offset="45%" stop-color="#b4cae8" />
-                  <stop offset="100%" stop-color="#87a7d4" />
+                  <stop id="mtnTop" offset="0%" stop-color="#93b8e8" />
+                  <stop id="mtnBot" offset="100%" stop-color="#1e325c" />
                 </linearGradient>
                 <linearGradient id="mtnShade" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-                  <stop offset="55%" stop-color="#d7e4f7" stop-opacity="0.7" />
-                  <stop offset="100%" stop-color="#9fb9df" stop-opacity="0.3" />
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62" />
+                  <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.1" />
                 </linearGradient>
               </defs>
-              <rect width="1100" height="410" rx="14" fill="url(#skyGrad)" />
-              <line x1="30" y1="100" x2="1070" y2="100" stroke="#d7e5f2" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="30" y1="200" x2="1070" y2="200" stroke="#d7e5f2" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="30" y1="300" x2="1070" y2="300" stroke="#d7e5f2" stroke-dasharray="4 6" stroke-width="1" />
-              <polygon points="0,410 220,200 410,315 690,185 920,295 1100,230 1100,410" fill="#e2ecf9" />
-              <polygon points="80,410 550,58 1020,410" fill="url(#mtnMain)" />
-              <polygon points="80,410 550,58 510,410" fill="url(#mtnShade)" />
-              <polygon points="550,58 465,150 512,138 548,170 594,140 636,154" fill="#ffffff" />
-              <line x1="550" y1="58" x2="550" y2="20" stroke="#202124" stroke-width="2.4" stroke-linecap="round" />
-              <polygon points="550,22 582,32 550,42" fill="#ea4335" />
+              <rect width="1100" height="410" fill="url(#dawnSkyGrad)" />
+              <!-- Subtle starfield (fades out as dawn brightens) -->
+              <g id="dawn-stars" fill="#ffffff" opacity="0.55">
+                <circle cx="110" cy="54" r="1.4" /><circle cx="215" cy="92" r="1.1" /><circle cx="330" cy="44" r="1.5" />
+                <circle cx="445" cy="78" r="1.1" /><circle cx="660" cy="52" r="1.3" /><circle cx="775" cy="84" r="1.5" />
+                <circle cx="880" cy="48" r="1.2" /><circle cx="975" cy="96" r="1.4" /><circle cx="165" cy="148" r="1.0" />
+                <circle cx="925" cy="152" r="1.1" />
+              </g>
+              <!-- Rising Dawn Sun behind summit -->
+              <circle id="dawn-sun-halo" cx="550" cy="210" r="165" fill="url(#dawnSunGrad)" opacity="0.45" />
+              <circle id="dawn-sun-core" cx="550" cy="210" r="36" fill="#fffbeb" opacity="0.5" />
+              <!-- Altitude guide lines -->
+              <line x1="30" y1="110" x2="1070" y2="110" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 6" stroke-width="1" />
+              <line x1="30" y1="205" x2="1070" y2="205" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 6" stroke-width="1" />
+              <line x1="30" y1="300" x2="1070" y2="300" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 6" stroke-width="1" />
+              <text x="36" y="104" fill="rgba(255,255,255,0.6)" font-family="Roboto Mono, monospace" font-size="11">75%</text>
+              <text x="36" y="199" fill="rgba(255,255,255,0.6)" font-family="Roboto Mono, monospace" font-size="11">50%</text>
+              <text x="36" y="294" fill="rgba(255,255,255,0.6)" font-family="Roboto Mono, monospace" font-size="11">25%</text>
+              <!-- Mountain silhouettes -->
+              <polygon points="0,410 220,210 410,320 690,192 920,300 1100,236 1100,410" fill="rgba(15,23,42,0.34)" />
+              <polygon points="80,410 550,62 1020,410" fill="url(#mtnMain)" />
+              <polygon points="80,410 550,62 510,410" fill="url(#mtnShade)" />
+              <polygon points="550,62 468,152 512,140 548,172 594,142 634,156" fill="#ffffff" opacity="0.92" />
+              <!-- Summit Flag -->
+              <line x1="550" y1="62" x2="550" y2="22" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+              <polygon points="550,24 584,34 550,44" fill="#4db4bc" />
             </svg>
             <div id="mountain-pins"></div>
+            <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
           </div>
         </div>
 
@@ -279,10 +313,12 @@
           </div>
 
           <div class="lb-footnote">
-            <span>All evaluations use SONIC low-level whole-body controller (20 episodes/task, 40k fine-tuning steps).</span>
-            <span>Updated Dec 4, 2026</span>
+            <span>Learned policies use SONIC WBC (40k steps, BS 128 / 64 for Xiaomi, 20 ep/task); GPT-6-Astra uses IK + decoupled WBC.</span>
+            <span>Paper V3 · Dec 4, 2026</span>
           </div>
         </div>
+
+        <div class="findings-grid" id="findings-grid"></div>
       </div>
     </section>
 
