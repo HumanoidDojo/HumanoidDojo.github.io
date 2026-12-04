@@ -456,8 +456,9 @@ window.HUMANOIDDOJO_DATA = {
   ],
 
   universities: [
-    '01.svg', '02.svg', '03.svg', '04.svg', '05.svg', '06.svg', '07.svg',
-    '08.svg', '09.svg', '10.svg', '11.svg', '12.svg', '13.svg'
+    'inst_01.png', 'inst_02.png', 'inst_03.png', 'inst_04.png', 'inst_05.png',
+    'inst_06.png', 'inst_07.png', 'inst_08.png', 'inst_09.png', 'inst_10.png',
+    'inst_11.png', 'inst_12.png', 'inst_13.png', 'inst_14.png', 'inst_15.png'
   ],
 
   mascotQuips: {
