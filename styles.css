@@ -1718,10 +1718,10 @@ button {
 
 .back-to-top {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  width: 44px;
-  height: 44px;
+  right: 36px;
+  bottom: 132px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: var(--surface);
   border: 1.5px solid var(--border-poke);

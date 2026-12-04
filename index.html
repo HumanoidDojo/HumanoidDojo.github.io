@@ -305,33 +305,8 @@
             </div>
 
             <div class="mascot-stage">
-              <div class="mascot-bubble" id="mascot-bubble">戳一戳</div>
-              <button class="mascot-btn" id="mascot-btn" type="button" aria-label="Poke DojoBot mascot">
-                <svg class="mascot-svg" viewBox="0 0 180 180" fill="none">
-                  <defs>
-                    <linearGradient id="blobBrand" x1="15%" y1="10%" x2="85%" y2="90%">
-                      <stop offset="0%" stop-color="#62d5b4" />
-                      <stop offset="52%" stop-color="#3ba7f0" />
-                      <stop offset="100%" stop-color="#2d5fd9" />
-                    </linearGradient>
-                  </defs>
-                  <!-- Cute Humanoid Antenna -->
-                  <line x1="90" y1="22" x2="90" y2="38" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
-                  <circle cx="90" cy="18" r="6" fill="#22b89b" />
-                  <!-- Soft Mint-to-Cobalt Body -->
-                  <rect x="28" y="38" width="124" height="114" rx="54" fill="url(#blobBrand)" />
-                  <!-- Little Side Ears/Joints -->
-                  <rect x="18" y="80" width="12" height="28" rx="6" fill="#0f172a" />
-                  <rect x="150" y="80" width="12" height="28" rx="6" fill="#0f172a" />
-                  <!-- Visor echoing the 'o' in HumanoidDojo logo -->
-                  <rect x="48" y="72" width="84" height="44" rx="22" fill="#0f172a" />
-                  <!-- Glowing Eyes -->
-                  <rect x="69" y="84" width="10" height="20" rx="5" fill="#ffffff" />
-                  <rect x="101" y="84" width="10" height="20" rx="5" fill="#ffffff" />
-                </svg>
-              </button>
-              <div class="mascot-shadow"></div>
-              <div class="mascot-caption" id="mascot-caption">DojoBot · 点击测试动态平衡</div>
+              <dojo-bot id="inline-dojo-bot" size="210" expression="idle" track-mouse="true" interactive="true" bubble="true"></dojo-bot>
+              <div class="mascot-caption" id="mascot-caption">DojoBot · 移动鼠标试试眼神追踪，点击切换表情</div>
             </div>
           </div>
         </div>
@@ -483,10 +458,12 @@
     </div>
   </div>
 
-  <!-- Toast & Back to Top -->
+  <!-- Toast, Back to Top & Floating HumanoidDojo IP Assistant -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
+  <dojo-bot id="floating-dojo-bot" size="96" floating greeting="Hi! 欢迎来到 HumanoidDojo ✨"></dojo-bot>
 
+  <script src="dojo-bot.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

@@ -120,8 +120,8 @@
     $('#arch-desc').textContent = copy.arch.desc;
     $('#arch-supported-label').textContent = copy.arch.supportedLabel;
     $('#arch-cta-text').textContent = copy.arch.cta;
-    $('#mascot-bubble').textContent = copy.arch.mascotDefault;
-    $('#mascot-caption').textContent = copy.arch.mascotCaption;
+    if ($('#mascot-caption')) $('#mascot-caption').textContent = copy.arch.mascotCaption;
+    syncDojoBots(lang);
 
     // Real-Eval Arena
     $('#arena-eyebrow').textContent = copy.arena.eyebrow;
@@ -487,16 +487,27 @@
     }
   }
 
+  function syncDojoBots(lang) {
+    const msgs = DATA.mascotQuips[lang] || DATA.mascotQuips.zh;
+    const inlineBot = $('#inline-dojo-bot');
+    const floatBot = $('#floating-dojo-bot');
+    [inlineBot, floatBot].forEach(bot => {
+      if (bot && typeof bot.setMessages === 'function') {
+        bot.setMessages(msgs);
+      }
+    });
+  }
+
   function setupMascot() {
-    const btn = $('#mascot-btn');
-    const bubble = $('#mascot-bubble');
-    btn.addEventListener('click', () => {
-      btn.classList.remove('bouncing');
-      void btn.offsetWidth; // trigger reflow
-      btn.classList.add('bouncing');
-      const quips = DATA.mascotQuips[state.lang];
-      bubble.textContent = quips[state.mascotClicks % quips.length];
-      state.mascotClicks++;
+    // React with joy when copying BibTeX or clicking mountain pins
+    const floatBot = $('#floating-dojo-bot');
+    if (!floatBot) return;
+    $('#copy-bibtex-btn').addEventListener('click', () => {
+      if (typeof floatBot.setExpression === 'function') {
+        floatBot.setExpression('happy', 2400);
+        floatBot.hop();
+        floatBot.say(state.lang === 'zh' ? 'BibTeX 已复制，感谢引用 ✨' : 'BibTeX copied! Thanks for citing ✨', 2600);
+      }
     });
   }
 
