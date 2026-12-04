@@ -75,8 +75,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin: 0 0 12px;
   font-size: clamp(25px, 2.8vw, 34px);
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.045em;
+  line-height: 1.26;
+  letter-spacing: -0.012em;
   color: var(--text);
 }
 
@@ -299,7 +299,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin: 0 0 10px;
   font-size: clamp(42px, 5.2vw, 68px);
   font-weight: 700;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   text-shadow: 0 6px 28px rgba(0, 0, 0, 0.28);
 }
@@ -308,7 +308,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin: 0 0 8px;
   font-size: clamp(16px, 1.75vw, 21px);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.005em;
   color: rgba(255, 255, 255, 0.96);
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
 }
@@ -400,8 +400,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   margin: 0 0 26px;
   font-size: clamp(24px, 2.8vw, 34px);
   font-weight: 700;
-  line-height: 1.26;
-  letter-spacing: -0.045em;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
   color: var(--text);
 }
 
