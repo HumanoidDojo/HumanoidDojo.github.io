@@ -1,464 +1,454 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HumanoidDojo — Unified Sim-and-Real Benchmark for Generalist Humanoid Policies</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <meta name="description" content="HumanoidDojo: A unified simulation-and-real benchmark for comprehensive evaluation of generalist humanoid robot policies." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HumanoidDojo — A Comprehensive Humanoid Loco-Manipulation Benchmark</title>
+<meta name="description" content="HumanoidDojo is a humanoid loco-manipulation benchmark: 40 simulated tasks across four environments, whole-body dexterous manipulation, tactile evaluation, real-world transfer, a stage-wise progress protocol, and a public leaderboard." />
+<meta name="theme-color" content="#ffffff" />
+<meta property="og:title" content="HumanoidDojo — Humanoid Loco-Manipulation Benchmark" />
+<meta property="og:description" content="56 tasks · 141 verifiable stages · 2,400 demonstration episodes. A stage-wise evaluation protocol for whole-body coordination and long-horizon loco-manipulation." />
+<meta property="og:image" content="assets/overview-figure1.jpg" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ======================================================================
-       Sticky Floating Pill Navbar (PokeBot × RoboDojo)
-       ====================================================================== -->
-  <header class="site-header">
-    <nav class="nav-pill" aria-label="Primary">
-      <a class="brand-logo" href="#hero" aria-label="HumanoidDojo Home">
-        <video class="brand-logo-video" autoplay loop muted playsinline poster="assets/logo-light.png">
-          <source src="assets/HumanoidDojo-light.webm" type="video/webm" />
-          <img src="assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-        </video>
-      </a>
-
-      <div class="nav-links">
-        <a class="nav-link active" href="#hero" data-i18n="nav.home">首页</a>
-        <a class="nav-link" href="#benchmark" data-i18n="nav.benchmark">评测基准</a>
-        <a class="nav-link" href="#leaderboard" data-i18n="nav.leaderboard">排行榜</a>
-        <a class="nav-link" href="#eval" data-i18n="nav.eval">真机环境</a>
-        <a class="nav-link" href="#cite" data-i18n="nav.cite">论文引用</a>
-      </div>
-
-      <div class="nav-actions">
-        <a class="btn-pill-dark" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">
-          <span class="cta-label" data-i18n="nav.github">GitHub</span>
-          <span class="btn-circle-icon" aria-hidden="true">↗</span>
-        </a>
-
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-        </button>
-      </div>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#top" aria-label="HumanoidDojo home">
+      <img src="assets/logo-light.png" alt="HumanoidDojo" />
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#abstract">Abstract</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#cite">Cite</a>
     </nav>
-  </header>
-
-  <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a class="nav-link" href="#hero" data-i18n="mnav.home">首页</a>
-    <a class="nav-link" href="#benchmark" data-i18n="mnav.benchmark">评测基准</a>
-    <a class="nav-link" href="#leaderboard" data-i18n="mnav.leaderboard">排行榜</a>
-    <a class="nav-link" href="#eval" data-i18n="mnav.eval">真机环境</a>
-    <a class="nav-link" href="#cite" data-i18n="mnav.cite">论文引用</a>
-  </div>
-
-  <main>
-    <!-- ====================================================================
-         1. Full-Bleed Edge-to-Edge Hero (RoboDojo × PokeBot)
-         ==================================================================== -->
-    <section class="hero-section" id="hero">
-      <div class="hero-stage">
-        <div class="hero-carousel-viewport">
-          <div id="hero-slides"></div>
-          <div class="hero-controls">
-            <button class="carousel-arrow" id="hero-prev" aria-label="Previous slide" type="button">←</button>
-            <div class="carousel-dots" id="hero-dots"></div>
-            <button class="carousel-arrow" id="hero-next" aria-label="Next slide" type="button">→</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         2. Paper Introduction & Metadata Block (Exact RoboDojo Structure)
-         ==================================================================== -->
-    <section class="paper-meta-section" id="intro">
-      <div class="container">
-        <div class="paper-meta-wrap">
-          <h2 class="paper-main-title">HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks</h2>
-
-          <div class="meta-table">
-            <div class="meta-row">
-              <div class="meta-label">AUTHOR</div>
-              <div class="meta-val">
-                <div class="meta-authors" id="authors-list"></div>
-                <div class="meta-legend" id="authors-legend">* Equal contribution · § Core contributors · ‡ Project lead · † Corresponding author</div>
-              </div>
-            </div>
-
-            <div class="meta-row">
-              <div class="meta-label">AFFILIATIONS</div>
-              <div class="meta-val">
-                <div class="meta-affil-logos" id="uni-grid"></div>
-                <div class="meta-affil-text" id="affil-pills"></div>
-              </div>
-            </div>
-
-            <div class="meta-row">
-              <div class="meta-label">PUBLISHED</div>
-              <div class="meta-val">Dec 4, 2026</div>
-            </div>
-
-            <div class="meta-row">
-              <div class="meta-label">REPORT</div>
-              <div class="meta-val">
-                <a class="meta-link" href="#cite">arXiv:2612.xxxxx (Coming Soon)</a>
-              </div>
-            </div>
-
-            <div class="meta-row">
-              <div class="meta-label">REPOSITORY</div>
-              <div class="meta-val">
-                <a class="meta-link" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">HumanoidDojo / HumanoidDojo</a>
-                <a class="meta-link" href="https://huggingface.co" target="_blank" rel="noopener">Hugging Face: HumanoidDojo</a>
-              </div>
-            </div>
-
-            <div class="meta-row">
-              <div class="meta-label">LEADERBOARD</div>
-              <div class="meta-val">
-                <a class="meta-link" href="#leaderboard">View leaderboard ↓</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="governance-box">
-            <strong>Open Research Initiative.</strong> HumanoidDojo is a non-commercial academic initiative dedicated to advancing humanoid loco-manipulation across <strong>15 partner institutions</strong>. We support fair and transparent evaluation, reproducible research, and open collaboration across the global robotics community.
-          </div>
-
-          <div style="margin-top:34px;">
-            <p class="section-subtitle" id="intro-desc" style="color:var(--ink);font-size:16px;"></p>
-            <div class="stat-pills" id="intro-stats" style="margin-top:18px;"></div>
-          </div>
-        </div>
-
-        <div class="overview-figure-frame" style="margin-top:30px;">
-          <img src="assets/overview-figure1.jpg" alt="Overview of HumanoidDojo: 56 Tasks, 141 Verifiable Stages, 2,400 Episodes, 6 Sim & Real Worlds" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         3. News Timeline (RoboDojo Order)
-         ==================================================================== -->
-    <section class="section" id="news" style="padding-top:32px;padding-bottom:48px;">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="news-eyebrow">NEWS & UPDATES</span></div>
-          <h2 class="section-title" id="news-title">Latest from HumanoidDojo</h2>
-          <p class="section-subtitle" id="news-subtitle"></p>
-        </div>
-        <div class="news-box" id="news-list"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         4. Simulation Benchmark 3-Row Video Showcase (RoboDojo Order)
-         ==================================================================== -->
-    <section class="section" id="benchmark" style="padding-top:40px;padding-bottom:44px;">
-      <div class="container">
-        <div class="section-header centered" style="margin-bottom:12px;">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="tasks-eyebrow">BENCHMARK TASK SUITE</span></div>
-          <h2 class="section-title" id="tasks-title">HumanoidDojo Benchmark Tasks</h2>
-          <p class="section-subtitle" id="tasks-subtitle"></p>
-        </div>
-      </div>
-
-      <div class="marquee-wrapper">
-        <div class="marquee-track" id="marquee-row-1"></div>
-        <div class="marquee-track reverse" id="marquee-row-2"></div>
-        <div class="marquee-track" id="marquee-row-3"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         5. Real-World / Dex / Tac Showcase (RoboDojo Order)
-         ==================================================================== -->
-    <section class="section" id="eval">
-      <div class="container">
-        <div class="poke-card">
-          <div class="arena-grid">
-            <div class="intro-media" style="aspect-ratio:16/11;">
-              <img src="assets/hero-real.jpg" alt="HumanoidDojo-Real Unitree G1 Evaluation" />
-            </div>
-            <div>
-              <div class="eyebrow"><span class="eyebrow-dot"></span><span id="arena-eyebrow">HUMANOIDDOJO-DEX · TAC · REAL</span></div>
-              <h2 class="section-title" id="arena-title">Beyond simulation: Dexterity, Touch & Real Robots.</h2>
-              <p class="section-subtitle" id="arena-desc"></p>
-              <div class="arena-specs" id="arena-specs"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         RoboDojo Summit Ascent Mountain Leaderboard
-         ==================================================================== -->
-    <section class="section" id="leaderboard">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="lb-eyebrow">雪山登顶排行榜</span></div>
-          <h2 class="section-title" id="lb-title">Leaderboard 排行榜</h2>
-          <p class="section-subtitle" id="lb-subtitle"></p>
-        </div>
-
-        <div class="track-tabs" role="tablist">
-          <button class="track-tab active" data-track="sim" type="button">HumanoidDojo-Sim</button>
-          <button class="track-tab" data-track="real" type="button">HumanoidDojo-Real</button>
-          <button class="track-tab" data-track="wbc" type="button">Whole-Body Control</button>
-        </div>
-
-        <!-- Snowy Mountain Summit Visualization -->
-        <div class="mountain-card">
-          <div class="mountain-meta">
-            <span><strong id="mountain-count">8 models</strong> · <span id="mountain-hint"></span></span>
-            <span style="font-family:var(--font-mono);font-size:12px;">Summit: 100% 🚩</span>
-          </div>
-
-          <div class="mountain-svg-wrap">
-            <svg class="mountain-svg" viewBox="0 0 1100 430" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f8fbff" />
-                  <stop offset="100%" stop-color="#eef4fc" />
-                </linearGradient>
-                <linearGradient id="mtnMain" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#dbe7f8" />
-                  <stop offset="45%" stop-color="#b4cae8" />
-                  <stop offset="100%" stop-color="#87a7d4" />
-                </linearGradient>
-                <linearGradient id="mtnShade" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-                  <stop offset="55%" stop-color="#d7e4f7" stop-opacity="0.7" />
-                  <stop offset="100%" stop-color="#9fb9df" stop-opacity="0.3" />
-                </linearGradient>
-              </defs>
-
-              <rect width="1100" height="430" rx="20" fill="url(#skyGrad)" />
-
-              <!-- Subtle Altitude Contour Lines -->
-              <line x1="30" y1="100" x2="1070" y2="100" stroke="#d7e2f0" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="30" y1="200" x2="1070" y2="200" stroke="#d7e2f0" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="30" y1="300" x2="1070" y2="300" stroke="#d7e2f0" stroke-dasharray="4 6" stroke-width="1" />
-
-              <!-- Distant Ridges -->
-              <polygon points="0,430 220,210 410,330 690,195 920,310 1100,240 1100,430" fill="#e2ecf9" />
-
-              <!-- Primary Himalayan Peak -->
-              <polygon points="80,430 550,62 1020,430" fill="url(#mtnMain)" />
-              <!-- Sunlit Left Face -->
-              <polygon points="80,430 550,62 510,430" fill="url(#mtnShade)" />
-              <!-- Snow Cap -->
-              <polygon points="550,62 465,155 512,142 548,176 594,144 636,158" fill="#ffffff" />
-
-              <!-- Summit Red Flag -->
-              <line x1="550" y1="62" x2="550" y2="22" stroke="#202124" stroke-width="2.5" stroke-linecap="round" />
-              <polygon points="550,24 582,34 550,44" fill="#ea4335" />
-            </svg>
-
-            <!-- Dynamic Model Pins Layer -->
-            <div id="mountain-pins"></div>
-          </div>
-        </div>
-
-        <!-- Filterable & Sortable Table -->
-        <div class="leaderboard-card">
-          <div class="lb-toolbar">
-            <div class="lb-controls">
-              <span style="font-size:12px;font-weight:700;color:var(--ink-muted)" id="lb-rank-label">排序依据</span>
-              <div class="lb-seg">
-                <button class="active" data-rankby="score" type="button">Score</button>
-                <button data-rankby="sr" type="button">SR</button>
-              </div>
-
-              <span style="font-size:12px;font-weight:700;color:var(--ink-muted);margin-left:6px;" id="lb-type-label">模型类型</span>
-              <select class="lb-select" id="lb-type-select" aria-label="Filter by model type">
-                <option value="ALL">All</option>
-                <option value="VLA">VLA</option>
-                <option value="WAM">WAM</option>
-                <option value="Planner">Planner</option>
-              </select>
-            </div>
-
-            <input class="lb-search" id="lb-search" type="search" placeholder="搜索模型或机构名称..." />
-          </div>
-
-          <div class="table-scroll">
-            <table class="lb-table">
-              <thead id="lb-thead"></thead>
-              <tbody id="lb-tbody"></tbody>
-            </table>
-          </div>
-
-          <div class="lb-footnote">
-            <span id="lb-footnote-left"></span>
-            <span id="lb-footnote-right"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Unified Architecture + PokeBot Interactive "戳一戳" Mascot
-         ==================================================================== -->
-    <section class="section" id="architecture">
-      <div class="container">
-        <div class="poke-card">
-          <div class="arch-grid">
-            <div>
-              <div class="eyebrow"><span class="eyebrow-dot"></span><span id="arch-eyebrow">统一评测协议</span></div>
-              <h2 class="section-title" id="arch-title">一套协议，任意本体，任意策略。</h2>
-              <p class="section-subtitle" id="arch-desc"></p>
-
-              <div style="margin-top:22px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--ink-soft);" id="arch-supported-label">
-                已支持的本体与策略生态
-              </div>
-              <div class="pill-wall" id="pill-wall"></div>
-
-              <a class="btn-pill-dark" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">
-                <span id="arch-cta-text">前往 GitHub 仓库</span>
-                <span class="btn-circle-icon" aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div class="mascot-stage">
-              <dojo-bot id="inline-dojo-bot" size="210" expression="idle" track-mouse="true" interactive="true" bubble="true"></dojo-bot>
-              <div class="mascot-caption" id="mascot-caption">DojoBot · 移动鼠标试试眼神追踪，点击切换表情</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         PokeBot Vision Quote Card
-         ==================================================================== -->
-    <section class="section">
-      <div class="container">
-        <div class="quote-card">
-          <span class="quote-mark" aria-hidden="true">“</span>
-          <p class="quote-text" id="quote-text"></p>
-          <div class="quote-author" id="quote-author"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Citations & Future Extensions (RoboDojo)
-         ==================================================================== -->
-    <section class="section" id="cite">
-      <div class="container">
-        <div class="section-header">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="cite-eyebrow">学术引用</span></div>
-          <h2 class="section-title" id="cite-title">引用 HumanoidDojo</h2>
-          <p class="section-subtitle" id="cite-subtitle"></p>
-        </div>
-
-        <div class="citation-card">
-          <div class="citation-head">
-            <span class="citation-title">HumanoidDojo Benchmark (2026)</span>
-            <button class="copy-btn" id="copy-bibtex-btn" type="button">
-              <span>📋</span>
-              <span id="copy-bibtex-label">复制 BibTeX</span>
-            </button>
-          </div>
-          <pre class="bibtex-pre"><code id="bibtex-code"></code></pre>
-        </div>
-
-        <div style="margin-top:56px;">
-          <div class="section-header">
-            <div class="eyebrow"><span class="eyebrow-dot"></span><span id="ext-eyebrow">未来拓展</span></div>
-            <h2 class="section-title" id="ext-title">持续进化的 HumanoidDojo 家族。</h2>
-          </div>
-          <div class="extensions-grid" id="extensions-grid"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ======================================================================
-       PokeBot Dark Rounded-Top Footer
-       ====================================================================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <a class="brand-logo" href="#hero" aria-label="HumanoidDojo Home">
-            <video class="brand-logo-video footer-logo" autoplay loop muted playsinline poster="assets/logo-dark.png">
-              <source src="assets/HumanoidDojo-dark.webm" type="video/webm" />
-              <img src="assets/logo-dark.png" alt="HumanoidDojo" class="brand-logo-video footer-logo" />
-            </video>
-          </a>
-          <p class="footer-brand-desc" id="footer-desc"></p>
-        </div>
-
-        <div class="footer-col">
-          <h4 id="footer-explore">Explore</h4>
-          <ul>
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#benchmark">Benchmark</a></li>
-            <li><a href="#leaderboard">Leaderboard</a></li>
-            <li><a href="#eval">Real-Eval</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 id="footer-resources">开源资源</h4>
-          <ul>
-            <li><a href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">GitHub Repository</a></li>
-            <li><a href="#architecture">Unified Protocol</a></li>
-            <li><a href="#cite">BibTeX Citation</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 id="footer-contact">社区交流</h4>
-          <ul>
-            <li><a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
-            <li><a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener">Submit a Policy PR</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div class="social-row">
-          <a class="social-pill" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="social-pill" href="#leaderboard">Leaderboard</a>
-          <a class="social-pill" href="#cite">BibTeX</a>
-        </div>
-        <div id="footer-rights">© 2026 HumanoidDojo. Open-source under MIT License.</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Task Spec Modal -->
-  <div class="modal-backdrop" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card" style="max-width:600px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 id="modal-title" style="margin:0;font-size:18px;color:var(--ink-strong);"></h3>
-        <button class="btn-pill-outline" id="modal-close-btn" style="padding:6px 14px;font-size:12px;" type="button">Close</button>
-      </div>
-      <div id="modal-img-wrap" style="border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--border-poke);"></div>
-      <p id="modal-desc" style="margin:0 0 16px;font-size:14.5px;color:var(--ink-muted);"></p>
-      <div class="arena-specs" id="modal-meta" style="margin-top:0;"></div>
+    <div class="topbar__actions">
+      <a class="btn btn--quiet" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn--primary" href="#submit">Submit results</a>
     </div>
   </div>
+</header>
 
-  <!-- Toast, Back to Top & Floating HumanoidDojo IP Assistant -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
-  <dojo-bot id="floating-dojo-bot" size="96" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
+<main id="main">
 
-  <script src="dojo-bot.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <!-- ============================ MASTHEAD ============================ -->
+  <section class="masthead" id="top">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>Technical Report 2026 · Benchmark &amp; Public Leaderboard</p>
+      <h1 class="masthead__title">
+        HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark
+        for Whole-Body Coordination and Long-Horizon Tasks
+      </h1>
+
+      <p class="byline">
+        Erxin Guo<sup>1,2,*</sup>, Jiaxu Kang<sup>1,3,*</sup>, Yucheng Huang<sup>1,*</sup>, Jiangbo Pei<sup>1,*</sup>,
+        Feifan Wen<sup>1</sup>, Senrong Chen<sup>4</sup>, Maosheng Sun<sup>1</sup>, Yujie Wei<sup>1</sup>,
+        Zerong Guan<sup>1</sup>, Kaiyang Li<sup>1</sup>, Xuhua Song<sup>1</sup>, Wenxun Zheng<sup>1</sup>,
+        Shangchen Zhou<sup>5</sup>, Huiping Cao<sup>2</sup>, Weili Guan<sup>1,3</sup>, Ruiheng Zhang<sup>6</sup>,
+        Xiu Su<sup>7</sup>, Xiaoxiao Long<sup>8</sup>, Qiang Zhang<sup>9</sup>, Sicheng Zhao<sup>4</sup>,
+        Xiaobo Xia<sup>9</sup>, Jufeng Yang<sup>10</sup>, Bo Zhao<sup>11</sup>, Tongliang Liu<sup>12</sup>,
+        Liang Lin<sup>13</sup>, Cewu Lu<sup>11</sup>, Yihong Gong<sup>14</sup>, Tianmiao Wang<sup>15</sup>,
+        Shuo Yang<sup>1,&dagger;</sup>
+      </p>
+      <p class="byline__note"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>&dagger;</sup>Corresponding author</p>
+
+      <ol class="affils">
+        <li><span class="affil-num">1</span>Harbin Institute of Technology, Shenzhen</li>
+        <li><span class="affil-num">2</span>PengCheng Laboratory</li>
+        <li><span class="affil-num">3</span>Shenzhen Loop Area Institute</li>
+        <li><span class="affil-num">4</span>Tsinghua University</li>
+        <li><span class="affil-num">5</span>Imperial College London</li>
+        <li><span class="affil-num">6</span>Beijing Institute of Technology</li>
+        <li><span class="affil-num">7</span>Central South University</li>
+        <li><span class="affil-num">8</span>Nanjing University</li>
+        <li><span class="affil-num">9</span>University of Science and Technology of China</li>
+        <li><span class="affil-num">10</span>Nankai University</li>
+        <li><span class="affil-num">11</span>Shanghai Jiao Tong University</li>
+        <li><span class="affil-num">12</span>The University of Sydney</li>
+        <li><span class="affil-num">13</span>Sun Yat-sen University</li>
+        <li><span class="affil-num">14</span>Xi&rsquo;an Jiaotong University</li>
+        <li><span class="affil-num">15</span>Beihang University</li>
+      </ol>
+
+      <div class="linkrow">
+        <a class="btn btn--solid" href="#paper">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h5l3 3v11H4V1Zm1 1v12h6V5h-2V2H5Zm1 5h4v1H6V7Zm0 3h4v1H6v-1Z"/></svg>
+          <span>Paper</span>
+        </a>
+        <a class="btn btn--solid" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>Code</span>
+        </a>
+        <a class="btn btn--solid" href="https://huggingface.co/HumanoidDojo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2Zm-2.6 4a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8Zm5.2 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8ZM8 9.1c-1.2 0-2.2.7-2.2 1.2 0 .5 1 1.2 2.2 1.2s2.2-.7 2.2-1.2c0-.5-1-1.2-2.2-1.2Z"/></svg>
+          <span>Data</span>
+        </a>
+        <a class="btn btn--solid" href="#leaderboard">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 10h3v5H2v-5Zm4.5-4h3v9h-3V6ZM11 2h3v13h-3V2Z"/></svg>
+          <span>Leaderboard</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="inststrip" aria-label="Collaborating institutions">
+      <img class="inststrip__row" src="assets/universities-row1.png" alt="Collaborating institutions of the HumanoidDojo consortium, first row" loading="lazy" />
+      <img class="inststrip__row" src="assets/universities-row2.png" alt="Collaborating institutions of the HumanoidDojo consortium, second row" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- ============================ FIGURE 1 ============================ -->
+  <figure class="fig fig--lead" id="figure1">
+    <div class="wrap">
+      <img src="assets/overview-figure1.jpg" alt="Overview of HumanoidDojo: four evaluation settings, six worlds, and the task taxonomy" loading="eager" />
+      <figcaption>
+        <b>Figure 1. Overview of HumanoidDojo.</b> HumanoidDojo features four evaluation settings:
+        HumanoidDojo-Main covers 40 tasks organized into three difficulty levels across four realistic simulated
+        environments; HumanoidDojo-Dex introduces four whole-body dexterous manipulation tasks using a 20-DoF five-finger
+        hand; HumanoidDojo-Tac investigates tactile feedback across eight tasks with varying dexterity requirements; and
+        HumanoidDojo-Real extends evaluation to four real-world tasks. The benchmark emphasizes whole-body coordination
+        and long-horizon execution and provides over 2,000 whole-body teleoperation demonstrations, a fine-grained
+        stage-wise evaluation protocol, baseline evaluations of representative policies and agents, and a public
+        leaderboard.
+      </figcaption>
+    </div>
+  </figure>
+
+  <!-- ===================== EVALUATION SETTINGS ===================== -->
+  <figure class="teaser" id="teaser">
+    <div class="wrap">
+      <div class="teaser__grid">
+        <a class="panel" href="#benchmark">
+          <div class="panel__media"><img src="assets/hero_scene_h09.png" alt="Humanoid stepping on a pedal while holding a bottle in the Apartment environment" loading="lazy" /></div>
+          <div class="panel__meta">
+            <span class="panel__tag">Simulation</span>
+            <span class="panel__name">HumanoidDojo-Main</span>
+            <span class="panel__nums"><b>40</b> tasks · <b>129</b> stages</span>
+          </div>
+        </a>
+        <a class="panel" href="#benchmark">
+          <div class="panel__media"><img src="assets/hero-sim.jpg" alt="Humanoid folding cloth with a 20-DoF five-finger hand" loading="lazy" /></div>
+          <div class="panel__meta">
+            <span class="panel__tag">Dexterity</span>
+            <span class="panel__name">HumanoidDojo-Dex</span>
+            <span class="panel__nums"><b>4</b> tasks · <b>12</b> stages</span>
+          </div>
+        </a>
+        <a class="panel" href="#benchmark">
+          <div class="panel__media"><img src="assets/hardware-arena.jpg" alt="Instrumented hardware arena with a humanoid and tactile sensing setup" loading="lazy" /></div>
+          <div class="panel__meta">
+            <span class="panel__tag">Touch</span>
+            <span class="panel__name">HumanoidDojo-Tac</span>
+            <span class="panel__nums"><b>8</b> tasks · <b>23</b> stages</span>
+          </div>
+        </a>
+        <a class="panel" href="#benchmark">
+          <div class="panel__media"><img src="assets/hero-real.jpg" alt="Humanoid performing a loco-manipulation task on a real robot" loading="lazy" /></div>
+          <div class="panel__meta">
+            <span class="panel__tag">Real world</span>
+            <span class="panel__name">HumanoidDojo-Real</span>
+            <span class="panel__nums"><b>4</b> tasks · <b>10</b> stages</span>
+          </div>
+        </a>
+      </div>
+      <figcaption>
+        The four evaluation settings at a glance — each panel links to the corresponding suite. All settings are scored
+        with the same stage-wise progress protocol.
+      </figcaption>
+    </div>
+  </figure>
+
+  <!-- ============================ ABSTRACT ============================ -->
+  <section class="section" id="abstract">
+    <div class="wrap section__grid">
+      <div class="section__label"><span class="num">01</span>Abstract</div>
+      <div class="section__body prose">
+        <p>
+          Despite significant advances in humanoid locomotion and manipulation, existing benchmarks primarily evaluate
+          individual skills or their sequential compositions, overlooking the demands of whole-body coordination over
+          long horizons. Hand dexterity and tactile perception, both central to human manipulation, also remain
+          underrepresented.
+        </p>
+        <p>
+          We introduce <b>HumanoidDojo</b>, a humanoid loco-manipulation benchmark with tasks designed directly from
+          practical workflows to preserve their inherent dependencies and physical constraints. HumanoidDojo consists of
+          four evaluation settings. <b>HumanoidDojo-Main</b> includes 40 tasks across three difficulty levels in four
+          realistic simulated environments, with diverse challenges in long-horizon execution and whole-body
+          coordination. <b>HumanoidDojo-Dex</b> introduces four whole-body dexterous manipulation tasks using a 20-DoF
+          hand, while <b>HumanoidDojo-Tac</b> investigates the role of tactile feedback across eight tasks.
+          <b>HumanoidDojo-Real</b> further extends evaluation beyond simulation through four real-world tasks.
+        </p>
+        <p>
+          Beyond overall task success, we provide a fine-grained evaluation protocol with stage-wise assessments of task
+          progress. We systematically benchmark representative VLA, WAM and agentic policies, establishing baselines and
+          characterizing the capabilities and limitations of existing approaches.
+        </p>
+
+        <div class="callout">
+          <p class="callout__title">Open research initiative</p>
+          <p>
+            HumanoidDojo is a non-commercial academic initiative dedicated to advancing humanoid loco-manipulation. We
+            support fair and transparent evaluation, reproducible research, and open collaboration across the global
+            robotics community.
+          </p>
+        </div>
+
+        <ul class="metrics">
+          <li><span class="metrics__v">56</span><span class="metrics__k">tasks</span></li>
+          <li><span class="metrics__v">141</span><span class="metrics__k">verifiable stages</span></li>
+          <li><span class="metrics__v">2,400</span><span class="metrics__k">demonstration episodes</span></li>
+          <li><span class="metrics__v">6</span><span class="metrics__k">sim &amp; real worlds</span></li>
+          <li><span class="metrics__v">15</span><span class="metrics__k">institutions</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BENCHMARK ============================ -->
+  <section class="section section--tint" id="benchmark">
+    <div class="wrap section__grid">
+      <div class="section__label"><span class="num">02</span>Benchmark</div>
+      <div class="section__body">
+        <h2 class="section__title">Four settings, derived from real workflows — not from a skill library</h2>
+        <p class="lead">
+          Tasks are written from practical Apartment, Office, Retail and Industrial workflows so that the dependencies
+          and physical constraints of the original work survive into evaluation. Composition is not assumed: every task
+          carries its own stage graph, tolerances and holding requirements.
+        </p>
+
+        <div class="suites">
+          <article class="suite">
+            <header class="suite__head">
+              <h3>HumanoidDojo-Main</h3>
+              <span class="suite__badge">Simulation · 4 environments</span>
+            </header>
+            <p class="suite__nums"><b>40</b> tasks · <b>129</b> stages · <b>20</b> episodes / task</p>
+            <p>Whole-body coordination and long-horizon execution in realistic indoor scenes with a Unitree G1 platform.</p>
+            <dl class="dist">
+              <div class="dist__row"><dt>Basic loco-manipulation <span>BLM</span></dt><dd><span class="bar"><i style="--w:30%"></i></span>12</dd></div>
+              <div class="dist__row"><dt>Extended loco-manipulation <span>ELM</span></dt><dd><span class="bar"><i style="--w:50%"></i></span>20</dd></div>
+              <div class="dist__row"><dt>Coupled loco-manipulation <span>CLM</span></dt><dd><span class="bar"><i style="--w:20%"></i></span>8</dd></div>
+            </dl>
+          </article>
+
+          <article class="suite">
+            <header class="suite__head">
+              <h3>HumanoidDojo-Dex</h3>
+              <span class="suite__badge">Dexterity · 20-DoF hand</span>
+            </header>
+            <p class="suite__nums"><b>4</b> tasks · <b>12</b> stages</p>
+            <p>Whole-body dexterous manipulation with a five-finger hand, where grasp selection and in-hand adjustment decide the outcome.</p>
+          </article>
+
+          <article class="suite">
+            <header class="suite__head">
+              <h3>HumanoidDojo-Tac</h3>
+              <span class="suite__badge">Tactile · 8 tasks</span>
+            </header>
+            <p class="suite__nums"><b>8</b> tasks · <b>23</b> stages</p>
+            <p>Paired with- and without-tactile conditions at matched dexterity, isolating what contact feedback actually buys.</p>
+          </article>
+
+          <article class="suite">
+            <header class="suite__head">
+              <h3>HumanoidDojo-Real</h3>
+              <span class="suite__badge">Real world · Unitree G1</span>
+            </header>
+            <p class="suite__nums"><b>4</b> tasks · <b>10</b> stages</p>
+            <p>Transfer evaluation on physical hardware, scored with the same stage definitions used in simulation.</p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TASKS ============================ -->
+  <section class="section" id="tasks">
+    <div class="wrap section__grid">
+      <div class="section__label"><span class="num">03</span>Task suite</div>
+      <div class="section__body">
+        <h2 class="section__title">Task inventory</h2>
+        <p class="lead">
+          Each task is defined by an identifier, a workflow goal and a set of verifiable termination conditions.
+          Hover a card to preview the expert trajectory.
+        </p>
+        <div class="filters" id="filters" role="tablist" aria-label="Filter tasks">
+          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All <span class="chip__n">15</span></button>
+          <button class="chip" data-filter="Apartment" role="tab" aria-selected="false">Apartment</button>
+          <button class="chip" data-filter="Office" role="tab" aria-selected="false">Office</button>
+          <button class="chip" data-filter="Retail" role="tab" aria-selected="false">Retail</button>
+          <button class="chip" data-filter="Industry" role="tab" aria-selected="false">Industry</button>
+        </div>
+        <div class="taskgrid" id="taskgrid"></div>
+        <p class="table-note">
+          Showing a representative subset of the 56 tasks. The full inventory, stage graphs and termination criteria are
+          listed in Appendix A of the technical report.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ LEADERBOARD ============================ -->
+  <section class="section section--tint" id="leaderboard">
+    <div class="wrap section__grid">
+      <div class="section__label"><span class="num">04</span>Leaderboard</div>
+      <div class="section__body">
+        <h2 class="section__title">Results</h2>
+
+        <div class="headline">
+          <div class="headline__stat">
+            <span class="headline__v">30.8%</span>
+            <span class="headline__k">best success rate</span>
+          </div>
+          <p class="headline__note">
+            The strongest evaluated system completes fewer than one third of tasks on average. Progress scores sit far
+            above success rates, which is the point of scoring stages separately: policies execute much of a workflow
+            and still fail to close it.
+          </p>
+        </div>
+
+        <div class="tabs" id="lbtabs" role="tablist">
+          <button class="tab is-active" data-tab="sim" role="tab" aria-selected="true">Main <span>40 tasks</span></button>
+          <button class="tab" data-tab="wbc" role="tab" aria-selected="false">Dex &amp; Tac <span>12 tasks</span></button>
+          <button class="tab" data-tab="real" role="tab" aria-selected="false">Real <span>4 tasks</span></button>
+        </div>
+
+        <div class="tablewrap">
+          <table class="lbtable" id="lbtable">
+            <thead><tr id="lbhead"></tr></thead>
+            <tbody id="lbbody"></tbody>
+          </table>
+        </div>
+
+        <div class="lbnotes">
+          <p><b>SR</b> — task success rate: all mandatory stages completed, final goal state held at termination, and
+             task-specific operational constraints satisfied.</p>
+          <p><b>PS</b> — progress score (0–100): difficulty- and importance-weighted stage completion, retained even when
+             the overall episode fails. Averages are taken per task, then equally across tasks.</p>
+          <p>Each policy is evaluated over <b>M = 20</b> episodes per task. Numbers follow Tables 1–4 of the technical report.</p>
+        </div>
+
+        <div class="submit" id="submit">
+          <div>
+            <h3>Submit a result</h3>
+            <p>We accept entries for VLA, WAM, agentic policies and whole-body controllers. Send a run log with per-task
+              stage flags and the evaluation config; results are reproduced before they appear here.</p>
+          </div>
+          <a class="btn btn--primary" href="mailto:humanoiddojo@gmail.com?subject=HumanoidDojo%20leaderboard%20submission">Contact the maintainers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PROTOCOL ============================ -->
+  <section class="section" id="protocol">
+    <div class="wrap section__grid">
+      <div class="section__label"><span class="num">05</span>Protocol</div>
+      <div class="section__body">
+        <h2 class="section__title">Stage-wise evaluation</h2>
+        <p class="lead">
+          A task is not a single binary event. Each task is decomposed into <i>N</i><sub>&tau;</sub> scoring stages with
+          fixed dependencies, geometric tolerances and holding durations, all declared before evaluation.
+        </p>
+
+        <div class="eq">
+          <div class="eq__row">
+            <span class="eq__body"><var>w</var><sub>i</sub> = <span class="frac"><span>d<sub>i</sub> k<sub>i</sub></span><span>&sum;<sub>j</sub> d<sub>j</sub> k<sub>j</sub></span></span></span>
+            <span class="eq__id">(5)</span>
+          </div>
+          <div class="eq__row">
+            <span class="eq__body">PS<sup>(r)</sup>(&tau;) = 100 &middot; &sum;<sub>i=1</sub><sup>N<sub>&tau;</sub></sup> <var>w</var><sub>i</sub> c<sub>i</sub><sup>(r)</sup></span>
+            <span class="eq__id">(6)</span>
+          </div>
+          <p class="eq__legend">
+            c<sub>i</sub><sup>(r)</sup> &isin; {0,1} marks stage completion in episode <i>r</i>; d<sub>i</sub> and
+            k<sub>i</sub> are the predefined difficulty and importance weights.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li><b>Declare stages up front.</b> Stage dependencies, tolerances and hold durations are frozen before any
+            policy runs, so scores cannot be renegotiated after the fact.</li>
+          <li><b>Credit stages once.</b> A completed stage contributes 100w<sub>i</sub> points exactly once per episode;
+            an incomplete stage contributes zero.</li>
+          <li><b>Retain credit on failure.</b> If the episode later fails, completed-stage credit stays. This is what
+            separates "nearly worked" from "did not start".</li>
+          <li><b>Score success separately.</b> Task success requires every mandatory stage, the final goal state at
+            termination, and all operational constraints. PS and SR are reported side by side, never merged.</li>
+        </ol>
+
+        <div class="pills">
+          <span class="pill">Unitree G1</span><span class="pill">SONIC controller</span><span class="pill">Wuji v1 · 20-DoF</span>
+          <span class="pill">Dex3-1 hand</span><span class="pill">24×32 TacMap</span><span class="pill">Isaac Sim</span>
+          <span class="pill">PICO VR teleop</span><span class="pill">2,400 episodes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CITE ============================ -->
+  <section class="section section--tint" id="cite">
+    <div class="wrap section__grid">
+      <div class="section__label"><span class="num">06</span>Citation</div>
+      <div class="section__body">
+        <h2 class="section__title">Cite HumanoidDojo</h2>
+        <div class="codeblock">
+          <button class="codeblock__copy" data-copy="#bibtex" type="button">Copy</button>
+          <pre id="bibtex">@article{guo2026humanoiddojo,
+  title   = {HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark
+             for Whole-Body Coordination and Long-Horizon Tasks},
+  author  = {Guo, Erxin and Kang, Jiaxu and Huang, Yucheng and Pei, Jiangbo and Wen, Feifan and Chen, Senrong and Sun, Maosheng and Wei, Yujie and Guan, Zerong and Li, Kaiyang and Song, Xuhua and Zheng, Wenxun and Zhou, Shangchen and Cao, Huiping and Guan, Weili and Zhang, Ruiheng and Su, Xiu and Long, Xiaoxiao and Zhang, Qiang and Zhao, Sicheng and Xia, Xiaobo and Yang, Jufeng and Zhao, Bo and Liu, Tongliang and Lin, Liang and Lu, Cewu and Gong, Yihong and Wang, Tianmiao and Yang, Shuo},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://humanoiddojo.github.io/}
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="assets/logo-light.png" alt="HumanoidDojo" />
+      <p>A non-commercial academic initiative for reproducible humanoid loco-manipulation evaluation.</p>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#abstract">Abstract</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#cite">Citation</a>
+    </nav>
+    <p class="footer__meta">© 2026 HumanoidDojo · 15 collaborating institutions</p>
+  </div>
+</footer>
+
+<button class="ipfab" id="ipfab" type="button" aria-label="Open the Dojo assistant">
+  <img src="assets/ip-front.png" alt="" />
+</button>
+<div class="ipcard" id="ipcard" hidden>
+  <button class="ipcard__close" id="ipclose" type="button" aria-label="Close">&times;</button>
+  <img src="assets/ip-front.png" alt="" />
+  <p id="iptext">Welcome to HumanoidDojo. Start with the task suite, then check how current policies score on it.</p>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
