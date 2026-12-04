@@ -77,17 +77,69 @@
     </section>
 
     <!-- ====================================================================
-         2. Featured Overview & Paper Summary (RoboDojo Order)
+         2. Paper Introduction & Metadata Block (Exact RoboDojo Structure)
          ==================================================================== -->
-    <section class="section" id="intro" style="padding-top:64px;padding-bottom:44px;">
+    <section class="paper-meta-section" id="intro">
       <div class="container">
-        <div class="section-header centered">
-          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="intro-eyebrow">OVERVIEW OF HUMANOIDDOJO</span></div>
-          <h2 class="section-title" id="intro-title">Whole-Body Coordination Over Long Horizons</h2>
-          <p class="section-subtitle" id="intro-desc"></p>
-          <div class="stat-pills" id="intro-stats" style="justify-content:center;margin-top:20px;"></div>
+        <div class="paper-meta-wrap">
+          <h2 class="paper-main-title">HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks</h2>
+
+          <div class="meta-table">
+            <div class="meta-row">
+              <div class="meta-label">AUTHOR</div>
+              <div class="meta-val">
+                <div class="meta-authors" id="authors-list"></div>
+                <div class="meta-legend" id="authors-legend">* Equal contribution · § Core contributors · ‡ Project lead · † Corresponding author</div>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <div class="meta-label">AFFILIATIONS</div>
+              <div class="meta-val">
+                <div class="meta-affil-logos" id="uni-grid"></div>
+                <div class="meta-affil-text" id="affil-pills"></div>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <div class="meta-label">PUBLISHED</div>
+              <div class="meta-val">Dec 4, 2026</div>
+            </div>
+
+            <div class="meta-row">
+              <div class="meta-label">REPORT</div>
+              <div class="meta-val">
+                <a class="meta-link" href="#cite">arXiv:2612.xxxxx (Coming Soon)</a>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <div class="meta-label">REPOSITORY</div>
+              <div class="meta-val">
+                <a class="meta-link" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">HumanoidDojo / HumanoidDojo</a>
+                <a class="meta-link" href="https://huggingface.co" target="_blank" rel="noopener">Hugging Face: HumanoidDojo</a>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <div class="meta-label">LEADERBOARD</div>
+              <div class="meta-val">
+                <a class="meta-link" href="#leaderboard">View leaderboard ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="governance-box">
+            <strong>Open Research Initiative.</strong> HumanoidDojo is a non-commercial academic initiative dedicated to advancing humanoid loco-manipulation across <strong>15 partner institutions</strong>. We support fair and transparent evaluation, reproducible research, and open collaboration across the global robotics community.
+          </div>
+
+          <div style="margin-top:34px;">
+            <p class="section-subtitle" id="intro-desc" style="color:var(--ink);font-size:16px;"></p>
+            <div class="stat-pills" id="intro-stats" style="margin-top:18px;"></div>
+          </div>
         </div>
-        <div class="overview-figure-frame">
+
+        <div class="overview-figure-frame" style="margin-top:30px;">
           <img src="assets/overview-figure1.jpg" alt="Overview of HumanoidDojo: 56 Tasks, 141 Verifiable Stages, 2,400 Episodes, 6 Sim & Real Worlds" />
         </div>
       </div>
@@ -327,17 +379,6 @@
             <h2 class="section-title" id="ext-title">持续进化的 HumanoidDojo 家族。</h2>
           </div>
           <div class="extensions-grid" id="extensions-grid"></div>
-        </div>
-
-        <div class="uni-strip-card">
-          <div class="section-header centered" style="margin-bottom:0;">
-            <div class="eyebrow"><span class="eyebrow-dot"></span><span id="uni-eyebrow">作者团队与 15 所联合研究机构</span></div>
-            <h3 style="margin:0;font-size:21px;font-weight:700;color:var(--ink-strong);" id="uni-title">由来自 15 所高校与研究机构的 29 位学者联合打造</h3>
-          </div>
-          <div class="authors-list" id="authors-list"></div>
-          <div class="authors-legend" id="authors-legend"></div>
-          <div class="affil-pills" id="affil-pills"></div>
-          <div class="uni-grid" id="uni-grid"></div>
         </div>
       </div>
     </section>

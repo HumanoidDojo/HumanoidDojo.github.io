@@ -74,12 +74,12 @@
     renderHero();
 
     // Intro
-    $('#intro-eyebrow').textContent = copy.intro.eyebrow;
-    $('#intro-title').textContent = 'Whole-Body Coordination Over Long Horizons';
-    $('#intro-desc').textContent = copy.intro.desc;
-    $('#intro-stats').innerHTML = copy.intro.stats
-      .map(s => `<span class="stat-pill"><strong>${s.value}</strong> ${s.label}</span>`)
-      .join('');
+    if ($('#intro-desc')) $('#intro-desc').textContent = copy.intro.desc;
+    if ($('#intro-stats')) {
+      $('#intro-stats').innerHTML = copy.intro.stats
+        .map(s => `<span class="stat-pill"><strong>${s.value}</strong> ${s.label}</span>`)
+        .join('');
+    }
 
     // News
     $('#news-eyebrow').textContent = copy.news.eyebrow;
@@ -157,12 +157,10 @@
       .join('');
 
     // Institutions & Authors
-    $('#uni-eyebrow').textContent = copy.institutions.eyebrow;
-    $('#uni-title').textContent = copy.institutions.title;
-    $('#authors-legend').textContent = copy.institutions.legend;
-    $('#affil-pills').innerHTML = DATA.affiliations[state.lang]
-      .map(a => `<span class="affil-pill">${a}</span>`)
-      .join('');
+    if ($('#authors-legend')) $('#authors-legend').textContent = copy.institutions.legend;
+    if ($('#affil-pills')) {
+      $('#affil-pills').innerHTML = DATA.affiliations[state.lang].join(' &nbsp;·&nbsp; ');
+    }
 
     // Footer
     $('#footer-desc').textContent = copy.footer.desc;
@@ -482,7 +480,7 @@
       .map(name => `<span class="eco-pill">${name}</span>`)
       .join('');
     if (DATA.authors && $('#authors-list')) {
-      $('#authors-list').innerHTML = DATA.authors.map(a => `<span>${a}</span>`).join('');
+      $('#authors-list').innerHTML = DATA.authors.join(', &nbsp;');
     }
     if (DATA.universities && $('#uni-grid')) {
       $('#uni-grid').innerHTML = DATA.universities
