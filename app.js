@@ -311,10 +311,10 @@
       return typeof sr === 'number' ? `${sr.toFixed(1)} / ${ps.toFixed(1)}` : `${ps.toFixed(1)}%`;
     };
     const items = [
-      [schema.c1, pair(row.c1, row.c1sr)],
-      [schema.c2, pair(row.c2, row.c2sr)],
-      [schema.c3, pair(row.c3, row.c3sr)],
-      [schema.c4, pair(row.c4, row.c4sr)],
+      schema.c1 ? [schema.c1, pair(row.c1, row.c1sr)] : null,
+      schema.c2 ? [schema.c2, pair(row.c2, row.c2sr)] : null,
+      schema.c3 ? [schema.c3, pair(row.c3, row.c3sr)] : null,
+      schema.c4 ? [schema.c4, pair(row.c4, row.c4sr)] : null,
       schema.c5 ? [schema.c5, pair(row.c5, row.c5sr)] : null,
       schema.c6 ? [schema.c6, pair(row.c6, row.c6sr)] : null,
       schema.c7 ? [schema.c7, pair(row.c7, row.c7sr)] : null,
@@ -456,8 +456,7 @@
       return { evalTrack: 'sim', evalKey: row.id };
     }
     if (state.track === 'tac') {
-      const m = row.id.match(/^(psi0|xr1)-dex3-(tac[01])$/);
-      if (m) return { evalTrack: 'tac', evalKey: `${m[1]}-${m[2]}` };
+      return { evalTrack: 'tac', evalKey: row.id };
     }
     return { evalTrack: null, evalKey: null };
   }
@@ -690,20 +689,9 @@
       { key: 'score', label: schema.scoreLabel }
     ];
     if (!isReal) cols.push({ key: 'sr', label: schema.srLabel });
-    cols.push(
-      { key: 'c1', label: schema.c1 + suf },
-      { key: 'c2', label: schema.c2 + suf },
-      { key: 'c3', label: schema.c3 + suf },
-      { key: 'c4', label: schema.c4 + suf }
-    );
-    if (schema.c5) {
-      cols.push(
-        { key: 'c5', label: schema.c5 + suf },
-        { key: 'c6', label: schema.c6 + suf },
-        { key: 'c7', label: schema.c7 + suf },
-        { key: 'c8', label: schema.c8 + suf }
-      );
-    }
+    ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'].forEach(k => {
+      if (schema[k]) cols.push({ key: k, label: schema[k] + suf });
+    });
 
     const tableEl = $('.lb-table');
     if (tableEl) tableEl.classList.toggle('is-wide', Boolean(schema.c5));
@@ -736,15 +724,10 @@
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
               <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
               ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(1)}%</td>` : ''}
-              <td class="metric-cell">${fmtSceneCell(r.c1, r.c1sr)}</td>
-              <td class="metric-cell">${fmtSceneCell(r.c2, r.c2sr)}</td>
-              <td class="metric-cell">${fmtSceneCell(r.c3, r.c3sr)}</td>
-              <td class="metric-cell">${fmtSceneCell(r.c4, r.c4sr)}</td>
-              ${schema.c5 ? `
-              <td class="metric-cell">${fmtSceneCell(r.c5, r.c5sr)}</td>
-              <td class="metric-cell">${fmtSceneCell(r.c6, r.c6sr)}</td>
-              <td class="metric-cell">${fmtSceneCell(r.c7, r.c7sr)}</td>
-              <td class="metric-cell">${fmtSceneCell(r.c8, r.c8sr)}</td>` : ''}
+              ${['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']
+                .filter(k => schema[k])
+                .map(k => `<td class="metric-cell">${fmtSceneCell(r[k], r[k + 'sr'])}</td>`)
+                .join('')}
             </tr>`)
           .join('')
       : `<tr><td colspan="${cols.length}" style="text-align:center;padding:28px;color:var(--muted);">No matching models. Try clearing filters.</td></tr>`;

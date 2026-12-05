@@ -1,6 +1,6 @@
 /* ==========================================================================
    HumanoidDojo — Official Paper V3(2) Data (2026-12-04)
-   48 Unique Tasks (56 Across 4 Settings) · 141 Verifiable Sim Stages · 2,400 Demos
+   56 Tasks Across 4 Settings · 164 Verifiable Stages · 2,800 Demos
    29 Authors · 15 Collaborating Institutions · Tables 1–5 Exact Results
    ========================================================================== */
 
@@ -523,9 +523,8 @@ window.HUMANOIDDOJO_DATA = {
       scoreLabel: 'Avg PS', srLabel: 'Avg SR'
     },
     tac: {
-      title: 'HumanoidDojo-Tac (Table 4 · 8 Tactile Tasks: 4 Dex3-1 + 4 Wuji)',
-      c1: 'I01 (Dex3)', c2: 'H05 (Dex3)', c3: 'O03 (Dex3)', c4: 'R06 (Dex3)',
-      c5: 'S01 (Wuji)', c6: 'S02 (Wuji)', c7: 'S03 (Wuji)', c8: 'S04 (Wuji)',
+      title: 'HumanoidDojo-Tac (Table 4 · Tactile Policies)',
+      c1: 'Dex3-1', c2: 'Wuji Hand',
       scoreLabel: 'Avg PS', srLabel: 'Avg SR'
     },
     real: {
@@ -550,14 +549,8 @@ window.HUMANOIDDOJO_DATA = {
       { id: 'psi0-dex', short: 'Ψ0', model: 'Ψ0 (Wuji Hand)', type: 'VLA', contributor: 'w/o Tactile · 4 Tasks', score: 29.5, sr: 16.3, c1: 15.3, c1sr: 5.0, c2: 55.3, c2sr: 50.0, c3: 31.3, c3sr: 5.0, c4: 16.2, c4sr: 5.0 }
     ],
     tac: [
-      { id: 'xr1-wuji-tac0', short: 'XR', model: 'XR-1 (Wuji · w/o Tac)', type: 'WAM', contributor: 'Wuji Hand · No TacMap', score: 45.6, sr: 31.3, c1: null, c1sr: null, c2: null, c2sr: null, c3: null, c3sr: null, c4: null, c4sr: null, c5: 48.4, c5sr: 30.0, c6: 73.5, c6sr: 70.0, c7: 48.7, c7sr: 25.0, c8: 11.8, c8sr: 0.0 },
-      { id: 'xr1-wuji-tac1', short: 'XR', model: 'XR-1 (Wuji · w/ Tac)', type: 'WAM', contributor: 'Wuji Hand · TacMap', score: 38.9, sr: 20.0, c1: null, c1sr: null, c2: null, c2sr: null, c3: null, c3sr: null, c4: null, c4sr: null, c5: 34.8, c5sr: 5.0, c6: 73.5, c6sr: 70.0, c7: 30.3, c7sr: 5.0, c8: 17.1, c8sr: 0.0 },
-      { id: 'psi0-dex3-tac1', short: 'Ψ0', model: 'Ψ0 (Dex3 · w/ Tac)', type: 'VLA', contributor: 'Dex3-1 · TacMap', score: 34.8, sr: 20.0, c1: 8.6, c1sr: 0.0, c2: 39.1, c2sr: 0.0, c3: 30.0, c3sr: 30.0, c4: 61.4, c4sr: 50.0, c5: null, c5sr: null, c6: null, c6sr: null, c7: null, c7sr: null, c8: null, c8sr: null },
-      { id: 'psi0-wuji-tac0', short: 'Ψ0', model: 'Ψ0 (Wuji · w/o Tac)', type: 'VLA', contributor: 'Wuji Hand · No TacMap', score: 29.6, sr: 16.3, c1: null, c1sr: null, c2: null, c2sr: null, c3: null, c3sr: null, c4: null, c4sr: null, c5: 15.3, c5sr: 5.0, c6: 55.3, c6sr: 50.0, c7: 31.3, c7sr: 5.0, c8: 16.3, c8sr: 5.0 },
-      { id: 'psi0-dex3-tac0', short: 'Ψ0', model: 'Ψ0 (Dex3 · w/o Tac)', type: 'VLA', contributor: 'Dex3-1 · No TacMap', score: 27.6, sr: 13.8, c1: 14.3, c1sr: 10.0, c2: 52.3, c2sr: 5.0, c3: 20.0, c3sr: 20.0, c4: 23.8, c4sr: 20.0, c5: null, c5sr: null, c6: null, c6sr: null, c7: null, c7sr: null, c8: null, c8sr: null },
-      { id: 'psi0-wuji-tac1', short: 'Ψ0', model: 'Ψ0 (Wuji · w/ Tac)', type: 'VLA', contributor: 'Wuji Hand · TacMap', score: 23.2, sr: 8.8, c1: null, c1sr: null, c2: null, c2sr: null, c3: null, c3sr: null, c4: null, c4sr: null, c5: 13.5, c5sr: 5.0, c6: 32.9, c6sr: 20.0, c7: 32.1, c7sr: 10.0, c8: 14.4, c8sr: 0.0 },
-      { id: 'xr1-dex3-tac0', short: 'XR', model: 'XR-1 (Dex3 · w/o Tac)', type: 'WAM', contributor: 'Dex3-1 · No TacMap', score: 21.0, sr: 10.0, c1: 11.4, c1sr: 10.0, c2: 42.4, c2sr: 5.0, c3: 0.0, c3sr: 0.0, c4: 30.2, c4sr: 25.0, c5: null, c5sr: null, c6: null, c6sr: null, c7: null, c7sr: null, c8: null, c8sr: null },
-      { id: 'xr1-dex3-tac1', short: 'XR', model: 'XR-1 (Dex3 · w/ Tac)', type: 'WAM', contributor: 'Dex3-1 · TacMap', score: 16.6, sr: 11.3, c1: 22.9, c1sr: 20.0, c2: 16.8, c2sr: 5.0, c3: 0.0, c3sr: 0.0, c4: 26.7, c4sr: 20.0, c5: null, c5sr: null, c6: null, c6sr: null, c7: null, c7sr: null, c8: null, c8sr: null }
+      { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 29.0, sr: 14.4, c1: 34.8, c1sr: 20.0, c2: 23.2, c2sr: 8.8 },
+      { id: 'xr1-tac1', short: 'XR', model: 'XR-1', type: 'WAM', contributor: 'w/ Tactile · 8 Tasks', score: 27.7, sr: 15.6, c1: 16.6, c1sr: 11.3, c2: 38.9, c2sr: 20.0 }
     ],
     real: [
       { id: 'psi0-real', short: 'Ψ0', model: 'Ψ0 (Unitree G1)', type: 'VLA', contributor: 'Table 5 · Real SR', score: 10.0, sr: 10.0, c1: 0.0, c2: 20.0, c3: 0.0, c4: 20.0 },
