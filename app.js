@@ -201,6 +201,7 @@
      4. 3-Row Video Task Marquee + Domain Filter + Safe Modal Video Lifecycle
      ------------------------------------------------------------------------ */
   function cardHTML(item) {
+    const diffShort = item.diff ? item.diff.split(' ')[0] : '';
     return `
       <button class="task-card" data-task-id="${item.id}" type="button">
         ${
@@ -209,14 +210,17 @@
             : `<img class="task-card-img" src="${item.img}" alt="${item.id}" loading="lazy" />`
         }
         <div class="task-card-overlay">
-          <span class="task-cat">${item.cat}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;">
+            <span class="task-cat">${item.cat}</span>
+            ${diffShort ? `<span class="task-cat" style="background:rgba(15,23,42,0.68);color:#fff;font-family:var(--font-mono);">${diffShort}</span>` : ''}
+          </div>
           <div class="task-name">${item.id}</div>
         </div>
       </button>`;
   }
 
   function bindTaskClicks(root) {
-    const allTasks = [...DATA.tasksRow1, ...DATA.tasksRow2, ...DATA.tasksRow3];
+    const allTasks = [...(DATA.allTasks || []), ...DATA.tasksRow1, ...DATA.tasksRow2, ...DATA.tasksRow3];
     $$('.task-card', root).forEach(btn => {
       btn.addEventListener('click', () => {
         const task = allTasks.find(x => x.id === btn.dataset.taskId);
@@ -244,12 +248,8 @@
       grid.hidden = true;
       grid.innerHTML = '';
     } else {
-      const seen = new Set();
-      const filtered = [...DATA.tasksRow1, ...DATA.tasksRow2, ...DATA.tasksRow3].filter(t => {
-        if (t.cat !== domain || seen.has(t.id)) return false;
-        seen.add(t.id);
-        return true;
-      });
+      const pool = DATA.allTasks && DATA.allTasks.length ? DATA.allTasks : [...DATA.tasksRow1, ...DATA.tasksRow2, ...DATA.tasksRow3];
+      const filtered = pool.filter(t => t.cat === domain);
       marquee.hidden = true;
       grid.hidden = false;
       grid.innerHTML = filtered.map(cardHTML).join('');

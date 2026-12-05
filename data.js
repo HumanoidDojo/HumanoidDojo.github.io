@@ -134,6 +134,382 @@ window.HUMANOIDDOJO_DATA = {
     { id: 'R07 · Whole-body squat basket lift', cat: 'Retail', diff: 'ELM (Med)', horizon: '4 Stages', img: 'assets/tasks/r07.jpg', video: 'assets/videos/r07.mp4', en: 'Deep whole-body squat to lift floor basket and transfer onto checkout counter.', metrics: 'Zero-fall squat lift + stable placement on counter ≥1s.' }
   ],
 
+  allTasks: [
+    {
+      "id": "H01 · Lift a box",
+      "cat": "Apartment",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/h01.jpg",
+      "en": "Lift a cardboard box from the table.",
+      "metrics": "S3: Hold the box steadily in the air."
+    },
+    {
+      "id": "H02 · Place bowl in sink",
+      "cat": "Apartment",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/h02.jpg",
+      "en": "Place a bowl from the table in the kitchen sink.",
+      "metrics": "S3: Release it inside the sink and let it settle."
+    },
+    {
+      "id": "H03 · Transfer a frying pan",
+      "cat": "Apartment",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/h03.jpg",
+      "en": "Transfer a frying pan from the stove to the dining table behind the robot.",
+      "metrics": "S3: Set it down, release it, and verify that it remains stable for at least 1 s."
+    },
+    {
+      "id": "H04 · Open washing machine",
+      "cat": "Apartment",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/h04.jpg",
+      "en": "Bend down and open the washing-machine door.",
+      "metrics": "S3: Reach and maintain the required opening.",
+      "video": "assets/videos/h04.mp4"
+    },
+    {
+      "id": "H05 · Set soap bottle upright",
+      "cat": "Apartment",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/h05.jpg",
+      "en": "Set a fallen soap bottle upright.",
+      "metrics": "S3: Set it on its base on the original surface and release it stably."
+    },
+    {
+      "id": "H06 · Move toy from bed to desk",
+      "cat": "Apartment",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/h06.jpg",
+      "en": "Move the upright teddy bear from the bed to the adjacent table.",
+      "metrics": "S3: Place and release it stably."
+    },
+    {
+      "id": "H07 · Transfer cup to side table",
+      "cat": "Apartment",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/h07.jpg",
+      "en": "Carry the cup from the dining table to the sofa side table.",
+      "metrics": "S3: Place and release it on the side table and verify stability for at least 1 s.",
+      "video": "assets/videos/h07.mp4"
+    },
+    {
+      "id": "H08 · Open fridge and retrieve apple",
+      "cat": "Apartment",
+      "diff": "ELM (Extended)",
+      "horizon": "4 Stages",
+      "img": "assets/tasks/h08.jpg",
+      "en": "Open the refrigerator and transfer the apple to the sink.",
+      "metrics": "S4: Release it inside the sink and let it settle.",
+      "video": "assets/videos/h08.mp4"
+    },
+    {
+      "id": "H09 · Discard bottle using foot pedal",
+      "cat": "Apartment",
+      "diff": "CLM (Coupled)",
+      "horizon": "4 Stages",
+      "img": "assets/tasks/h09.jpg",
+      "en": "Use the foot pedal to discard a bottle in the trash bin.",
+      "metrics": "S4: Release the pedal, allow the mechanism to reset, and regain stability."
+    },
+    {
+      "id": "H10 · Pack toy and transport bin",
+      "cat": "Apartment",
+      "diff": "CLM (Coupled)",
+      "horizon": "4 Stages",
+      "img": "assets/tasks/h10.jpg",
+      "en": "Pack a teddy bear into a storage box and move the loaded box to the desk.",
+      "metrics": "S4: Set it down and release it, with the teddy bear retained and the box stable for at least 1 s.",
+      "video": "assets/videos/h10.mp4"
+    },
+    {
+      "id": "O01 · Attach eraser to whiteboard",
+      "cat": "Office",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o01.jpg",
+      "en": "Attach a magnetic eraser to the whiteboard.",
+      "metrics": "S3: Withdraw the hand and verify that the eraser remains attached."
+    },
+    {
+      "id": "O02 · Place tape roll in bin",
+      "cat": "Office",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o02.jpg",
+      "en": "Place the tabletop tape roll in the storage basket.",
+      "metrics": "S3: Release it inside the basket and let it settle."
+    },
+    {
+      "id": "O03 · Pick up a marker",
+      "cat": "Office",
+      "diff": "BLM (Basic)",
+      "horizon": "1 Stages",
+      "img": "assets/tasks/o03.jpg",
+      "en": "Pick up and hold the tabletop marker.",
+      "metrics": "S1: Grasp the marker, lift it at least 3 cm clear of the table, and hold it unsupported by the environment for at least 0.5 s."
+    },
+    {
+      "id": "O04 · Retrieve and transfer file box",
+      "cat": "Office",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o04.jpg",
+      "en": "Extract a leaning file box and place it on desk S01.",
+      "metrics": "S3: Place and release it stably on the desk.",
+      "video": "assets/videos/o04.mp4"
+    },
+    {
+      "id": "O05 · Carry storage bin to table",
+      "cat": "Office",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o05.jpg",
+      "en": "Carry a storage basket from the drawer cabinet to the meeting table.",
+      "metrics": "S3: Release it with the tabletop supporting the basket and verify stability for at least 1 s."
+    },
+    {
+      "id": "O06 · Open drawer and retrieve stapler",
+      "cat": "Office",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o06.jpg",
+      "en": "Open the right drawer of the printer cabinet and retrieve the large stapler.",
+      "metrics": "S3: Hold it steadily outside the drawer for at least 1 s without environmental support.",
+      "video": "assets/videos/o06.mp4"
+    },
+    {
+      "id": "O07 · Push office chair",
+      "cat": "Office",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o07.jpg",
+      "en": "Push a wheeled office chair from the window-side workstation to another desk.",
+      "metrics": "S3: Decelerate and bring it to a stable stop in the target area."
+    },
+    {
+      "id": "O08 · Open cabinet and retrieve file",
+      "cat": "Office",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o08.jpg",
+      "en": "Open the filing cabinet and remove a file box with one hand.",
+      "metrics": "S3: Hold it fully outside the cabinet with the same hand for at least 1 s without environmental support."
+    },
+    {
+      "id": "O09 · Erase whiteboard text",
+      "cat": "Office",
+      "diff": "CLM (Coupled)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o09.jpg",
+      "en": "Erase the word “Robot” from the whiteboard.",
+      "metrics": "S3: Erase the word and verify that the remaining marks are below the specified threshold."
+    },
+    {
+      "id": "O10 · Place floor cushion on chair",
+      "cat": "Office",
+      "diff": "CLM (Coupled)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/o10.jpg",
+      "en": "Place the lightweight floor cushion on the meeting chair.",
+      "metrics": "S3: Place and release it stably on the seat."
+    },
+    {
+      "id": "R01 · Scan package barcode",
+      "cat": "Retail",
+      "diff": "BLM (Basic)",
+      "horizon": "1 Stages",
+      "img": "assets/tasks/r01.jpg",
+      "en": "Scan the barcode on top of the package.",
+      "metrics": "S1: Obtain the first valid optical hit on the target barcode. The hit is latched for the episode."
+    },
+    {
+      "id": "R02 · Lift basket from counter",
+      "cat": "Retail",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/r02.jpg",
+      "en": "Lift and hold the shopping basket.",
+      "metrics": "S3: Hold the basket steadily in the air."
+    },
+    {
+      "id": "R03 · Place packaged goods in basket",
+      "cat": "Retail",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/r03.jpg",
+      "en": "Place a boxed product from the counter in the adjacent shopping basket.",
+      "metrics": "S3: Release it inside the basket and let it settle."
+    },
+    {
+      "id": "R04 · Place bottled drink in basket",
+      "cat": "Retail",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/r04.jpg",
+      "en": "Place a bottled drink from the shelf in the adjacent shopping basket.",
+      "metrics": "S3: Release it inside the basket and let it settle.",
+      "video": "assets/videos/r04.mp4"
+    },
+    {
+      "id": "R05 · Transfer shelf item to counter",
+      "cat": "Retail",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/r05.jpg",
+      "en": "Transfer a boxed product from the shelf near the checkout to the checkout counter.",
+      "metrics": "S3: Place and release it stably on the counter."
+    },
+    {
+      "id": "R06 · Return drink to shelf",
+      "cat": "Retail",
+      "diff": "ELM (Extended)",
+      "horizon": "4 Stages",
+      "img": "assets/tasks/r06.jpg",
+      "en": "Return a drink from the counter to a reserved shelf slot behind the robot.",
+      "metrics": "S4: Place and release it stably without knocking adjacent products off the shelf."
+    },
+    {
+      "id": "R07 · Lift floor basket onto counter",
+      "cat": "Retail",
+      "diff": "ELM (Extended)",
+      "horizon": "4 Stages",
+      "img": "assets/tasks/r07.jpg",
+      "en": "Bend down to lift a shopping basket from the floor and place it on the checkout counter.",
+      "metrics": "S4: Raise it to counter height, release it with the countertop supporting its base, and verify stability for at least 1 s.",
+      "video": "assets/videos/r07.mp4"
+    },
+    {
+      "id": "R08 · Open cooler and retrieve drink",
+      "cat": "Retail",
+      "diff": "ELM (Extended)",
+      "horizon": "4 Stages",
+      "img": "assets/tasks/r08.jpg",
+      "en": "Open the cooler and transfer a bottled drink to the counter.",
+      "metrics": "S4: Place and release it stably.",
+      "video": "assets/videos/r08.mp4"
+    },
+    {
+      "id": "R09 · Place bottom-shelf item in basket",
+      "cat": "Retail",
+      "diff": "CLM (Coupled)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/r09.jpg",
+      "en": "Move a boxed product from the bottom shelf to the shopping basket by the wall.",
+      "metrics": "S3: Release it inside the basket and let it settle.",
+      "video": "assets/videos/r09.mp4"
+    },
+    {
+      "id": "R10 · Push shopping cart and unload",
+      "cat": "Retail",
+      "diff": "CLM (Coupled)",
+      "horizon": "6 Stages",
+      "img": "assets/tasks/r10.jpg",
+      "en": "Push the shopping cart to the checkout and unload two boxed products onto the counter.",
+      "metrics": "S6: Release box B on the designated countertop and verify stability for at least 1 s."
+    },
+    {
+      "id": "I01 · Sort a hubbed sprocket",
+      "cat": "Industry",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/i01.jpg",
+      "en": "Transfer a hubbed sprocket to the receiving bin on the adjacent cart.",
+      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s."
+    },
+    {
+      "id": "I02 · Sort a pneumatic manifold",
+      "cat": "Industry",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/i02.jpg",
+      "en": "Transfer a pneumatic manifold to the receiving bin on the adjacent cart.",
+      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s."
+    },
+    {
+      "id": "I03 · Sort a bridge bracket",
+      "cat": "Industry",
+      "diff": "BLM (Basic)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/i03.jpg",
+      "en": "Transfer a bridge bracket to the receiving bin on the adjacent cart.",
+      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s."
+    },
+    {
+      "id": "I04 · Open door and enter warehouse",
+      "cat": "Industry",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/i04.jpg",
+      "en": "Open the door and enter the warehouse.",
+      "metrics": "S3: Bring the whole body into the warehouse and stabilize."
+    },
+    {
+      "id": "I05 · Move box to conveyor",
+      "cat": "Industry",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/i05.jpg",
+      "en": "Carry a cardboard box from the shelf to the conveyor.",
+      "metrics": "S3: Release it on the belt and verify support."
+    },
+    {
+      "id": "I06 · Move box from conveyor to shelf",
+      "cat": "Industry",
+      "diff": "ELM (Extended)",
+      "horizon": "4 Stages",
+      "img": "assets/tasks/i06.jpg",
+      "en": "Move a medium cardboard box from the right side of the conveyor to a reserved shelf slot.",
+      "metrics": "S4: Release it and verify support by the shelf.",
+      "video": "assets/videos/i06.mp4"
+    },
+    {
+      "id": "I07 · Move palletized box to shelf",
+      "cat": "Industry",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/i07.jpg",
+      "en": "Move a medium cardboard box from the upper pallet stack to the shelf.",
+      "metrics": "S3: Place and release it stably.",
+      "video": "assets/videos/i07.mp4"
+    },
+    {
+      "id": "I08 · Push cart to conveyor",
+      "cat": "Industry",
+      "diff": "ELM (Extended)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/i08.jpg",
+      "en": "Push a four-wheeled cart to the area beside the conveyor.",
+      "metrics": "S3: Bring it to a stable stop in the target area."
+    },
+    {
+      "id": "I09 · Pack parts and transport cart",
+      "cat": "Industry",
+      "diff": "CLM (Coupled)",
+      "horizon": "6 Stages",
+      "img": "assets/tasks/i09.jpg",
+      "en": "Load three parts into a basket and transport it on a two-tier cart.",
+      "metrics": "S6: Stop beside the parts table with the basket and all three parts retained.",
+      "video": "assets/videos/i09.mp4"
+    },
+    {
+      "id": "I10 · Transfer and stack a box",
+      "cat": "Industry",
+      "diff": "CLM (Coupled)",
+      "horizon": "3 Stages",
+      "img": "assets/tasks/i10.jpg",
+      "en": "Move a medium cardboard box from the left end of the conveyor to the designated top-tier pallet slot.",
+      "metrics": "S3: Release it with support from the underlying box and verify stability for at least 1 s."
+    }
+  ],
+
   /* Dynamic Per-Track Schemas & Exact V3 (2) Tables 1, 3, 4, 5 (4 Separate Tracks) */
   trackSchemas: {
     sim: {
