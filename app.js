@@ -360,29 +360,25 @@
   }
 
   function renderAllDawnViews(sorted, rows, metric, topScore) {
-    // Diagonal ascending placement (lower-left 0% -> upper-right 100% Daybreak) with multi-pass anti-overlap
-    const pts = sorted.map(row => {
-      const val = row[metric];
-      return {
-        row,
-        val,
-        x: Math.max(11, Math.min(87, 13 + val * 0.72)),
-        y: Math.max(16, Math.min(82, 82 - val * 0.64))
-      };
+    // Exact mathematical Y-alignment to SVG gridlines (0% = 92.558%, 100% = 12.558%, 0.8% per score pt)
+    // Anti-overlap ONLY adjusts X horizontally so every pin's Y altitude is 100% faithful to its score.
+    const pts = sorted.map((row, idx) => {
+      const val = Math.max(0, Math.min(100, row[metric]));
+      const y = 92.558 - val * 0.8;
+      // Spread X along the ascending diagonal with gentle rank-based stagger
+      const x = Math.max(12, Math.min(86, 16 + val * 0.68 + ((idx % 2 === 0 ? 1 : -1) * 2.5)));
+      return { row, val, x, y };
     });
 
-    for (let iter = 0; iter < 6; iter++) {
+    for (let iter = 0; iter < 10; iter++) {
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const dx = pts[j].x - pts[i].x;
           const dy = pts[j].y - pts[i].y;
-          if (Math.abs(dx) < 11.5 && Math.abs(dy) < 16) {
-            const pushX = dx >= 0 ? 3.2 : -3.2;
-            const pushY = dy >= 0 ? 4.2 : -4.2;
-            pts[i].x = Math.max(9, Math.min(89, pts[i].x - pushX));
-            pts[j].x = Math.max(9, Math.min(89, pts[j].x + pushX));
-            pts[i].y = Math.max(14, Math.min(86, pts[i].y - pushY));
-            pts[j].y = Math.max(14, Math.min(86, pts[j].y + pushY));
+          if (Math.abs(dx) < 13.5 && Math.abs(dy) < 15.5) {
+            const pushX = dx >= 0 ? 4.2 : -4.2;
+            pts[i].x = Math.max(10, Math.min(88, pts[i].x - pushX));
+            pts[j].x = Math.max(10, Math.min(88, pts[j].x + pushX));
           }
         }
       }
