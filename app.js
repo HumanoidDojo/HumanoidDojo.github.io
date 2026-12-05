@@ -54,46 +54,8 @@
     return `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
   }
 
-  function applyDawnLuminance(rawScore) {
-    const s = Math.max(0, Math.min(100, Number(rawScore) || 0));
-    state.dawnScore = s;
-    const t = s / 100; // 0 = Midnight, 0.5 = First Light, 1.0 = Radiant Daybreak
-
-    const card = $('#dawn-mountain-card');
-    const slider = $('#dawn-slider');
-    const badge = $('#dawn-stage-badge');
-    const photo = $('#dawn-photo-bg');
-    const veil = $('#dawn-photo-veil');
-    if (slider && document.activeElement !== slider) slider.value = Math.round(s);
-
-    // Modulate real photographic Daybreak exposure & warm sunrise glow
-    const brightness = lerp(0.36, 1.18, t).toFixed(2);
-    const saturate = lerp(0.82, 1.15, t).toFixed(2);
-    if (photo) {
-      photo.style.filter = `brightness(${brightness}) saturate(${saturate})`;
-    }
-    if (veil) {
-      const darkOp = Math.max(0, lerp(0.68, 0, t * 1.25)).toFixed(2);
-      const glowOp = Math.max(0, lerp(0, 0.42, (t - 0.35) / 0.65)).toFixed(2);
-      veil.style.background = `linear-gradient(180deg, rgba(6,11,24,${darkOp}) 0%, rgba(10,18,36,${(darkOp * 0.65).toFixed(2)}) 100%), radial-gradient(circle at 50% 56%, rgba(255,248,225,${glowOp}) 0%, rgba(253,230,138,0) 62%)`;
-    }
-
-    const cardBg = t < 0.5
-      ? lerpRgb([8, 13, 26], [16, 30, 58], t / 0.5)
-      : lerpRgb([16, 30, 58], [244, 248, 253], (t - 0.5) / 0.5);
-    const isBright = t >= 0.74;
-
-    card.style.setProperty('--dawn-card-bg', cardBg);
-    card.style.setProperty('--dawn-ink', isBright ? '#0f172a' : '#f8fafc');
-    card.style.setProperty('--dawn-muted', isBright ? '#475569' : 'rgba(226, 232, 240, 0.86)');
-    card.style.setProperty('--dawn-border', isBright ? 'rgba(32, 34, 36, 0.14)' : 'rgba(148, 163, 184, 0.28)');
-
-    const phase =
-      s < 18 ? 'Midnight' :
-      s < 42 ? 'First Light' :
-      s < 68 ? 'Blue Dawn' :
-      s < 88 ? 'Sunrise' : 'Daybreak';
-    if (badge) badge.textContent = `${phase} · ${s.toFixed(1)}%`;
+  function applyDawnLuminance() {
+    // Pure-white museum-grade canvas stays effortlessly bright & legible
   }
 
   /* ------------------------------------------------------------------------
@@ -360,20 +322,23 @@
   }
 
   function renderAllDawnViews(sorted, rows, metric, topScore) {
-    const xLanes = [50, 31, 69, 18, 82, 41, 59, 13];
+    // Diagonal ascending placement (lower-left 0% -> upper-right 100% Daybreak)
     const placed = [];
     $('#mountain-pins').innerHTML = sorted
       .map((row, idx) => {
         const val = row[metric];
-        const xPct = xLanes[idx % xLanes.length];
-        let yPct = Math.max(20, Math.min(82, 90 - val * 0.92));
+        let xPct = Math.max(12, Math.min(86, 14 + val * 0.72));
+        let yPct = Math.max(18, Math.min(84, 84 - val * 0.66));
         for (const p of placed) {
-          if (Math.abs(p.x - xPct) < 16 && Math.abs(p.y - yPct) < 14) yPct = Math.min(85, p.y + 15);
+          if (Math.abs(p.x - xPct) < 11 && Math.abs(p.y - yPct) < 13) {
+            yPct = Math.min(86, p.y + 14);
+            xPct = Math.min(88, xPct + 5);
+          }
         }
         placed.push({ x: xPct, y: yPct });
         const rankClass = idx < 3 ? `rank-${idx + 1}` : '';
         return `
-          <button class="mountain-pin ${rankClass}" style="left:${xPct}%;top:${yPct.toFixed(1)}%;" data-pin-id="${row.id}" data-x="${xPct}" data-y="${yPct.toFixed(1)}" data-rank="${idx + 1}" type="button">
+          <button class="mountain-pin ${rankClass}" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;" data-pin-id="${row.id}" data-x="${xPct.toFixed(1)}" data-y="${yPct.toFixed(1)}" data-rank="${idx + 1}" type="button">
             <span class="pin-bubble">${row.short}</span>
             <span class="pin-label">${row.model.split(' ')[0]} · ${val.toFixed(1)}</span>
           </button>`;
@@ -566,26 +531,20 @@
     // Domain filter pills
     $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
 
-    // Dawn photographic backdrop switcher (Cloud Sea / Horizon Mirror)
+    // 4-Art-Master Daybreak backdrop switcher
+    const MASTER_MAP = {
+      eliasson: 'assets/master-eliasson.jpg',
+      hokusai: 'assets/master-hokusai.jpg',
+      turrell: 'assets/master-turrell.jpg',
+      monet: 'assets/master-monet.jpg'
+    };
     $$('.dawn-bg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         $$('.dawn-bg-btn').forEach(b => b.classList.toggle('active', b === btn));
         const photo = $('#dawn-photo-bg');
-        if (photo) {
-          photo.src = btn.dataset.dawnBg === 'mirror'
-            ? 'assets/dawn-horizon-mirror.jpg'
-            : 'assets/dawn-cloud-sea.jpg';
-        }
+        const nextSrc = MASTER_MAP[btn.dataset.master];
+        if (photo && nextSrc) photo.src = nextSrc;
       });
-    });
-
-    // Dawn slider interactive preview + <dojo-bot> emotion sync
-    $('#dawn-slider').addEventListener('input', e => {
-      const val = Number(e.target.value);
-      applyDawnLuminance(val);
-      const expr = val < 20 ? 'sleepy' : val < 65 ? 'curious' : 'excited';
-      const msg = val < 20 ? 'Midnight 0% — long climb ahead 🌙' : val < 65 ? 'First dawn light on the ridge ✨' : 'Approaching 100% Daybreak 🌅';
-      reactBot(expr, msg);
     });
 
     // Leaderboard track tabs

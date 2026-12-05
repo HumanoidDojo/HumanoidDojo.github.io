@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205d" />
+  <link rel="stylesheet" href="styles.css?v=20261205e" />
 </head>
 <body>
 
@@ -226,33 +226,29 @@
 
         <div class="mountain-card" id="dawn-mountain-card">
           <div class="mountain-meta">
-            <span><strong id="mountain-count">7 models</strong> · <span id="dawn-stage-badge" class="dawn-stage-badge">First Light · 44.0%</span></span>
-            <div class="dawn-controls">
-              <div class="dawn-bg-switch" role="group" aria-label="Dawn backdrop style">
-                <button class="dawn-bg-btn active" data-dawn-bg="cloud" type="button">Cloud Sea</button>
-                <button class="dawn-bg-btn" data-dawn-bg="mirror" type="button">Horizon Mirror</button>
-              </div>
-              <span>0%</span>
-              <input class="dawn-slider" id="dawn-slider" type="range" min="0" max="100" value="44" aria-label="Dawn brightness preview" />
-              <span>100% 🌅</span>
+            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> · Ascending toward 100% Daybreak · Click any pin to inspect rollouts</span>
+            <div class="dawn-bg-switch" role="group" aria-label="Art Master Daybreak themes">
+              <button class="dawn-bg-btn active" data-master="eliasson" type="button">1 · Eliasson Glass</button>
+              <button class="dawn-bg-btn" data-master="hokusai" type="button">2 · Hokusai Dawn</button>
+              <button class="dawn-bg-btn" data-master="turrell" type="button">3 · Turrell Light</button>
+              <button class="dawn-bg-btn" data-master="monet" type="button">4 · Monet Watercolor</button>
             </div>
           </div>
 
           <div class="dawn-photo-stage" id="view-mountain">
             <div class="dawn-photo-bg-wrap">
-              <img class="dawn-photo-bg" id="dawn-photo-bg" src="assets/dawn-cloud-sea.jpg" alt="Daybreak above cloud sea" />
-              <div class="dawn-photo-veil" id="dawn-photo-veil"></div>
+              <img class="dawn-photo-bg" id="dawn-photo-bg" src="assets/master-eliasson.jpg" alt="HumanoidDojo Daybreak Leaderboard Art" />
             </div>
 
-            <svg class="dawn-guides" viewBox="0 0 1100 420" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="28" y1="68" x2="1072" y2="68" stroke="rgba(255,255,255,0.22)" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="28" y1="158" x2="1072" y2="158" stroke="rgba(255,255,255,0.18)" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="28" y1="248" x2="1072" y2="248" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="28" y1="338" x2="1072" y2="338" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 6" stroke-width="1" />
-              <text x="34" y="61" fill="rgba(255,255,255,0.85)" font-family="Roboto Mono, monospace" font-size="11" font-weight="600">100% DAYBREAK</text>
-              <text x="34" y="151" fill="rgba(255,255,255,0.7)" font-family="Roboto Mono, monospace" font-size="11">75%</text>
-              <text x="34" y="241" fill="rgba(255,255,255,0.7)" font-family="Roboto Mono, monospace" font-size="11">50%</text>
-              <text x="34" y="331" fill="rgba(255,255,255,0.7)" font-family="Roboto Mono, monospace" font-size="11">25%</text>
+            <svg class="dawn-guides" viewBox="0 0 1100 430" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="28" y1="68" x2="1072" y2="68" stroke="rgba(15,23,42,0.08)" stroke-dasharray="4 6" stroke-width="1" />
+              <line x1="28" y1="164" x2="1072" y2="164" stroke="rgba(15,23,42,0.07)" stroke-dasharray="4 6" stroke-width="1" />
+              <line x1="28" y1="260" x2="1072" y2="260" stroke="rgba(15,23,42,0.07)" stroke-dasharray="4 6" stroke-width="1" />
+              <line x1="28" y1="356" x2="1072" y2="356" stroke="rgba(15,23,42,0.06)" stroke-dasharray="4 6" stroke-width="1" />
+              <text x="920" y="56" fill="#9a6700" font-family="Roboto Mono, monospace" font-size="11" font-weight="700">100% DAYBREAK ☀</text>
+              <text x="34" y="157" fill="rgba(71,85,105,0.68)" font-family="Roboto Mono, monospace" font-size="11">75%</text>
+              <text x="34" y="253" fill="rgba(71,85,105,0.68)" font-family="Roboto Mono, monospace" font-size="11">50%</text>
+              <text x="34" y="349" fill="rgba(71,85,105,0.68)" font-family="Roboto Mono, monospace" font-size="11">25%</text>
             </svg>
 
             <div id="mountain-pins"></div>
@@ -421,8 +417,8 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261205d"></script>
-  <script src="data.js?v=20261205d"></script>
-  <script src="app.js?v=20261205d"></script>
+  <script src="dojo-bot.js?v=20261205e"></script>
+  <script src="data.js?v=20261205e"></script>
+  <script src="app.js?v=20261205e"></script>
 </body>
 </html>
