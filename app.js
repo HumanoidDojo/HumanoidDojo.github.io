@@ -252,7 +252,7 @@
       const filtered = pool.filter(t => t.cat === domain);
       marquee.hidden = true;
       grid.hidden = false;
-      grid.innerHTML = filtered.map(cardHTML).join('');
+      grid.innerHTML = `<div class="task-filtered-track">${[...filtered, ...filtered].map(cardHTML).join('')}</div>`;
       bindTaskClicks(grid);
     }
   }

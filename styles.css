@@ -633,20 +633,55 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .task-filtered-grid {
-  max-width: 1080px;
-  margin: 26px auto 34px;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 18px;
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 46px 0 58px;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.task-filtered-grid:has(.task-card:hover) {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.task-filtered-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  padding: 14px 22px 14px 0;
+  animation: marqueeLeft 72s linear infinite;
+  will-change: transform;
+}
+
+.task-filtered-track:hover {
+  animation-play-state: paused;
+  z-index: 30;
+  position: relative;
+}
+
+.task-filtered-track:hover .task-card:not(:hover) {
+  opacity: 0.72;
+  filter: saturate(0.85);
 }
 
 .task-filtered-grid .task-card {
-  width: 100%;
+  width: clamp(320px, 34vw, 460px);
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+}
+
+.task-filtered-grid .task-card .task-name {
+  font-size: 14.5px;
 }
 
 .task-filtered-grid .task-card:hover {
-  transform: scale(1.04) translateY(-4px);
+  transform: scale(1.14) translateY(-6px);
+  z-index: 60;
+  border-color: var(--accent);
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.3);
 }
 
 .marquee-wrapper {
