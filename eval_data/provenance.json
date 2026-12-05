@@ -1,0 +1,2638 @@
+{
+  "updated_at": "2026-12-05",
+  "source_snapshot_at": "2026-12-04 09:32:15",
+  "source_workbook": {
+    "name": "GuoBench_实时评测结果(1).xlsx",
+    "sha256": "0c767bd9e8ecece345393ea808467bcfd533607a0186a6476066640e2c619c10"
+  },
+  "website_base_commit": "8b69fa747af39f73dec2e6c41e6dd114ca6bf4d0",
+  "source_counts": {
+    "configurations": 32,
+    "tasks": 44,
+    "episodes": 5440,
+    "scored_episodes": 5120,
+    "input_unverified_episodes": 320
+  },
+  "metrics": {
+    "sr": "100 * successful judged episodes / judged episodes",
+    "ps": "Arithmetic mean of the original unrounded episode phase scores (0-100).",
+    "episodes": "Number of judged episodes used in SR and PS.",
+    "stage_rates": "100 * episodes completing the stage / judged episodes; stage order is in tasks.json.",
+    "rounding": "One decimal place, decimal ROUND_HALF_UP, only after aggregation.",
+    "missing": "Missing and unverified records are omitted from tracks and listed in coverage.json; they are not zero scores."
+  },
+  "main_task_id_mapping": {
+    "H01": "H01",
+    "H02": "H02",
+    "H03": "H03",
+    "H07": "H04",
+    "H04": "H05",
+    "H05": "H06",
+    "H06": "H07",
+    "H08": "H08",
+    "H10": "H09",
+    "H09": "H10",
+    "O03": "O01",
+    "O01": "O02",
+    "O02": "O03",
+    "O04": "O04",
+    "O05": "O05",
+    "O08": "O06",
+    "O06": "O07",
+    "O07": "O08",
+    "O10": "O09",
+    "O09": "O10",
+    "R08": "R01",
+    "R03": "R02",
+    "R01": "R03",
+    "R02": "R04",
+    "R04": "R05",
+    "R05": "R06",
+    "R06": "R07",
+    "R07": "R08",
+    "R09": "R09",
+    "R10": "R10",
+    "I01": "I01",
+    "I02": "I02",
+    "I03": "I03",
+    "I06": "I04",
+    "I04": "I05",
+    "I05": "I06",
+    "I07": "I07",
+    "I08": "I08",
+    "I09": "I09",
+    "I10": "I10"
+  },
+  "tactile_task_ids": "Source I01/H04/O02/R05 map by task descriptions to the requested and official I01/H05/O03/R06 IDs.",
+  "video_selection": "Full episode nearest the unrounded task mean PS; ties: shorter source duration, then smaller episode number.",
+  "video_kind": "Recorded trajectory replay of the scored rollout; not a new policy evaluation.",
+  "checks": {
+    "xlsx_task_rows_reconciled": 272,
+    "xlsx_episode_rows_reconciled": 5440,
+    "xlsx_stage_rows_reconciled": 16360,
+    "scored_episode_phase_sums_reconciled": 5120,
+    "media_score_and_verdict_matches": 5120
+  },
+  "source_groups": [
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H01",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "04"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H02",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H03",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H05",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H06",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H07",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H04",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "18"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H08",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "04"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H10",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "07"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "H09",
+      "source_config": "FastWAM_H_38",
+      "source_task": "H10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H01",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H02",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H03",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H05",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H06",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H07",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H04",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H08",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H10",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "H09",
+      "source_config": "GR00T-N1_7-3B_H_39",
+      "source_task": "H10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H01",
+      "source_config": "Psi0_H_40",
+      "source_task": "H01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H02",
+      "source_config": "Psi0_H_40",
+      "source_task": "H02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H03",
+      "source_config": "Psi0_H_40",
+      "source_task": "H03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H05",
+      "source_config": "Psi0_H_40",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H06",
+      "source_config": "Psi0_H_40",
+      "source_task": "H05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H07",
+      "source_config": "Psi0_H_40",
+      "source_task": "H06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H04",
+      "source_config": "Psi0_H_40",
+      "source_task": "H07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "18"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H08",
+      "source_config": "Psi0_H_40",
+      "source_task": "H08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H10",
+      "source_config": "Psi0_H_40",
+      "source_task": "H09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "H09",
+      "source_config": "Psi0_H_40",
+      "source_task": "H10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H01",
+      "source_config": "XR-1_H_41",
+      "source_task": "H01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H02",
+      "source_config": "XR-1_H_41",
+      "source_task": "H02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H03",
+      "source_config": "XR-1_H_41",
+      "source_task": "H03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "05"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H05",
+      "source_config": "XR-1_H_41",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H06",
+      "source_config": "XR-1_H_41",
+      "source_task": "H05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H07",
+      "source_config": "XR-1_H_41",
+      "source_task": "H06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H04",
+      "source_config": "XR-1_H_41",
+      "source_task": "H07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H08",
+      "source_config": "XR-1_H_41",
+      "source_task": "H08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H10",
+      "source_config": "XR-1_H_41",
+      "source_task": "H09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "H09",
+      "source_config": "XR-1_H_41",
+      "source_task": "H10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H01",
+      "source_config": "pi05_H_36",
+      "source_task": "H01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "13"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H02",
+      "source_config": "pi05_H_36",
+      "source_task": "H02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "15"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H03",
+      "source_config": "pi05_H_36",
+      "source_task": "H03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "11"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H05",
+      "source_config": "pi05_H_36",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "06"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H06",
+      "source_config": "pi05_H_36",
+      "source_task": "H05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "10"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H07",
+      "source_config": "pi05_H_36",
+      "source_task": "H06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H04",
+      "source_config": "pi05_H_36",
+      "source_task": "H07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "13"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H08",
+      "source_config": "pi05_H_36",
+      "source_task": "H08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H10",
+      "source_config": "pi05_H_36",
+      "source_task": "H09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "05"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "H09",
+      "source_config": "pi05_H_36",
+      "source_task": "H10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "06"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H01",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "19"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H02",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "07"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H03",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "05"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H05",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H06",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H07",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H04",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H08",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "04"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H10",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "06"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "H09",
+      "source_config": "Xiaomi-Robotics-1_H_37",
+      "source_task": "H10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "12"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I01",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "11"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I02",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I03",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "07"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I05",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I06",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I04",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "09"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I07",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "11"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I08",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I09",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "I10",
+      "source_config": "FastWAM_I_14",
+      "source_task": "I10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I01",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I02",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I03",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I05",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I06",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I04",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I07",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I08",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I09",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "I10",
+      "source_config": "GR00T-N1_7-3B_I_11",
+      "source_task": "I10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I01",
+      "source_config": "Psi0_I_13",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I02",
+      "source_config": "Psi0_I_13",
+      "source_task": "I02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I03",
+      "source_config": "Psi0_I_13",
+      "source_task": "I03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "06"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I05",
+      "source_config": "Psi0_I_13",
+      "source_task": "I04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "18"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I06",
+      "source_config": "Psi0_I_13",
+      "source_task": "I05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "04"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I04",
+      "source_config": "Psi0_I_13",
+      "source_task": "I06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "16"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I07",
+      "source_config": "Psi0_I_13",
+      "source_task": "I07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I08",
+      "source_config": "Psi0_I_13",
+      "source_task": "I08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I09",
+      "source_config": "Psi0_I_13",
+      "source_task": "I09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "I10",
+      "source_config": "Psi0_I_13",
+      "source_task": "I10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I01",
+      "source_config": "XR-1_I_09",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I02",
+      "source_config": "XR-1_I_09",
+      "source_task": "I02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "13"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I03",
+      "source_config": "XR-1_I_09",
+      "source_task": "I03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "16"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I05",
+      "source_config": "XR-1_I_09",
+      "source_task": "I04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I06",
+      "source_config": "XR-1_I_09",
+      "source_task": "I05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I04",
+      "source_config": "XR-1_I_09",
+      "source_task": "I06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "18"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I07",
+      "source_config": "XR-1_I_09",
+      "source_task": "I07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I08",
+      "source_config": "XR-1_I_09",
+      "source_task": "I08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I09",
+      "source_config": "XR-1_I_09",
+      "source_task": "I09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "10"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "I10",
+      "source_config": "XR-1_I_09",
+      "source_task": "I10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I01",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I02",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I03",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I05",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I06",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "05"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I04",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "14"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I07",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "14"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I08",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I09",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "12"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "I10",
+      "source_config": "pi05_IndustryV3_I01_I10_50hz_40000",
+      "source_task": "I10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "18"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I01",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I02",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "17"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I03",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "10"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I05",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "07"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I06",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "12"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I04",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "17"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I07",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "14"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I08",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I09",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "I10",
+      "source_config": "Xiaomi-Robotics-1_I_10",
+      "source_task": "I10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O02",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O03",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O01",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "18"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O04",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "18"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O05",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O07",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O08",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "11"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O06",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O10",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "O09",
+      "source_config": "FastWAM_O_15",
+      "source_task": "O10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O02",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O03",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O01",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "09"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O04",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O05",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O07",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O08",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O06",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O10",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "O09",
+      "source_config": "GR00T-N1_7-3B_O_18",
+      "source_task": "O10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O02",
+      "source_config": "Psi0_O_12",
+      "source_task": "O01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O03",
+      "source_config": "Psi0_O_12",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O01",
+      "source_config": "Psi0_O_12",
+      "source_task": "O03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O04",
+      "source_config": "Psi0_O_12",
+      "source_task": "O04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "11"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O05",
+      "source_config": "Psi0_O_12",
+      "source_task": "O05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O07",
+      "source_config": "Psi0_O_12",
+      "source_task": "O06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O08",
+      "source_config": "Psi0_O_12",
+      "source_task": "O07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O06",
+      "source_config": "Psi0_O_12",
+      "source_task": "O08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O10",
+      "source_config": "Psi0_O_12",
+      "source_task": "O09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "O09",
+      "source_config": "Psi0_O_12",
+      "source_task": "O10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "15"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O02",
+      "source_config": "XR-1_O_28",
+      "source_task": "O01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O03",
+      "source_config": "XR-1_O_28",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O01",
+      "source_config": "XR-1_O_28",
+      "source_task": "O03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O04",
+      "source_config": "XR-1_O_28",
+      "source_task": "O04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "04"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O05",
+      "source_config": "XR-1_O_28",
+      "source_task": "O05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O07",
+      "source_config": "XR-1_O_28",
+      "source_task": "O06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O08",
+      "source_config": "XR-1_O_28",
+      "source_task": "O07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O06",
+      "source_config": "XR-1_O_28",
+      "source_task": "O08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O10",
+      "source_config": "XR-1_O_28",
+      "source_task": "O09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "06"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "O09",
+      "source_config": "XR-1_O_28",
+      "source_task": "O10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O02",
+      "source_config": "pi05_O_30",
+      "source_task": "O01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O03",
+      "source_config": "pi05_O_30",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O01",
+      "source_config": "pi05_O_30",
+      "source_task": "O03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "09"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O04",
+      "source_config": "pi05_O_30",
+      "source_task": "O04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O05",
+      "source_config": "pi05_O_30",
+      "source_task": "O05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O07",
+      "source_config": "pi05_O_30",
+      "source_task": "O06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "05"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O08",
+      "source_config": "pi05_O_30",
+      "source_task": "O07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O06",
+      "source_config": "pi05_O_30",
+      "source_task": "O08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O10",
+      "source_config": "pi05_O_30",
+      "source_task": "O09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "O09",
+      "source_config": "pi05_O_30",
+      "source_task": "O10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "10"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O02",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "13"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O03",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O01",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "16"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O04",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O05",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O07",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "07"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O08",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O06",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "12"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O10",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "O09",
+      "source_config": "Xiaomi-Robotics-1_O_24",
+      "source_task": "O10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "05"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R03",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R04",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "10"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R02",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R05",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R06",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "15"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R07",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R08",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R01",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R09",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "fastwam",
+      "task": "R10",
+      "source_config": "FastWAM_R_31",
+      "source_task": "R10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R03",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R04",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R02",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R05",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R06",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R07",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R08",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R01",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R09",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "11"
+    },
+    {
+      "track": "sim",
+      "model": "groot17",
+      "task": "R10",
+      "source_config": "GR00T-N1_7-3B_R_16",
+      "source_task": "R10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R03",
+      "source_config": "Psi0_R_32",
+      "source_task": "R01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R04",
+      "source_config": "Psi0_R_32",
+      "source_task": "R02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R02",
+      "source_config": "Psi0_R_32",
+      "source_task": "R03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "11"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R05",
+      "source_config": "Psi0_R_32",
+      "source_task": "R04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R06",
+      "source_config": "Psi0_R_32",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R07",
+      "source_config": "Psi0_R_32",
+      "source_task": "R06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "13"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R08",
+      "source_config": "Psi0_R_32",
+      "source_task": "R07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R01",
+      "source_config": "Psi0_R_32",
+      "source_task": "R08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R09",
+      "source_config": "Psi0_R_32",
+      "source_task": "R09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "13"
+    },
+    {
+      "track": "sim",
+      "model": "psi0",
+      "task": "R10",
+      "source_config": "Psi0_R_32",
+      "source_task": "R10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R03",
+      "source_config": "XR-1_R_27",
+      "source_task": "R01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R04",
+      "source_config": "XR-1_R_27",
+      "source_task": "R02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R02",
+      "source_config": "XR-1_R_27",
+      "source_task": "R03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "12"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R05",
+      "source_config": "XR-1_R_27",
+      "source_task": "R04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R06",
+      "source_config": "XR-1_R_27",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R07",
+      "source_config": "XR-1_R_27",
+      "source_task": "R06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R08",
+      "source_config": "XR-1_R_27",
+      "source_task": "R07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R01",
+      "source_config": "XR-1_R_27",
+      "source_task": "R08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "04"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R09",
+      "source_config": "XR-1_R_27",
+      "source_task": "R09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xr1",
+      "task": "R10",
+      "source_config": "XR-1_R_27",
+      "source_task": "R10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R03",
+      "source_config": "pi05_R_26",
+      "source_task": "R01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "12"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R04",
+      "source_config": "pi05_R_26",
+      "source_task": "R02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "10"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R02",
+      "source_config": "pi05_R_26",
+      "source_task": "R03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R05",
+      "source_config": "pi05_R_26",
+      "source_task": "R04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R06",
+      "source_config": "pi05_R_26",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "07"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R07",
+      "source_config": "pi05_R_26",
+      "source_task": "R06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R08",
+      "source_config": "pi05_R_26",
+      "source_task": "R07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R01",
+      "source_config": "pi05_R_26",
+      "source_task": "R08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "04"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R09",
+      "source_config": "pi05_R_26",
+      "source_task": "R09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "12"
+    },
+    {
+      "track": "sim",
+      "model": "pi05",
+      "task": "R10",
+      "source_config": "pi05_R_26",
+      "source_task": "R10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R03",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "11"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R04",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "08"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R02",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R03",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "13"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R05",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "19"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R06",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R07",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R06",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R08",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R07",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R01",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R08",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R09",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R09",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "18"
+    },
+    {
+      "track": "sim",
+      "model": "xiaomi-r1",
+      "task": "R10",
+      "source_config": "Xiaomi-Robotics-1_R_21",
+      "source_task": "R10",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "05"
+    },
+    {
+      "track": "tac",
+      "model": "psi0-tac0",
+      "task": "I01",
+      "source_config": "Psi0_G_17",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "tac",
+      "model": "psi0-tac0",
+      "task": "H05",
+      "source_config": "Psi0_G_17",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "tac",
+      "model": "psi0-tac0",
+      "task": "O03",
+      "source_config": "Psi0_G_17",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "tac",
+      "model": "psi0-tac0",
+      "task": "R06",
+      "source_config": "Psi0_G_17",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "04"
+    },
+    {
+      "track": "tac",
+      "model": "psi0-tac1",
+      "task": "I01",
+      "source_config": "Psi0_G_22",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "tac",
+      "model": "psi0-tac1",
+      "task": "H05",
+      "source_config": "Psi0_G_22",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "tac",
+      "model": "psi0-tac1",
+      "task": "O03",
+      "source_config": "Psi0_G_22",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "01"
+    },
+    {
+      "track": "tac",
+      "model": "psi0-tac1",
+      "task": "R06",
+      "source_config": "Psi0_G_22",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "02"
+    },
+    {
+      "track": "tac",
+      "model": "xr1-tac0",
+      "task": "I01",
+      "source_config": "XR-1_G_25",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "tac",
+      "model": "xr1-tac0",
+      "task": "H05",
+      "source_config": "XR-1_G_25",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "tac",
+      "model": "xr1-tac0",
+      "task": "O03",
+      "source_config": "XR-1_G_25",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "tac",
+      "model": "xr1-tac0",
+      "task": "R06",
+      "source_config": "XR-1_G_25",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    },
+    {
+      "track": "tac",
+      "model": "xr1-tac1",
+      "task": "I01",
+      "source_config": "XR-1_G_19",
+      "source_task": "I01",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "14"
+    },
+    {
+      "track": "tac",
+      "model": "xr1-tac1",
+      "task": "H05",
+      "source_config": "XR-1_G_19",
+      "source_task": "H04",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "tac",
+      "model": "xr1-tac1",
+      "task": "O03",
+      "source_config": "XR-1_G_19",
+      "source_task": "O02",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "00"
+    },
+    {
+      "track": "tac",
+      "model": "xr1-tac1",
+      "task": "R06",
+      "source_config": "XR-1_G_19",
+      "source_task": "R05",
+      "scoring_rule": "phase-completion-v1-20261203",
+      "episodes": 20,
+      "representative_episode": "03"
+    }
+  ]
+}

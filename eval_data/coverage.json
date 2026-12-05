@@ -1,0 +1,282 @@
+{
+  "source_snapshot_at": "2026-12-04 09:32:15",
+  "available": {
+    "sim": {
+      "model_ids": 6,
+      "model_task_pairs": 240,
+      "episode_count": 4800
+    },
+    "dex": {
+      "model_ids": 0,
+      "model_task_pairs": 0,
+      "episode_count": 0
+    },
+    "tac": {
+      "model_ids": 4,
+      "model_task_pairs": 16,
+      "episode_count": 320
+    },
+    "real": {
+      "model_ids": 0,
+      "model_task_pairs": 0,
+      "episode_count": 0
+    }
+  },
+  "pending_source_groups": [
+    {
+      "source_config": "Psi0_D_08_newS01_r03",
+      "base_model": "psi0",
+      "tactile": false,
+      "task": "S01",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "Psi0_D_08_newS01_r03",
+      "base_model": "psi0",
+      "tactile": false,
+      "task": "S02",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "Psi0_D_08_newS01_r03",
+      "base_model": "psi0",
+      "tactile": false,
+      "task": "S03",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "Psi0_D_08_newS01_r03",
+      "base_model": "psi0",
+      "tactile": false,
+      "task": "S04",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "Psi0_D_07_newS01_r03",
+      "base_model": "psi0",
+      "tactile": true,
+      "task": "S01",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "Psi0_D_07_newS01_r03",
+      "base_model": "psi0",
+      "tactile": true,
+      "task": "S02",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "Psi0_D_07_newS01_r03",
+      "base_model": "psi0",
+      "tactile": true,
+      "task": "S03",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "Psi0_D_07_newS01_r03",
+      "base_model": "psi0",
+      "tactile": true,
+      "task": "S04",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "XR-1_D_23_newS01_r03",
+      "base_model": "xr1",
+      "tactile": false,
+      "task": "S01",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "XR-1_D_23_newS01_r03",
+      "base_model": "xr1",
+      "tactile": false,
+      "task": "S02",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "XR-1_D_23_newS01_r03",
+      "base_model": "xr1",
+      "tactile": false,
+      "task": "S03",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "XR-1_D_23_newS01_r03",
+      "base_model": "xr1",
+      "tactile": false,
+      "task": "S04",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "XR-1_D_20_newS01_r03",
+      "base_model": "xr1",
+      "tactile": true,
+      "task": "S01",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "XR-1_D_20_newS01_r03",
+      "base_model": "xr1",
+      "tactile": true,
+      "task": "S02",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "XR-1_D_20_newS01_r03",
+      "base_model": "xr1",
+      "tactile": true,
+      "task": "S03",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    },
+    {
+      "source_config": "XR-1_D_20_newS01_r03",
+      "base_model": "xr1",
+      "tactile": true,
+      "task": "S04",
+      "planned_episodes": 20,
+      "judged_episodes": 0,
+      "status": "input_unverified",
+      "reason": "The supplied snapshot marks all episodes as 输入待核."
+    }
+  ],
+  "missing": [
+    {
+      "track": "sim",
+      "models": [
+        "gpt6-astra"
+      ],
+      "tasks": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "O01",
+        "O02",
+        "O03",
+        "O04",
+        "O05",
+        "O06",
+        "O07",
+        "O08",
+        "O09",
+        "O10",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "reason": "No per-task/episode source records in the supplied evaluation snapshot."
+    },
+    {
+      "track": "dex",
+      "models": [
+        "xr1",
+        "psi0"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "reason": "Five-finger inputs are unverified in this snapshot; published aggregate paper values were not substituted."
+    },
+    {
+      "track": "tac",
+      "models": [
+        "xr1-tac0",
+        "xr1-tac1",
+        "psi0-tac0",
+        "psi0-tac1"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "reason": "Five-finger inputs are unverified in this snapshot."
+    },
+    {
+      "track": "real",
+      "models": [
+        "psi0",
+        "groot17"
+      ],
+      "tasks": [
+        "RW1",
+        "RW2",
+        "RW3",
+        "RW4"
+      ],
+      "reason": "No raw real-world evaluation logs or recordings in the supplied snapshot."
+    }
+  ]
+}
