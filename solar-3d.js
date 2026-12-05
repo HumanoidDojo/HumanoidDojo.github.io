@@ -101,38 +101,39 @@
       vec3 up = cross(right, fwd);
       vec3 rd = normalize(fwd * 1.42 + right * uv.x + up * uv.y);
 
-      // 1. Deep Cosmic Midnight Sky + Domain-Warped 3D Volumetric Nebulae
-      vec3 col = vec3(0.005, 0.007, 0.018);
-      float band = exp(-pow(rd.y * 2.0 + rd.x * 0.36, 2.0) * 2.3);
+      // 1. Pure Velvety Obsidian Black Deep Space (ZERO blue!) + Warm Champagne-Gold & Silver Stardust Nebula
+      vec3 col = vec3(0.008, 0.007, 0.009);
+      float band = exp(-pow(rd.y * 2.1 + rd.x * 0.34, 2.0) * 2.5);
       vec3 q = vec3(
-        fbm(rd * 2.5 + vec3(0.0, u_time * 0.005, 0.0)),
-        fbm(rd * 2.5 + vec3(5.2, 1.3, 2.8)),
-        fbm(rd * 2.5 + vec3(1.7, 9.2, -3.1))
+        fbm(rd * 2.4 + vec3(0.0, u_time * 0.005, 0.0)),
+        fbm(rd * 2.4 + vec3(5.2, 1.3, 2.8)),
+        fbm(rd * 2.4 + vec3(1.7, 9.2, -3.1))
       );
-      float nebCore = fbm(rd * 3.3 + 1.45 * q + vec3(0.0, 0.0, u_time * 0.004));
-      float nebFil = pow(fbm(rd * 6.5 + 0.85 * q), 2.2);
-      vec3 cIndigo = vec3(0.11, 0.08, 0.26);
-      vec3 cTeal   = vec3(0.06, 0.26, 0.38);
-      vec3 cAmber  = vec3(0.36, 0.16, 0.12);
-      vec3 nebCol = mix(cIndigo, cTeal, smoothstep(0.28, 0.72, q.x));
-      nebCol = mix(nebCol, cAmber, smoothstep(0.54, 0.88, q.y) * 0.6);
-      col += nebCol * pow(nebCore, 1.8) * (0.32 + 0.88 * band) * 0.82;
-      col += vec3(0.18, 0.36, 0.58) * nebFil * band * 0.45;
+      float nebCore = fbm(rd * 3.2 + 1.45 * q + vec3(0.0, 0.0, u_time * 0.004));
+      float nebFil = pow(fbm(rd * 6.4 + 0.85 * q), 2.3);
+      // Interstellar / Gargantua luxury palette: warm smoked bronze -> champagne gold -> subtle platinum silver dust
+      vec3 cSmoke  = vec3(0.11, 0.085, 0.070);
+      vec3 cBronze = vec3(0.24, 0.145, 0.075);
+      vec3 cSilver = vec3(0.16, 0.155, 0.150);
+      vec3 nebCol = mix(cSmoke, cBronze, smoothstep(0.30, 0.76, q.x));
+      nebCol = mix(nebCol, cSilver, smoothstep(0.58, 0.90, q.y) * 0.45);
+      col += nebCol * pow(nebCore, 1.85) * (0.25 + 0.85 * band) * 0.72;
+      col += vec3(0.26, 0.20, 0.13) * nebFil * band * 0.36;
 
-      // Multi-layer spectral 3D starfield
+      // Crisp warm-white & silver pinpoint 3D starfield (zero blue wash)
       vec3 sGrid1 = floor(rd * 195.0);
       float sHash1 = hash31(sGrid1);
       if (sHash1 > 0.985) {
         float d = length(fract(rd * 195.0) - 0.5);
         float br = smoothstep(0.32, 0.02, d) * pow((sHash1 - 0.985) / 0.015, 1.5);
-        vec3 sTint = mix(vec3(0.75, 0.90, 1.0), vec3(1.0, 0.88, 0.66), fract(sHash1 * 91.7));
-        col += sTint * br * 1.3;
+        vec3 sTint = mix(vec3(0.96, 0.95, 0.92), vec3(1.0, 0.86, 0.62), fract(sHash1 * 91.7));
+        col += sTint * br * 1.25;
       }
       vec3 sGrid2 = floor(rd * 340.0 + 19.7);
       float sHash2 = hash31(sGrid2);
       if (sHash2 > 0.992) {
         float d2 = length(fract(rd * 340.0 + 19.7) - 0.5);
-        col += vec3(0.84, 0.90, 1.0) * smoothstep(0.35, 0.05, d2) * 0.5;
+        col += vec3(0.92, 0.90, 0.86) * smoothstep(0.35, 0.05, d2) * 0.48;
       }
 
       // 2. Ray-sphere intersection with Cinema 3D Sun at origin (0,0,0), radius = 0.64
@@ -153,12 +154,12 @@
           vec3 hp = ro + rd * tPlane;
           float r = length(hp.xz);
           if (r > sunR * 1.02 && r < 6.65) {
-            // Warm golden Daybreak light flooding outward from the blazing 100% Sun into dark outer midnight
+            // Pure Black-to-Gold-to-White Daybreak radiance flooding outward from the blazing 100% Sun (ZERO blue!)
             float dawnGlow = exp(-pow((r - 0.55) * 0.30, 1.45));
             float innerBlaze = exp(-pow((r - 0.50) * 0.62, 1.45));
-            vec3 dawnCol = mix(vec3(0.20, 0.38, 0.72), vec3(1.00, 0.74, 0.32), smoothstep(4.5, 1.4, r));
-            dawnCol = mix(dawnCol, vec3(1.0, 0.97, 0.86), smoothstep(2.3, 0.85, r));
-            col += dawnCol * dawnGlow * 0.78 + vec3(1.0, 0.94, 0.76) * innerBlaze * 0.95;
+            vec3 dawnCol = mix(vec3(0.28, 0.18, 0.10), vec3(1.00, 0.74, 0.34), smoothstep(4.5, 1.4, r));
+            dawnCol = mix(dawnCol, vec3(1.0, 0.97, 0.88), smoothstep(2.3, 0.85, r));
+            col += dawnCol * dawnGlow * 0.72 + vec3(1.0, 0.95, 0.80) * innerBlaze * 0.92;
 
             float r90 = scoreR(0.90);
             float r75 = scoreR(0.75);
@@ -176,12 +177,13 @@
             float ang = atan(hp.z, hp.x);
             float dash = smoothstep(-0.1, 0.2, sin(ang * 64.0));
 
+            // Rings transition smoothly: charcoal silver (0%) -> platinum (50%) -> champagne gold (75%) -> incandescent white-gold (90%)
             vec3 ringCol = vec3(0.0);
-            ringCol += vec3(1.00, 0.94, 0.74) * m90 * 0.82;
-            ringCol += vec3(1.00, 0.78, 0.38) * m75 * 0.66;
-            ringCol += vec3(0.68, 0.82, 1.00) * m50 * 0.44;
-            ringCol += vec3(0.32, 0.48, 0.78) * m25 * (0.16 + 0.14 * dash);
-            ringCol += vec3(0.22, 0.34, 0.58) * m00 * (0.10 + 0.12 * dash);
+            ringCol += vec3(1.00, 0.96, 0.84) * m90 * 0.86;
+            ringCol += vec3(1.00, 0.80, 0.44) * m75 * 0.66;
+            ringCol += vec3(0.86, 0.83, 0.78) * m50 * 0.44;
+            ringCol += vec3(0.54, 0.50, 0.46) * m25 * (0.16 + 0.14 * dash);
+            ringCol += vec3(0.38, 0.36, 0.34) * m00 * (0.10 + 0.12 * dash);
 
             if (u_hoverR > 0.6) {
               float mh = exp(-pow((r - u_hoverR) / (w * 1.9), 2.0));
@@ -507,9 +509,9 @@
       ctx.clearRect(0, 0, this.w, this.h);
 
       const ticks = [
-        { s: 0, txt: '0%', col: 'rgba(148,163,184,0.62)' },
-        { s: 25, txt: '25%', col: 'rgba(165,196,240,0.74)' },
-        { s: 50, txt: '50%', col: 'rgba(220,234,255,0.88)' },
+        { s: 0, txt: '0%', col: 'rgba(168,162,158,0.62)' },
+        { s: 25, txt: '25%', col: 'rgba(214,206,196,0.74)' },
+        { s: 50, txt: '50%', col: 'rgba(245,240,232,0.88)' },
         { s: 75, txt: '75%', col: 'rgba(253,224,71,0.92)' },
         { s: 90, txt: '90%', col: '#fef9c3' }
       ];
@@ -539,7 +541,7 @@
           if (!moved) { ctx.moveTo(p.x, p.y); moved = true; }
           else ctx.lineTo(p.x, p.y);
         }
-        ctx.strokeStyle = isHov ? 'rgba(253,224,71,0.95)' : 'rgba(147,197,253,0.34)';
+        ctx.strokeStyle = isHov ? 'rgba(253,224,71,0.95)' : 'rgba(245,222,179,0.34)';
         ctx.lineWidth = isHov ? 2.4 : 1.25;
         ctx.stroke();
 
