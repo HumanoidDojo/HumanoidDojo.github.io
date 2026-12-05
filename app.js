@@ -367,8 +367,7 @@
       pin.addEventListener('click', () => {
         state.highlightedModelId = pin.dataset.pinId;
         renderTable(rows);
-        const tr = $(`tr[data-row-id="${state.highlightedModelId}"]`);
-        if (tr) tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (row) openRolloutModal(row);
       });
     });
   }
@@ -484,6 +483,57 @@
     renderTable(rows);
   }
 
+  function openRolloutModal(row) {
+    const schema = DATA.trackSchemas[state.track];
+    const baseKey = row.id.replace(/-(dex|tac0|tac1|real)$/, '');
+    const detail = (DATA.modelDetails && (DATA.modelDetails[row.id] || DATA.modelDetails[baseKey])) || null;
+
+    $('#rollout-eyebrow').textContent = `${row.type} · ${row.contributor} · ${schema.title}`;
+    $('#rollout-title').textContent = `${row.model}  —  ${row.score.toFixed(1)} ${schema.scoreLabel} / ${row.sr.toFixed(1)}% ${schema.srLabel}`;
+    $('#rollout-summary').textContent = detail
+      ? `${detail.citation} — ${detail.summary}`
+      : `Evaluated on ${schema.title} with ${row.contributor}. Breakdown: ${schema.c1} ${row.c1.toFixed(1)}, ${schema.c2} ${row.c2.toFixed(1)}, ${schema.c3} ${row.c3.toFixed(1)}, ${schema.c4} ${row.c4.toFixed(1)}.`;
+
+    $('#rollout-diff').innerHTML = detail
+      ? `
+        <div class="spec-tile"><div class="spec-tile-label">BLM (Basic)</div><div class="spec-tile-val" style="font-family:var(--font-mono);font-size:14px;">${detail.blm}</div></div>
+        <div class="spec-tile"><div class="spec-tile-label">ELM (Extended)</div><div class="spec-tile-val" style="font-family:var(--font-mono);font-size:14px;">${detail.elm}</div></div>
+        <div class="spec-tile"><div class="spec-tile-label">CLM (Complex)</div><div class="spec-tile-val" style="font-family:var(--font-mono);font-size:14px;">${detail.clm}</div></div>`
+      : `
+        <div class="spec-tile"><div class="spec-tile-label">${schema.c1}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${row.c1.toFixed(1)}</div></div>
+        <div class="spec-tile"><div class="spec-tile-label">${schema.c2}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${row.c2.toFixed(1)}</div></div>
+        <div class="spec-tile"><div class="spec-tile-label">${schema.c3} / ${schema.c4}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${row.c3.toFixed(1)} / ${row.c4.toFixed(1)}</div></div>`;
+
+    const clips = detail
+      ? detail.rollouts
+      : [
+          { env: schema.c1, score: `${row.c1.toFixed(1)}`, video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: `${schema.c1} evaluation clip` },
+          { env: schema.c2, score: `${row.c2.toFixed(1)}`, video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: `${schema.c2} evaluation clip` },
+          { env: schema.c3, score: `${row.c3.toFixed(1)}`, video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: `${schema.c3} evaluation clip` },
+          { env: schema.c4, score: `${row.c4.toFixed(1)}`, video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: `${schema.c4} evaluation clip` }
+        ];
+
+    $('#rollout-videos').innerHTML = clips
+      .map(c => `
+        <div class="rollout-item">
+          <video autoplay loop muted playsinline controls poster="${c.poster}"><source src="${c.video}" type="video/mp4" /></video>
+          <div class="rollout-item-meta">
+            <div><strong style="color:var(--text);">${c.env}</strong> · <span style="color:var(--muted);">${c.task}</span></div>
+            <span style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">${c.score}</span>
+          </div>
+        </div>`)
+      .join('');
+
+    $('#rollout-modal').classList.add('open');
+    reactBot('excited', `Viewing ${row.model} rollouts 🎬`);
+  }
+
+  function closeRolloutModal() {
+    $$('#rollout-videos video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+    $('#rollout-videos').innerHTML = '';
+    $('#rollout-modal').classList.remove('open');
+  }
+
   function renderTable(rows) {
     const schema = DATA.trackSchemas[state.track];
     const cols = [
@@ -521,9 +571,9 @@
     $('#lb-tbody').innerHTML = rows.length
       ? rows
           .map((r, i) => `
-            <tr data-row-id="${r.id}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}">
+            <tr data-row-id="${r.id}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="Click to inspect ${r.model} rollouts & breakdown">
               <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
-              <td class="model-cell">${r.model}</td>
+              <td class="model-cell">${r.model}<span class="rollout-pill">Rollouts →</span></td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
               <td style="color:var(--muted)">${r.contributor}</td>
               <td class="score-cell">${r.score.toFixed(1)}</td>
@@ -535,6 +585,13 @@
             </tr>`)
           .join('')
       : `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted);">No matching models. Try clearing filters.</td></tr>`;
+
+    $$('#lb-tbody tr[data-row-id]').forEach(tr => {
+      tr.addEventListener('click', () => {
+        const row = rows.find(x => x.id === tr.dataset.rowId);
+        if (row) openRolloutModal(row);
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -638,7 +695,9 @@
 
     $('#modal-close-btn').addEventListener('click', closeTaskModal);
     $('#task-modal').addEventListener('click', e => { if (e.target === $('#task-modal')) closeTaskModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTaskModal(); });
+    $('#rollout-close-btn').addEventListener('click', closeRolloutModal);
+    $('#rollout-modal').addEventListener('click', e => { if (e.target === $('#rollout-modal')) closeRolloutModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTaskModal(); closeRolloutModal(); } });
 
     const drawer = $('#mobile-drawer');
     $('#mobile-menu-btn').addEventListener('click', () => drawer.classList.toggle('open'));

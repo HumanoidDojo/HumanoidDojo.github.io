@@ -177,6 +177,87 @@ window.HUMANOIDDOJO_DATA = {
     ]
   },
 
+  /* Table 2 Difficulty Breakdown (BLM / ELM / CLM Average SR & PS across 4 envs) */
+  modelDetails: {
+    'xiaomi-r1': {
+      citation: 'X. R. Team et al. (2026)',
+      summary: 'Highest overall SR (30.8%) and PS (44.0) on HumanoidDojo-Main, with a standout +21 pp lead in Retail (43.5% SR / 54.9 PS).',
+      blm: '46.3% / 54.1', elm: '31.0% / 46.5', clm: '6.9% / 22.8',
+      rollouts: [
+        { env: 'Apartment', score: '30.0% SR · 37.6 PS', video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: 'H10 · Pack toy & transport bin' },
+        { env: 'Office', score: '21.5% SR · 35.1 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
+        { env: 'Retail', score: '43.5% SR · 54.9 PS', video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: 'R07 · Lift floor basket' },
+        { env: 'Industry', score: '28.0% SR · 48.3 PS', video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: 'I09 · Pack parts & push cart' }
+      ]
+    },
+    'fastwam': {
+      citation: 'Yuan et al. (2026)',
+      summary: 'Strongest World-Action Model (27.0% SR / 38.1 PS), achieving the highest SR in Apartment (34.5%), Office (22.5%), and Industry (28.5%).',
+      blm: '40.4% / 45.9', elm: '28.5% / 40.9', clm: '3.1% / 19.8',
+      rollouts: [
+        { env: 'Apartment', score: '34.5% SR · 41.9 PS', video: 'assets/videos/h08.mp4', poster: 'assets/tasks/h08.jpg', task: 'H08 · Open fridge & retrieve apple' },
+        { env: 'Office', score: '22.5% SR · 33.8 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o08.jpg', task: 'O04 · Retrieve slanted file box' },
+        { env: 'Retail', score: '22.5% SR · 29.7 PS', video: 'assets/videos/r08.mp4', poster: 'assets/tasks/r08.jpg', task: 'R08 · Open cooler & retrieve drink' },
+        { env: 'Industry', score: '28.5% SR · 47.2 PS', video: 'assets/videos/i07.mp4', poster: 'assets/tasks/i07.jpg', task: 'I07 · Move palletized box' }
+      ]
+    },
+    'pi05': {
+      citation: 'Black et al. (2025)',
+      summary: 'Balanced generalist VLA (21.5% SR / 35.9 PS), leading all policies on Complex Long-Horizon (CLM) tasks in Apartment (20.0% SR) and Industry (12.5% SR).',
+      blm: '28.8% / 39.5', elm: '22.5% / 37.8', clm: '8.1% / 25.9',
+      rollouts: [
+        { env: 'Apartment', score: '29.0% SR · 39.8 PS', video: 'assets/videos/h07.mp4', poster: 'assets/tasks/h07.jpg', task: 'H07 · Transfer cup to side table' },
+        { env: 'Office', score: '17.5% SR · 31.7 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
+        { env: 'Retail', score: '19.5% SR · 31.7 PS', video: 'assets/videos/r09.mp4', poster: 'assets/tasks/r09.jpg', task: 'R09 · Bottom shelf item to basket' },
+        { env: 'Industry', score: '20.0% SR · 40.6 PS', video: 'assets/videos/i06.mp4', poster: 'assets/tasks/i06.jpg', task: 'I06 · Conveyor box to shelf' }
+      ]
+    },
+    'xr1': {
+      citation: 'Fan et al. (2026)',
+      summary: 'Strong dexterous generalization: 18.5% SR / 28.5 PS on Main and #1 on HumanoidDojo-Dex (31.3% SR / 45.6 PS with 20-DoF Wuji Hand v1).',
+      blm: '29.6% / 37.3', elm: '18.3% / 28.6', clm: '2.5% / 15.3',
+      rollouts: [
+        { env: 'Apartment', score: '21.5% SR · 33.1 PS', video: 'assets/videos/h04.mp4', poster: 'assets/tasks/h06.jpg', task: 'H04 · Open washing machine' },
+        { env: 'Office', score: '16.0% SR · 26.6 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o08.jpg', task: 'O04 · Retrieve file box' },
+        { env: 'Retail', score: '18.0% SR · 26.8 PS', video: 'assets/videos/r04.mp4', poster: 'assets/tasks/r10.jpg', task: 'R05 · Shelf box to counter' },
+        { env: 'Industry', score: '18.5% SR · 27.6 PS', video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: 'I09 · Pack parts & push cart' }
+      ]
+    },
+    'psi0': {
+      citation: 'Wei, Jing, et al. (2026)',
+      summary: 'Humanoid-focused VLA evaluated across all 4 settings (12.0% SR / 23.0 PS on Main; #1 on HumanoidDojo-Real at 10.0% SR on physical Unitree G1).',
+      blm: '18.3% / 22.9', elm: '12.5% / 26.6', clm: '1.3% / 14.0',
+      rollouts: [
+        { env: 'Apartment', score: '17.0% SR · 24.9 PS', video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: 'H10 · Pack toy & transport bin' },
+        { env: 'Office', score: '8.0% SR · 20.1 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
+        { env: 'Retail', score: '14.0% SR · 22.2 PS', video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: 'R07 · Lift floor basket' },
+        { env: 'Industry', score: '9.0% SR · 24.7 PS', video: 'assets/videos/i06.mp4', poster: 'assets/tasks/i06.jpg', task: 'I06 · Conveyor box to shelf' }
+      ]
+    },
+    'gpt6-astra': {
+      citation: 'OpenAI (2026) · Agentic Policy',
+      summary: 'Zero-shot agentic planner using IK + decoupled WBC (4.8% SR / 15.0 PS overall), with standout semantic wins on O07 (60.0% SR / 71.4 PS) and I04 (20.0% / 80.0).',
+      blm: 'Agentic (Zero-shot)', elm: 'IK + Decoupled WBC', clm: 'Table 10 Per-Task',
+      rollouts: [
+        { env: 'Apartment', score: '11.0% SR · 23.9 PS', video: 'assets/videos/h07.mp4', poster: 'assets/tasks/h07.jpg', task: 'H07 · Transfer cup to side table' },
+        { env: 'Office', score: '6.0% SR · 17.0 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push chair (60% SR!)' },
+        { env: 'Retail', score: '0.0% SR · 3.1 PS', video: 'assets/videos/r08.mp4', poster: 'assets/tasks/r08.jpg', task: 'R08 · Open cooler' },
+        { env: 'Industry', score: '2.0% SR · 15.9 PS', video: 'assets/videos/i07.mp4', poster: 'assets/tasks/i07.jpg', task: 'I04/I07 · Box transport' }
+      ]
+    },
+    'groot17': {
+      citation: 'NVIDIA (2025)',
+      summary: 'Generalist VLA baseline (1.9% SR / 7.6 PS on Main; 0.0% on Real), highlighting the difficulty of multi-stage whole-body loco-manipulation.',
+      blm: '2.1% / 7.2', elm: '2.5% / 8.7', clm: '0.0% / 5.6',
+      rollouts: [
+        { env: 'Apartment', score: '0.5% SR · 1.8 PS', video: 'assets/videos/h04.mp4', poster: 'assets/tasks/h06.jpg', task: 'H04 · Open washing machine' },
+        { env: 'Office', score: '3.0% SR · 11.8 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o08.jpg', task: 'O04 · Retrieve file box' },
+        { env: 'Retail', score: '0.5% SR · 6.2 PS', video: 'assets/videos/r04.mp4', poster: 'assets/tasks/r10.jpg', task: 'R05 · Shelf box to counter' },
+        { env: 'Industry', score: '3.5% SR · 10.7 PS', video: 'assets/videos/i06.mp4', poster: 'assets/tasks/i06.jpg', task: 'I06 · Conveyor box to shelf' }
+      ]
+    }
+  },
+
   ecosystemPills: [
     'Unitree G1 (29-DoF)', 'SONIC WBC', 'MuJoCo Physics', 'NVIDIA Isaac Sim', 'Blender 3D',
     'Dex3-1 (7-DoF)', 'Wuji Hand v1 (20-DoF)', '3×11 & 24×32 TacMaps', 'D435i / ZED Mini',

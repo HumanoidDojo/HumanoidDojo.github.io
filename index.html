@@ -487,6 +487,22 @@
     </div>
   </div>
 
+  <!-- Model Rollouts & Diagnostics Modal (RoboDojo Rollouts Style) -->
+  <div class="modal-backdrop" id="rollout-modal" role="dialog" aria-modal="true" aria-labelledby="rollout-title">
+    <div class="rollout-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div class="eyebrow" id="rollout-eyebrow" style="margin-bottom:4px;">MODEL ROLLOUTS &amp; DIAGNOSTICS</div>
+          <h3 id="rollout-title" style="margin:0;font-size:22px;color:var(--text);"></h3>
+        </div>
+        <button class="outline-cta" id="rollout-close-btn" style="padding:6px 14px;font-size:12px;" type="button">Close</button>
+      </div>
+      <p id="rollout-summary" style="margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.65;"></p>
+      <div class="diff-strip" id="rollout-diff"></div>
+      <div class="rollout-grid" id="rollout-videos"></div>
+    </div>
+  </div>
+
   <!-- Toast, Back to Top & Floating IP Assistant -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
