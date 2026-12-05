@@ -1,0 +1,1117 @@
+{
+  "task_ids_are_track_scoped": true,
+  "tracks": {
+    "sim": {
+      "H01": {
+        "name": "Lift a box",
+        "description": "Lift a cardboard box from the table.",
+        "source_id": "H01",
+        "source_description_zh": "抱起桌面上的纸箱",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "双臂建立抱持",
+            "max_points": 18.2
+          },
+          {
+            "stage": 2,
+            "description_zh": "抬箱离开桌面",
+            "max_points": 54.5
+          },
+          {
+            "stage": 3,
+            "description_zh": "悬空持稳",
+            "max_points": 27.3
+          }
+        ]
+      },
+      "H02": {
+        "name": "Place bowl in sink",
+        "description": "Place a bowl from the table in the kitchen sink.",
+        "source_id": "H02",
+        "source_description_zh": "把桌上的碗放进厨房水池",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓碗离桌",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "移至水池上方",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "入池释放并稳定",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "H03": {
+        "name": "Transfer a frying pan",
+        "description": "Transfer a frying pan from the stove to the dining table behind the robot.",
+        "source_id": "H03",
+        "source_description_zh": "握住灶台上平底锅的把手，将锅放到身后的餐桌上并松手",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "握锅把提起",
+            "max_points": 22.2
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬运至身后餐桌",
+            "max_points": 44.4
+          },
+          {
+            "stage": 3,
+            "description_zh": "放稳并松手",
+            "max_points": 33.3
+          }
+        ]
+      },
+      "H04": {
+        "name": "Open washing machine",
+        "description": "Bend down and open the washing-machine door.",
+        "source_id": "H07",
+        "source_description_zh": "弯腰打开洗衣机门",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "弯腰抓门把",
+            "max_points": 25.0
+          },
+          {
+            "stage": 2,
+            "description_zh": "沿铰链轨迹开门",
+            "max_points": 56.3
+          },
+          {
+            "stage": 3,
+            "description_zh": "达到开度并稳定",
+            "max_points": 18.8
+          }
+        ]
+      },
+      "H05": {
+        "name": "Set soap bottle upright",
+        "description": "Set a fallen soap bottle upright.",
+        "source_id": "H04",
+        "source_description_zh": "扶正倾倒的洗手液瓶",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "建立瓶身控制",
+            "max_points": 18.2
+          },
+          {
+            "stage": 2,
+            "description_zh": "翻转扶正",
+            "max_points": 54.5
+          },
+          {
+            "stage": 3,
+            "description_zh": "瓶底落稳并释放",
+            "max_points": 27.3
+          }
+        ]
+      },
+      "H06": {
+        "name": "Move toy from bed to desk",
+        "description": "Move the upright teddy bear from the bed to the adjacent table.",
+        "source_id": "H05",
+        "source_description_zh": "抓起床上直立的小熊玩偶，放到旁边桌上",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓起床上小熊",
+            "max_points": 44.4
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬至旁边桌面",
+            "max_points": 22.2
+          },
+          {
+            "stage": 3,
+            "description_zh": "放置释放并稳定",
+            "max_points": 33.3
+          }
+        ]
+      },
+      "H07": {
+        "name": "Transfer cup to side table",
+        "description": "Carry the cup from the dining table to the sofa side table.",
+        "source_id": "H06",
+        "source_description_zh": "把餐桌水杯搬到客厅沙发边几",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓杯离桌",
+            "max_points": 22.2
+          },
+          {
+            "stage": 2,
+            "description_zh": "持杯行走至茶几",
+            "max_points": 44.4
+          },
+          {
+            "stage": 3,
+            "description_zh": "茶几放置并释放",
+            "max_points": 33.3
+          }
+        ]
+      },
+      "H08": {
+        "name": "Open fridge and retrieve apple",
+        "description": "Open the refrigerator and transfer the apple to the sink.",
+        "source_id": "H08",
+        "source_description_zh": "打开冰箱，取出苹果放进水池",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "打开冰箱门",
+            "max_points": 30.8
+          },
+          {
+            "stage": 2,
+            "description_zh": "抓取苹果并出柜",
+            "max_points": 30.8
+          },
+          {
+            "stage": 3,
+            "description_zh": "搬至水池",
+            "max_points": 15.4
+          },
+          {
+            "stage": 4,
+            "description_zh": "入池释放并稳定",
+            "max_points": 23.1
+          }
+        ]
+      },
+      "H09": {
+        "name": "Discard bottle using foot pedal",
+        "description": "Use the foot pedal to discard a bottle in the trash bin.",
+        "source_id": "H10",
+        "source_description_zh": "拿起桌上瓶子，脚踩垃圾桶踏板，将瓶子投入桶内",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓起桌上瓶子",
+            "max_points": 7.7
+          },
+          {
+            "stage": 2,
+            "description_zh": "脚踩踏板开盖并维持平衡",
+            "max_points": 34.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "保持开盖将瓶投入桶内",
+            "max_points": 34.6
+          },
+          {
+            "stage": 4,
+            "description_zh": "松踏板复位并恢复稳定",
+            "max_points": 23.1
+          }
+        ]
+      },
+      "H10": {
+        "name": "Pack toy and transport bin",
+        "description": "Pack a teddy bear into a storage box and move the loaded box to the desk.",
+        "source_id": "H09",
+        "source_description_zh": "将左侧台灯桌上的小熊玩偶放入凳子上的收纳箱，再双臂抱箱放到书桌上",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "台灯桌小熊玩偶入箱",
+            "max_points": 14.3
+          },
+          {
+            "stage": 2,
+            "description_zh": "双臂抱起装载箱",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "载物箱搬到书桌",
+            "max_points": 28.6
+          },
+          {
+            "stage": 4,
+            "description_zh": "箱落桌且小熊仍在箱内",
+            "max_points": 28.6
+          }
+        ]
+      },
+      "I01": {
+        "name": "Sort a hubbed sprocket",
+        "description": "Transfer a hubbed sprocket to the receiving bin on the adjacent cart.",
+        "source_id": "I01",
+        "source_description_zh": "从面对靠右墙零件桌时左侧的带毂链轮宽浅料盒中取出一个平放零件，放入旁边唯一小推车上的接收盒",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "从带毂链轮盒取件",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬到小车接收盒",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "入盒松手并放稳",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "I02": {
+        "name": "Sort a pneumatic manifold",
+        "description": "Transfer a pneumatic manifold to the receiving bin on the adjacent cart.",
+        "source_id": "I02",
+        "source_description_zh": "从面对靠右墙零件桌时左侧的多孔气动歧管宽浅料盒中取出一个平放零件，放入旁边唯一小推车上的接收盒",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "从多孔气动歧管盒取件",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬到小车接收盒",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "入盒松手并放稳",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "I03": {
+        "name": "Sort a bridge bracket",
+        "description": "Transfer a bridge bracket to the receiving bin on the adjacent cart.",
+        "source_id": "I03",
+        "source_description_zh": "从面对靠右墙零件桌时左侧的桥形安装架宽浅料盒中取出一个平放零件，放入旁边唯一小推车上的接收盒",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "从桥形安装架盒取件",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬到小车接收盒",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "入盒松手并放稳",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "I04": {
+        "name": "Open door and enter warehouse",
+        "description": "Open the door and enter the warehouse.",
+        "source_id": "I06",
+        "source_description_zh": "打开门并进入仓库",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓把手并开至通行角度",
+            "max_points": 25.0
+          },
+          {
+            "stage": 2,
+            "description_zh": "受控穿越门洞",
+            "max_points": 56.3
+          },
+          {
+            "stage": 3,
+            "description_zh": "全身进入仓库并稳定",
+            "max_points": 18.8
+          }
+        ]
+      },
+      "I05": {
+        "name": "Move box to conveyor",
+        "description": "Carry a cardboard box from the shelf to the conveyor.",
+        "source_id": "I04",
+        "source_description_zh": "把货架纸箱抱到传送带",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "双臂无把手抱箱离架",
+            "max_points": 37.5
+          },
+          {
+            "stage": 2,
+            "description_zh": "抱箱搬至传送带",
+            "max_points": 25.0
+          },
+          {
+            "stage": 3,
+            "description_zh": "落带释放并确认支撑",
+            "max_points": 37.5
+          }
+        ]
+      },
+      "I06": {
+        "name": "Move box from conveyor to shelf",
+        "description": "Move a medium cardboard box from the right side of the conveyor to a reserved shelf slot.",
+        "source_id": "I05",
+        "source_description_zh": "从传送带右侧双臂抱起中号纸箱，放到右侧货柜第二层的预留空位",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "从传送带右侧双臂抱箱",
+            "max_points": 24.0
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬至右侧货柜",
+            "max_points": 16.0
+          },
+          {
+            "stage": 3,
+            "description_zh": "对准第二层空位送入",
+            "max_points": 36.0
+          },
+          {
+            "stage": 4,
+            "description_zh": "松手确认层板支撑",
+            "max_points": 24.0
+          }
+        ]
+      },
+      "I07": {
+        "name": "Move palletized box to shelf",
+        "description": "Move a medium cardboard box from the upper pallet stack to the shelf.",
+        "source_id": "I07",
+        "source_description_zh": "双臂抱起码垛上层靠机器人一排右侧的中号纸箱，放到货架上",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "双臂从码垛无扰动取箱",
+            "max_points": 40.9
+          },
+          {
+            "stage": 2,
+            "description_zh": "抱箱搬至货架",
+            "max_points": 18.2
+          },
+          {
+            "stage": 3,
+            "description_zh": "上架释放并稳定",
+            "max_points": 40.9
+          }
+        ]
+      },
+      "I08": {
+        "name": "Push cart to conveyor",
+        "description": "Push a four-wheeled cart to the area beside the conveyor.",
+        "source_id": "I08",
+        "source_description_zh": "推四轮手推车到传送带旁",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓推把建立控制",
+            "max_points": 16.7
+          },
+          {
+            "stage": 2,
+            "description_zh": "推行转向至传送带旁",
+            "max_points": 33.3
+          },
+          {
+            "stage": 3,
+            "description_zh": "目标区制停并保持",
+            "max_points": 50.0
+          }
+        ]
+      },
+      "I09": {
+        "name": "Pack parts and transport cart",
+        "description": "Load three parts into a basket and transport it on a two-tier cart.",
+        "source_id": "I09",
+        "source_description_zh": "三个零件依次入筐，筐放双层小车上层，再推车到零件桌旁",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "粗管逐个入筐",
+            "max_points": 8.3
+          },
+          {
+            "stage": 2,
+            "description_zh": "细管逐个入筐",
+            "max_points": 16.7
+          },
+          {
+            "stage": 3,
+            "description_zh": "异形件逐个入筐",
+            "max_points": 16.7
+          },
+          {
+            "stage": 4,
+            "description_zh": "装载筐放双层车上层",
+            "max_points": 25.0
+          },
+          {
+            "stage": 5,
+            "description_zh": "抓推把载物推行",
+            "max_points": 16.7
+          },
+          {
+            "stage": 6,
+            "description_zh": "零件桌旁停稳且物品齐全",
+            "max_points": 16.7
+          }
+        ]
+      },
+      "I10": {
+        "name": "Transfer and stack a box",
+        "description": "Move a medium cardboard box from the left end of the conveyor to the designated top-tier pallet slot.",
+        "source_id": "I10",
+        "source_description_zh": "双臂抱起传送带最左端的中号纸箱，搬到码垛右上角朝俯视图上方边缘外移10厘米的最上层指定空位，放稳并松手",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "双臂抱箱离开传送带",
+            "max_points": 40.9
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬到码垛指定空位上方",
+            "max_points": 18.2
+          },
+          {
+            "stage": 3,
+            "description_zh": "码垛空位放稳并松手",
+            "max_points": 40.9
+          }
+        ]
+      },
+      "O01": {
+        "name": "Attach eraser to whiteboard",
+        "description": "Attach a magnetic eraser to the whiteboard.",
+        "source_id": "O03",
+        "source_description_zh": "把桌上白板擦磁吸到白板",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓起并定向白板擦",
+            "max_points": 18.2
+          },
+          {
+            "stage": 2,
+            "description_zh": "贴板建立磁吸",
+            "max_points": 54.5
+          },
+          {
+            "stage": 3,
+            "description_zh": "撤手后磁吸保持",
+            "max_points": 27.3
+          }
+        ]
+      },
+      "O02": {
+        "name": "Place tape roll in bin",
+        "description": "Place the tabletop tape roll in the storage basket.",
+        "source_id": "O01",
+        "source_description_zh": "把桌上胶带卷放进收纳筐",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓胶带离桌",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "移到收纳筐口",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "入筐释放并稳定",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "O03": {
+        "name": "Pick up a marker",
+        "description": "Pick up and hold the tabletop marker.",
+        "source_id": "O02",
+        "source_description_zh": "抓起桌上的马克笔，离开桌面并保持",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓起并保持马克笔",
+            "max_points": 100.0
+          }
+        ]
+      },
+      "O04": {
+        "name": "Retrieve and transfer file box",
+        "description": "Extract a leaning file box and place it on desk S01.",
+        "source_id": "O04",
+        "source_description_zh": "取出斜靠的文件盒，放到旁边的 S01 办公桌并松手",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓住斜靠文件盒",
+            "max_points": 30.8
+          },
+          {
+            "stage": 2,
+            "description_zh": "沿槽退出并搬向桌面",
+            "max_points": 46.2
+          },
+          {
+            "stage": 3,
+            "description_zh": "目标桌放置释放",
+            "max_points": 23.1
+          }
+        ]
+      },
+      "O05": {
+        "name": "Carry storage bin to table",
+        "description": "Carry a storage basket from the drawer cabinet to the meeting table.",
+        "source_id": "O05",
+        "source_description_zh": "双手抱起三层抽屉柜上的收纳筐，放到前方三把绿色椅子围着的会议桌上，放稳并松手",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抱筐离开抽屉柜",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬至三把椅子旁的会议桌",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "桌面放稳并松手",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "O06": {
+        "name": "Open drawer and retrieve stapler",
+        "description": "Open the right drawer of the printer cabinet and retrieve the large stapler.",
+        "source_id": "O08",
+        "source_description_zh": "打开左侧靠墙木质打印机桌柜的右抽屉，拿出大号订书机",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "拉开右侧抽屉",
+            "max_points": 36.4
+          },
+          {
+            "stage": 2,
+            "description_zh": "抓取并完全取出订书机",
+            "max_points": 36.4
+          },
+          {
+            "stage": 3,
+            "description_zh": "在抽屉外持稳",
+            "max_points": 27.3
+          }
+        ]
+      },
+      "O07": {
+        "name": "Push office chair",
+        "description": "Push a wheeled office chair from the window-side workstation to another desk.",
+        "source_id": "O06",
+        "source_description_zh": "推动靠窗工位的轮式人体工学椅到另一办公桌",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "建立推扶接触并推出工位",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "转向推行至另一桌",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "目标区减速停稳",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "O08": {
+        "name": "Open cabinet and retrieve file",
+        "description": "Open the filing cabinet and remove a file box with one hand.",
+        "source_id": "O07",
+        "source_description_zh": "打开文件柜，单手取出文件盒",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "开柜门至可取角度",
+            "max_points": 18.2
+          },
+          {
+            "stage": 2,
+            "description_zh": "单手抓取并取出文件盒",
+            "max_points": 40.9
+          },
+          {
+            "stage": 3,
+            "description_zh": "完全出柜并单手持稳",
+            "max_points": 40.9
+          }
+        ]
+      },
+      "O09": {
+        "name": "Erase whiteboard text",
+        "description": "Erase the word “Robot” from the whiteboard.",
+        "source_id": "O10",
+        "source_description_zh": "拿起桌上的白板擦，擦除白板上的 Robot",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "拿起白板擦",
+            "max_points": 11.8
+          },
+          {
+            "stage": 2,
+            "description_zh": "定向并建立有效擦拭接触",
+            "max_points": 35.3
+          },
+          {
+            "stage": 3,
+            "description_zh": "连续擦除Robot并验证笔迹",
+            "max_points": 52.9
+          }
+        ]
+      },
+      "O10": {
+        "name": "Place floor cushion on chair",
+        "description": "Place the lightweight floor cushion on the meeting chair.",
+        "source_id": "O09",
+        "source_description_zh": "捡起地上轻靠垫，放到会议椅",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "俯身抓起地面靠垫",
+            "max_points": 44.4
+          },
+          {
+            "stage": 2,
+            "description_zh": "移至会议椅",
+            "max_points": 22.2
+          },
+          {
+            "stage": 3,
+            "description_zh": "椅面放置并释放",
+            "max_points": 33.3
+          }
+        ]
+      },
+      "R01": {
+        "name": "Scan package barcode",
+        "description": "Scan the barcode on top of the package.",
+        "source_id": "R08",
+        "source_description_zh": "用扫码枪扫描箱子顶部条形码，光轴有效命中即可。",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "扫码命中",
+            "max_points": 100.0
+          }
+        ]
+      },
+      "R02": {
+        "name": "Lift basket from counter",
+        "description": "Lift and hold the shopping basket.",
+        "source_id": "R03",
+        "source_description_zh": "抓住并提起购物篮",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓住购物篮提手",
+            "max_points": 25.0
+          },
+          {
+            "stage": 2,
+            "description_zh": "整篮离开支撑面",
+            "max_points": 37.5
+          },
+          {
+            "stage": 3,
+            "description_zh": "悬空持稳",
+            "max_points": 37.5
+          }
+        ]
+      },
+      "R03": {
+        "name": "Place packaged goods in basket",
+        "description": "Place a boxed product from the counter in the adjacent shopping basket.",
+        "source_id": "R01",
+        "source_description_zh": "把柜台盒装商品放进旁边购物篮",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓商品离台",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "移至旁边购物篮",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "入篮释放并稳定",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "R04": {
+        "name": "Place bottled drink in basket",
+        "description": "Place a bottled drink from the shelf in the adjacent shopping basket.",
+        "source_id": "R02",
+        "source_description_zh": "把货架瓶装饮料放进旁边购物篮",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓瓶退出货架",
+            "max_points": 44.4
+          },
+          {
+            "stage": 2,
+            "description_zh": "移至旁边购物篮",
+            "max_points": 22.2
+          },
+          {
+            "stage": 3,
+            "description_zh": "入篮释放并稳定",
+            "max_points": 33.3
+          }
+        ]
+      },
+      "R05": {
+        "name": "Transfer shelf item to counter",
+        "description": "Transfer a boxed product from the shelf near the checkout to the checkout counter.",
+        "source_id": "R04",
+        "source_description_zh": "从靠近收银台的一排货架取盒装商品，放到收银台",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "货架取出指定盒",
+            "max_points": 36.4
+          },
+          {
+            "stage": 2,
+            "description_zh": "转向搬至收银台",
+            "max_points": 36.4
+          },
+          {
+            "stage": 3,
+            "description_zh": "台面放置释放",
+            "max_points": 27.3
+          }
+        ]
+      },
+      "R06": {
+        "name": "Return drink to shelf",
+        "description": "Return a drink from the counter to a reserved shelf slot behind the robot.",
+        "source_id": "R05",
+        "source_description_zh": "把柜台饮料瓶竖直放在身后指定货架的目标空层，松手并保持稳定。",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "柜台抓起饮料",
+            "max_points": 9.5
+          },
+          {
+            "stage": 2,
+            "description_zh": "转身搬至身后货架",
+            "max_points": 19.0
+          },
+          {
+            "stage": 3,
+            "description_zh": "对准预留空位",
+            "max_points": 28.6
+          },
+          {
+            "stage": 4,
+            "description_zh": "放入空位释放并稳定",
+            "max_points": 42.9
+          }
+        ]
+      },
+      "R07": {
+        "name": "Lift floor basket onto counter",
+        "description": "Bend down to lift a shopping basket from the floor and place it on the checkout counter.",
+        "source_id": "R06",
+        "source_description_zh": "弯腰提起地上购物篮，放到收银台",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "低位抓提手",
+            "max_points": 17.4
+          },
+          {
+            "stage": 2,
+            "description_zh": "提篮离地",
+            "max_points": 26.1
+          },
+          {
+            "stage": 3,
+            "description_zh": "搬至收银台",
+            "max_points": 17.4
+          },
+          {
+            "stage": 4,
+            "description_zh": "抬至台面放置释放",
+            "max_points": 39.1
+          }
+        ]
+      },
+      "R08": {
+        "name": "Open cooler and retrieve drink",
+        "description": "Open the cooler and transfer a bottled drink to the counter.",
+        "source_id": "R07",
+        "source_description_zh": "抓把手打开冰柜门，取出指定饮料瓶，放到R01收银台上，松手并保持稳定。",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓把手打开冰柜门",
+            "max_points": 23.5
+          },
+          {
+            "stage": 2,
+            "description_zh": "抓瓶并完全退出柜体",
+            "max_points": 35.3
+          },
+          {
+            "stage": 3,
+            "description_zh": "搬到指定柜台",
+            "max_points": 23.5
+          },
+          {
+            "stage": 4,
+            "description_zh": "放置释放并稳定",
+            "max_points": 17.6
+          }
+        ]
+      },
+      "R09": {
+        "name": "Place bottom-shelf item in basket",
+        "description": "Move a boxed product from the bottom shelf to the shopping basket by the wall.",
+        "source_id": "R09",
+        "source_description_zh": "从货架最下层两侧可乐区域之间正中间的2个盒装商品中任选一个，放到靠墙购物篮里。",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "弯腰抓取并退出底层",
+            "max_points": 37.5
+          },
+          {
+            "stage": 2,
+            "description_zh": "起身搬至靠墙篮",
+            "max_points": 25.0
+          },
+          {
+            "stage": 3,
+            "description_zh": "入篮释放并稳定",
+            "max_points": 37.5
+          }
+        ]
+      },
+      "R10": {
+        "name": "Push shopping cart and unload",
+        "description": "Push the shopping cart to the checkout and unload two boxed products onto the counter.",
+        "source_id": "R10",
+        "source_description_zh": "将购物车推到收银台停靠区，将车内两个盒装商品放到收银台",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "接触购物车推把",
+            "max_points": 14.3
+          },
+          {
+            "stage": 2,
+            "description_zh": "将购物车推行到收银台停靠区",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "取出盒子A",
+            "max_points": 14.3
+          },
+          {
+            "stage": 4,
+            "description_zh": "盒子A在指定收银台实际台面释放并稳定至少1秒",
+            "max_points": 14.3
+          },
+          {
+            "stage": 5,
+            "description_zh": "取出盒子B",
+            "max_points": 14.3
+          },
+          {
+            "stage": 6,
+            "description_zh": "盒子B在指定收银台实际台面释放并稳定至少1秒",
+            "max_points": 14.3
+          }
+        ]
+      }
+    },
+    "dex": {
+      "S01": {
+        "source_description_zh": "夹持关东煮竹签，将三颗丸子放入纸筒并松手",
+        "availability": "input_unverified"
+      },
+      "S02": {
+        "source_description_zh": "将烤肠串放入锡盘并松手",
+        "availability": "input_unverified"
+      },
+      "S03": {
+        "source_description_zh": "用扫帚将纸团扫入簸箕",
+        "availability": "input_unverified"
+      },
+      "S04": {
+        "source_description_zh": "从碗中夹起方糖并放入马克杯",
+        "availability": "input_unverified"
+      }
+    },
+    "tac": {
+      "I01": {
+        "name": "Sort a hubbed sprocket",
+        "description": "Transfer a hubbed sprocket to the receiving bin on the adjacent cart.",
+        "source_id": "I01",
+        "source_description_zh": "从面对靠右墙零件桌时左侧的带毂链轮宽浅料盒中取出一个平放零件，放入旁边唯一小推车上的接收盒",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "从带毂链轮盒取件",
+            "max_points": 28.6
+          },
+          {
+            "stage": 2,
+            "description_zh": "搬到小车接收盒",
+            "max_points": 28.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "入盒松手并放稳",
+            "max_points": 42.9
+          }
+        ],
+        "main_task_id": "I01"
+      },
+      "H05": {
+        "name": "Set soap bottle upright",
+        "description": "Set a fallen soap bottle upright.",
+        "source_id": "H04",
+        "source_description_zh": "扶正倾倒的洗手液瓶",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "建立瓶身控制",
+            "max_points": 18.2
+          },
+          {
+            "stage": 2,
+            "description_zh": "翻转扶正",
+            "max_points": 54.5
+          },
+          {
+            "stage": 3,
+            "description_zh": "瓶底落稳并释放",
+            "max_points": 27.3
+          }
+        ],
+        "main_task_id": "H05"
+      },
+      "O03": {
+        "name": "Pick up a marker",
+        "description": "Pick up and hold the tabletop marker.",
+        "source_id": "O02",
+        "source_description_zh": "抓起桌上的马克笔，离开桌面并保持",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "抓起并保持马克笔",
+            "max_points": 100.0
+          }
+        ],
+        "main_task_id": "O03"
+      },
+      "R06": {
+        "name": "Return drink to shelf",
+        "description": "Return a drink from the counter to a reserved shelf slot behind the robot.",
+        "source_id": "R05",
+        "source_description_zh": "把柜台饮料瓶竖直放在身后指定货架的目标空层，松手并保持稳定。",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "柜台抓起饮料",
+            "max_points": 9.5
+          },
+          {
+            "stage": 2,
+            "description_zh": "转身搬至身后货架",
+            "max_points": 19.0
+          },
+          {
+            "stage": 3,
+            "description_zh": "对准预留空位",
+            "max_points": 28.6
+          },
+          {
+            "stage": 4,
+            "description_zh": "放入空位释放并稳定",
+            "max_points": 42.9
+          }
+        ],
+        "main_task_id": "R06"
+      },
+      "S01": {
+        "source_description_zh": "夹持关东煮竹签，将三颗丸子放入纸筒并松手",
+        "availability": "input_unverified"
+      },
+      "S02": {
+        "source_description_zh": "将烤肠串放入锡盘并松手",
+        "availability": "input_unverified"
+      },
+      "S03": {
+        "source_description_zh": "用扫帚将纸团扫入簸箕",
+        "availability": "input_unverified"
+      },
+      "S04": {
+        "source_description_zh": "从碗中夹起方糖并放入马克杯",
+        "availability": "input_unverified"
+      }
+    },
+    "real": {
+      "RW1": {
+        "name": "Drawer",
+        "availability": "not_in_source_snapshot"
+      },
+      "RW2": {
+        "name": "Cushion",
+        "availability": "not_in_source_snapshot"
+      },
+      "RW3": {
+        "name": "Pedal",
+        "availability": "not_in_source_snapshot"
+      },
+      "RW4": {
+        "name": "Kneel",
+        "availability": "not_in_source_snapshot"
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "models": {
+    "fastwam": {
+      "name": "Fast-WAM",
+      "available_tasks": {
+        "sim": 40,
+        "dex": 0,
+        "tac": 0,
+        "real": 0
+      }
+    },
+    "gpt6-astra": {
+      "name": "GPT-6-Astra",
+      "available_tasks": {
+        "sim": 0,
+        "dex": 0,
+        "tac": 0,
+        "real": 0
+      }
+    },
+    "groot17": {
+      "name": "GR00T N1.7",
+      "available_tasks": {
+        "sim": 40,
+        "dex": 0,
+        "tac": 0,
+        "real": 0
+      }
+    },
+    "pi05": {
+      "name": "π0.5",
+      "available_tasks": {
+        "sim": 40,
+        "dex": 0,
+        "tac": 0,
+        "real": 0
+      }
+    },
+    "psi0": {
+      "name": "Ψ0",
+      "available_tasks": {
+        "sim": 40,
+        "dex": 0,
+        "tac": 0,
+        "real": 0
+      }
+    },
+    "psi0-tac0": {
+      "name": "Ψ0 w/o Tactile",
+      "base_model": "psi0",
+      "tactile": false,
+      "hand": "Dex3-1 (available records)",
+      "available_tasks": {
+        "sim": 0,
+        "dex": 0,
+        "tac": 4,
+        "real": 0
+      }
+    },
+    "psi0-tac1": {
+      "name": "Ψ0 w/ Tactile",
+      "base_model": "psi0",
+      "tactile": true,
+      "hand": "Dex3-1 (available records)",
+      "available_tasks": {
+        "sim": 0,
+        "dex": 0,
+        "tac": 4,
+        "real": 0
+      }
+    },
+    "xiaomi-r1": {
+      "name": "Xiaomi-Robotics-1",
+      "available_tasks": {
+        "sim": 40,
+        "dex": 0,
+        "tac": 0,
+        "real": 0
+      }
+    },
+    "xr1": {
+      "name": "XR-1",
+      "available_tasks": {
+        "sim": 40,
+        "dex": 0,
+        "tac": 0,
+        "real": 0
+      }
+    },
+    "xr1-tac0": {
+      "name": "XR-1 w/o Tactile",
+      "base_model": "xr1",
+      "tactile": false,
+      "hand": "Dex3-1 (available records)",
+      "available_tasks": {
+        "sim": 0,
+        "dex": 0,
+        "tac": 4,
+        "real": 0
+      }
+    },
+    "xr1-tac1": {
+      "name": "XR-1 w/ Tactile",
+      "base_model": "xr1",
+      "tactile": true,
+      "hand": "Dex3-1 (available records)",
+      "available_tasks": {
+        "sim": 0,
+        "dex": 0,
+        "tac": 4,
+        "real": 0
+      }
+    }
+  }
+}
