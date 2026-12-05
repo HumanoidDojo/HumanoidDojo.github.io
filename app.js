@@ -316,6 +316,10 @@
         <span>${schema.c2}: ${pair(row.c2, row.c2sr)}</span>
         <span>${schema.c3}: ${pair(row.c3, row.c3sr)}</span>
         <span>${schema.c4}: ${pair(row.c4, row.c4sr)}</span>
+        ${schema.c5 ? `<span>${schema.c5}: ${pair(row.c5, row.c5sr)}</span>` : ''}
+        ${schema.c6 ? `<span>${schema.c6}: ${pair(row.c6, row.c6sr)}</span>` : ''}
+        ${schema.c7 ? `<span>${schema.c7}: ${pair(row.c7, row.c7sr)}</span>` : ''}
+        ${schema.c8 ? `<span>${schema.c8}: ${pair(row.c8, row.c8sr)}</span>` : ''}
       </div>`;
     tip.classList.add('visible');
   }
@@ -491,6 +495,14 @@
       { key: 'c3', label: schema.c3 + suf },
       { key: 'c4', label: schema.c4 + suf }
     ];
+    if (schema.c5) {
+      cols.push(
+        { key: 'c5', label: schema.c5 + suf },
+        { key: 'c6', label: schema.c6 + suf },
+        { key: 'c7', label: schema.c7 + suf },
+        { key: 'c8', label: schema.c8 + suf }
+      );
+    }
 
     $('#lb-thead').innerHTML = `<tr>${cols
       .map(c => {
@@ -524,6 +536,11 @@
               <td class="metric-cell">${fmtSceneCell(r.c2, r.c2sr)}</td>
               <td class="metric-cell">${fmtSceneCell(r.c3, r.c3sr)}</td>
               <td class="metric-cell">${fmtSceneCell(r.c4, r.c4sr)}</td>
+              ${schema.c5 ? `
+              <td class="metric-cell">${fmtSceneCell(r.c5, r.c5sr)}</td>
+              <td class="metric-cell">${fmtSceneCell(r.c6, r.c6sr)}</td>
+              <td class="metric-cell">${fmtSceneCell(r.c7, r.c7sr)}</td>
+              <td class="metric-cell">${fmtSceneCell(r.c8, r.c8sr)}</td>` : ''}
             </tr>`)
           .join('')
       : `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted);">No matching models. Try clearing filters.</td></tr>`;
