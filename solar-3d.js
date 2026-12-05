@@ -1,11 +1,22 @@
 /* ============================================================================
-   HumanoidDojo — GPU WebGL GLSL 3D Solar System Leaderboard
-   - Real-time GPU Fragment Shader: ray-marched 3D boiling-plasma Sun,
-     volumetric Mie corona, 3D Milky Way nebula, multi-layer 3D starfield,
-     and perspective-lit 3D orbital plane with dramatic vast distance to 100%.
+   HumanoidDojo — GPU WebGL 3D Orbital Universe (Non-Linear Difficulty Scale)
+   - Non-linear difficulty radial mapping: r(s) = rMin + (1 - (s/100)^1.85) * rSpan
+     Reflects true robotics difficulty: 0->50% is only ~28% of the journey, while
+     50->75->90->100% spans the vast, exponentially harder inner sanctum!
+   - Official HumanoidDojo IP levitates at the luminous 100% gravitational core,
+     surrounded by GPU-rendered volumetric Mint/Sky/Cobalt energy corona & rings.
    - Full 360° drag-to-rotate + pitch tilt + inertia + hover orbit highlight.
    ============================================================================ */
 (function () {
+  const DIFF_EXP = 1.85;
+  const R_MIN = 0.62;
+  const R_SPAN = 3.90;
+
+  function scoreToRadius(score) {
+    const u = Math.max(0, Math.min(1, (Number(score) || 0) / 100));
+    return R_MIN + (1 - Math.pow(u, DIFF_EXP)) * R_SPAN;
+  }
+
   const VERT_SRC = `
     attribute vec2 a_pos;
     varying vec2 v_uv;
@@ -23,10 +34,9 @@
     uniform float u_time;
     uniform float u_yaw;
     uniform float u_pitch;
-    uniform float u_hoverR;   // > 0 when hovering a model orbit (normalized radius)
-    uniform float u_leadR;    // leading model normalized radius
+    uniform float u_hoverR;
+    uniform float u_leadR;
 
-    // Compact 3D hash & smooth value noise
     float hash31(vec3 p) {
       p = fract(p * 0.1031);
       p += dot(p, p.yzx + 33.33);
@@ -63,17 +73,16 @@
       return v;
     }
 
-    mat2 rot2(float a) {
-      float c = cos(a), s = sin(a);
-      return mat2(c, -s, s, c);
+    float scoreR(float u) {
+      return 0.62 + (1.0 - pow(u, 1.85)) * 3.90;
     }
 
     void main() {
       vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
 
-      // Camera looking at the vast 3D solar system; target offset toward outer left so blazing 100% Sun sits majestically far right!
-      float camDist = 6.2;
-      vec3 target = vec3(-1.35 * cos(u_yaw), 0.0, -1.35 * sin(u_yaw));
+      // Camera framing: offset target toward outer left so the luminous 100% IP Core sits majestically toward right
+      float camDist = 6.35;
+      vec3 target = vec3(-1.30 * cos(u_yaw), 0.0, -1.30 * sin(u_yaw));
       vec3 camOffset = vec3(
         camDist * cos(u_pitch) * sin(u_yaw),
         camDist * sin(u_pitch),
@@ -86,96 +95,88 @@
       vec3 up = cross(right, fwd);
       vec3 rd = normalize(fwd * 1.48 + right * uv.x + up * uv.y);
 
-      // 1. Deep 3D Space & Volumetric Milky Way Nebula
-      vec3 col = vec3(0.012, 0.018, 0.042);
-      float band = exp(-pow(rd.y * 2.4 + rd.x * 0.45, 2.0) * 3.5);
-      float neb1 = fbm(rd * 3.4 + vec3(0.0, u_time * 0.008, 0.0));
-      float neb2 = fbm(rd * 7.2 + vec3(2.4, -1.1, 0.8));
-      vec3 nebCol = mix(vec3(0.05, 0.12, 0.28), vec3(0.28, 0.16, 0.10), smoothstep(0.25, 0.85, neb2));
-      col += nebCol * pow(neb1, 2.1) * band * 1.15;
-      col += vec3(0.04, 0.07, 0.16) * pow(neb2, 2.5) * 0.45;
+      // 1. Deep 3D Space & Volumetric HumanoidDojo Cyan/Cobalt Nebula
+      vec3 col = vec3(0.010, 0.016, 0.036);
+      float band = exp(-pow(rd.y * 2.3 + rd.x * 0.42, 2.0) * 3.4);
+      float neb1 = fbm(rd * 3.2 + vec3(0.0, u_time * 0.008, 0.0));
+      float neb2 = fbm(rd * 7.0 + vec3(2.4, -1.1, 0.8));
+      vec3 nebCol = mix(vec3(0.05, 0.14, 0.34), vec3(0.14, 0.36, 0.44), smoothstep(0.28, 0.82, neb2));
+      col += nebCol * pow(neb1, 2.0) * band * 1.15;
+      col += vec3(0.03, 0.08, 0.18) * pow(neb2, 2.4) * 0.45;
 
-      // Crisp 3D procedural starfield (two depth layers)
+      // Dual-layer 3D starfield
       vec3 sGrid1 = floor(rd * 190.0);
-      vec3 sFrac1 = fract(rd * 190.0) - 0.5;
       float sHash1 = hash31(sGrid1);
       if (sHash1 > 0.985) {
-        float d = length(sFrac1);
+        float d = length(fract(rd * 190.0) - 0.5);
         float br = smoothstep(0.32, 0.02, d) * pow((sHash1 - 0.985) / 0.015, 1.5);
-        vec3 sTint = mix(vec3(0.75, 0.88, 1.0), vec3(1.0, 0.88, 0.68), fract(sHash1 * 91.7));
+        vec3 sTint = mix(vec3(0.72, 0.92, 1.0), vec3(1.0, 0.94, 0.78), fract(sHash1 * 91.7));
         col += sTint * br * 1.35;
       }
       vec3 sGrid2 = floor(rd * 340.0 + 17.3);
       float sHash2 = hash31(sGrid2);
       if (sHash2 > 0.992) {
         float d2 = length(fract(rd * 340.0 + 17.3) - 0.5);
-        col += vec3(0.85, 0.9, 1.0) * smoothstep(0.35, 0.05, d2) * 0.55;
+        col += vec3(0.82, 0.92, 1.0) * smoothstep(0.35, 0.05, d2) * 0.55;
       }
 
-      // 2. Ray-sphere intersection with 3D Sun at origin (0,0,0), radius = 0.44
-      float sunR = 0.44;
+      // Closest approach of ray to the 100% IP Core at origin (0,0,0)
       float b = dot(ro, rd);
-      float c = dot(ro, ro) - sunR * sunR;
-      float h = b * b - c;
-      float tSun = (h > 0.0) ? (-b - sqrt(h)) : 1e5;
-
-      // Closest approach of ray to Sun center for volumetric corona & Mie scattering
       float tClosest = max(0.0, -b);
       vec3 closestPt = ro + rd * tClosest;
-      float dSun = length(closestPt);
+      float dCore = length(closestPt);
 
-      // 3. Ecliptic 3D Orbital Plane (y = 0) with glowing 3D rings & vast unconquered inner-system light falloff
+      // 2. Ecliptic 3D Orbital Plane (y = 0) with NON-LINEAR difficulty rings
       if (abs(rd.y) > 0.001) {
         float tPlane = -ro.y / rd.y;
-        if (tPlane > 0.0 && tPlane < tSun) {
+        if (tPlane > 0.0) {
           vec3 hp = ro + rd * tPlane;
           float r = length(hp.xz);
-          if (r > sunR * 1.05 && r < 4.75) {
-            // Subtle sunlit ecliptic dust disk (warm golden glow near Sun -> icy blue outer rim)
-            float dust = exp(-pow((r - 1.1) * 0.52, 2.0)) * 0.065;
-            float outerFade = smoothstep(4.75, 3.6, r);
-            vec3 dustCol = mix(vec3(1.0, 0.62, 0.18), vec3(0.24, 0.46, 0.88), smoothstep(0.6, 3.8, r));
+          if (r > 0.35 && r < 4.78) {
+            // Subtle luminous energy disc radiating from the IP Core
+            float dust = exp(-pow((r - 0.95) * 0.52, 2.0)) * 0.07;
+            float outerFade = smoothstep(4.78, 3.7, r);
+            vec3 dustCol = mix(vec3(0.30, 0.78, 0.94), vec3(0.18, 0.36, 0.85), smoothstep(0.6, 3.8, r));
             col += dustCol * dust * outerFade;
 
-            // Exact score-mapped 3D concentric orbital rings:
-            // r = 0.56 (100% corona) -> r = 4.46 (0% outer rim), span = 3.90
-            // 90%=0.95, 75%=1.535, 50%=2.51, 25%=3.485, 0%=4.46
-            float ringMask = 0.0;
-            vec3 ringCol = vec3(0.0);
-
-            float r90 = 0.56 + 0.10 * 3.90;
-            float r75 = 0.56 + 0.25 * 3.90;
-            float r50 = 0.56 + 0.50 * 3.90;
-            float r25 = 0.56 + 0.75 * 3.90;
-            float r00 = 0.56 + 1.00 * 3.90;
+            // Non-linear difficulty rings: 90%, 75%, 50%, 25%, 0%
+            // Notice how 50%->75%->90%->100% expands into a vast luminous inner sanctum!
+            float r90 = scoreR(0.90);
+            float r75 = scoreR(0.75);
+            float r50 = scoreR(0.50);
+            float r25 = scoreR(0.25);
+            float r00 = scoreR(0.00);
 
             float w = 0.011 * (1.0 + tPlane * 0.08);
             float m90 = exp(-pow((r - r90) / w, 2.0));
-            float m75 = exp(-pow((r - r75) / w, 2.0));
-            float m50 = exp(-pow((r - r50) / (w * 1.35), 2.0));
+            float m75 = exp(-pow((r - r75) / (w * 1.1), 2.0));
+            float m50 = exp(-pow((r - r50) / (w * 1.3), 2.0));
             float m25 = exp(-pow((r - r25) / w, 2.0));
             float m00 = exp(-pow((r - r00) / w, 2.0));
+            float mCore = exp(-pow((r - 0.62) / (w * 1.5), 2.0));
 
-            // Dashed modulation on outer rings for astronomical precision
             float ang = atan(hp.z, hp.x);
-            float dash = smoothstep(-0.1, 0.2, sin(ang * 48.0));
+            float dash = smoothstep(-0.1, 0.2, sin(ang * 52.0));
+            float innerPulse = 0.55 + 0.45 * sin(ang * 6.0 - u_time * 1.2);
 
-            ringCol += vec3(1.0, 0.78, 0.30) * m90 * 0.42;
-            ringCol += vec3(1.0, 0.72, 0.26) * m75 * 0.48;
-            ringCol += vec3(0.65, 0.80, 1.00) * m50 * 0.52;
-            ringCol += vec3(0.45, 0.64, 0.96) * m25 * (0.24 + 0.22 * dash);
-            ringCol += vec3(0.38, 0.52, 0.82) * m00 * (0.16 + 0.18 * dash);
+            vec3 ringCol = vec3(0.0);
+            ringCol += vec3(0.45, 0.92, 0.98) * mCore * (0.65 + 0.35 * innerPulse);
+            ringCol += vec3(0.35, 0.86, 0.96) * m90 * 0.52;
+            ringCol += vec3(0.26, 0.72, 0.98) * m75 * 0.54;
+            ringCol += vec3(0.55, 0.78, 1.00) * m50 * 0.52;
+            ringCol += vec3(0.38, 0.58, 0.92) * m25 * (0.24 + 0.22 * dash);
+            ringCol += vec3(0.32, 0.46, 0.78) * m00 * (0.16 + 0.18 * dash);
 
-            // Highlight the vast EMPTY UNCONQUERED inner zone between leading model and Sun!
-            if (u_leadR > 0.56 && r < u_leadR && r > 0.56) {
-              float pulseWave = 0.5 + 0.5 * sin(r * 5.0 - u_time * 1.4);
-              col += vec3(1.0, 0.68, 0.22) * (0.025 + 0.015 * pulseWave) * smoothstep(u_leadR, 0.56, r);
+            // Subtle energy waves rippling through the vast UNCONQUERED inner sanctum between top model and 100% IP!
+            if (u_leadR > 0.62 && r < u_leadR && r > 0.62) {
+              float wave = 0.5 + 0.5 * sin(r * 5.2 - u_time * 1.5);
+              col += vec3(0.24, 0.70, 0.96) * (0.024 + 0.016 * wave) * smoothstep(u_leadR, 0.62, r);
             }
 
-            // Highlight hovered model's exact 3D orbit ring in blazing gold!
+            // Highlight hovered model's exact 3D orbit ring in radiant cyan-gold!
             if (u_hoverR > 0.5) {
-              float mh = exp(-pow((r - u_hoverR) / (w * 1.8), 2.0));
-              ringCol += vec3(1.0, 0.86, 0.32) * mh * 1.35;
+              float mh = exp(-pow((r - u_hoverR) / (w * 1.85), 2.0));
+              ringCol += vec3(0.55, 0.96, 1.0) * mh * 1.4;
             }
 
             col += ringCol;
@@ -183,56 +184,30 @@
         }
       }
 
-      // 4. Volumetric 3D Solar Corona, God Rays & Anamorphic Lens Flare
-      float angSun = atan(closestPt.y, closestPt.x);
-      float rays = 0.72 + 0.28 * sin(angSun * 7.0 + u_time * 0.25) * cos(angSun * 11.0 - u_time * 0.18);
-      float cInner = exp(-max(0.0, dSun - sunR * 0.88) * 3.8);
-      float cMid = exp(-max(0.0, dSun - sunR * 0.7) * 1.65) * rays;
-      float cOuter = exp(-dSun * 0.62);
+      // 3. Volumetric HumanoidDojo Mint-Sky-Cobalt Energy Corona behind the floating IP
+      float angCore = atan(closestPt.y, closestPt.x);
+      float rays = 0.74 + 0.26 * sin(angCore * 6.0 + u_time * 0.35) * cos(angCore * 9.0 - u_time * 0.22);
+      float cInner = exp(-dCore * 3.1);
+      float cMid = exp(-dCore * 1.45) * rays;
+      float cOuter = exp(-dCore * 0.58);
 
-      col += vec3(1.0, 0.94, 0.76) * cInner * 1.35;
-      col += vec3(1.0, 0.56, 0.14) * cMid * 0.68;
-      col += vec3(0.85, 0.36, 0.08) * cOuter * 0.22;
+      col += vec3(0.82, 0.97, 1.00) * cInner * 1.15;
+      col += vec3(0.23, 0.68, 0.96) * cMid * 0.62;
+      col += vec3(0.18, 0.38, 0.85) * cOuter * 0.26;
 
-      // Subtle cinema horizontal anamorphic streak passing through the projected Sun
-      vec3 sunDir = normalize(-ro);
-      float sunAlign = dot(rd, sunDir);
-      if (sunAlign > 0.0) {
-        vec3 sunScreenDiff = rd - sunDir * sunAlign;
-        float horiz = dot(sunScreenDiff, right);
-        float vert = dot(sunScreenDiff, up);
-        float streak = exp(-abs(vert) * 115.0) * exp(-abs(horiz) * 2.8);
-        col += vec3(1.0, 0.82, 0.45) * streak * 0.55;
+      // Subtle horizontal sci-fi lens flare through the IP Core
+      vec3 coreDir = normalize(-ro);
+      float coreAlign = dot(rd, coreDir);
+      if (coreAlign > 0.0) {
+        vec3 diff = rd - coreDir * coreAlign;
+        float horiz = dot(diff, right);
+        float vert = dot(diff, up);
+        float streak = exp(-abs(vert) * 110.0) * exp(-abs(horiz) * 2.8);
+        col += vec3(0.45, 0.88, 1.0) * streak * 0.55;
       }
 
-      // 5. Ray-Marched 3D Boiling Plasma Sun Surface
-      if (h > 0.0 && tSun > 0.0) {
-        vec3 sp = ro + rd * tSun;
-        vec3 n = normalize(sp);
-        // Slowly rotate solar surface in 3D
-        vec3 rotN = n;
-        rotN.xz = rot2(u_time * 0.12) * rotN.xz;
-
-        float gran1 = fbm(rotN * 5.2 + vec3(u_time * 0.08, -u_time * 0.05, 0.0));
-        float gran2 = fbm(rotN * 11.5 - vec3(0.0, u_time * 0.11, u_time * 0.06));
-        float plasma = gran1 * 0.65 + gran2 * 0.35;
-
-        float ndv = max(0.0, dot(n, -rd));
-        float limb = pow(ndv, 0.48);
-
-        vec3 hotCore = vec3(1.0, 0.99, 0.92);
-        vec3 midFire = vec3(1.0, 0.66, 0.16);
-        vec3 darkRim = vec3(0.88, 0.24, 0.04);
-
-        vec3 sunCol = mix(darkRim, midFire, smoothstep(0.15, 0.72, limb + (plasma - 0.5) * 0.35));
-        sunCol = mix(sunCol, hotCore, smoothstep(0.55, 0.98, limb + (plasma - 0.45) * 0.32));
-        // Fresnel incandescent rim glow
-        sunCol += vec3(1.0, 0.78, 0.35) * pow(1.0 - ndv, 2.8) * 0.85;
-        col = sunCol * 1.25;
-      }
-
-      // Filmic tone-mapping preserving luminous whites & deep velvety blacks
-      col = 1.0 - exp(-col * 1.32);
+      // Filmic tone-mapping
+      col = 1.0 - exp(-col * 1.35);
       col = pow(max(col, 0.0), vec3(0.96));
       gl_FragColor = vec4(col, 1.0);
     }
@@ -245,15 +220,23 @@
       this.pinsEl = pinsEl;
       this.cb = callbacks || {};
 
-      // Overlay 2D canvas for crisp HUD scale labels, orbital wake trails & hover distance vector
+      // Overlay 2D HUD canvas for crisp labels, wake trails & hover distance beam
       this.hudCanvas = document.createElement('canvas');
       this.hudCanvas.className = 'solar-3d-canvas';
       this.hudCanvas.style.pointerEvents = 'none';
       this.stage.insertBefore(this.hudCanvas, this.pinsEl);
       this.hudCtx = this.hudCanvas.getContext('2d');
 
-      // Camera: dramatic Interstellar 3D angle looking across the vast outer system toward the distant blazing Sun on the right
-      this.defaultCam = { yaw: 0.18, pitch: 0.42 };
+      // Floating 3D-projected HumanoidDojo IP Center Emblem
+      this.ipEl = document.createElement('div');
+      this.ipEl.className = 'solar-ip-core';
+      this.ipEl.innerHTML = `
+        <div class="solar-ip-ring"></div>
+        <img class="solar-ip-img" src="assets/dojo-ip-center.png" alt="HumanoidDojo 100% Core" />
+        <div class="solar-ip-tag">100% · DOJO CORE</div>`;
+      this.stage.appendChild(this.ipEl);
+
+      this.defaultCam = { yaw: 0.18, pitch: 0.44 };
       this.cam = { ...this.defaultCam };
       this.vel = { yaw: 0, pitch: 0 };
       this.dragging = false;
@@ -379,15 +362,13 @@
       this.metric = metric;
       this.topScore = sortedRows.length ? sortedRows[0][metric] : 0;
 
-      // Exact world-space 3D orbital radius matching GLSL shader:
-      // 100% Sun corona = 0.56, 0% Outer Rim = 4.46 (span = 3.90)
-      // Spread initial angles across the left-front hemisphere (-X side) so ALL models start far across the vast chasm from the blazing Sun!
-      const initAngles = [Math.PI * 1.02, Math.PI * 0.84, Math.PI * 1.18, Math.PI * 0.72, Math.PI * 1.32, Math.PI * 0.93, Math.PI * 1.11, Math.PI * 0.62];
+      // Spread models gracefully across the cold outer left hemisphere (-X) on non-linear difficulty radii!
+      const initAngles = [Math.PI * 1.01, Math.PI * 0.85, Math.PI * 1.17, Math.PI * 0.72, Math.PI * 1.30, Math.PI * 0.93, Math.PI * 1.09, Math.PI * 0.62];
 
       this.models = sortedRows.map((row, idx) => {
         const val = Math.max(0, Math.min(100, Number(row[metric]) || 0));
-        const r = 0.56 + (1 - val / 100) * 3.90;
-        const speed = 0.022 + (val / 100) * 0.036; // serene astronomical orbital drift
+        const r = scoreToRadius(val);
+        const speed = 0.020 + (val / 100) * 0.032;
         return {
           row,
           rank: idx + 1,
@@ -434,12 +415,11 @@
       });
     }
 
-    // Exact same camera matrix as GLSL fragment shader for pixel-perfect 3D alignment!
     getCameraBasis() {
-      const camDist = 6.2;
+      const camDist = 6.35;
       const cy = Math.cos(this.cam.yaw), sy = Math.sin(this.cam.yaw);
       const cp = Math.cos(this.cam.pitch), sp = Math.sin(this.cam.pitch);
-      const tx = -1.35 * cy, ty = 0, tz = -1.35 * sy;
+      const tx = -1.30 * cy, ty = 0, tz = -1.30 * sy;
       const rox = tx + camDist * cp * sy;
       const roy = ty + camDist * sp;
       const roz = tz + camDist * cp * cy;
@@ -448,12 +428,10 @@
       const fl = Math.hypot(fx, fy, fz);
       const fwd = [fx / fl, fy / fl, fz / fl];
 
-      // right = normalize(cross(fwd, (0,1,0))) = (-fwd.z, 0, fwd.x)
       let rx = -fwd[2], ry = 0, rz = fwd[0];
       const rl = Math.hypot(rx, ry, rz) || 1;
       const right = [rx / rl, 0, rz / rl];
 
-      // up = cross(right, fwd)
       const up = [
         right[1] * fwd[2] - right[2] * fwd[1],
         right[2] * fwd[0] - right[0] * fwd[2],
@@ -471,43 +449,33 @@
       const x = dx * basis.right[0] + dy * basis.right[1] + dz * basis.right[2];
       const y = dx * basis.up[0] + dy * basis.up[1] + dz * basis.up[2];
       const fov = 1.48;
-      const u = (x / z) * fov;
-      const v = (y / z) * fov;
-      const sx = 0.5 * this.w + u * this.h;
-      const sy = 0.5 * this.h - v * this.h;
-      return { x: sx, y: sy, z, scale: (6.2 / z) };
+      const sx = 0.5 * this.w + ((x / z) * fov) * this.h;
+      const sy = 0.5 * this.h - ((y / z) * fov) * this.h;
+      return { x: sx, y: sy, z, scale: (6.35 / z) };
     }
 
-    drawHUD(basis) {
+    drawHUD(basis, coreP) {
       const ctx = this.hudCtx;
       ctx.clearRect(0, 0, this.w, this.h);
 
-      const sunP = this.project3D(0, 0, 0, basis);
-
-      // 1. Crisp 3D-projected orbital scale ticks along the -X ecliptic axis
+      // 1. Non-linear difficulty orbital scale ticks (notice the vast expanding gaps 50% -> 75% -> 90% -> 100%!)
       const ticks = [
-        { r: 0.56 + 1.00 * 3.90, txt: '0% OUTER RIM', col: 'rgba(186,210,255,0.72)' },
-        { r: 0.56 + 0.75 * 3.90, txt: '25%', col: 'rgba(186,210,255,0.78)' },
-        { r: 0.56 + 0.50 * 3.90, txt: '50%', col: 'rgba(226,232,240,0.88)' },
-        { r: 0.56 + 0.25 * 3.90, txt: '75%', col: 'rgba(253,224,71,0.88)' },
-        { r: 0.56 + 0.10 * 3.90, txt: '90%', col: 'rgba(253,224,71,0.92)' }
+        { s: 0, txt: '0%', col: 'rgba(148,184,240,0.72)' },
+        { s: 25, txt: '25%', col: 'rgba(165,198,250,0.78)' },
+        { s: 50, txt: '50%', col: 'rgba(215,232,255,0.88)' },
+        { s: 75, txt: '75%', col: 'rgba(125,224,255,0.92)' },
+        { s: 90, txt: '90%', col: 'rgba(165,243,252,0.95)' }
       ];
       ctx.font = '600 10px "Roboto Mono", monospace';
       ctx.textAlign = 'center';
       for (const tk of ticks) {
-        const p = this.project3D(-tk.r, 0, 0, basis);
-        if (!p || p.x < 24 || p.x > this.w - 24 || p.y < 18 || p.y > this.h - 18) continue;
+        const p = this.project3D(-scoreToRadius(tk.s), 0, 0, basis);
+        if (!p || p.x < 22 || p.x > this.w - 22 || p.y < 18 || p.y > this.h - 18) continue;
         ctx.fillStyle = tk.col;
         ctx.fillText(tk.txt, p.x, p.y - 6);
       }
 
-      if (sunP && sunP.x > 0 && sunP.x < this.w) {
-        ctx.font = '700 10.5px "Roboto Mono", monospace';
-        ctx.fillStyle = '#fef08a';
-        ctx.fillText('100% SUN ☀', sunP.x, sunP.y - 44 * Math.min(1.2, sunP.scale));
-      }
-
-      // 2. Glowing Keplerian wake trails & hover distance vector straight to the blazing 100% Sun
+      // 2. Glowing Keplerian wake trails & hover distance beam straight to the 100% Dojo Core
       for (const m of this.models) {
         const isHov = this.hoveredId === m.row.id;
         ctx.beginPath();
@@ -519,15 +487,15 @@
           if (!moved) { ctx.moveTo(p.x, p.y); moved = true; }
           else ctx.lineTo(p.x, p.y);
         }
-        ctx.strokeStyle = isHov ? 'rgba(253,224,71,0.95)' : 'rgba(147,197,253,0.42)';
+        ctx.strokeStyle = isHov ? 'rgba(125,240,255,0.95)' : 'rgba(147,197,253,0.42)';
         ctx.lineWidth = isHov ? 2.4 : 1.3;
         ctx.stroke();
 
-        if (isHov && sunP && m.proj) {
+        if (isHov && coreP && m.proj) {
           ctx.beginPath();
           ctx.moveTo(m.proj.x, m.proj.y);
-          ctx.lineTo(sunP.x, sunP.y);
-          ctx.strokeStyle = 'rgba(253,224,71,0.9)';
+          ctx.lineTo(coreP.x, coreP.y);
+          ctx.strokeStyle = 'rgba(125,240,255,0.9)';
           ctx.lineWidth = 1.6;
           ctx.setLineDash([5, 4]);
           ctx.stroke();
@@ -535,22 +503,23 @@
         }
       }
 
-      // 3. Unconquered distance telemetry pill at bottom-right
-      const gap = (100 - this.topScore).toFixed(1);
+      // 3. Non-linear difficulty distance telemetry pill
+      const progressPct = Math.round(Math.pow(Math.max(0, Math.min(1, this.topScore / 100)), DIFF_EXP) * 100);
+      const remainPct = 100 - progressPct;
       const unit = this.metric === 'sr' ? '% SR' : ' PS';
-      const label = `Leading ${this.topScore.toFixed(1)}${unit} · ${gap}${unit} unconquered chasm to 100% Sun`;
-      ctx.font = '600 11px "Roboto Mono", monospace';
-      const tw = ctx.measureText(label).width + 26;
+      const label = `Top ${this.topScore.toFixed(1)}${unit} · Non-linear scale: ${remainPct}% of the frontier still unconquered`;
+      ctx.font = '600 10.5px "Roboto Mono", monospace';
+      const tw = ctx.measureText(label).width + 24;
       const bx = this.w - tw - 14;
       const by = this.h - 36;
-      ctx.fillStyle = 'rgba(8, 12, 26, 0.74)';
-      ctx.strokeStyle = 'rgba(253, 224, 71, 0.42)';
+      ctx.fillStyle = 'rgba(8, 14, 30, 0.76)';
+      ctx.strokeStyle = 'rgba(77, 180, 188, 0.5)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.roundRect(bx, by, tw, 24, 12);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#fef08a';
+      ctx.fillStyle = '#bae6fd';
       ctx.textAlign = 'center';
       ctx.fillText(label, bx + tw / 2, by + 15.5);
     }
@@ -571,7 +540,7 @@
         for (const m of this.models) m.angle += m.speed * dt;
       }
 
-      // 1. Render GPU WebGL 3D Sun, Volumetric Corona, Milky Way & 3D Orbital Plane
+      // 1. Render GPU WebGL 3D Nebula, Volumetric Energy Corona & Non-Linear Difficulty Rings
       if (this.gl) {
         const gl = this.gl;
         const hovModel = this.hoveredId ? this.models.find(x => x.row.id === this.hoveredId) : null;
@@ -585,11 +554,24 @@
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
-      // 2. Project all 3D models using the exact same camera basis & sync Logo pins
+      // 2. Project 100% HumanoidDojo IP Core at (0, bob, 0)
       const basis = this.getCameraBasis();
-      const sunP = this.project3D(0, 0, 0, basis);
-      const sunZ = sunP ? sunP.z : 6.2;
+      const bobY = Math.sin(this.time * 2.1) * 0.06;
+      const coreP = this.project3D(0, bobY, 0, basis);
+      const coreZ = coreP ? coreP.z : 6.35;
 
+      if (coreP && coreP.x > -60 && coreP.x < this.w + 60) {
+        const cScale = Math.max(0.65, Math.min(1.3, coreP.scale * 0.96));
+        this.ipEl.style.opacity = '1';
+        this.ipEl.style.left = `${coreP.x.toFixed(1)}px`;
+        this.ipEl.style.top = `${coreP.y.toFixed(1)}px`;
+        this.ipEl.style.zIndex = String(Math.max(2, Math.round(35 - coreZ * 2.5)));
+        this.ipEl.style.transform = `translate(-50%, -50%) scale(${cScale.toFixed(3)})`;
+      } else {
+        this.ipEl.style.opacity = '0';
+      }
+
+      // 3. Project all 3D models & sync Logo pins with true depth sorting relative to the IP Core
       for (const m of this.models) {
         const p = this.project3D(m.r * Math.cos(m.angle), 0, m.r * Math.sin(m.angle), basis);
         m.proj = p;
@@ -607,7 +589,7 @@
         const depthScale = Math.max(0.68, Math.min(1.24, p.scale * 0.92));
         const isHov = this.hoveredId === m.row.id;
         const zIdx = isHov ? 50 : Math.max(2, Math.round(35 - p.z * 2.5));
-        const op = isHov ? 1 : (p.z > sunZ + 1.5 ? 0.72 : 1);
+        const op = isHov ? 1 : (p.z > coreZ + 1.5 ? 0.72 : 1);
 
         el.style.left = `${p.x.toFixed(1)}px`;
         el.style.top = `${p.y.toFixed(1)}px`;
@@ -616,7 +598,7 @@
         el.style.transform = `translate(-50%, -19px) scale(${(isHov ? depthScale * 1.15 : depthScale).toFixed(3)})`;
       }
 
-      this.drawHUD(basis);
+      this.drawHUD(basis, coreP);
       requestAnimationFrame(this.loop);
     }
   }
