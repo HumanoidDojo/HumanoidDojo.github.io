@@ -55,27 +55,21 @@
   }
 
   function applyDawnLuminance(rawScore) {
-    // Score-reactive Ink-to-Daybreak luminance: lower = deeper dark ink, higher = brighter luminous white
+    // Score-reactive Solar Corona: higher score = closer to Sun = brighter, wider corona
     const s = Math.max(0, Math.min(100, Number(rawScore) || 0));
     state.dawnScore = s;
     const t = s / 100;
-    const photo = $('#dawn-photo-bg');
-    const veil = $('#dawn-ink-veil');
+    const corona = $('#solar-corona-ring');
     const badge = $('#dawn-stage-badge');
 
-    if (photo) {
-      const bright = lerp(0.8, 1.12, t).toFixed(2);
-      const contrast = lerp(1.18, 0.9, t).toFixed(2);
-      photo.style.filter = `brightness(${bright}) contrast(${contrast})`;
-    }
-    if (veil) {
-      const darkMist = Math.max(0, lerp(0.28, 0, t * 1.4)).toFixed(2);
-      const whiteGlow = Math.max(0, lerp(0, 0.34, (t - 0.35) / 0.65)).toFixed(2);
-      veil.style.background = `linear-gradient(135deg, rgba(15,23,42,${darkMist}) 0%, rgba(255,255,255,${whiteGlow}) 100%)`;
+    if (corona) {
+      const scale = lerp(0.76, 1.38, t).toFixed(3);
+      corona.style.transform = `scale(${scale})`;
+      corona.style.opacity = lerp(0.55, 1.0, t).toFixed(2);
     }
     if (badge) {
-      const phase = s < 18 ? 'Deep Ink' : s < 42 ? 'Morning Mist' : s < 70 ? 'Breaking Light' : 'Pure Daybreak';
-      badge.textContent = `${phase} · ${s.toFixed(1)}%`;
+      const dist = (100 - s).toFixed(1);
+      badge.textContent = `Closest Orbit · ${s.toFixed(1)}% (${dist} to Sun)`;
     }
   }
 
@@ -330,10 +324,20 @@
         if (!row) return;
         showMountainTooltip(row, pin.dataset.rank, Number(pin.dataset.x), Number(pin.dataset.y));
         applyDawnLuminance(row[metric]);
+        const orb = $(`#orbit-${row.id}`);
+        const ray = $(`#ray-${row.id}`);
+        if (orb) orb.classList.add('active');
+        if (ray) ray.classList.add('active');
       });
       pin.addEventListener('mouseleave', () => {
         hideMountainTooltip();
         applyDawnLuminance(topScore);
+        if (row) {
+          const orb = $(`#orbit-${row.id}`);
+          const ray = $(`#ray-${row.id}`);
+          if (orb) orb.classList.remove('active');
+          if (ray) ray.classList.remove('active');
+        }
       });
       pin.addEventListener('click', () => {
         state.highlightedModelId = pin.dataset.pinId;
@@ -359,45 +363,65 @@
     return MODEL_LOGOS[id] || MODEL_LOGOS[base] || '';
   }
 
-  function renderAllDawnViews(sorted, rows, metric, topScore) {
-    // Exact mathematical Y-alignment to SVG gridlines (0% = 92.558%, 100% = 12.558%, 0.8% per score pt)
-    // Anti-overlap ONLY adjusts X horizontally so every pin's Y altitude is 100% faithful to its score.
-    const pts = sorted.map((row, idx) => {
-      const val = Math.max(0, Math.min(100, row[metric]));
-      const y = 92.558 - val * 0.8;
-      // Spread X along the ascending diagonal with gentle rank-based stagger
-      const x = Math.max(12, Math.min(86, 16 + val * 0.68 + ((idx % 2 === 0 ? 1 : -1) * 2.5)));
-      return { row, val, x, y };
-    });
-
-    for (let iter = 0; iter < 10; iter++) {
-      for (let i = 0; i < pts.length; i++) {
-        for (let j = i + 1; j < pts.length; j++) {
-          const dx = pts[j].x - pts[i].x;
-          const dy = pts[j].y - pts[i].y;
-          if (Math.abs(dx) < 13.5 && Math.abs(dy) < 15.5) {
-            const pushX = dx >= 0 ? 4.2 : -4.2;
-            pts[i].x = Math.max(10, Math.min(88, pts[i].x - pushX));
-            pts[j].x = Math.max(10, Math.min(88, pts[j].x + pushX));
-          }
-        }
-      }
+  function renderSolarStars() {
+    const g = $('#solar-stars');
+    if (!g || g.childNodes.length) return;
+    // Deterministic subtle ambient starfield
+    const dots = [];
+    for (let i = 0; i < 64; i++) {
+      const x = ((i * 173 + 47) % 1060) + 20;
+      const y = ((i * 97 + 31) % 420) + 20;
+      const r = (i % 5 === 0) ? 1.5 : 0.9;
+      const op = (0.35 + ((i * 37) % 60) / 100).toFixed(2);
+      dots.push(`<circle cx="${x}" cy="${y}" r="${r}" opacity="${op}" />`);
     }
+    g.innerHTML = dots.join('');
+  }
 
-    $('#mountain-pins').innerHTML = pts
-      .map(({ row, val, x, y }, idx) => {
+  function renderAllDawnViews(sorted, rows, metric, topScore) {
+    renderSolarStars();
+    // Heliocentric Keplerian Elliptical Orbits:
+    // Center Sun = (550, 230) in 1100x460 SVG.
+    // Higher score = strictly smaller orbital radius (closer to the Sun).
+    // 100% -> (rx=58, ry=32), 0% -> (rx=475, ry=192)
+    const cx = 550, cy = 230;
+    const anglesDeg = [-32, 152, 28, -148, -98, 86, 176, -12, 124, -64];
+
+    const dynSvg = [];
+    const pinsHtml = sorted
+      .map((row, idx) => {
+        const val = Math.max(0, Math.min(100, row[metric]));
+        const frac = 1 - val / 100;
+        const rx = 58 + frac * (475 - 58);
+        const ry = 32 + frac * (192 - 32);
+        const deg = anglesDeg[idx % anglesDeg.length];
+        const rad = (deg * Math.PI) / 180;
+        const px = cx + rx * Math.cos(rad);
+        const py = cy + ry * Math.sin(rad);
+        const xPct = (px / 1100) * 100;
+        const yPct = (py / 460) * 100;
+
+        dynSvg.push(
+          `<ellipse class="solar-model-orbit" id="orbit-${row.id}" cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" />`,
+          `<line class="solar-ray" id="ray-${row.id}" x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" />`
+        );
+
         const rankClass = idx < 3 ? `rank-${idx + 1}` : '';
         const logo = getModelLogo(row.id);
         const bubbleInner = logo
           ? `<img class="pin-logo" src="${logo}" alt="${row.model}" />`
           : row.short;
         return `
-          <button class="mountain-pin ${rankClass}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;" data-pin-id="${row.id}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-rank="${idx + 1}" type="button">
+          <button class="mountain-pin ${rankClass}" style="left:${xPct.toFixed(2)}%;top:${yPct.toFixed(2)}%;" data-pin-id="${row.id}" data-x="${xPct.toFixed(2)}" data-y="${yPct.toFixed(2)}" data-rank="${idx + 1}" type="button">
             <span class="pin-bubble">${bubbleInner}</span>
             <span class="pin-label">${row.model}</span>
           </button>`;
       })
       .join('');
+
+    const dynLayer = $('#solar-dynamic-layer');
+    if (dynLayer) dynLayer.innerHTML = dynSvg.join('');
+    $('#mountain-pins').innerHTML = pinsHtml;
     bindPinInteractions($('#mountain-pins'), sorted, rows, metric, topScore);
   }
 
@@ -585,19 +609,15 @@
     // Domain filter pills
     $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
 
-    // 4 Ink-Wash Daybreak Mountain backdrop switcher (higher score = whiter/brighter)
-    const MASTER_MAP = {
-      pomo: 'assets/ink-pomo.jpg',
-      minimal: 'assets/ink-minimal.jpg',
-      song: 'assets/ink-song.jpg',
-      daybreak: 'assets/ink-daybreak.jpg'
-    };
+    // 3 Solar System Leaderboard themes switcher (Solar Orrery default)
     $$('.dawn-bg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         $$('.dawn-bg-btn').forEach(b => b.classList.toggle('active', b === btn));
-        const photo = $('#dawn-photo-bg');
-        const nextSrc = MASTER_MAP[btn.dataset.master];
-        if (photo && nextSrc) photo.src = nextSrc;
+        const card = $('#dawn-mountain-card');
+        if (card) {
+          card.classList.remove('solar-theme-orrery', 'solar-theme-ink', 'solar-theme-cosmos');
+          card.classList.add(`solar-theme-${btn.dataset.solar}`);
+        }
       });
     });
 

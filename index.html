@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205m" />
+  <link rel="stylesheet" href="styles.css?v=20261205n" />
 </head>
 <body>
 
@@ -224,34 +224,75 @@
           <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real (Table 5)</button>
         </div>
 
-        <div class="mountain-card" id="dawn-mountain-card">
+        <div class="mountain-card solar-theme-orrery" id="dawn-mountain-card">
           <div class="mountain-meta">
-            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">Ink Mist · 44.0%</span></span>
-            <div class="dawn-bg-switch" role="group" aria-label="Ink-Wash Daybreak Mountain styles">
-              <button class="dawn-bg-btn active" data-master="pomo" type="button">1 · Splashed Cloud</button>
-              <button class="dawn-bg-btn" data-master="minimal" type="button">2 · Minimal Ink</button>
-              <button class="dawn-bg-btn" data-master="song" type="button">3 · Song Peak</button>
-              <button class="dawn-bg-btn" data-master="daybreak" type="button">4 · Daybreak Pass</button>
+            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">Closest Orbit · 44.0%</span></span>
+            <div class="dawn-bg-switch" role="group" aria-label="Solar System Leaderboard styles">
+              <button class="dawn-bg-btn active" data-solar="orrery" type="button">1 · Solar Orrery</button>
+              <button class="dawn-bg-btn" data-solar="ink" type="button">2 · Ink Cosmos</button>
+              <button class="dawn-bg-btn" data-solar="cosmos" type="button">3 · Deep Space</button>
             </div>
           </div>
 
-          <div class="dawn-photo-stage" id="view-mountain">
-            <div class="dawn-photo-bg-wrap">
-              <img class="dawn-photo-bg" id="dawn-photo-bg" src="assets/ink-pomo.jpg" alt="HumanoidDojo Ink-Wash Daybreak Mountain" />
-              <div class="dawn-ink-veil" id="dawn-ink-veil"></div>
-            </div>
+          <div class="solar-stage" id="view-mountain">
+            <svg class="solar-svg" id="solar-svg" viewBox="0 0 1100 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <radialGradient id="sun-corona" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+                  <stop offset="22%" stop-color="#fde68a" stop-opacity="0.92" />
+                  <stop offset="52%" stop-color="#f59e0b" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="sun-core" cx="42%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="48%" stop-color="#fef08a" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </radialGradient>
+                <radialGradient id="ink-corona" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                  <stop offset="35%" stop-color="#e2e8f0" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#94a3b8" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="cosmos-bg" cx="50%" cy="50%" r="62%">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="55%" stop-color="#0f172a" />
+                  <stop offset="100%" stop-color="#060b18" />
+                </radialGradient>
+              </defs>
 
-            <svg class="dawn-guides" viewBox="0 0 1100 430" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="28" y1="54" x2="1072" y2="54" stroke="rgba(15,23,42,0.09)" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="28" y1="140" x2="1072" y2="140" stroke="rgba(15,23,42,0.07)" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="28" y1="226" x2="1072" y2="226" stroke="rgba(15,23,42,0.07)" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="28" y1="312" x2="1072" y2="312" stroke="rgba(15,23,42,0.07)" stroke-dasharray="4 6" stroke-width="1" />
-              <line x1="28" y1="398" x2="1072" y2="398" stroke="rgba(15,23,42,0.08)" stroke-width="1" />
-              <text x="920" y="44" fill="#9a6700" font-family="Roboto Mono, monospace" font-size="11" font-weight="700">100% DAYBREAK ☀</text>
-              <text x="34" y="133" fill="rgba(71,85,105,0.68)" font-family="Roboto Mono, monospace" font-size="11">75%</text>
-              <text x="34" y="219" fill="rgba(71,85,105,0.68)" font-family="Roboto Mono, monospace" font-size="11">50%</text>
-              <text x="34" y="305" fill="rgba(71,85,105,0.68)" font-family="Roboto Mono, monospace" font-size="11">25%</text>
-              <text x="34" y="391" fill="rgba(71,85,105,0.68)" font-family="Roboto Mono, monospace" font-size="11">0%</text>
+              <!-- Background layer (styled per theme via CSS) -->
+              <rect class="solar-bg-rect" x="0" y="0" width="1100" height="460" rx="14" />
+
+              <!-- Subtle crosshair & ecliptic axes -->
+              <line class="solar-axis" x1="55" y1="230" x2="1045" y2="230" />
+              <line class="solar-axis" x1="550" y1="26" x2="550" y2="434" />
+
+              <!-- Subtle ambient starfield dots (visible mainly in Deep Space / Ink Cosmos) -->
+              <g class="solar-stars" id="solar-stars"></g>
+
+              <!-- Exact mathematical elliptical score orbits: 0%, 25%, 50%, 75% -->
+              <ellipse class="solar-orbit orbit-0" cx="550" cy="230" rx="475" ry="192" />
+              <ellipse class="solar-orbit orbit-25" cx="550" cy="230" rx="370.75" ry="152" />
+              <ellipse class="solar-orbit orbit-50" cx="550" cy="230" rx="266.5" ry="112" />
+              <ellipse class="solar-orbit orbit-75" cx="550" cy="230" rx="162.25" ry="72" />
+
+              <!-- Dynamic per-model orbit highlights & hover ray to Sun -->
+              <g id="solar-dynamic-layer"></g>
+
+              <!-- Orbit scale labels along the right ecliptic axis -->
+              <text class="solar-orbit-label" x="716" y="224">75%</text>
+              <text class="solar-orbit-label" x="820" y="224">50%</text>
+              <text class="solar-orbit-label" x="924" y="224">25%</text>
+              <text class="solar-orbit-label" x="1028" y="224">0%</text>
+
+              <!-- Central Sun (100% Mastery Star) -->
+              <g class="solar-sun-group" id="solar-sun-group">
+                <circle class="solar-corona-ring" id="solar-corona-ring" cx="550" cy="230" r="88" fill="url(#sun-corona)" />
+                <circle class="solar-compass-ring" cx="550" cy="230" r="46" />
+                <circle class="solar-sun-disc" cx="550" cy="230" r="30" fill="url(#sun-core)" />
+                <text class="solar-sun-pct" x="550" y="228" text-anchor="middle">100%</text>
+                <text class="solar-sun-sub" x="550" y="241" text-anchor="middle">SUN</text>
+              </g>
             </svg>
 
             <div id="mountain-pins"></div>
@@ -420,8 +461,8 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261205m"></script>
-  <script src="data.js?v=20261205m"></script>
-  <script src="app.js?v=20261205m"></script>
+  <script src="dojo-bot.js?v=20261205n"></script>
+  <script src="data.js?v=20261205n"></script>
+  <script src="app.js?v=20261205n"></script>
 </body>
 </html>
