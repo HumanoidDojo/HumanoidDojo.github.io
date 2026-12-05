@@ -55,21 +55,19 @@
   }
 
   function applyDawnLuminance(rawScore) {
-    // Score-reactive Solar Corona: higher score = closer to Sun = brighter, wider corona
     const s = Math.max(0, Math.min(100, Number(rawScore) || 0));
     state.dawnScore = s;
     const t = s / 100;
-    const corona = $('#solar-corona-ring');
+    const bg = $('#solar-bg-img');
     const badge = $('#dawn-stage-badge');
 
-    if (corona) {
-      const scale = lerp(0.76, 1.38, t).toFixed(3);
-      corona.style.transform = `scale(${scale})`;
-      corona.style.opacity = lerp(0.55, 1.0, t).toFixed(2);
+    if (bg) {
+      const bright = lerp(0.92, 1.14, t).toFixed(2);
+      bg.style.filter = `brightness(${bright})`;
     }
     if (badge) {
-      const dist = (100 - s).toFixed(1);
-      badge.textContent = `Closest Orbit · ${s.toFixed(1)}% (${dist} to Sun)`;
+      const gap = (100 - s).toFixed(1);
+      badge.textContent = `Leading ${s.toFixed(1)}% · ${gap}% still unconquered to Sun`;
     }
   }
 
@@ -363,47 +361,36 @@
     return MODEL_LOGOS[id] || MODEL_LOGOS[base] || '';
   }
 
-  function renderSolarStars() {
-    const g = $('#solar-stars');
-    if (!g || g.childNodes.length) return;
-    // Deterministic subtle ambient starfield
-    const dots = [];
-    for (let i = 0; i < 64; i++) {
-      const x = ((i * 173 + 47) % 1060) + 20;
-      const y = ((i * 97 + 31) % 420) + 20;
-      const r = (i % 5 === 0) ? 1.5 : 0.9;
-      const op = (0.35 + ((i * 37) % 60) / 100).toFixed(2);
-      dots.push(`<circle cx="${x}" cy="${y}" r="${r}" opacity="${op}" />`);
-    }
-    g.innerHTML = dots.join('');
-  }
-
   function renderAllDawnViews(sorted, rows, metric, topScore) {
-    renderSolarStars();
-    // Heliocentric Keplerian Elliptical Orbits:
-    // Center Sun = (550, 230) in 1100x460 SVG.
-    // Higher score = strictly smaller orbital radius (closer to the Sun).
-    // 100% -> (rx=58, ry=32), 0% -> (rx=475, ry=192)
-    const cx = 550, cy = 230;
-    const anglesDeg = [-32, 152, 28, -148, -98, 86, 176, -12, 124, -64];
+    // Far-Right Sun Horizon Orbital Coordinate System:
+    // Sun center = (1128, 230) in 1100x460 viewBox; Sun limb = R 118 (x=1010, 100%).
+    // Outer rim (0%) = R 1038 (x=90). Every model's radial distance R(score) = 118 + (1 - score/100) * 920.
+    // All current models (0-45%) orbit way out in the cold left half, visually emphasizing the vast unconquered expanse to 100%!
+    const cx = 1128, cy = 230;
+    const rMin = 118, rSpan = 920;
+    // Spread models gracefully along the vertical arc (around 180 deg = due left from Sun) with zero overlap
+    const arcOffsetsDeg = [0, -10.5, 11.0, -5.8, 6.2, -14.8, 15.2, -2.5, 2.8];
 
     const dynSvg = [];
+    let leadX = 90;
     const pinsHtml = sorted
       .map((row, idx) => {
         const val = Math.max(0, Math.min(100, row[metric]));
-        const frac = 1 - val / 100;
-        const rx = 58 + frac * (475 - 58);
-        const ry = 32 + frac * (192 - 32);
-        const deg = anglesDeg[idx % anglesDeg.length];
+        const r = rMin + (1 - val / 100) * rSpan;
+        // Clamp angle slightly tighter for large radii so pins stay comfortably inside y=[62..398]
+        const maxDeg = Math.min(17, (Math.asin(Math.min(0.95, 158 / r)) * 180) / Math.PI);
+        const rawOff = arcOffsetsDeg[idx % arcOffsetsDeg.length];
+        const deg = 180 + Math.max(-maxDeg, Math.min(maxDeg, rawOff));
         const rad = (deg * Math.PI) / 180;
-        const px = cx + rx * Math.cos(rad);
-        const py = cy + ry * Math.sin(rad);
+        const px = cx + r * Math.cos(rad);
+        const py = cy + r * Math.sin(rad);
+        if (idx === 0) leadX = px;
         const xPct = (px / 1100) * 100;
         const yPct = (py / 460) * 100;
 
         dynSvg.push(
-          `<ellipse class="solar-model-orbit" id="orbit-${row.id}" cx="${cx}" cy="${cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" />`,
-          `<line class="solar-ray" id="ray-${row.id}" x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" />`
+          `<circle class="solar-model-orbit" id="orbit-${row.id}" cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" />`,
+          `<line class="solar-ray" id="ray-${row.id}" x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="1010" y2="${cy}" />`
         );
 
         const rankClass = idx < 3 ? `rank-${idx + 1}` : '';
@@ -421,6 +408,27 @@
 
     const dynLayer = $('#solar-dynamic-layer');
     if (dynLayer) dynLayer.innerHTML = dynSvg.join('');
+
+    // Draw the vast unconquered distance callout spanning from the leading model to the 100% Sun limb (x=1004)
+    const gapLayer = $('#solar-gap-callout');
+    if (gapLayer && sorted.length) {
+      const startX = Math.min(820, leadX + 46);
+      const endX = 996;
+      const midX = (startX + endX) / 2;
+      const gapVal = (100 - topScore).toFixed(1);
+      const unit = metric === 'sr' ? '% SR' : ' PS';
+      const label = `${gapVal}${unit} remaining to 100% Sun →`;
+      const pillW = Math.max(210, label.length * 7.6);
+      gapLayer.innerHTML = endX - startX > 150
+        ? `
+          <line class="solar-gap-line" x1="${startX.toFixed(1)}" y1="418" x2="${endX}" y2="418" />
+          <circle cx="${startX.toFixed(1)}" cy="418" r="3" fill="#fde047" />
+          <circle cx="${endX}" cy="418" r="3.5" fill="#fde047" />
+          <rect class="solar-gap-pill" x="${(midX - pillW / 2).toFixed(1)}" y="405" width="${pillW}" height="26" rx="13" />
+          <text class="solar-gap-text" x="${midX.toFixed(1)}" y="422" text-anchor="middle">${label}</text>`
+        : '';
+    }
+
     $('#mountain-pins').innerHTML = pinsHtml;
     bindPinInteractions($('#mountain-pins'), sorted, rows, metric, topScore);
   }
@@ -609,15 +617,23 @@
     // Domain filter pills
     $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
 
-    // 3 Solar System Leaderboard themes switcher (Solar Orrery default)
+    // 3 Rendered Solar System themes switcher (Interstellar default)
+    const SOLAR_BG_MAP = {
+      interstellar: 'assets/solar-interstellar.jpg',
+      alabaster: 'assets/solar-alabaster.jpg',
+      sumi: 'assets/solar-sumi.jpg'
+    };
     $$('.dawn-bg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         $$('.dawn-bg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        const key = btn.dataset.solar;
         const card = $('#dawn-mountain-card');
+        const img = $('#solar-bg-img');
         if (card) {
-          card.classList.remove('solar-theme-orrery', 'solar-theme-ink', 'solar-theme-cosmos');
-          card.classList.add(`solar-theme-${btn.dataset.solar}`);
+          card.classList.remove('solar-theme-interstellar', 'solar-theme-alabaster', 'solar-theme-sumi');
+          card.classList.add(`solar-theme-${key}`);
         }
+        if (img && SOLAR_BG_MAP[key]) img.src = SOLAR_BG_MAP[key];
       });
     });
 

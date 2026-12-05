@@ -891,10 +891,116 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .solar-svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   border-radius: 14px;
+  pointer-events: none;
+}
+
+.solar-arc {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+  stroke-dasharray: 3 6;
+}
+
+.solar-arc.arc-50 {
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-dasharray: 5 5;
+}
+
+.solar-arc.arc-75,
+.solar-arc.arc-90 {
+  stroke: rgba(251, 191, 36, 0.32);
+}
+
+.solar-arc-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: rgba(226, 232, 240, 0.78);
+}
+
+.solar-arc-label.sun-label {
+  fill: #fde68a;
+  font-weight: 700;
+}
+
+.solar-gap-line {
+  stroke: rgba(253, 224, 71, 0.42);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 5;
+}
+
+.solar-gap-pill {
+  fill: rgba(15, 23, 42, 0.62);
+  stroke: rgba(253, 224, 71, 0.45);
+  stroke-width: 1;
+}
+
+.solar-gap-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: #fef08a;
+}
+
+/* Interstellar (Default): crisp frosted dark labels + sunlit rim on pins */
+.solar-theme-interstellar .pin-label {
+  background: rgba(10, 15, 30, 0.78);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+}
+
+.solar-theme-interstellar .pin-bubble {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48), 3px 0 12px rgba(251, 191, 36, 0.26);
+}
+
+/* Alabaster Light & Ink Cosmos: pure light-mode strokes & labels */
+.solar-theme-alabaster .solar-arc,
+.solar-theme-sumi .solar-arc {
+  stroke: rgba(15, 23, 42, 0.14);
+}
+
+.solar-theme-alabaster .solar-arc.arc-75,
+.solar-theme-alabaster .solar-arc.arc-90 {
+  stroke: rgba(217, 119, 6, 0.3);
+}
+
+.solar-theme-alabaster .solar-arc-label,
+.solar-theme-sumi .solar-arc-label {
+  fill: rgba(71, 85, 105, 0.76);
+}
+
+.solar-theme-alabaster .solar-arc-label.sun-label,
+.solar-theme-sumi .solar-arc-label.sun-label {
+  fill: #b45309;
+}
+
+.solar-theme-alabaster .solar-gap-line,
+.solar-theme-sumi .solar-gap-line {
+  stroke: rgba(180, 83, 9, 0.38);
+}
+
+.solar-theme-alabaster .solar-gap-pill,
+.solar-theme-sumi .solar-gap-pill {
+  fill: rgba(255, 255, 255, 0.88);
+  stroke: rgba(180, 83, 9, 0.34);
+}
+
+.solar-theme-alabaster .solar-gap-text,
+.solar-theme-sumi .solar-gap-text {
+  fill: #92400e;
+}
+
+.solar-theme-alabaster .solar-model-orbit,
+.solar-theme-sumi .solar-model-orbit {
+  stroke: rgba(15, 23, 42, 0.16);
 }
 
 .solar-bg-rect {
