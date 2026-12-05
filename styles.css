@@ -1959,3 +1959,178 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .news-item { grid-template-columns: 1fr; gap: 4px; }
   .news-track { display: none; }
 }
+
+/* ==========================================================================
+   Art Master UI/UX Polish Pass (Editorial Grid, #eval 4-Col Bento, Wide Table)
+   ========================================================================== */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+.paper-main-title,
+.section-title {
+  text-wrap: balance;
+}
+
+.paper-prose p,
+.section-subtitle {
+  text-wrap: pretty;
+}
+
+.site-header:not(.scrolled) .nav-bar {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.meta-table .meta-row {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.meta-table .meta-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.governance-box {
+  background: #fafcff;
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--accent);
+}
+
+/* Redesigned #eval Section: Balanced Editorial Split + Full-Width 4-Col Spec Bento */
+.eval-split {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.eval-media-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.10);
+}
+
+.eval-media-frame img {
+  width: 100%;
+  display: block;
+}
+
+.eval-title {
+  max-width: 18ch;
+}
+
+.specs-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.specs-grid-4 .spec-tile {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--accent);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.specs-grid-4 .spec-tile-val {
+  white-space: nowrap;
+  font-size: 15px;
+  font-family: var(--font-mono);
+}
+
+/* Elevated Key Findings Cards */
+.finding-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--accent);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.finding-stat {
+  font-size: 20px;
+}
+
+/* Inline <dojo-bot> Gallery Pedestal */
+.bot-stage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px 24px 22px;
+  box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.08);
+}
+
+/* Wide 13-Col Tac Table Compact Density & Sticky Identity Columns */
+.lb-table.is-wide th,
+.lb-table.is-wide td {
+  padding: 10px 9px;
+  font-size: 12.5px;
+}
+
+.lb-table.is-wide th:nth-child(1),
+.lb-table.is-wide td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #ffffff;
+}
+
+.lb-table.is-wide th:nth-child(2),
+.lb-table.is-wide td:nth-child(2) {
+  position: sticky;
+  left: 48px;
+  z-index: 3;
+  background: #ffffff;
+  box-shadow: 6px 0 10px -8px rgba(15, 23, 42, 0.16);
+}
+
+.lb-table.is-wide thead th:nth-child(1),
+.lb-table.is-wide thead th:nth-child(2) {
+  background: var(--surface-2);
+  z-index: 4;
+}
+
+.lb-table.is-wide tbody tr:hover td:nth-child(1),
+.lb-table.is-wide tbody tr:hover td:nth-child(2) {
+  background: #f8fafc;
+}
+
+.solar-zoom-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.task-card:hover {
+  transform: scale(1.20) translateY(-6px);
+}
+
+.modal-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 1024px) {
+  .specs-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .eval-split { grid-template-columns: 1fr; gap: 24px; }
+  .specs-grid-4 { grid-template-columns: 1fr; }
+}

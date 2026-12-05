@@ -267,7 +267,7 @@
               position: fixed;
               right: 26px;
               bottom: 24px;
-              z-index: 9999;
+              z-index: 95;
             `
                 : ''
             }

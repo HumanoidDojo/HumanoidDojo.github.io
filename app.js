@@ -441,32 +441,33 @@
 
   function openRolloutModal(row) {
     const schema = DATA.trackSchemas[state.track];
-    const baseKey = row.id.replace(/-(dex|tac0|tac1|real)$/, '');
+    const baseKey = row.id.replace(/-(dex3|wuji)?-?(dex|tac0|tac1|real)$/, '');
     const detail = (DATA.modelDetails && (DATA.modelDetails[row.id] || DATA.modelDetails[baseKey])) || null;
+    const fmtN = v => (typeof v === 'number' ? v.toFixed(1) : '—');
 
     $('#rollout-eyebrow').textContent = `${row.type} · ${row.contributor} · ${schema.title}`;
     $('#rollout-title').textContent = `${row.model}  —  ${row.score.toFixed(1)} ${schema.scoreLabel} / ${row.sr.toFixed(1)}% ${schema.srLabel}`;
     $('#rollout-summary').textContent = detail
       ? `${detail.citation} — ${detail.summary}`
-      : `Evaluated on ${schema.title} with ${row.contributor}. Breakdown: ${schema.c1} ${row.c1.toFixed(1)}, ${schema.c2} ${row.c2.toFixed(1)}, ${schema.c3} ${row.c3.toFixed(1)}, ${schema.c4} ${row.c4.toFixed(1)}.`;
+      : `Evaluated on ${schema.title} with ${row.contributor}.`;
 
     $('#rollout-diff').innerHTML = detail
       ? `
         <div class="spec-tile"><div class="spec-tile-label">BLM (Basic)</div><div class="spec-tile-val" style="font-family:var(--font-mono);font-size:14px;">${detail.blm}</div></div>
         <div class="spec-tile"><div class="spec-tile-label">ELM (Extended)</div><div class="spec-tile-val" style="font-family:var(--font-mono);font-size:14px;">${detail.elm}</div></div>
-        <div class="spec-tile"><div class="spec-tile-label">CLM (Complex)</div><div class="spec-tile-val" style="font-family:var(--font-mono);font-size:14px;">${detail.clm}</div></div>`
+        <div class="spec-tile"><div class="spec-tile-label">CLM (Coupled)</div><div class="spec-tile-val" style="font-family:var(--font-mono);font-size:14px;">${detail.clm}</div></div>`
       : `
-        <div class="spec-tile"><div class="spec-tile-label">${schema.c1}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${row.c1.toFixed(1)}</div></div>
-        <div class="spec-tile"><div class="spec-tile-label">${schema.c2}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${row.c2.toFixed(1)}</div></div>
-        <div class="spec-tile"><div class="spec-tile-label">${schema.c3} / ${schema.c4}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${row.c3.toFixed(1)} / ${row.c4.toFixed(1)}</div></div>`;
+        <div class="spec-tile"><div class="spec-tile-label">${schema.c1}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${fmtN(row.c1)}</div></div>
+        <div class="spec-tile"><div class="spec-tile-label">${schema.c2}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${fmtN(row.c2)}</div></div>
+        <div class="spec-tile"><div class="spec-tile-label">${schema.c3} / ${schema.c4}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${fmtN(row.c3)} / ${fmtN(row.c4)}</div></div>`;
 
     const clips = detail
       ? detail.rollouts
       : [
-          { env: schema.c1, score: `${row.c1.toFixed(1)}`, video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: `${schema.c1} evaluation clip` },
-          { env: schema.c2, score: `${row.c2.toFixed(1)}`, video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: `${schema.c2} evaluation clip` },
-          { env: schema.c3, score: `${row.c3.toFixed(1)}`, video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: `${schema.c3} evaluation clip` },
-          { env: schema.c4, score: `${row.c4.toFixed(1)}`, video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: `${schema.c4} evaluation clip` }
+          { env: schema.c1, score: fmtN(row.c1), video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: `${schema.c1} evaluation clip` },
+          { env: schema.c2, score: fmtN(row.c2), video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o06.jpg', task: `${schema.c2} evaluation clip` },
+          { env: schema.c3, score: fmtN(row.c3), video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: `${schema.c3} evaluation clip` },
+          { env: schema.c4, score: fmtN(row.c4), video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: `${schema.c4} evaluation clip` }
         ];
 
     $('#rollout-videos').innerHTML = clips
@@ -480,31 +481,35 @@
         </div>`)
       .join('');
 
+    document.body.style.overflow = 'hidden';
     $('#rollout-modal').classList.add('open');
-    reactBot('excited', `Viewing ${row.model} rollouts 🎬`);
   }
 
   function closeRolloutModal() {
     $$('#rollout-videos video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
     $('#rollout-videos').innerHTML = '';
     $('#rollout-modal').classList.remove('open');
+    document.body.style.overflow = '';
   }
 
   function renderTable(rows) {
     const schema = DATA.trackSchemas[state.track];
-    const hasPair = state.track !== 'real';
+    const isReal = state.track === 'real';
+    const hasPair = !isReal;
     const suf = hasPair ? ' (SR/PS)' : ' (SR)';
     const cols = [
       { key: null, label: 'Rank' },
       { key: null, label: 'Model' },
       { key: null, label: 'Type' },
-      { key: 'score', label: schema.scoreLabel },
-      { key: 'sr', label: schema.srLabel },
+      { key: 'score', label: schema.scoreLabel }
+    ];
+    if (!isReal) cols.push({ key: 'sr', label: schema.srLabel });
+    cols.push(
       { key: 'c1', label: schema.c1 + suf },
       { key: 'c2', label: schema.c2 + suf },
       { key: 'c3', label: schema.c3 + suf },
       { key: 'c4', label: schema.c4 + suf }
-    ];
+    );
     if (schema.c5) {
       cols.push(
         { key: 'c5', label: schema.c5 + suf },
@@ -513,6 +518,9 @@
         { key: 'c8', label: schema.c8 + suf }
       );
     }
+
+    const tableEl = $('.lb-table');
+    if (tableEl) tableEl.classList.toggle('is-wide', Boolean(schema.c5));
 
     $('#lb-thead').innerHTML = `<tr>${cols
       .map(c => {
@@ -540,8 +548,8 @@
               <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
               <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-              <td class="score-cell">${r.score.toFixed(1)}</td>
-              <td class="metric-cell">${r.sr.toFixed(1)}%</td>
+              <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
+              ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(1)}%</td>` : ''}
               <td class="metric-cell">${fmtSceneCell(r.c1, r.c1sr)}</td>
               <td class="metric-cell">${fmtSceneCell(r.c2, r.c2sr)}</td>
               <td class="metric-cell">${fmtSceneCell(r.c3, r.c3sr)}</td>
@@ -553,9 +561,15 @@
               <td class="metric-cell">${fmtSceneCell(r.c8, r.c8sr)}</td>` : ''}
             </tr>`)
           .join('')
-      : `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted);">No matching models. Try clearing filters.</td></tr>`;
+      : `<tr><td colspan="${cols.length}" style="text-align:center;padding:28px;color:var(--muted);">No matching models. Try clearing filters.</td></tr>`;
 
     $$('#lb-tbody tr[data-row-id]').forEach(tr => {
+      tr.addEventListener('mouseenter', () => {
+        if (solar3D && typeof solar3D.setExternalHover === 'function') solar3D.setExternalHover(tr.dataset.rowId);
+      });
+      tr.addEventListener('mouseleave', () => {
+        if (solar3D && typeof solar3D.setExternalHover === 'function') solar3D.setExternalHover(null);
+      });
       tr.addEventListener('click', () => {
         const row = rows.find(x => x.id === tr.dataset.rowId);
         if (row) openRolloutModal(row);
@@ -578,9 +592,14 @@
       backBtn.classList.toggle('visible', y > 420);
 
       let activeId = 'hero';
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop - 160 <= y) activeId = id;
+      const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+      if (atBottom) {
+        activeId = 'cite';
+      } else {
+        for (const id of sections) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop - 160 <= y) activeId = id;
+        }
       }
       navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
     }, { passive: true });
@@ -632,11 +651,16 @@
     const zoomOut = $('#solar-zoom-out');
     if (zoomOut) zoomOut.addEventListener('click', () => { if (solar3D) solar3D.zoomBy(0.82); });
 
-    // Leaderboard track tabs
+    // Leaderboard track tabs (reset stale sortKey & typeFilter on switch)
     $$('.track-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         state.track = tab.dataset.track;
         state.highlightedModelId = null;
+        state.sortKey = state.rankBy;
+        state.sortDir = 'desc';
+        state.typeFilter = 'ALL';
+        const sel = $('#lb-type-select');
+        if (sel) sel.value = 'ALL';
         $$('.track-tab').forEach(x => {
           const active = x === tab;
           x.classList.toggle('active', active);

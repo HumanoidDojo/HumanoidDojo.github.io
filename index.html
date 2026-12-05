@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205za" />
+  <link rel="stylesheet" href="styles.css?v=20261205zc" />
 </head>
 <body>
 
@@ -29,8 +29,8 @@
         <a class="nav-link active" href="#hero">Home</a>
         <a class="nav-link" href="#home-paper">Overview</a>
         <a class="nav-link" href="#benchmark">Benchmark</a>
-        <a class="nav-link" href="#leaderboard">Leaderboard</a>
         <a class="nav-link" href="#eval">Real-Eval</a>
+        <a class="nav-link" href="#leaderboard">Leaderboard</a>
         <a class="nav-link" href="#cite">Cite</a>
       </div>
 
@@ -190,32 +190,32 @@
     </section>
 
     <!-- ====================================================================
-         5. RoboDojo Real-World / Dex & Tac Showcase
+         5. RoboDojo Real-World / Dex & Tac Showcase (Editorial Split + 4-Col Bento)
          ==================================================================== -->
     <section class="section section-alt" id="eval">
       <div class="container">
-        <div class="two-col">
-          <div style="border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#ffffff;">
+        <div class="eval-split">
+          <div class="eval-media-frame">
             <img src="assets/real-world-g1.jpg" alt="HumanoidDojo Real-World Unitree G1 Benchmark" />
           </div>
-          <div>
+          <div class="eval-copy">
             <div class="eyebrow">REAL-WORLD · DEX · TAC</div>
-            <h2 class="section-title">Beyond simulation: Dexterity, Touch &amp; Real Robots.</h2>
-            <p class="section-subtitle">Extending evaluation from 40 core workflow tasks to 20-DoF five-finger Wuji v1 dexterity, 24×32 contact-based TacMap tactile feedback, and real-world Unitree G1 loco-manipulation.</p>
-            <div class="specs-grid" id="arena-specs"></div>
+            <h2 class="section-title eval-title">Beyond simulation: Dexterity, Touch &amp; Real Robots.</h2>
+            <p class="section-subtitle">Extending evaluation from 40 core workflow tasks to 20-DoF five-finger Wuji Hand v1 dexterity, 3×11 &amp; 24×32 contact-depth TacMap tactile feedback, and physical Unitree G1 whole-body loco-manipulation.</p>
           </div>
         </div>
+        <div class="specs-grid-4" id="arena-specs"></div>
       </div>
     </section>
 
     <!-- ====================================================================
-         6. Darkness-to-Dawn (破晓) Summit Ascent Leaderboard (Tables 1, 3, 4, 5)
+         6. 3D Daybreak Solar System Leaderboard (Tables 1, 3, 4, 5)
          ==================================================================== -->
     <section class="section" id="leaderboard">
       <div class="container">
         <div class="eyebrow">SIMULATION &amp; REAL LEADERBOARD · DARKNESS TO DAWN</div>
         <h2 class="section-title">Official Benchmark Results</h2>
-        <p class="section-subtitle" style="margin-bottom:20px;">Exact results from HumanoidDojo V3 (Tables 1, 3, 4 &amp; 5). Sky luminance reflects progress from Midnight (0%) toward Daybreak (100%)—hover any model or slide the Dawn preview.</p>
+        <p class="section-subtitle" style="margin-bottom:20px;">Exact results from HumanoidDojo V3 (Tables 1, 3, 4 &amp; 5). Orbit distance follows a non-linear difficulty scale from 0% Midnight toward the 100% Daybreak Sun—drag to rotate 3D, click any model to inspect rollouts.</p>
 
         <div class="track-tabs" role="tablist">
           <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main (Table 1)</button>
@@ -226,21 +226,20 @@
 
         <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
           <div class="mountain-meta">
-            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% away from 100% Core</span></span>
+            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% away from 100% Sun</span></span>
             <div style="display:flex;align-items:center;gap:6px;">
-              <button class="solar-reset-btn" id="solar-zoom-out" type="button" title="Zoom out">−</button>
-              <button class="solar-reset-btn" id="solar-zoom-in" type="button" title="Zoom in">+</button>
+              <button class="solar-reset-btn solar-zoom-btn" id="solar-zoom-out" type="button" title="Zoom out">−</button>
+              <button class="solar-reset-btn solar-zoom-btn" id="solar-zoom-in" type="button" title="Zoom in">+</button>
               <button class="solar-reset-btn" id="solar-reset-btn" type="button" title="Reset 3D camera angle">↻ Reset 3D</button>
             </div>
           </div>
 
           <div class="solar-stage solar-3d-stage" id="view-mountain">
             <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
-            <div class="solar-3d-hint">Drag to rotate · Scroll to zoom · Hover planet to pause</div>
+            <div class="solar-3d-hint">Drag to rotate · Ctrl+Scroll or ± to zoom · Hover planet to pause</div>
             <div id="mountain-pins"></div>
+            <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
           </div>
-
-          <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
         </div>
 
         <div class="leaderboard-card">
@@ -293,7 +292,7 @@
             <div class="pill-wall" id="pill-wall"></div>
             <a class="outline-cta" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Explore HumanoidDojo on GitHub ↗</a>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="bot-stage-card">
             <dojo-bot id="inline-dojo-bot" size="200" expression="idle" track-mouse="true" interactive="true" bubble="true"></dojo-bot>
             <div style="font-size:12px;color:var(--soft);font-family:var(--font-mono);margin-top:6px;">DojoBot · Move mouse or click to interact</div>
           </div>
@@ -403,9 +402,9 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261205za"></script>
-  <script src="data.js?v=20261205za"></script>
-  <script src="solar-3d.js?v=20261205za"></script>
-  <script src="app.js?v=20261205za"></script>
+  <script src="dojo-bot.js?v=20261205zc"></script>
+  <script src="data.js?v=20261205zc"></script>
+  <script src="solar-3d.js?v=20261205zc"></script>
+  <script src="app.js?v=20261205zc"></script>
 </body>
 </html>

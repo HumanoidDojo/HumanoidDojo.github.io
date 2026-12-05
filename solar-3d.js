@@ -390,11 +390,18 @@
       window.addEventListener('touchend', onUp);
       this.stage.addEventListener('dblclick', () => this.resetView());
 
+      // Ctrl/Cmd + Wheel zooms 3D without hijacking normal vertical page scroll!
       this.stage.addEventListener('wheel', e => {
+        if (!e.ctrlKey && !e.metaKey) return;
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.1 : 0.91;
         this.targetZoom = Math.max(0.55, Math.min(2.25, this.targetZoom * factor));
       }, { passive: false });
+    }
+
+    setExternalHover(id) {
+      this.hoveredId = id || null;
+      this.paused = Boolean(id);
     }
 
     zoomBy(factor) {
