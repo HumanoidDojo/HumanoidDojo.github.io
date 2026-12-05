@@ -439,17 +439,194 @@
     renderTable(rows);
   }
 
-  function openRolloutModal(row) {
+  let evalDataPromise = null;
+  let activeRolloutCtx = { row: null, evalTrack: null, evalKey: null, env: 'ALL', taskCode: null };
+
+  function loadEvalData() {
+    if (!evalDataPromise) {
+      evalDataPromise = fetch('eval_data/per_task_metrics.json?v=20261205zd')
+        .then(r => (r.ok ? r.json() : null))
+        .catch(() => null);
+    }
+    return evalDataPromise;
+  }
+
+  function resolveEvalMapping(row) {
+    if (state.track === 'sim') {
+      return { evalTrack: 'sim', evalKey: row.id };
+    }
+    if (state.track === 'tac') {
+      const m = row.id.match(/^(psi0|xr1)-dex3-(tac[01])$/);
+      if (m) return { evalTrack: 'tac', evalKey: `${m[1]}-${m[2]}` };
+    }
+    return { evalTrack: null, evalKey: null };
+  }
+
+  function getTaskMeta(code) {
+    const pool = DATA.allTasks || [];
+    const hit = pool.find(t => t.id.startsWith(code + ' '));
+    const title = hit ? hit.id.split(' · ')[1] : code;
+    const cat = hit ? hit.cat : (code[0] === 'H' ? 'Apartment' : code[0] === 'O' ? 'Office' : code[0] === 'R' ? 'Retail' : 'Industry');
+    const diff = hit ? hit.diff : '';
+    const desc = hit ? hit.en : '';
+    return { code, title, cat, diff, desc, poster: `assets/tasks/${code.toLowerCase()}.jpg` };
+  }
+
+  function renderRolloutExplorer(evalData, row, evalTrack, evalKey) {
+    const expEl = $('#rollout-explorer');
+    const fallbackEl = $('#rollout-videos');
+    const modelMap = evalData && evalData.tracks && evalData.tracks[evalTrack] && evalData.tracks[evalTrack][evalKey];
+
+    if (!modelMap || !Object.keys(modelMap).length) {
+      expEl.innerHTML = '';
+      return false;
+    }
+
+    fallbackEl.innerHTML = '';
+    const allCodes = Object.keys(modelMap).sort();
+    const envPrefixes = { Apartment: 'H', Office: 'O', Retail: 'R', Industry: 'I' };
+    const envCounts = { ALL: allCodes.length, Apartment: 0, Office: 0, Retail: 0, Industry: 0 };
+    allCodes.forEach(c => {
+      if (c[0] === 'H') envCounts.Apartment++;
+      else if (c[0] === 'O') envCounts.Office++;
+      else if (c[0] === 'R') envCounts.Retail++;
+      else if (c[0] === 'I') envCounts.Industry++;
+    });
+
+    if (!activeRolloutCtx.taskCode || !modelMap[activeRolloutCtx.taskCode]) {
+      // Pick the highest-PS task by default so the user sees an engaging rollout immediately
+      activeRolloutCtx.taskCode = [...allCodes].sort((a, b) => (modelMap[b].ps || 0) - (modelMap[a].ps || 0))[0];
+    }
+
+    const filteredCodes = activeRolloutCtx.env === 'ALL'
+      ? allCodes
+      : allCodes.filter(c => c[0] === envPrefixes[activeRolloutCtx.env]);
+
+    const selCode = activeRolloutCtx.taskCode;
+    const rec = modelMap[selCode];
+    const meta = getTaskMeta(selCode);
+    const stages = Array.isArray(rec.stage_rates) ? rec.stage_rates : [];
+
+    const envTabsHtml = allCodes.length > 8
+      ? `
+        <div class="rollout-env-bar">
+          <div class="rollout-env-tabs" role="group" aria-label="Filter rollout tasks by environment">
+            ${['ALL', 'Apartment', 'Office', 'Retail', 'Industry']
+              .map(env => `<button class="rollout-env-btn ${activeRolloutCtx.env === env ? 'active' : ''}" data-renv="${env}" type="button">${env === 'ALL' ? 'All Tasks' : env} (${envCounts[env]})</button>`)
+              .join('')}
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--soft);">Representative rollout · closest to mean PS</span>
+        </div>`
+      : `<div class="rollout-env-bar"><span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--muted);">DEX3-1 TACTILE TASKS (${allCodes.length})</span><span style="font-family:var(--font-mono);font-size:11px;color:var(--soft);">Representative rollout · 20 episodes/task</span></div>`;
+
+    expEl.innerHTML = `
+      <div class="rollout-stage-box">
+        <div class="rollout-player-wrap">
+          <video id="rollout-main-video" autoplay loop muted playsinline controls poster="${meta.poster}">
+            <source src="${rec.video}" type="video/mp4" />
+          </video>
+        </div>
+        <div class="rollout-diag-panel">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="eyebrow" style="margin:0;">${meta.cat}${meta.diff ? ' · ' + meta.diff.split(' ')[0] : ''}</span>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--soft);">${rec.episodes || 20} episodes</span>
+            </div>
+            <h4 style="margin:4px 0 4px;font-size:16px;color:var(--text);">${selCode} · ${meta.title}</h4>
+            ${meta.desc ? `<p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;">${meta.desc}</p>` : ''}
+          </div>
+          <div class="rollout-diag-kpis">
+            <div class="rollout-kpi"><div class="rollout-kpi-lbl">Success (SR)</div><div class="rollout-kpi-val" style="color:var(--accent);">${Number(rec.sr).toFixed(1)}%</div></div>
+            <div class="rollout-kpi"><div class="rollout-kpi-lbl">Progress (PS)</div><div class="rollout-kpi-val">${Number(rec.ps).toFixed(1)}</div></div>
+            <div class="rollout-kpi"><div class="rollout-kpi-lbl">Stages</div><div class="rollout-kpi-val">${stages.length || '—'}</div></div>
+          </div>
+          ${stages.length ? `
+          <div class="stage-funnel">
+            <div class="stage-funnel-title">Stage-by-Stage Completion Rate</div>
+            ${stages.map((pct, i) => `
+              <div class="stage-funnel-row">
+                <span>Stage ${i + 1}</span>
+                <div class="stage-bar-track"><div class="stage-bar-fill" style="width:${Math.max(0, Math.min(100, pct)).toFixed(1)}%"></div></div>
+                <span style="text-align:right;font-weight:700;color:var(--text);">${Number(pct).toFixed(0)}%</span>
+              </div>`).join('')}
+          </div>` : ''}
+        </div>
+      </div>
+
+      ${envTabsHtml}
+
+      <div class="rollout-task-grid">
+        ${filteredCodes.map(code => {
+          const item = modelMap[code];
+          const tMeta = getTaskMeta(code);
+          const ps = Number(item.ps || 0);
+          const sr = Number(item.sr || 0);
+          const cls = sr >= 50 ? 'high' : sr >= 20 ? 'mid' : ps > 0 ? 'low' : 'zero';
+          return `
+            <button class="rt-tile ${code === selCode ? 'active' : ''}" data-rt-code="${code}" type="button" title="${code} · ${tMeta.title} (${sr.toFixed(1)}% SR / ${ps.toFixed(1)} PS)">
+              <div class="rt-head">
+                <span class="rt-code">${code}</span>
+                <span class="rt-score">${sr.toFixed(0)}% / ${ps.toFixed(1)}</span>
+              </div>
+              <div class="rt-name">${tMeta.title}</div>
+              <div class="rt-bar"><div class="rt-bar-fill ${cls}" style="width:${Math.max(3, Math.min(100, ps)).toFixed(0)}%"></div></div>
+            </button>`;
+        }).join('')}
+      </div>`;
+
+    $$('[data-renv]', expEl).forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeRolloutCtx.env = btn.dataset.renv;
+        renderRolloutExplorer(evalData, row, evalTrack, evalKey);
+      });
+    });
+
+    $$('[data-rt-code]', expEl).forEach(tile => {
+      tile.addEventListener('click', () => {
+        activeRolloutCtx.taskCode = tile.dataset.rtCode;
+        renderRolloutExplorer(evalData, row, evalTrack, evalKey);
+      });
+    });
+
+    return true;
+  }
+
+  async function openRolloutModal(row, preserveTask = false) {
     const schema = DATA.trackSchemas[state.track];
     const baseKey = row.id.replace(/-(dex3|wuji)?-?(dex|tac0|tac1|real)$/, '');
     const detail = (DATA.modelDetails && (DATA.modelDetails[row.id] || DATA.modelDetails[baseKey])) || null;
     const fmtN = v => (typeof v === 'number' ? v.toFixed(1) : '—');
+    const { evalTrack, evalKey } = resolveEvalMapping(row);
+
+    if (!preserveTask || activeRolloutCtx.evalTrack !== evalTrack) {
+      activeRolloutCtx = { row, evalTrack, evalKey, env: 'ALL', taskCode: null };
+    } else {
+      activeRolloutCtx.row = row;
+      activeRolloutCtx.evalKey = evalKey;
+    }
 
     $('#rollout-eyebrow').textContent = `${row.type} · ${row.contributor} · ${schema.title}`;
     $('#rollout-title').textContent = `${row.model}  —  ${row.score.toFixed(1)} ${schema.scoreLabel} / ${row.sr.toFixed(1)}% ${schema.srLabel}`;
     $('#rollout-summary').textContent = detail
       ? `${detail.citation} — ${detail.summary}`
       : `Evaluated on ${schema.title} with ${row.contributor}.`;
+
+    // Quick Model Comparison Switcher inside modal (keeps the same task selected!)
+    const trackRows = DATA.leaderboard[state.track] || [];
+    const switchEl = $('#rollout-model-switch');
+    if (switchEl) {
+      switchEl.innerHTML = `<span style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--soft);margin-right:2px;">COMPARE:</span>` +
+        trackRows.map(r => {
+          const lg = getModelLogo(r.id);
+          return `<button class="rollout-model-pill ${r.id === row.id ? 'active' : ''}" data-rmodel="${r.id}" type="button">${lg ? `<img src="${lg}" alt="" />` : ''}${r.model}</button>`;
+        }).join('');
+      $$('[data-rmodel]', switchEl).forEach(b => {
+        b.addEventListener('click', () => {
+          const target = trackRows.find(x => x.id === b.dataset.rmodel);
+          if (target && target.id !== row.id) openRolloutModal(target, true);
+        });
+      });
+    }
 
     $('#rollout-diff').innerHTML = detail
       ? `
@@ -461,32 +638,41 @@
         <div class="spec-tile"><div class="spec-tile-label">${schema.c2}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${fmtN(row.c2)}</div></div>
         <div class="spec-tile"><div class="spec-tile-label">${schema.c3} / ${schema.c4}</div><div class="spec-tile-val" style="font-family:var(--font-mono);">${fmtN(row.c3)} / ${fmtN(row.c4)}</div></div>`;
 
-    const clips = detail
-      ? detail.rollouts
-      : [
-          { env: schema.c1, score: fmtN(row.c1), video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: `${schema.c1} evaluation clip` },
-          { env: schema.c2, score: fmtN(row.c2), video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o06.jpg', task: `${schema.c2} evaluation clip` },
-          { env: schema.c3, score: fmtN(row.c3), video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: `${schema.c3} evaluation clip` },
-          { env: schema.c4, score: fmtN(row.c4), video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: `${schema.c4} evaluation clip` }
-        ];
-
-    $('#rollout-videos').innerHTML = clips
-      .map(c => `
-        <div class="rollout-item">
-          <video autoplay loop muted playsinline controls poster="${c.poster}"><source src="${c.video}" type="video/mp4" /></video>
-          <div class="rollout-item-meta">
-            <div><strong style="color:var(--text);">${c.env}</strong> · <span style="color:var(--muted);">${c.task}</span></div>
-            <span style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">${c.score}</span>
-          </div>
-        </div>`)
-      .join('');
-
     document.body.style.overflow = 'hidden';
     $('#rollout-modal').classList.add('open');
+
+    // Load real per-task metrics & rollout videos from eval_data/per_task_metrics.json
+    const evalData = evalTrack ? await loadEvalData() : null;
+    const renderedReal = evalData && evalTrack && evalKey
+      ? renderRolloutExplorer(evalData, row, evalTrack, evalKey)
+      : false;
+
+    if (!renderedReal) {
+      $('#rollout-explorer').innerHTML = '';
+      const clips = detail
+        ? detail.rollouts
+        : [
+            { env: schema.c1, score: fmtN(row.c1), video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: `${schema.c1} sample clip` },
+            { env: schema.c2, score: fmtN(row.c2), video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o06.jpg', task: `${schema.c2} sample clip` },
+            { env: schema.c3, score: fmtN(row.c3), video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: `${schema.c3} sample clip` },
+            { env: schema.c4, score: fmtN(row.c4), video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: `${schema.c4} sample clip` }
+          ];
+      $('#rollout-videos').innerHTML = clips
+        .map(c => `
+          <div class="rollout-item">
+            <video autoplay loop muted playsinline controls poster="${c.poster}"><source src="${c.video}" type="video/mp4" /></video>
+            <div class="rollout-item-meta">
+              <div><strong style="color:var(--text);">${c.env}</strong> · <span style="color:var(--muted);">${c.task}</span></div>
+              <span style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">${c.score}</span>
+            </div>
+          </div>`)
+        .join('');
+    }
   }
 
   function closeRolloutModal() {
-    $$('#rollout-videos video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+    $$('#rollout-modal video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+    $('#rollout-explorer').innerHTML = '';
     $('#rollout-videos').innerHTML = '';
     $('#rollout-modal').classList.remove('open');
     document.body.style.overflow = '';

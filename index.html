@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205zc" />
+  <link rel="stylesheet" href="styles.css?v=20261205zd" />
 </head>
 <body>
 
@@ -381,18 +381,20 @@
     </div>
   </div>
 
-  <!-- Model Rollouts & Diagnostics Modal (RoboDojo Rollouts Style) -->
+  <!-- Model Rollouts & Per-Task Diagnostics Modal -->
   <div class="modal-backdrop" id="rollout-modal" role="dialog" aria-modal="true" aria-labelledby="rollout-title">
     <div class="rollout-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
         <div>
           <div class="eyebrow" id="rollout-eyebrow" style="margin-bottom:4px;">MODEL ROLLOUTS &amp; DIAGNOSTICS</div>
-          <h3 id="rollout-title" style="margin:0;font-size:22px;color:var(--text);"></h3>
+          <h3 id="rollout-title" style="margin:0;font-size:21px;color:var(--text);"></h3>
         </div>
         <button class="outline-cta" id="rollout-close-btn" style="padding:6px 14px;font-size:12px;" type="button">Close</button>
       </div>
-      <p id="rollout-summary" style="margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.65;"></p>
+      <div class="rollout-model-switch" id="rollout-model-switch"></div>
+      <p id="rollout-summary" style="margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6;"></p>
       <div class="diff-strip" id="rollout-diff"></div>
+      <div id="rollout-explorer"></div>
       <div class="rollout-grid" id="rollout-videos"></div>
     </div>
   </div>
@@ -402,9 +404,9 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261205zc"></script>
-  <script src="data.js?v=20261205zc"></script>
-  <script src="solar-3d.js?v=20261205zc"></script>
-  <script src="app.js?v=20261205zc"></script>
+  <script src="dojo-bot.js?v=20261205zd"></script>
+  <script src="data.js?v=20261205zd"></script>
+  <script src="solar-3d.js?v=20261205zd"></script>
+  <script src="app.js?v=20261205zd"></script>
 </body>
 </html>
