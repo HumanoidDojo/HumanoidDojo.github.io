@@ -552,13 +552,12 @@
     // Domain filter pills
     $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
 
-    // 5-Art-Master Daybreak backdrop switcher (Ink Mountain default)
+    // 4 Ink-Wash Daybreak Mountain backdrop switcher (higher score = whiter/brighter)
     const MASTER_MAP = {
-      ink: 'assets/master-ink.jpg',
-      eliasson: 'assets/master-eliasson.jpg',
-      hokusai: 'assets/master-hokusai.jpg',
-      turrell: 'assets/master-turrell.jpg',
-      monet: 'assets/master-monet.jpg'
+      pomo: 'assets/ink-pomo.jpg',
+      minimal: 'assets/ink-minimal.jpg',
+      song: 'assets/ink-song.jpg',
+      daybreak: 'assets/ink-daybreak.jpg'
     };
     $$('.dawn-bg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
