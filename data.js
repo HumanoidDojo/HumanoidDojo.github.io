@@ -541,7 +541,7 @@ window.HUMANOIDDOJO_DATA = {
       { id: 'pi05', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'SONIC · BS 128', score: 35.9, sr: 21.5, c1: 39.8, c2: 31.7, c3: 31.7, c4: 40.6 },
       { id: 'xr1', short: 'XR', model: 'XR-1', type: 'WAM', contributor: 'SONIC · BS 128', score: 28.5, sr: 18.5, c1: 33.1, c2: 26.6, c3: 26.8, c4: 27.6 },
       { id: 'psi0', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'SONIC · BS 128', score: 23.0, sr: 12.0, c1: 24.9, c2: 20.1, c3: 22.2, c4: 24.7 },
-      { id: 'gpt6-astra', short: 'G6', model: 'GPT-6-Astra', type: 'Planner', contributor: 'Agentic · IK+WBC', score: 15.0, sr: 4.8, c1: 23.9, c2: 17.0, c3: 3.1, c4: 15.9 },
+      { id: 'gpt6-astra', short: 'G6', model: 'GPT-6-Astra', type: 'Agent', contributor: 'Agentic · IK+WBC', score: 15.0, sr: 4.8, c1: 23.9, c2: 17.0, c3: 3.1, c4: 15.9 },
       { id: 'groot17', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'SONIC · BS 128', score: 7.6, sr: 1.9, c1: 1.8, c2: 11.8, c3: 6.2, c4: 10.7 }
     ],
     dex: [

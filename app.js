@@ -515,7 +515,6 @@
       { key: null, label: 'Rank' },
       { key: null, label: 'Model' },
       { key: null, label: 'Type' },
-      { key: null, label: 'Protocol' },
       { key: 'score', label: schema.scoreLabel },
       { key: 'sr', label: schema.srLabel },
       { key: 'c1', label: schema.c1 },
@@ -550,7 +549,6 @@
               <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
               <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-              <td style="color:var(--muted)">${r.contributor}</td>
               <td class="score-cell">${r.score.toFixed(1)}</td>
               <td class="metric-cell">${r.sr.toFixed(1)}%</td>
               <td class="metric-cell">${r.c1.toFixed(1)}</td>
