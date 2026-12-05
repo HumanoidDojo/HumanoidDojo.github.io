@@ -373,7 +373,6 @@
   }
 
   function renderAllDawnViews(sorted, rows, metric, topScore) {
-    // 1. Mountain pins
     const xLanes = [50, 31, 69, 18, 82, 41, 59, 13];
     const placed = [];
     $('#mountain-pins').innerHTML = sorted
@@ -394,71 +393,6 @@
       })
       .join('');
     bindPinInteractions($('#mountain-pins'), sorted, rows, metric, topScore);
-
-    // 2. Horizon Sunrise orbital arc pins (0% left-bottom -> 100% right-top zenith)
-    $('#horizon-pins').innerHTML = sorted
-      .map((row, idx) => {
-        const val = row[metric];
-        const u = Math.max(0.06, Math.min(0.94, val / 100));
-        // Quadratic bezier matching SVG path M 70 338 Q 540 24 1030 92
-        const bx = (1 - u) * (1 - u) * 70 + 2 * (1 - u) * u * 540 + u * u * 1030;
-        const by = (1 - u) * (1 - u) * 338 + 2 * (1 - u) * u * 24 + u * u * 92;
-        const xPct = (bx / 1100) * 100;
-        const yPct = Math.max(16, Math.min(82, (by / 410) * 100 + (idx % 2 === 0 ? -4 : 5)));
-        const rankClass = idx < 3 ? `rank-${idx + 1}` : '';
-        return `
-          <button class="mountain-pin ${rankClass}" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;" data-pin-id="${row.id}" data-x="${xPct.toFixed(1)}" data-y="${yPct.toFixed(1)}" data-rank="${idx + 1}" type="button">
-            <span class="pin-bubble">${row.short}</span>
-            <span class="pin-label">${row.model.split(' ')[0]} · ${val.toFixed(1)}</span>
-          </button>`;
-      })
-      .join('');
-    bindPinInteractions($('#horizon-pins'), sorted, rows, metric, topScore);
-
-    // 3. Luminance Ladder rows (each row glows brighter proportionally to score)
-    const ladder = $('#view-ladder');
-    ladder.innerHTML = sorted
-      .map((row, idx) => {
-        const val = row[metric];
-        const alpha = (0.06 + (val / 100) * 0.24).toFixed(2);
-        const barGrad = val > 35
-          ? 'linear-gradient(90deg, #2d5fd9 0%, #3ba7f0 55%, #fde68a 100%)'
-          : 'linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%)';
-        return `
-          <div class="ladder-row" data-pin-id="${row.id}" style="background:rgba(255,255,255,${alpha});">
-            <span style="font-family:var(--font-mono);font-weight:700;">#${idx + 1}</span>
-            <span style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${row.model}</span>
-            <div class="ladder-bar-track"><div class="ladder-bar-fill" style="width:${Math.max(4, val)}%;background:${barGrad};"></div></div>
-            <span style="font-family:var(--font-mono);font-weight:700;text-align:right;">${val.toFixed(1)}%</span>
-          </div>`;
-      })
-      .join('');
-    $$('.ladder-row', ladder).forEach(el => {
-      const row = sorted.find(r => r.id === el.dataset.pinId);
-      el.addEventListener('mouseenter', () => { if (row) applyDawnLuminance(row[metric]); });
-      el.addEventListener('mouseleave', () => applyDawnLuminance(topScore));
-      el.addEventListener('click', () => {
-        state.highlightedModelId = el.dataset.pinId;
-        renderTable(rows);
-        const tr = $(`tr[data-row-id="${state.highlightedModelId}"]`);
-        if (tr) tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
-
-    // 4. 2D Dawn Frontier (X = PS, Y = SR)
-    $('#stage-pins').innerHTML = sorted
-      .map((row, idx) => {
-        const xPct = Math.max(10, Math.min(92, 8 + row.score * 0.86));
-        const yPct = Math.max(16, Math.min(84, 86 - row.sr * 0.72));
-        const rankClass = idx < 3 ? `rank-${idx + 1}` : '';
-        return `
-          <button class="mountain-pin ${rankClass}" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;" data-pin-id="${row.id}" data-x="${xPct.toFixed(1)}" data-y="${yPct.toFixed(1)}" data-rank="${idx + 1}" type="button">
-            <span class="pin-bubble">${row.short}</span>
-            <span class="pin-label">${row.model.split(' ')[0]} · ${row.score.toFixed(1)}</span>
-          </button>`;
-      })
-      .join('');
-    bindPinInteractions($('#stage-pins'), sorted, rows, metric, topScore);
   }
 
   function applyDawnMode(mode) {
