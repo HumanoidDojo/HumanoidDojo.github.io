@@ -134,16 +134,21 @@ window.HUMANOIDDOJO_DATA = {
     { id: 'R07 · Whole-body squat basket lift', cat: 'Retail', diff: 'ELM (Med)', horizon: '4 Stages', img: 'assets/tasks/r07.jpg', video: 'assets/videos/r07.mp4', en: 'Deep whole-body squat to lift floor basket and transfer onto checkout counter.', metrics: 'Zero-fall squat lift + stable placement on counter ≥1s.' }
   ],
 
-  /* Dynamic Per-Track Schemas & Exact V3 (2) Tables 1, 3, 4, 5 */
+  /* Dynamic Per-Track Schemas & Exact V3 (2) Tables 1, 3, 4, 5 (4 Separate Tracks) */
   trackSchemas: {
     sim: {
       title: 'HumanoidDojo-Main (Table 1 · 40 Tasks)',
       c1: 'Apartment', c2: 'Office', c3: 'Retail', c4: 'Industry',
       scoreLabel: 'Avg PS', srLabel: 'Avg SR'
     },
-    wbc: {
-      title: 'HumanoidDojo-Dex & Tac (Tables 3–4)',
-      c1: 'S01 / I01', c2: 'S02 / H05', c3: 'S03 / O03', c4: 'S04 / R06',
+    dex: {
+      title: 'HumanoidDojo-Dex (Table 3 · 20-DoF Wuji Hand)',
+      c1: 'S01', c2: 'S02', c3: 'S03', c4: 'S04',
+      scoreLabel: 'Avg PS', srLabel: 'Avg SR'
+    },
+    tac: {
+      title: 'HumanoidDojo-Tac (Table 4 · 8 Tactile Tasks)',
+      c1: 'I01 (Dex3)', c2: 'H05 (Dex3)', c3: 'O03 (Dex3)', c4: 'R06 (Dex3)',
       scoreLabel: 'Avg PS', srLabel: 'Avg SR'
     },
     real: {
@@ -163,13 +168,15 @@ window.HUMANOIDDOJO_DATA = {
       { id: 'gpt6-astra', short: 'G6', model: 'GPT-6-Astra', type: 'Planner', contributor: 'Agentic · IK+WBC', score: 15.0, sr: 4.8, c1: 23.9, c2: 17.0, c3: 3.1, c4: 15.9 },
       { id: 'groot17', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'SONIC · BS 128', score: 7.6, sr: 1.9, c1: 1.8, c2: 11.8, c3: 6.2, c4: 10.7 }
     ],
-    wbc: [
-      { id: 'xr1-dex', short: 'XR', model: 'XR-1 (Dex · Wuji)', type: 'WAM', contributor: 'Table 3 · 4 Tasks', score: 45.6, sr: 31.3, c1: 48.3, c2: 73.5, c3: 48.7, c4: 11.8 },
-      { id: 'xr1-tac0', short: 'XR', model: 'XR-1 (Tac · w/o)', type: 'WAM', contributor: 'Table 4 · 8 Tasks', score: 33.3, sr: 20.6, c1: 11.4, c2: 42.4, c3: 0.0, c4: 30.2 },
-      { id: 'psi0-dex', short: 'Ψ0', model: 'Ψ0 (Dex · Wuji)', type: 'VLA', contributor: 'Table 3 · 4 Tasks', score: 29.5, sr: 16.3, c1: 15.3, c2: 55.3, c3: 31.3, c4: 16.2 },
-      { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0 (Tac · w/ Tac)', type: 'VLA', contributor: 'Table 4 · 8 Tasks', score: 29.0, sr: 14.4, c1: 8.6, c2: 39.1, c3: 30.0, c4: 61.4 },
-      { id: 'psi0-tac0', short: 'Ψ0', model: 'Ψ0 (Tac · w/o)', type: 'VLA', contributor: 'Table 4 · 8 Tasks', score: 28.6, sr: 15.0, c1: 14.3, c2: 52.3, c3: 20.0, c4: 23.8 },
-      { id: 'xr1-tac1', short: 'XR', model: 'XR-1 (Tac · w/ Tac)', type: 'WAM', contributor: 'Table 4 · 8 Tasks', score: 27.7, sr: 15.6, c1: 22.9, c2: 16.8, c3: 0.0, c4: 26.7 }
+    dex: [
+      { id: 'xr1-dex', short: 'XR', model: 'XR-1 (Wuji Hand)', type: 'WAM', contributor: 'w/o Tactile · 4 Tasks', score: 45.6, sr: 31.3, c1: 48.3, c2: 73.5, c3: 48.7, c4: 11.8 },
+      { id: 'psi0-dex', short: 'Ψ0', model: 'Ψ0 (Wuji Hand)', type: 'VLA', contributor: 'w/o Tactile · 4 Tasks', score: 29.5, sr: 16.3, c1: 15.3, c2: 55.3, c3: 31.3, c4: 16.2 }
+    ],
+    tac: [
+      { id: 'xr1-tac0', short: 'XR', model: 'XR-1 (w/o Tactile)', type: 'WAM', contributor: '8 Tasks · No TacMap', score: 33.3, sr: 20.6, c1: 11.4, c2: 42.4, c3: 0.0, c4: 30.2 },
+      { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0 (w/ Tactile)', type: 'VLA', contributor: '8 Tasks · TacMap', score: 29.0, sr: 14.4, c1: 8.6, c2: 39.1, c3: 30.0, c4: 61.4 },
+      { id: 'psi0-tac0', short: 'Ψ0', model: 'Ψ0 (w/o Tactile)', type: 'VLA', contributor: '8 Tasks · No TacMap', score: 28.6, sr: 15.0, c1: 14.3, c2: 52.3, c3: 20.0, c4: 23.8 },
+      { id: 'xr1-tac1', short: 'XR', model: 'XR-1 (w/ Tactile)', type: 'WAM', contributor: '8 Tasks · TacMap', score: 27.7, sr: 15.6, c1: 22.9, c2: 16.8, c3: 0.0, c4: 26.7 }
     ],
     real: [
       { id: 'psi0-real', short: 'Ψ0', model: 'Ψ0 (Unitree G1)', type: 'VLA', contributor: 'Table 5 · Real SR', score: 10.0, sr: 10.0, c1: 0.0, c2: 20.0, c3: 0.0, c4: 20.0 },

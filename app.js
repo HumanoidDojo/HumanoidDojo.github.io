@@ -466,7 +466,10 @@
     $$('.dawn-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.dawnMode === mode));
     ['mountain', 'horizon', 'ladder', 'stage'].forEach(m => {
       const el = $(`#view-${m}`);
-      if (el) el.hidden = m !== mode;
+      if (!el) return;
+      const show = m === mode;
+      el.hidden = !show;
+      el.style.display = show ? (m === 'ladder' ? 'flex' : 'block') : 'none';
     });
     hideMountainTooltip();
   }
