@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205u" />
+  <link rel="stylesheet" href="styles.css?v=20261205v" />
 </head>
 <body>
 
@@ -226,13 +226,17 @@
 
         <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
           <div class="mountain-meta">
-            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% away from 100% Sun</span></span>
-            <button class="solar-reset-btn" id="solar-reset-btn" type="button" title="Reset 3D camera angle">↻ Reset 3D View</button>
+            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% away from 100% Core</span></span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="solar-reset-btn" id="solar-zoom-out" type="button" title="Zoom out">−</button>
+              <button class="solar-reset-btn" id="solar-zoom-in" type="button" title="Zoom in">+</button>
+              <button class="solar-reset-btn" id="solar-reset-btn" type="button" title="Reset 3D camera angle">↻ Reset 3D</button>
+            </div>
           </div>
 
           <div class="solar-stage solar-3d-stage" id="view-mountain">
             <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
-            <div class="solar-3d-hint">Drag to rotate 3D · Hover planet to pause</div>
+            <div class="solar-3d-hint">Drag to rotate · Scroll to zoom · Hover planet to pause</div>
             <div id="mountain-pins"></div>
           </div>
 
@@ -399,9 +403,9 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261205u"></script>
-  <script src="data.js?v=20261205u"></script>
-  <script src="solar-3d.js?v=20261205u"></script>
-  <script src="app.js?v=20261205u"></script>
+  <script src="dojo-bot.js?v=20261205v"></script>
+  <script src="data.js?v=20261205v"></script>
+  <script src="solar-3d.js?v=20261205v"></script>
+  <script src="app.js?v=20261205v"></script>
 </body>
 </html>

@@ -600,6 +600,10 @@
 
     const resetBtn = $('#solar-reset-btn');
     if (resetBtn) resetBtn.addEventListener('click', () => { if (solar3D) solar3D.resetView(); });
+    const zoomIn = $('#solar-zoom-in');
+    if (zoomIn) zoomIn.addEventListener('click', () => { if (solar3D) solar3D.zoomBy(1.22); });
+    const zoomOut = $('#solar-zoom-out');
+    if (zoomOut) zoomOut.addEventListener('click', () => { if (solar3D) solar3D.zoomBy(0.82); });
 
     // Leaderboard track tabs
     $$('.track-tab').forEach(tab => {

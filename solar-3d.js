@@ -34,6 +34,7 @@
     uniform float u_time;
     uniform float u_yaw;
     uniform float u_pitch;
+    uniform float u_zoom;
     uniform float u_hoverR;
     uniform float u_leadR;
 
@@ -80,8 +81,8 @@
     void main() {
       vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
 
-      // Wide epic 3D camera: Core sits majestically toward right (~72%), outer 0% rim stretches far into dark left (~6%)
-      float camDist = 8.4;
+      // Wide epic 3D camera with smooth zoom: Core sits majestically toward right (~72%), outer 0% rim stretches far left
+      float camDist = 8.4 / max(0.45, u_zoom);
       vec3 target = vec3(-2.15 * cos(u_yaw), 0.0, -2.15 * sin(u_yaw));
       vec3 camOffset = vec3(
         camDist * cos(u_pitch) * sin(u_yaw),
@@ -225,17 +226,17 @@
       this.stage.insertBefore(this.hudCanvas, this.pinsEl);
       this.hudCtx = this.hudCanvas.getContext('2d');
 
-      // Large, commanding floating <dojo-bot> orb at the radiant 100% Daybreak Center!
+      // Large, sun-sized floating <dojo-bot> orb at the radiant 100% Daybreak Center (no floor shadow, no dashed ring!)
       this.ipEl = document.createElement('div');
       this.ipEl.className = 'solar-ip-core';
       this.ipEl.innerHTML = `
-        <div class="solar-ip-ring"></div>
-        <dojo-bot size="132" expression="happy" track-mouse="true" interactive="true"></dojo-bot>
+        <dojo-bot size="184" expression="happy" track-mouse="true" interactive="true" no-shadow="true"></dojo-bot>
         <div class="solar-ip-tag">100% · DOJO DAYBREAK</div>`;
       this.stage.appendChild(this.ipEl);
 
-      this.defaultCam = { yaw: 0.14, pitch: 0.40 };
+      this.defaultCam = { yaw: 0.14, pitch: 0.40, zoom: 1.0 };
       this.cam = { ...this.defaultCam };
+      this.targetZoom = 1.0;
       this.vel = { yaw: 0, pitch: 0 };
       this.dragging = false;
       this.lastPtr = { x: 0, y: 0 };
@@ -286,6 +287,7 @@
         time: gl.getUniformLocation(prog, 'u_time'),
         yaw: gl.getUniformLocation(prog, 'u_yaw'),
         pitch: gl.getUniformLocation(prog, 'u_pitch'),
+        zoom: gl.getUniformLocation(prog, 'u_zoom'),
         hoverR: gl.getUniformLocation(prog, 'u_hoverR'),
         leadR: gl.getUniformLocation(prog, 'u_leadR')
       };
@@ -347,10 +349,22 @@
       }, { passive: true });
       window.addEventListener('touchend', onUp);
       this.stage.addEventListener('dblclick', () => this.resetView());
+
+      // Smooth mouse-wheel 3D zoom (0.55x wide panorama -> 2.25x close-up)
+      this.stage.addEventListener('wheel', e => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.91;
+        this.targetZoom = Math.max(0.55, Math.min(2.25, this.targetZoom * factor));
+      }, { passive: false });
+    }
+
+    zoomBy(factor) {
+      this.targetZoom = Math.max(0.55, Math.min(2.25, this.targetZoom * factor));
     }
 
     resetView() {
       this.cam = { ...this.defaultCam };
+      this.targetZoom = 1.0;
       this.vel = { yaw: 0, pitch: 0 };
     }
 
@@ -414,7 +428,7 @@
     }
 
     getCameraBasis() {
-      const camDist = 8.4;
+      const camDist = 8.4 / Math.max(0.45, this.cam.zoom);
       const cy = Math.cos(this.cam.yaw), sy = Math.sin(this.cam.yaw);
       const cp = Math.cos(this.cam.pitch), sp = Math.sin(this.cam.pitch);
       const tx = -2.15 * cy, ty = 0, tz = -2.15 * sy;
@@ -524,6 +538,8 @@
       this.lastFrame = now;
       this.time += dt;
 
+      this.cam.zoom += (this.targetZoom - this.cam.zoom) * 0.14;
+
       if (!this.dragging) {
         this.cam.yaw += this.vel.yaw;
         this.cam.pitch = Math.max(0.10, Math.min(1.28, this.cam.pitch + this.vel.pitch));
@@ -543,6 +559,7 @@
         gl.uniform1f(this.u.time, this.time);
         gl.uniform1f(this.u.yaw, this.cam.yaw);
         gl.uniform1f(this.u.pitch, this.cam.pitch);
+        gl.uniform1f(this.u.zoom, this.cam.zoom);
         gl.uniform1f(this.u.hoverR, hovModel ? hovModel.r : 0.0);
         gl.uniform1f(this.u.leadR, leadR);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

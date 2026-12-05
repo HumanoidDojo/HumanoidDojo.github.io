@@ -413,7 +413,7 @@
                 </filter>
               </defs>
 
-              <ellipse
+              ${this.hasAttribute('no-shadow') ? '' : `<ellipse
                 class="db-floor-shadow"
                 cx="110"
                 cy="184"
@@ -421,7 +421,7 @@
                 ry="11"
                 fill="#E2E8F0"
                 opacity="0.88"
-              />
+              />`}
 
               <g class="db-float-root">
                 <g class="db-head-group">
