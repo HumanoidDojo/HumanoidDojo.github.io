@@ -67,7 +67,7 @@
     }
     if (badge) {
       const gap = (100 - s).toFixed(1);
-      badge.textContent = `Leading ${s.toFixed(1)}% · ${gap}% still unconquered to Sun`;
+      badge.textContent = `Leading ${s.toFixed(1)}% · ${gap}% still unconquered to 100% Core`;
     }
   }
 

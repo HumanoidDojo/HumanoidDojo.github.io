@@ -227,12 +227,12 @@
       this.stage.insertBefore(this.hudCanvas, this.pinsEl);
       this.hudCtx = this.hudCanvas.getContext('2d');
 
-      // Floating 3D-projected HumanoidDojo IP Center Emblem
+      // Live floating <dojo-bot> orb at the 100% gravitational center (blinks, tracks mouse, levitates!)
       this.ipEl = document.createElement('div');
       this.ipEl.className = 'solar-ip-core';
       this.ipEl.innerHTML = `
         <div class="solar-ip-ring"></div>
-        <img class="solar-ip-img" src="assets/dojo-ip-center.png" alt="HumanoidDojo 100% Core" />
+        <dojo-bot size="86" expression="happy" track-mouse="true" interactive="true"></dojo-bot>
         <div class="solar-ip-tag">100% · DOJO CORE</div>`;
       this.stage.appendChild(this.ipEl);
 

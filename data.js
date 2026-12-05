@@ -40,7 +40,7 @@ window.HUMANOIDDOJO_DATA = {
 
   hero: [
     {
-      badge: '48 Unique Tasks (56 Across 4 Settings) · 141 Verifiable Stages · 2,400 Demos',
+      badge: '56 Tasks Across 4 Settings · 164 Verifiable Stages · 2,800 Demos',
       title: 'HumanoidDojo',
       subtitle: 'Whole-Body Coordination · Long-Horizon · Dex & Tactile',
       image: 'assets/hero_scene_h09.png',
@@ -56,7 +56,7 @@ window.HUMANOIDDOJO_DATA = {
     {
       badge: 'MuJoCo Physics · Isaac Sim Rendering · 20-DoF Wuji Hand · Unitree G1 Real',
       title: 'Six Sim & Real Worlds',
-      subtitle: '2,400 Whole-Body VR Teleoperation Demonstrations Across 4 Evaluation Settings',
+      subtitle: '2,800 Whole-Body VR Teleoperation Demonstrations Across 4 Evaluation Settings',
       image: 'assets/four_scenes_preview.jpg',
       alt: 'HumanoidDojo four benchmark environments preview'
     }
@@ -66,7 +66,7 @@ window.HUMANOIDDOJO_DATA = {
     {
       date: '2026-12-04',
       latest: true,
-      en: 'Released <strong>HumanoidDojo V3</strong> paper & official interactive leaderboard across <strong>15 partner institutions</strong>, featuring <strong>2,400</strong> whole-body teleoperation demonstrations.'
+      en: 'Released <strong>HumanoidDojo V3</strong> paper & official interactive leaderboard across <strong>15 partner institutions</strong>, featuring <strong>56 tasks</strong>, <strong>164 stages</strong>, and <strong>2,800</strong> whole-body teleoperation demonstrations.'
     },
     {
       date: '2026-12-01',
@@ -654,8 +654,8 @@ window.HUMANOIDDOJO_DATA = {
   ],
 
   mascotQuips: [
-    '48 Unique Tasks · 141 Stages!',
-    '2,400 VR Teleop Demos ready!',
+    '56 Tasks · 164 Verifiable Stages!',
+    '2,800 VR Teleop Demos ready!',
     'From Midnight to 100% Dawn 🌅',
     'SONIC Whole-Body Control active!',
     'Try hovering the Dawn slider ✨'

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205s" />
+  <link rel="stylesheet" href="styles.css?v=20261205t" />
 </head>
 <body>
 
@@ -137,13 +137,13 @@
 
         <div class="paper-prose">
           <p>Despite significant advances in humanoid locomotion and manipulation, existing benchmarks primarily evaluate isolated skills or their sequential compositions, overlooking the demands of <strong>whole-body coordination over long horizons</strong>. Hand dexterity and tactile perception, both central to human manipulation, also remain underrepresented.</p>
-          <p>To address this gap, we introduce <strong>HumanoidDojo</strong>, comprising <strong>48 unique tasks</strong> (56 across four evaluation settings), <strong>141 verifiable simulation stages</strong>, and <strong>2,400 whole-body teleoperation demonstrations</strong> (50 episodes/task): <strong>HumanoidDojo-Main</strong> (40 tasks, 129 stages across Apartment, Office, Retail, and Industry), <strong>HumanoidDojo-Dex</strong> (4 Store tasks, 12 stages with a 20-DoF Wuji Hand v1), <strong>HumanoidDojo-Tac</strong> (8 tactile tasks, 23 stages reusing 4 Main + 4 Dex tasks with contact-depth TacMaps), and <strong>HumanoidDojo-Real</strong> (4 real-world Unitree G1 tasks).</p>
+          <p>To address this gap, we introduce <strong>HumanoidDojo</strong>, comprising <strong>56 tasks</strong> across four evaluation settings, <strong>164 verifiable simulation stages</strong>, and <strong>2,800 whole-body teleoperation demonstrations</strong> (50 episodes/task): <strong>HumanoidDojo-Main</strong> (40 tasks, 129 stages across Apartment, Office, Retail, and Industry), <strong>HumanoidDojo-Dex</strong> (4 Store tasks, 12 stages with a 20-DoF Wuji Hand v1), <strong>HumanoidDojo-Tac</strong> (8 tactile tasks, 23 stages with contact-depth TacMaps), and <strong>HumanoidDojo-Real</strong> (4 real-world Unitree G1 tasks).</p>
         </div>
 
         <div class="overview-figure">
           <img src="assets/overview-figure1.jpg" alt="Overview of HumanoidDojo" />
         </div>
-        <div class="overview-caption">Overview of HumanoidDojo — 48 Unique Tasks (56 Across 4 Settings) · 141 Verifiable Stages · 2,400 Demonstrations · 6 Sim &amp; Real Worlds</div>
+        <div class="overview-caption">Overview of HumanoidDojo — 56 Tasks · 164 Verifiable Stages · 2,800 Demonstrations · 6 Sim &amp; Real Worlds</div>
 
         <div class="paper-prose" style="margin-top:0;">
           <p>Built on <strong>MuJoCo</strong> physics, <strong>Blender</strong> 3D assets, and synchronized <strong>NVIDIA Isaac Sim</strong> photorealistic rendering, HumanoidDojo pairs binary task success with weighted stage-wise progress scores. We benchmark seven representative policies—<strong>Xiaomi-Robotics-1</strong>, <strong>Fast-WAM</strong>, <strong>π0.5</strong>, <strong>XR-1</strong>, <strong>Ψ0</strong>, <strong>GR00T N1.7</strong> (all with <strong>SONIC</strong> whole-body control), and the agentic <strong>GPT-6-Astra</strong> planner (IK + decoupled WBC)—revealing substantial room for progress toward reliable generalist humanoid autonomy.</p>
@@ -185,7 +185,7 @@
       <div class="task-filtered-grid" id="task-filtered-grid" hidden></div>
 
       <p class="task-footnote">
-        <strong>48 unique tasks</strong> (56 across 4 settings) &amp; <strong>141 verifiable stages</strong>. Hover any video clip to pause and inspect in 1.52× spotlight zoom; click to open full stage rubric.
+        <strong>56 tasks</strong> (across 4 settings) &amp; <strong>164 verifiable stages</strong> · <strong>2,800 demonstrations</strong>. Hover any video clip to pause and inspect in spotlight zoom; click to open full stage rubric.
       </p>
     </section>
 
@@ -359,7 +359,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>56 Tasks · 141 Verifiable Stages · 2,400 Episodes · 6 Sim &amp; Real Worlds</span>
+        <span>56 Tasks · 164 Verifiable Stages · 2,800 Episodes · 6 Sim &amp; Real Worlds</span>
         <span>© 2026 HumanoidDojo</span>
       </div>
     </div>
@@ -399,9 +399,9 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261205s"></script>
-  <script src="data.js?v=20261205s"></script>
-  <script src="solar-3d.js?v=20261205s"></script>
-  <script src="app.js?v=20261205s"></script>
+  <script src="dojo-bot.js?v=20261205t"></script>
+  <script src="data.js?v=20261205t"></script>
+  <script src="solar-3d.js?v=20261205t"></script>
+  <script src="app.js?v=20261205t"></script>
 </body>
 </html>
