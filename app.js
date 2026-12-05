@@ -57,48 +57,35 @@
   function applyDawnLuminance(rawScore) {
     const s = Math.max(0, Math.min(100, Number(rawScore) || 0));
     state.dawnScore = s;
-    const t = s / 100; // 0 = Midnight, 0.5 = Cobalt/Mint Twilight, 1.0 = Golden Daybreak
+    const t = s / 100; // 0 = Midnight, 0.5 = First Light, 1.0 = Radiant Daybreak
 
     const card = $('#dawn-mountain-card');
     const slider = $('#dawn-slider');
     const badge = $('#dawn-stage-badge');
+    const photo = $('#dawn-photo-bg');
+    const veil = $('#dawn-photo-veil');
     if (slider && document.activeElement !== slider) slider.value = Math.round(s);
 
-    // Interpolate sky stops from Midnight -> Cobalt Dawn -> Bright Daybreak
-    let topC, midC, botC, cardBg, isBright = false;
-    if (t < 0.5) {
-      const u = t / 0.5;
-      topC = lerpRgb([7, 11, 24], [14, 30, 68], u);
-      midC = lerpRgb([13, 24, 52], [45, 95, 217], u);
-      botC = lerpRgb([24, 42, 78], [77, 180, 188], u);
-      cardBg = lerpRgb([10, 16, 32], [18, 34, 68], u);
-    } else {
-      const u = (t - 0.5) / 0.5;
-      topC = lerpRgb([14, 30, 68], [96, 165, 250], u);
-      midC = lerpRgb([45, 95, 217], [186, 230, 253], u);
-      botC = lerpRgb([77, 180, 188], [255, 247, 230], u);
-      cardBg = lerpRgb([18, 34, 68], [244, 249, 255], u);
-      isBright = t >= 0.72;
+    // Modulate real photographic Daybreak exposure & warm sunrise glow
+    const brightness = lerp(0.36, 1.18, t).toFixed(2);
+    const saturate = lerp(0.82, 1.15, t).toFixed(2);
+    if (photo) {
+      photo.style.filter = `brightness(${brightness}) saturate(${saturate})`;
+    }
+    if (veil) {
+      const darkOp = Math.max(0, lerp(0.68, 0, t * 1.25)).toFixed(2);
+      const glowOp = Math.max(0, lerp(0, 0.42, (t - 0.35) / 0.65)).toFixed(2);
+      veil.style.background = `linear-gradient(180deg, rgba(6,11,24,${darkOp}) 0%, rgba(10,18,36,${(darkOp * 0.65).toFixed(2)}) 100%), radial-gradient(circle at 50% 56%, rgba(255,248,225,${glowOp}) 0%, rgba(253,230,138,0) 62%)`;
     }
 
-    $('#skyStopTop').setAttribute('stop-color', topC);
-    $('#skyStopMid').setAttribute('stop-color', midC);
-    $('#skyStopBot').setAttribute('stop-color', botC);
-    $('#mtnTop').setAttribute('stop-color', lerpRgb([58, 82, 130], [219, 234, 254], t));
-    $('#mtnBot').setAttribute('stop-color', lerpRgb([15, 23, 42], [118, 162, 224], t));
-
-    // Sun rises from behind mountain (cy 295 -> 78) and glows brighter
-    const sunY = lerp(295, 76, t);
-    $('#dawn-sun-halo').setAttribute('cy', sunY.toFixed(1));
-    $('#dawn-sun-core').setAttribute('cy', sunY.toFixed(1));
-    $('#dawn-sun-halo').setAttribute('opacity', lerp(0.12, 0.95, t).toFixed(2));
-    $('#dawn-sun-core').setAttribute('opacity', lerp(0.08, 0.96, t).toFixed(2));
-    // Stars fade out as dawn arrives
-    $('#dawn-stars').setAttribute('opacity', Math.max(0, lerp(0.85, 0, t * 1.45)).toFixed(2));
+    const cardBg = t < 0.5
+      ? lerpRgb([8, 13, 26], [16, 30, 58], t / 0.5)
+      : lerpRgb([16, 30, 58], [244, 248, 253], (t - 0.5) / 0.5);
+    const isBright = t >= 0.74;
 
     card.style.setProperty('--dawn-card-bg', cardBg);
     card.style.setProperty('--dawn-ink', isBright ? '#0f172a' : '#f8fafc');
-    card.style.setProperty('--dawn-muted', isBright ? '#475569' : 'rgba(226, 232, 240, 0.85)');
+    card.style.setProperty('--dawn-muted', isBright ? '#475569' : 'rgba(226, 232, 240, 0.86)');
     card.style.setProperty('--dawn-border', isBright ? 'rgba(32, 34, 36, 0.14)' : 'rgba(148, 163, 184, 0.28)');
 
     const phase =
@@ -579,11 +566,16 @@
     // Domain filter pills
     $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
 
-    // Dawn 4-mode visual switcher
-    $$('.dawn-mode-btn').forEach(btn => {
+    // Dawn photographic backdrop switcher (Cloud Sea / Horizon Mirror)
+    $$('.dawn-bg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        applyDawnMode(btn.dataset.dawnMode);
-        reactBot('happy', `Switched to ${btn.textContent.trim()} ✨`);
+        $$('.dawn-bg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        const photo = $('#dawn-photo-bg');
+        if (photo) {
+          photo.src = btn.dataset.dawnBg === 'mirror'
+            ? 'assets/dawn-horizon-mirror.jpg'
+            : 'assets/dawn-cloud-sea.jpg';
+        }
       });
     });
 
