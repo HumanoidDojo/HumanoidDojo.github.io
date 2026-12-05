@@ -153,12 +153,12 @@
           vec3 hp = ro + rd * tPlane;
           float r = length(hp.xz);
           if (r > sunR * 1.02 && r < 6.65) {
-            // Warm golden Daybreak light flooding outward from the 100% Sun into dark outer midnight
-            float dawnGlow = exp(-pow((r - 0.6) * 0.34, 1.5));
-            float innerBlaze = exp(-pow((r - 0.55) * 0.72, 1.5));
-            vec3 dawnCol = mix(vec3(0.16, 0.32, 0.62), vec3(0.96, 0.66, 0.28), smoothstep(4.2, 1.4, r));
-            dawnCol = mix(dawnCol, vec3(1.0, 0.95, 0.80), smoothstep(2.1, 0.85, r));
-            col += dawnCol * dawnGlow * 0.52 + vec3(1.0, 0.90, 0.68) * innerBlaze * 0.58;
+            // Warm golden Daybreak light flooding outward from the blazing 100% Sun into dark outer midnight
+            float dawnGlow = exp(-pow((r - 0.55) * 0.30, 1.45));
+            float innerBlaze = exp(-pow((r - 0.50) * 0.62, 1.45));
+            vec3 dawnCol = mix(vec3(0.20, 0.38, 0.72), vec3(1.00, 0.74, 0.32), smoothstep(4.5, 1.4, r));
+            dawnCol = mix(dawnCol, vec3(1.0, 0.97, 0.86), smoothstep(2.3, 0.85, r));
+            col += dawnCol * dawnGlow * 0.78 + vec3(1.0, 0.94, 0.76) * innerBlaze * 0.95;
 
             float r90 = scoreR(0.90);
             float r75 = scoreR(0.75);
@@ -192,39 +192,38 @@
         }
       }
 
-      // 4. Multi-Layer Volumetric Solar Corona, Animated Prominence Streamers & Cinema Anamorphic Flare
+      // 4. Blazing HDR Multi-Layer Volumetric Solar Corona, Prominence Streamers & Cinema Anamorphic Flare
       float angSun = atan(closestPt.y, closestPt.x);
-      float streamer = 0.70 + 0.30 * sin(angSun * 7.0 + u_time * 0.25) * cos(angSun * 11.0 - u_time * 0.18);
-      float fineRay  = 0.82 + 0.18 * sin(angSun * 19.0 - u_time * 0.4);
-      float dEdge = max(0.0, dSun - sunR * 0.86);
+      float streamer = 0.74 + 0.26 * sin(angSun * 7.0 + u_time * 0.25) * cos(angSun * 11.0 - u_time * 0.18);
+      float fineRay  = 0.84 + 0.16 * sin(angSun * 19.0 - u_time * 0.4);
+      float dEdge = max(0.0, dSun - sunR * 0.88);
 
-      float cHot   = exp(-dEdge * 3.8);
-      float cGold  = exp(-dEdge * 1.35) * streamer * fineRay;
-      float cOuter = exp(-dSun * 0.42);
+      float cHot   = exp(-dEdge * 2.2);
+      float cGold  = exp(-dEdge * 0.95) * streamer * fineRay;
+      float cOuter = exp(-dSun * 0.36);
 
-      col += vec3(1.00, 0.97, 0.86) * cHot * 1.55;
-      col += vec3(1.00, 0.62, 0.16) * cGold * 0.82;
-      col += vec3(0.88, 0.36, 0.08) * cOuter * 0.28;
+      col += vec3(1.00, 0.99, 0.92) * cHot * 2.85;
+      col += vec3(1.00, 0.72, 0.24) * cGold * 1.38;
+      col += vec3(0.95, 0.46, 0.12) * cOuter * 0.42;
 
-      // Subtle cinema anamorphic horizontal lens flare
+      // Radiant cinema anamorphic horizontal lens flare
       vec3 sunDir = normalize(-ro);
       float sunAlign = dot(rd, sunDir);
       if (sunAlign > 0.0) {
         vec3 diff = rd - sunDir * sunAlign;
         float horiz = dot(diff, right);
         float vert = dot(diff, up);
-        float streak = exp(-abs(vert) * 105.0) * exp(-abs(horiz) * 2.2);
-        col += vec3(1.00, 0.86, 0.54) * streak * 0.65;
+        float streak = exp(-abs(vert) * 90.0) * exp(-abs(horiz) * 1.75);
+        col += vec3(1.00, 0.94, 0.72) * streak * 1.15;
       }
 
-      // 5. High-Detail Ray-Marched 3D Boiling Solar Photosphere (Domain-Warped Convection Plasma)
+      // 5. Blazing HDR Ray-Marched 3D Boiling Solar Photosphere (True Incandescent White-Gold Core!)
       if (h > 0.0 && tSun > 0.0) {
         vec3 sp = ro + rd * tSun;
         vec3 n = normalize(sp);
         vec3 rn = n;
         rn.xz = rot2(u_time * 0.10) * rn.xz;
 
-        // Domain-warped 3D plasma turbulence for realistic solar convection cells
         vec3 warp = vec3(
           fbm(rn * 4.2 + vec3(u_time * 0.07, 0.0, 0.0)),
           fbm(rn * 4.2 + vec3(0.0, -u_time * 0.06, 3.7)),
@@ -235,28 +234,27 @@
         float plasma = granA * 0.68 + granB * 0.32;
 
         float ndv = max(0.0, dot(n, -rd));
-        float limb = pow(ndv, 0.46);
+        float limb = pow(ndv, 0.38);
 
-        // Rich physical blackbody palette: deep crimson-orange sunspots -> molten amber -> incandescent white-gold
-        vec3 cSpot  = vec3(0.76, 0.18, 0.02);
-        vec3 cFlame = vec3(1.00, 0.54, 0.08);
-        vec3 cGoldP = vec3(1.00, 0.84, 0.36);
-        vec3 cWhite = vec3(1.00, 0.99, 0.93);
+        vec3 cSpot  = vec3(0.95, 0.34, 0.04);
+        vec3 cFlame = vec3(1.00, 0.72, 0.16);
+        vec3 cGoldP = vec3(1.00, 0.94, 0.62);
+        vec3 cWhite = vec3(1.00, 1.00, 0.98);
 
-        float heat = clamp(limb * 0.78 + (plasma - 0.36) * 0.85, 0.0, 1.0);
-        vec3 sunCol = mix(cSpot, cFlame, smoothstep(0.05, 0.42, heat));
-        sunCol = mix(sunCol, cGoldP, smoothstep(0.38, 0.74, heat));
-        sunCol = mix(sunCol, cWhite, smoothstep(0.68, 0.98, heat));
+        float heat = clamp(limb * 0.92 + (plasma - 0.30) * 0.75, 0.0, 1.0);
+        vec3 sunCol = mix(cSpot, cFlame, smoothstep(0.04, 0.32, heat));
+        sunCol = mix(sunCol, cGoldP, smoothstep(0.28, 0.62, heat));
+        sunCol = mix(sunCol, cWhite, smoothstep(0.54, 0.90, heat));
 
-        // Fiery chromosphere Fresnel atmosphere rim
-        float fresnel = pow(1.0 - ndv, 2.6);
-        sunCol += vec3(1.00, 0.74, 0.28) * fresnel * 1.15;
-        col = sunCol * 1.35;
+        // Blazing incandescent Fresnel chromosphere rim
+        float fresnel = pow(1.0 - ndv, 2.2);
+        sunCol += vec3(1.00, 0.88, 0.45) * fresnel * 1.85;
+        col = sunCol * 3.8;
       }
 
-      // Filmic tone-mapping preserving pure incandescent whites & velvety cosmic blacks
-      col = 1.0 - exp(-col * 1.34);
-      col = pow(max(col, 0.0), vec3(0.96));
+      // Filmic HDR rolloff: Sun hits pure blazing #FFFFFF while preserving velvety dark outer rim
+      col = 1.0 - exp(-col * 1.45);
+      col = pow(max(col, 0.0), vec3(0.95));
       gl_FragColor = vec4(col, 1.0);
     }
   `;
