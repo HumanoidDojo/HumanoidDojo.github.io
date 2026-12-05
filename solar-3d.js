@@ -1,16 +1,16 @@
 /* ============================================================================
-   HumanoidDojo — GPU WebGL 3D Orbital Universe (Non-Linear Difficulty Scale)
-   - Non-linear difficulty radial mapping: r(s) = rMin + (1 - (s/100)^1.85) * rSpan
-     Reflects true robotics difficulty: 0->50% is only ~28% of the journey, while
-     50->75->90->100% spans the vast, exponentially harder inner sanctum!
-   - Official HumanoidDojo IP levitates at the luminous 100% gravitational core,
-     surrounded by GPU-rendered volumetric Mint/Sky/Cobalt energy corona & rings.
+   HumanoidDojo — GPU WebGL 3D Daybreak Universe (Non-Linear Difficulty Scale)
+   - Dramatic radial Daybreak luminance: pitch-black midnight at 0% outer rim ->
+     twilight blue at 50% -> radiant white-gold & cyan Daybreak at 100% Core!
+   - Vast non-linear radial chasm (R = 0.85 .. 6.25, exp 1.85): 0% sits far out
+     in the dark outer left, while 50->75->90->100% opens into a massive bright
+     inner sanctum around the large floating <dojo-bot> Core.
    - Full 360° drag-to-rotate + pitch tilt + inertia + hover orbit highlight.
    ============================================================================ */
 (function () {
   const DIFF_EXP = 1.85;
-  const R_MIN = 0.62;
-  const R_SPAN = 3.90;
+  const R_MIN = 0.85;
+  const R_SPAN = 5.40; // 0% at r = 6.25 (vast distance from 100% core!)
 
   function scoreToRadius(score) {
     const u = Math.max(0, Math.min(1, (Number(score) || 0) / 100));
@@ -74,15 +74,15 @@
     }
 
     float scoreR(float u) {
-      return 0.62 + (1.0 - pow(u, 1.85)) * 3.90;
+      return 0.85 + (1.0 - pow(u, 1.85)) * 5.40;
     }
 
     void main() {
       vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
 
-      // Camera framing: offset target toward outer left so the luminous 100% IP Core sits majestically toward right
-      float camDist = 6.35;
-      vec3 target = vec3(-1.30 * cos(u_yaw), 0.0, -1.30 * sin(u_yaw));
+      // Wide epic 3D camera: Core sits majestically toward right (~72%), outer 0% rim stretches far into dark left (~6%)
+      float camDist = 8.4;
+      vec3 target = vec3(-2.15 * cos(u_yaw), 0.0, -2.15 * sin(u_yaw));
       vec3 camOffset = vec3(
         camDist * cos(u_pitch) * sin(u_yaw),
         camDist * sin(u_pitch),
@@ -93,90 +93,89 @@
       vec3 fwd = normalize(target - ro);
       vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
       vec3 up = cross(right, fwd);
-      vec3 rd = normalize(fwd * 1.48 + right * uv.x + up * uv.y);
+      vec3 rd = normalize(fwd * 1.42 + right * uv.x + up * uv.y);
 
-      // 1. Deep 3D Space & Volumetric HumanoidDojo Cyan/Cobalt Nebula
-      vec3 col = vec3(0.010, 0.016, 0.036);
-      float band = exp(-pow(rd.y * 2.3 + rd.x * 0.42, 2.0) * 3.4);
-      float neb1 = fbm(rd * 3.2 + vec3(0.0, u_time * 0.008, 0.0));
-      float neb2 = fbm(rd * 7.0 + vec3(2.4, -1.1, 0.8));
-      vec3 nebCol = mix(vec3(0.05, 0.14, 0.34), vec3(0.14, 0.36, 0.44), smoothstep(0.28, 0.82, neb2));
-      col += nebCol * pow(neb1, 2.0) * band * 1.15;
-      col += vec3(0.03, 0.08, 0.18) * pow(neb2, 2.4) * 0.45;
+      // 1. Pitch-black outer midnight sky + rich 3D domain-warped Volumetric Nebula Clouds (James Webb / Interstellar depth)
+      vec3 col = vec3(0.005, 0.008, 0.020);
+      float band = exp(-pow(rd.y * 2.1 + rd.x * 0.38, 2.0) * 2.4);
+      vec3 q = vec3(
+        fbm(rd * 2.6 + vec3(0.0, u_time * 0.006, 0.0)),
+        fbm(rd * 2.6 + vec3(5.2, 1.3, 2.8)),
+        fbm(rd * 2.6 + vec3(1.7, 9.2, -3.1))
+      );
+      float nebCore = fbm(rd * 3.4 + 1.45 * q + vec3(0.0, 0.0, u_time * 0.005));
+      float nebFilaments = pow(fbm(rd * 6.8 + 0.9 * q), 2.2);
+      // Cosmic palette: deep indigo-violet outer dust -> HumanoidDojo teal-cyan wisps -> warm daybreak gold highlights
+      vec3 cViolet = vec3(0.14, 0.07, 0.28);
+      vec3 cTeal   = vec3(0.07, 0.34, 0.44);
+      vec3 cRose   = vec3(0.32, 0.14, 0.24);
+      vec3 nebCol = mix(cViolet, cTeal, smoothstep(0.28, 0.72, q.x));
+      nebCol = mix(nebCol, cRose, smoothstep(0.55, 0.88, q.y) * 0.55);
+      col += nebCol * pow(nebCore, 1.75) * (0.35 + 0.85 * band) * 0.85;
+      col += vec3(0.16, 0.48, 0.68) * nebFilaments * band * 0.55;
 
-      // Dual-layer 3D starfield
-      vec3 sGrid1 = floor(rd * 190.0);
+      // Crisp 3D starfield (brightest in the dark outer rim, naturally washed out near the blazing Daybreak core)
+      vec3 sGrid1 = floor(rd * 195.0);
       float sHash1 = hash31(sGrid1);
-      if (sHash1 > 0.985) {
-        float d = length(fract(rd * 190.0) - 0.5);
-        float br = smoothstep(0.32, 0.02, d) * pow((sHash1 - 0.985) / 0.015, 1.5);
-        vec3 sTint = mix(vec3(0.72, 0.92, 1.0), vec3(1.0, 0.94, 0.78), fract(sHash1 * 91.7));
-        col += sTint * br * 1.35;
-      }
-      vec3 sGrid2 = floor(rd * 340.0 + 17.3);
-      float sHash2 = hash31(sGrid2);
-      if (sHash2 > 0.992) {
-        float d2 = length(fract(rd * 340.0 + 17.3) - 0.5);
-        col += vec3(0.82, 0.92, 1.0) * smoothstep(0.35, 0.05, d2) * 0.55;
+      if (sHash1 > 0.986) {
+        float d = length(fract(rd * 195.0) - 0.5);
+        float br = smoothstep(0.32, 0.02, d) * pow((sHash1 - 0.986) / 0.014, 1.5);
+        vec3 sTint = mix(vec3(0.72, 0.90, 1.0), vec3(1.0, 0.94, 0.78), fract(sHash1 * 91.7));
+        col += sTint * br * 1.25;
       }
 
-      // Closest approach of ray to the 100% IP Core at origin (0,0,0)
+      // Closest approach of ray to the 100% Daybreak Core at (0,0,0)
       float b = dot(ro, rd);
       float tClosest = max(0.0, -b);
       vec3 closestPt = ro + rd * tClosest;
       float dCore = length(closestPt);
 
-      // 2. Ecliptic 3D Orbital Plane (y = 0) with NON-LINEAR difficulty rings
+      // 2. Ecliptic 3D Orbital Plane (y = 0):
+      //    PITCH-DARK NIGHT at 0% (r=6.25) -> TWILIGHT at 50% -> RADIANT BREAKING DAWN WHITE-GOLD & CYAN at 100% (r=0.85)!
       if (abs(rd.y) > 0.001) {
         float tPlane = -ro.y / rd.y;
         if (tPlane > 0.0) {
           vec3 hp = ro + rd * tPlane;
           float r = length(hp.xz);
-          if (r > 0.35 && r < 4.78) {
-            // Subtle luminous energy disc radiating from the IP Core
-            float dust = exp(-pow((r - 0.95) * 0.52, 2.0)) * 0.07;
-            float outerFade = smoothstep(4.78, 3.7, r);
-            vec3 dustCol = mix(vec3(0.30, 0.78, 0.94), vec3(0.18, 0.36, 0.85), smoothstep(0.6, 3.8, r));
-            col += dustCol * dust * outerFade;
+          if (r > 0.30 && r < 6.65) {
+            // Dramatic radial Daybreak luminance across the orbital disc
+            float dawnGlow = exp(-pow(r * 0.34, 1.55));         // wide bright daybreak flood across 75%-100%
+            float innerBlaze = exp(-pow(r * 0.72, 1.6));        // intense white-gold radiance inside 90%-100%
+            vec3 dawnCol = mix(vec3(0.14, 0.42, 0.78), vec3(0.62, 0.90, 1.00), smoothstep(4.2, 1.4, r));
+            dawnCol = mix(dawnCol, vec3(1.0, 0.97, 0.88), smoothstep(2.0, 0.65, r));
+            col += dawnCol * dawnGlow * 0.58 + vec3(1.0, 0.96, 0.86) * innerBlaze * 0.62;
 
             // Non-linear difficulty rings: 90%, 75%, 50%, 25%, 0%
-            // Notice how 50%->75%->90%->100% expands into a vast luminous inner sanctum!
             float r90 = scoreR(0.90);
             float r75 = scoreR(0.75);
             float r50 = scoreR(0.50);
             float r25 = scoreR(0.25);
             float r00 = scoreR(0.00);
 
-            float w = 0.011 * (1.0 + tPlane * 0.08);
-            float m90 = exp(-pow((r - r90) / w, 2.0));
-            float m75 = exp(-pow((r - r75) / (w * 1.1), 2.0));
-            float m50 = exp(-pow((r - r50) / (w * 1.3), 2.0));
+            float w = 0.014 * (1.0 + tPlane * 0.07);
+            float mCore = exp(-pow((r - 0.85) / (w * 1.5), 2.0));
+            float m90 = exp(-pow((r - r90) / (w * 1.25), 2.0));
+            float m75 = exp(-pow((r - r75) / (w * 1.2), 2.0));
+            float m50 = exp(-pow((r - r50) / (w * 1.2), 2.0));
             float m25 = exp(-pow((r - r25) / w, 2.0));
             float m00 = exp(-pow((r - r00) / w, 2.0));
-            float mCore = exp(-pow((r - 0.62) / (w * 1.5), 2.0));
 
             float ang = atan(hp.z, hp.x);
-            float dash = smoothstep(-0.1, 0.2, sin(ang * 52.0));
-            float innerPulse = 0.55 + 0.45 * sin(ang * 6.0 - u_time * 1.2);
+            float dash = smoothstep(-0.1, 0.2, sin(ang * 64.0));
 
+            // Rings get progressively brighter & whiter as they approach 100% Daybreak!
             vec3 ringCol = vec3(0.0);
-            ringCol += vec3(0.45, 0.92, 0.98) * mCore * (0.65 + 0.35 * innerPulse);
-            ringCol += vec3(0.35, 0.86, 0.96) * m90 * 0.52;
-            ringCol += vec3(0.26, 0.72, 0.98) * m75 * 0.54;
-            ringCol += vec3(0.55, 0.78, 1.00) * m50 * 0.52;
-            ringCol += vec3(0.38, 0.58, 0.92) * m25 * (0.24 + 0.22 * dash);
-            ringCol += vec3(0.32, 0.46, 0.78) * m00 * (0.16 + 0.18 * dash);
+            ringCol += vec3(1.00, 0.98, 0.92) * mCore * 0.95;
+            ringCol += vec3(0.88, 0.97, 1.00) * m90 * 0.78;
+            ringCol += vec3(0.55, 0.88, 1.00) * m75 * 0.62;
+            ringCol += vec3(0.36, 0.66, 0.94) * m50 * 0.42;
+            ringCol += vec3(0.24, 0.42, 0.72) * m25 * (0.16 + 0.14 * dash);
+            ringCol += vec3(0.18, 0.30, 0.54) * m00 * (0.10 + 0.12 * dash);
 
-            // Subtle energy waves rippling through the vast UNCONQUERED inner sanctum between top model and 100% IP!
-            if (u_leadR > 0.62 && r < u_leadR && r > 0.62) {
-              float wave = 0.5 + 0.5 * sin(r * 5.2 - u_time * 1.5);
-              col += vec3(0.24, 0.70, 0.96) * (0.024 + 0.016 * wave) * smoothstep(u_leadR, 0.62, r);
-            }
-
-            // Highlight hovered model's exact 3D orbit ring in radiant cyan-gold!
-            if (u_hoverR > 0.5) {
-              float mh = exp(-pow((r - u_hoverR) / (w * 1.85), 2.0));
-              ringCol += vec3(0.55, 0.96, 1.0) * mh * 1.4;
+            // Hovered model's exact 3D orbit ring
+            if (u_hoverR > 0.6) {
+              float mh = exp(-pow((r - u_hoverR) / (w * 1.9), 2.0));
+              ringCol += vec3(1.0, 0.95, 0.72) * mh * 1.35;
             }
 
             col += ringCol;
@@ -184,29 +183,29 @@
         }
       }
 
-      // 3. Volumetric HumanoidDojo Mint-Sky-Cobalt Energy Corona behind the floating IP
+      // 3. Radiant Daybreak Volumetric Corona bursting behind the large <dojo-bot> Core
       float angCore = atan(closestPt.y, closestPt.x);
-      float rays = 0.74 + 0.26 * sin(angCore * 6.0 + u_time * 0.35) * cos(angCore * 9.0 - u_time * 0.22);
-      float cInner = exp(-dCore * 3.1);
-      float cMid = exp(-dCore * 1.45) * rays;
-      float cOuter = exp(-dCore * 0.58);
+      float rays = 0.78 + 0.22 * sin(angCore * 8.0 + u_time * 0.3) * cos(angCore * 5.0 - u_time * 0.2);
+      float cBlaze = exp(-dCore * 1.95);
+      float cDawn  = exp(-dCore * 0.85) * rays;
+      float cHorizon = exp(-dCore * 0.36);
 
-      col += vec3(0.82, 0.97, 1.00) * cInner * 1.15;
-      col += vec3(0.23, 0.68, 0.96) * cMid * 0.62;
-      col += vec3(0.18, 0.38, 0.85) * cOuter * 0.26;
+      col += vec3(1.00, 0.99, 0.94) * cBlaze * 1.45;
+      col += vec3(0.58, 0.90, 1.00) * cDawn * 0.62;
+      col += vec3(0.22, 0.52, 0.92) * cHorizon * 0.24;
 
-      // Subtle horizontal sci-fi lens flare through the IP Core
+      // Luminous Daybreak horizon light beam across the Core
       vec3 coreDir = normalize(-ro);
       float coreAlign = dot(rd, coreDir);
       if (coreAlign > 0.0) {
         vec3 diff = rd - coreDir * coreAlign;
         float horiz = dot(diff, right);
         float vert = dot(diff, up);
-        float streak = exp(-abs(vert) * 110.0) * exp(-abs(horiz) * 2.8);
-        col += vec3(0.45, 0.88, 1.0) * streak * 0.55;
+        float streak = exp(-abs(vert) * 95.0) * exp(-abs(horiz) * 2.1);
+        col += vec3(0.92, 0.98, 1.00) * streak * 0.68;
       }
 
-      // Filmic tone-mapping
+      // Clean filmic rolloff preserving blinding pure white daybreak core & deep midnight outer rim
       col = 1.0 - exp(-col * 1.35);
       col = pow(max(col, 0.0), vec3(0.96));
       gl_FragColor = vec4(col, 1.0);
@@ -220,23 +219,22 @@
       this.pinsEl = pinsEl;
       this.cb = callbacks || {};
 
-      // Overlay 2D HUD canvas for crisp labels, wake trails & hover distance beam
       this.hudCanvas = document.createElement('canvas');
       this.hudCanvas.className = 'solar-3d-canvas';
       this.hudCanvas.style.pointerEvents = 'none';
       this.stage.insertBefore(this.hudCanvas, this.pinsEl);
       this.hudCtx = this.hudCanvas.getContext('2d');
 
-      // Live floating <dojo-bot> orb at the 100% gravitational center (blinks, tracks mouse, levitates!)
+      // Large, commanding floating <dojo-bot> orb at the radiant 100% Daybreak Center!
       this.ipEl = document.createElement('div');
       this.ipEl.className = 'solar-ip-core';
       this.ipEl.innerHTML = `
         <div class="solar-ip-ring"></div>
-        <dojo-bot size="86" expression="happy" track-mouse="true" interactive="true"></dojo-bot>
-        <div class="solar-ip-tag">100% · DOJO CORE</div>`;
+        <dojo-bot size="132" expression="happy" track-mouse="true" interactive="true"></dojo-bot>
+        <div class="solar-ip-tag">100% · DOJO DAYBREAK</div>`;
       this.stage.appendChild(this.ipEl);
 
-      this.defaultCam = { yaw: 0.18, pitch: 0.44 };
+      this.defaultCam = { yaw: 0.14, pitch: 0.40 };
       this.cam = { ...this.defaultCam };
       this.vel = { yaw: 0, pitch: 0 };
       this.dragging = false;
@@ -362,13 +360,13 @@
       this.metric = metric;
       this.topScore = sortedRows.length ? sortedRows[0][metric] : 0;
 
-      // Spread models gracefully across the cold outer left hemisphere (-X) on non-linear difficulty radii!
-      const initAngles = [Math.PI * 1.01, Math.PI * 0.85, Math.PI * 1.17, Math.PI * 0.72, Math.PI * 1.30, Math.PI * 0.93, Math.PI * 1.09, Math.PI * 0.62];
+      // Spread models cleanly in the dark outer-left hemisphere so ALL 7 are visible and far from the blazing Daybreak Core!
+      const initAngles = [Math.PI * 1.00, Math.PI * 0.87, Math.PI * 1.14, Math.PI * 0.76, Math.PI * 1.24, Math.PI * 0.94, Math.PI * 1.07, Math.PI * 0.68];
 
       this.models = sortedRows.map((row, idx) => {
         const val = Math.max(0, Math.min(100, Number(row[metric]) || 0));
         const r = scoreToRadius(val);
-        const speed = 0.020 + (val / 100) * 0.032;
+        const speed = 0.016 + (val / 100) * 0.026;
         return {
           row,
           rank: idx + 1,
@@ -416,10 +414,10 @@
     }
 
     getCameraBasis() {
-      const camDist = 6.35;
+      const camDist = 8.4;
       const cy = Math.cos(this.cam.yaw), sy = Math.sin(this.cam.yaw);
       const cp = Math.cos(this.cam.pitch), sp = Math.sin(this.cam.pitch);
-      const tx = -1.30 * cy, ty = 0, tz = -1.30 * sy;
+      const tx = -2.15 * cy, ty = 0, tz = -2.15 * sy;
       const rox = tx + camDist * cp * sy;
       const roy = ty + camDist * sp;
       const roz = tz + camDist * cp * cy;
@@ -448,54 +446,52 @@
       if (z <= 0.2) return null;
       const x = dx * basis.right[0] + dy * basis.right[1] + dz * basis.right[2];
       const y = dx * basis.up[0] + dy * basis.up[1] + dz * basis.up[2];
-      const fov = 1.48;
+      const fov = 1.42;
       const sx = 0.5 * this.w + ((x / z) * fov) * this.h;
       const sy = 0.5 * this.h - ((y / z) * fov) * this.h;
-      return { x: sx, y: sy, z, scale: (6.35 / z) };
+      return { x: sx, y: sy, z, scale: (8.4 / z) };
     }
 
     drawHUD(basis, coreP) {
       const ctx = this.hudCtx;
       ctx.clearRect(0, 0, this.w, this.h);
 
-      // 1. Non-linear difficulty orbital scale ticks (notice the vast expanding gaps 50% -> 75% -> 90% -> 100%!)
       const ticks = [
-        { s: 0, txt: '0%', col: 'rgba(148,184,240,0.72)' },
-        { s: 25, txt: '25%', col: 'rgba(165,198,250,0.78)' },
-        { s: 50, txt: '50%', col: 'rgba(215,232,255,0.88)' },
-        { s: 75, txt: '75%', col: 'rgba(125,224,255,0.92)' },
-        { s: 90, txt: '90%', col: 'rgba(165,243,252,0.95)' }
+        { s: 0, txt: '0%', col: 'rgba(148,163,184,0.62)' },
+        { s: 25, txt: '25%', col: 'rgba(148,184,235,0.72)' },
+        { s: 50, txt: '50%', col: 'rgba(203,228,255,0.85)' },
+        { s: 75, txt: '75%', col: 'rgba(224,242,254,0.95)' },
+        { s: 90, txt: '90%', col: '#ffffff' }
       ];
       ctx.font = '600 10px "Roboto Mono", monospace';
       ctx.textAlign = 'center';
       for (const tk of ticks) {
         const p = this.project3D(-scoreToRadius(tk.s), 0, 0, basis);
-        if (!p || p.x < 22 || p.x > this.w - 22 || p.y < 18 || p.y > this.h - 18) continue;
+        if (!p || p.x < 18 || p.x > this.w - 18 || p.y < 18 || p.y > this.h - 18) continue;
         ctx.fillStyle = tk.col;
         ctx.fillText(tk.txt, p.x, p.y - 6);
       }
 
-      // 2. Glowing Keplerian wake trails & hover distance beam straight to the 100% Dojo Core
       for (const m of this.models) {
         const isHov = this.hoveredId === m.row.id;
         ctx.beginPath();
         let moved = false;
         for (let k = 0; k <= 18; k++) {
-          const a = m.angle - (k / 18) * 0.28;
+          const a = m.angle - (k / 18) * 0.22;
           const p = this.project3D(m.r * Math.cos(a), 0, m.r * Math.sin(a), basis);
           if (!p) continue;
           if (!moved) { ctx.moveTo(p.x, p.y); moved = true; }
           else ctx.lineTo(p.x, p.y);
         }
-        ctx.strokeStyle = isHov ? 'rgba(125,240,255,0.95)' : 'rgba(147,197,253,0.42)';
-        ctx.lineWidth = isHov ? 2.4 : 1.3;
+        ctx.strokeStyle = isHov ? 'rgba(255,250,220,0.95)' : 'rgba(147,197,253,0.34)';
+        ctx.lineWidth = isHov ? 2.4 : 1.25;
         ctx.stroke();
 
         if (isHov && coreP && m.proj) {
           ctx.beginPath();
           ctx.moveTo(m.proj.x, m.proj.y);
           ctx.lineTo(coreP.x, coreP.y);
-          ctx.strokeStyle = 'rgba(125,240,255,0.9)';
+          ctx.strokeStyle = 'rgba(255,250,220,0.9)';
           ctx.lineWidth = 1.6;
           ctx.setLineDash([5, 4]);
           ctx.stroke();
@@ -503,7 +499,6 @@
         }
       }
 
-      // 3. Non-linear difficulty distance telemetry pill
       const progressPct = Math.round(Math.pow(Math.max(0, Math.min(1, this.topScore / 100)), DIFF_EXP) * 100);
       const remainPct = 100 - progressPct;
       const unit = this.metric === 'sr' ? '% SR' : ' PS';
@@ -512,14 +507,14 @@
       const tw = ctx.measureText(label).width + 24;
       const bx = this.w - tw - 14;
       const by = this.h - 36;
-      ctx.fillStyle = 'rgba(8, 14, 30, 0.76)';
-      ctx.strokeStyle = 'rgba(77, 180, 188, 0.5)';
+      ctx.fillStyle = 'rgba(6, 10, 22, 0.78)';
+      ctx.strokeStyle = 'rgba(125, 224, 255, 0.45)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.roundRect(bx, by, tw, 24, 12);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = '#bae6fd';
+      ctx.fillStyle = '#e0f2fe';
       ctx.textAlign = 'center';
       ctx.fillText(label, bx + tw / 2, by + 15.5);
     }
@@ -540,7 +535,6 @@
         for (const m of this.models) m.angle += m.speed * dt;
       }
 
-      // 1. Render GPU WebGL 3D Nebula, Volumetric Energy Corona & Non-Linear Difficulty Rings
       if (this.gl) {
         const gl = this.gl;
         const hovModel = this.hoveredId ? this.models.find(x => x.row.id === this.hoveredId) : null;
@@ -554,24 +548,22 @@
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
-      // 2. Project 100% HumanoidDojo IP Core at (0, bob, 0)
       const basis = this.getCameraBasis();
-      const bobY = Math.sin(this.time * 2.1) * 0.06;
+      const bobY = Math.sin(this.time * 2.0) * 0.08;
       const coreP = this.project3D(0, bobY, 0, basis);
-      const coreZ = coreP ? coreP.z : 6.35;
+      const coreZ = coreP ? coreP.z : 8.4;
 
-      if (coreP && coreP.x > -60 && coreP.x < this.w + 60) {
-        const cScale = Math.max(0.65, Math.min(1.3, coreP.scale * 0.96));
+      if (coreP && coreP.x > -90 && coreP.x < this.w + 90) {
+        const cScale = Math.max(0.75, Math.min(1.32, coreP.scale * 1.05));
         this.ipEl.style.opacity = '1';
         this.ipEl.style.left = `${coreP.x.toFixed(1)}px`;
         this.ipEl.style.top = `${coreP.y.toFixed(1)}px`;
-        this.ipEl.style.zIndex = String(Math.max(2, Math.round(35 - coreZ * 2.5)));
+        this.ipEl.style.zIndex = String(Math.max(2, Math.round(35 - coreZ * 2.0)));
         this.ipEl.style.transform = `translate(-50%, -50%) scale(${cScale.toFixed(3)})`;
       } else {
         this.ipEl.style.opacity = '0';
       }
 
-      // 3. Project all 3D models & sync Logo pins with true depth sorting relative to the IP Core
       for (const m of this.models) {
         const p = this.project3D(m.r * Math.cos(m.angle), 0, m.r * Math.sin(m.angle), basis);
         m.proj = p;
@@ -586,15 +578,18 @@
         m.screenXPct = (p.x / this.w) * 100;
         m.screenYPct = (p.y / this.h) * 100;
 
-        const depthScale = Math.max(0.68, Math.min(1.24, p.scale * 0.92));
+        const depthScale = Math.max(0.68, Math.min(1.18, p.scale * 0.88));
         const isHov = this.hoveredId === m.row.id;
-        const zIdx = isHov ? 50 : Math.max(2, Math.round(35 - p.z * 2.5));
-        const op = isHov ? 1 : (p.z > coreZ + 1.5 ? 0.72 : 1);
+        const zIdx = isHov ? 50 : Math.max(2, Math.round(35 - p.z * 2.0));
+        // Subtle daybreak lighting: models further out in 0% midnight are slightly dimmer than models closer to Daybreak!
+        const lumBoost = 0.78 + (m.val / 100) * 0.35;
+        const op = isHov ? 1 : (p.z > coreZ + 1.8 ? 0.68 : 1);
 
         el.style.left = `${p.x.toFixed(1)}px`;
         el.style.top = `${p.y.toFixed(1)}px`;
         el.style.zIndex = String(zIdx);
         el.style.opacity = String(op);
+        el.style.filter = isHov ? 'brightness(1.12)' : `brightness(${lumBoost.toFixed(2)})`;
         el.style.transform = `translate(-50%, -19px) scale(${(isHov ? depthScale * 1.15 : depthScale).toFixed(3)})`;
       }
 

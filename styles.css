@@ -961,19 +961,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .solar-ip-core dojo-bot {
   display: block;
-  filter: drop-shadow(0 0 18px rgba(59, 167, 240, 0.72)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.88)) drop-shadow(0 0 44px rgba(59, 167, 240, 0.78));
 }
 
 .solar-ip-ring {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 98px;
-  height: 98px;
-  margin: -58px 0 0 -49px;
+  width: 148px;
+  height: 148px;
+  margin: -84px 0 0 -74px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(125, 224, 255, 0.55);
-  box-shadow: 0 0 28px rgba(59, 167, 240, 0.45), inset 0 0 18px rgba(77, 180, 188, 0.35);
+  border: 1.5px dashed rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 42px rgba(186, 230, 253, 0.62), inset 0 0 28px rgba(255, 255, 255, 0.35);
   animation: solarSpin 18s linear infinite;
   pointer-events: none;
 }
