@@ -54,8 +54,29 @@
     return `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
   }
 
-  function applyDawnLuminance() {
-    // Pure-white museum-grade canvas stays effortlessly bright & legible
+  function applyDawnLuminance(rawScore) {
+    // Score-reactive Ink-to-Daybreak luminance: lower = deeper dark ink, higher = brighter luminous white
+    const s = Math.max(0, Math.min(100, Number(rawScore) || 0));
+    state.dawnScore = s;
+    const t = s / 100;
+    const photo = $('#dawn-photo-bg');
+    const veil = $('#dawn-ink-veil');
+    const badge = $('#dawn-stage-badge');
+
+    if (photo) {
+      const bright = lerp(0.8, 1.12, t).toFixed(2);
+      const contrast = lerp(1.18, 0.9, t).toFixed(2);
+      photo.style.filter = `brightness(${bright}) contrast(${contrast})`;
+    }
+    if (veil) {
+      const darkMist = Math.max(0, lerp(0.28, 0, t * 1.4)).toFixed(2);
+      const whiteGlow = Math.max(0, lerp(0, 0.34, (t - 0.35) / 0.65)).toFixed(2);
+      veil.style.background = `linear-gradient(135deg, rgba(15,23,42,${darkMist}) 0%, rgba(255,255,255,${whiteGlow}) 100%)`;
+    }
+    if (badge) {
+      const phase = s < 18 ? 'Deep Ink' : s < 42 ? 'Morning Mist' : s < 70 ? 'Breaking Light' : 'Pure Daybreak';
+      badge.textContent = `${phase} · ${s.toFixed(1)}%`;
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -531,8 +552,9 @@
     // Domain filter pills
     $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
 
-    // 4-Art-Master Daybreak backdrop switcher
+    // 5-Art-Master Daybreak backdrop switcher (Ink Mountain default)
     const MASTER_MAP = {
+      ink: 'assets/master-ink.jpg',
       eliasson: 'assets/master-eliasson.jpg',
       hokusai: 'assets/master-hokusai.jpg',
       turrell: 'assets/master-turrell.jpg',

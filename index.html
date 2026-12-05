@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205e" />
+  <link rel="stylesheet" href="styles.css?v=20261205f" />
 </head>
 <body>
 
@@ -226,18 +226,20 @@
 
         <div class="mountain-card" id="dawn-mountain-card">
           <div class="mountain-meta">
-            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> · Ascending toward 100% Daybreak · Click any pin to inspect rollouts</span>
+            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">Ink Mist · 44.0%</span></span>
             <div class="dawn-bg-switch" role="group" aria-label="Art Master Daybreak themes">
-              <button class="dawn-bg-btn active" data-master="eliasson" type="button">1 · Eliasson Glass</button>
-              <button class="dawn-bg-btn" data-master="hokusai" type="button">2 · Hokusai Dawn</button>
-              <button class="dawn-bg-btn" data-master="turrell" type="button">3 · Turrell Light</button>
-              <button class="dawn-bg-btn" data-master="monet" type="button">4 · Monet Watercolor</button>
+              <button class="dawn-bg-btn active" data-master="ink" type="button">Ink Mountain</button>
+              <button class="dawn-bg-btn" data-master="eliasson" type="button">Eliasson Glass</button>
+              <button class="dawn-bg-btn" data-master="hokusai" type="button">Hokusai Dawn</button>
+              <button class="dawn-bg-btn" data-master="turrell" type="button">Turrell Light</button>
+              <button class="dawn-bg-btn" data-master="monet" type="button">Monet</button>
             </div>
           </div>
 
           <div class="dawn-photo-stage" id="view-mountain">
             <div class="dawn-photo-bg-wrap">
-              <img class="dawn-photo-bg" id="dawn-photo-bg" src="assets/master-eliasson.jpg" alt="HumanoidDojo Daybreak Leaderboard Art" />
+              <img class="dawn-photo-bg" id="dawn-photo-bg" src="assets/master-ink.jpg" alt="HumanoidDojo Ink-Wash Daybreak Mountain" />
+              <div class="dawn-ink-veil" id="dawn-ink-veil"></div>
             </div>
 
             <svg class="dawn-guides" viewBox="0 0 1100 430" preserveAspectRatio="none" aria-hidden="true">
@@ -417,8 +419,8 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261205e"></script>
-  <script src="data.js?v=20261205e"></script>
-  <script src="app.js?v=20261205e"></script>
+  <script src="dojo-bot.js?v=20261205f"></script>
+  <script src="data.js?v=20261205f"></script>
+  <script src="app.js?v=20261205f"></script>
 </body>
 </html>

@@ -149,10 +149,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .brand-logo-video {
-  height: 28px;
+  height: 35px;
   width: auto;
   display: block;
   object-fit: contain;
+  transform: translateY(2px);
 }
 
 .nav-center {
@@ -862,7 +863,27 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: opacity 0.35s ease;
+  transition: filter 0.45s ease, opacity 0.35s ease;
+}
+
+.dawn-ink-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 0.45s ease, opacity 0.45s ease;
+}
+
+.ink-lum-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
 }
 
 .dawn-guides {
