@@ -1102,19 +1102,38 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .mountain-pin:hover { transform: translate(-50%, -56%) scale(1.12); z-index: 20; }
 
 .pin-bubble {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: #ffffff;
   border: 2.5px solid var(--accent);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--text);
+  overflow: hidden;
+  padding: 4px;
+}
+
+.pin-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+}
+
+.table-model-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 8px;
+  display: inline-block;
+  background: #ffffff;
+  border: 1px solid var(--line-soft);
+  padding: 1px;
 }
 
 .mountain-pin.rank-1 .pin-bubble { border-color: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22); }

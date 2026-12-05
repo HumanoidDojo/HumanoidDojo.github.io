@@ -343,25 +343,61 @@
     });
   }
 
+  const MODEL_LOGOS = {
+    'xiaomi-r1': 'assets/models/xiaomi.svg',
+    'fastwam': 'assets/models/marslab.png',
+    'pi05': 'assets/models/pi05.png',
+    'xr1': 'assets/models/xr1.png',
+    'psi0': 'assets/models/psi0.png',
+    'gpt6-astra': 'assets/models/openai.png',
+    'groot17': 'assets/models/nvidia.png',
+    'groot': 'assets/models/nvidia.png'
+  };
+
+  function getModelLogo(id) {
+    const base = id.replace(/-(dex|tac0|tac1|real)$/, '');
+    return MODEL_LOGOS[id] || MODEL_LOGOS[base] || '';
+  }
+
   function renderAllDawnViews(sorted, rows, metric, topScore) {
-    // Diagonal ascending placement (lower-left 0% -> upper-right 100% Daybreak)
-    const placed = [];
-    $('#mountain-pins').innerHTML = sorted
-      .map((row, idx) => {
-        const val = row[metric];
-        let xPct = Math.max(12, Math.min(86, 14 + val * 0.72));
-        let yPct = Math.max(18, Math.min(84, 84 - val * 0.66));
-        for (const p of placed) {
-          if (Math.abs(p.x - xPct) < 11 && Math.abs(p.y - yPct) < 13) {
-            yPct = Math.min(86, p.y + 14);
-            xPct = Math.min(88, xPct + 5);
+    // Diagonal ascending placement (lower-left 0% -> upper-right 100% Daybreak) with multi-pass anti-overlap
+    const pts = sorted.map(row => {
+      const val = row[metric];
+      return {
+        row,
+        val,
+        x: Math.max(11, Math.min(87, 13 + val * 0.72)),
+        y: Math.max(16, Math.min(82, 82 - val * 0.64))
+      };
+    });
+
+    for (let iter = 0; iter < 6; iter++) {
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[j].x - pts[i].x;
+          const dy = pts[j].y - pts[i].y;
+          if (Math.abs(dx) < 11.5 && Math.abs(dy) < 16) {
+            const pushX = dx >= 0 ? 3.2 : -3.2;
+            const pushY = dy >= 0 ? 4.2 : -4.2;
+            pts[i].x = Math.max(9, Math.min(89, pts[i].x - pushX));
+            pts[j].x = Math.max(9, Math.min(89, pts[j].x + pushX));
+            pts[i].y = Math.max(14, Math.min(86, pts[i].y - pushY));
+            pts[j].y = Math.max(14, Math.min(86, pts[j].y + pushY));
           }
         }
-        placed.push({ x: xPct, y: yPct });
+      }
+    }
+
+    $('#mountain-pins').innerHTML = pts
+      .map(({ row, val, x, y }, idx) => {
         const rankClass = idx < 3 ? `rank-${idx + 1}` : '';
+        const logo = getModelLogo(row.id);
+        const bubbleInner = logo
+          ? `<img class="pin-logo" src="${logo}" alt="${row.model}" />`
+          : row.short;
         return `
-          <button class="mountain-pin ${rankClass}" style="left:${xPct.toFixed(1)}%;top:${yPct.toFixed(1)}%;" data-pin-id="${row.id}" data-x="${xPct.toFixed(1)}" data-y="${yPct.toFixed(1)}" data-rank="${idx + 1}" type="button">
-            <span class="pin-bubble">${row.short}</span>
+          <button class="mountain-pin ${rankClass}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;" data-pin-id="${row.id}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-rank="${idx + 1}" type="button">
+            <span class="pin-bubble">${bubbleInner}</span>
             <span class="pin-label">${row.model.split(' ')[0]} · ${val.toFixed(1)}</span>
           </button>`;
       })
@@ -484,7 +520,7 @@
           .map((r, i) => `
             <tr data-row-id="${r.id}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="Click to inspect ${r.model} rollouts & breakdown">
               <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
-              <td class="model-cell">${r.model}<span class="rollout-pill">Rollouts →</span></td>
+              <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
               <td style="color:var(--muted)">${r.contributor}</td>
               <td class="score-cell">${r.score.toFixed(1)}</td>
