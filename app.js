@@ -287,26 +287,35 @@
       .sort((a, b) => (state.sortDir === 'desc' ? b[state.sortKey] - a[state.sortKey] : a[state.sortKey] - b[state.sortKey]));
   }
 
+  function fmtSceneCell(ps, sr) {
+    if (typeof sr === 'number') {
+      return `<span class="sr-val">${sr.toFixed(1)}</span><span class="sr-ps-sep">/</span><span>${ps.toFixed(1)}</span>`;
+    }
+    return `${ps.toFixed(1)}%`;
+  }
+
   function showMountainTooltip(row, rank, xPct, yPct) {
     const tip = $('#mountain-tooltip');
     const schema = DATA.trackSchemas[state.track];
-    const clampedX = Math.max(16, Math.min(84, xPct));
+    const clampedX = Math.max(18, Math.min(82, xPct));
     tip.style.left = `${clampedX}%`;
     tip.style.top = `${yPct}%`;
     tip.classList.toggle('flip-below', yPct < 36);
+    const hasPair = typeof row.c1sr === 'number';
+    const pair = (ps, sr) => (hasPair ? `${sr.toFixed(1)} / ${ps.toFixed(1)}` : `${ps.toFixed(1)}%`);
     tip.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
         <strong>#${rank} ${row.model}</strong>
         <span class="type-badge type-${row.type}">${row.type}</span>
       </div>
       <div style="font-family:var(--font-mono);font-size:11.5px;color:#93c5fd;margin-bottom:6px;">
-        ${schema.scoreLabel}: ${row.score.toFixed(1)} · ${schema.srLabel}: ${row.sr.toFixed(1)}%
+        ${schema.srLabel}: ${row.sr.toFixed(1)}% · ${schema.scoreLabel}: ${row.score.toFixed(1)}
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-family:var(--font-mono);font-size:11px;color:#cbd5e1;">
-        <span>${schema.c1}: ${row.c1.toFixed(1)}</span>
-        <span>${schema.c2}: ${row.c2.toFixed(1)}</span>
-        <span>${schema.c3}: ${row.c3.toFixed(1)}</span>
-        <span>${schema.c4}: ${row.c4.toFixed(1)}</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-family:var(--font-mono);font-size:11px;color:#cbd5e1;">
+        <span>${schema.c1}: ${pair(row.c1, row.c1sr)}</span>
+        <span>${schema.c2}: ${pair(row.c2, row.c2sr)}</span>
+        <span>${schema.c3}: ${pair(row.c3, row.c3sr)}</span>
+        <span>${schema.c4}: ${pair(row.c4, row.c4sr)}</span>
       </div>`;
     tip.classList.add('visible');
   }
@@ -361,76 +370,34 @@
     return MODEL_LOGOS[id] || MODEL_LOGOS[base] || '';
   }
 
+  let solar3D = null;
+
   function renderAllDawnViews(sorted, rows, metric, topScore) {
-    // Far-Right Sun Horizon Orbital Coordinate System:
-    // Sun center = (1128, 230) in 1100x460 viewBox; Sun limb = R 118 (x=1010, 100%).
-    // Outer rim (0%) = R 1038 (x=90). Every model's radial distance R(score) = 118 + (1 - score/100) * 920.
-    // All current models (0-45%) orbit way out in the cold left half, visually emphasizing the vast unconquered expanse to 100%!
-    const cx = 1128, cy = 230;
-    const rMin = 118, rSpan = 920;
-    // Spread models gracefully along the vertical arc (around 180 deg = due left from Sun) with zero overlap
-    const arcOffsetsDeg = [0, -10.5, 11.0, -5.8, 6.2, -14.8, 15.2, -2.5, 2.8];
-
-    const dynSvg = [];
-    let leadX = 90;
-    const pinsHtml = sorted
-      .map((row, idx) => {
-        const val = Math.max(0, Math.min(100, row[metric]));
-        const r = rMin + (1 - val / 100) * rSpan;
-        // Clamp angle slightly tighter for large radii so pins stay comfortably inside y=[62..398]
-        const maxDeg = Math.min(17, (Math.asin(Math.min(0.95, 158 / r)) * 180) / Math.PI);
-        const rawOff = arcOffsetsDeg[idx % arcOffsetsDeg.length];
-        const deg = 180 + Math.max(-maxDeg, Math.min(maxDeg, rawOff));
-        const rad = (deg * Math.PI) / 180;
-        const px = cx + r * Math.cos(rad);
-        const py = cy + r * Math.sin(rad);
-        if (idx === 0) leadX = px;
-        const xPct = (px / 1100) * 100;
-        const yPct = (py / 460) * 100;
-
-        dynSvg.push(
-          `<circle class="solar-model-orbit" id="orbit-${row.id}" cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" />`,
-          `<line class="solar-ray" id="ray-${row.id}" x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="1010" y2="${cy}" />`
-        );
-
-        const rankClass = idx < 3 ? `rank-${idx + 1}` : '';
-        const logo = getModelLogo(row.id);
-        const bubbleInner = logo
-          ? `<img class="pin-logo" src="${logo}" alt="${row.model}" />`
-          : row.short;
-        return `
-          <button class="mountain-pin ${rankClass}" style="left:${xPct.toFixed(2)}%;top:${yPct.toFixed(2)}%;" data-pin-id="${row.id}" data-x="${xPct.toFixed(2)}" data-y="${yPct.toFixed(2)}" data-rank="${idx + 1}" type="button">
-            <span class="pin-bubble">${bubbleInner}</span>
-            <span class="pin-label">${row.model}</span>
-          </button>`;
-      })
-      .join('');
-
-    const dynLayer = $('#solar-dynamic-layer');
-    if (dynLayer) dynLayer.innerHTML = dynSvg.join('');
-
-    // Draw the vast unconquered distance callout spanning from the leading model to the 100% Sun limb (x=1004)
-    const gapLayer = $('#solar-gap-callout');
-    if (gapLayer && sorted.length) {
-      const startX = Math.min(820, leadX + 46);
-      const endX = 996;
-      const midX = (startX + endX) / 2;
-      const gapVal = (100 - topScore).toFixed(1);
-      const unit = metric === 'sr' ? '% SR' : ' PS';
-      const label = `${gapVal}${unit} remaining to 100% Sun →`;
-      const pillW = Math.max(210, label.length * 7.6);
-      gapLayer.innerHTML = endX - startX > 150
-        ? `
-          <line class="solar-gap-line" x1="${startX.toFixed(1)}" y1="418" x2="${endX}" y2="418" />
-          <circle cx="${startX.toFixed(1)}" cy="418" r="3" fill="#fde047" />
-          <circle cx="${endX}" cy="418" r="3.5" fill="#fde047" />
-          <rect class="solar-gap-pill" x="${(midX - pillW / 2).toFixed(1)}" y="405" width="${pillW}" height="26" rx="13" />
-          <text class="solar-gap-text" x="${midX.toFixed(1)}" y="422" text-anchor="middle">${label}</text>`
-        : '';
+    if (!solar3D && window.Solar3DStage) {
+      solar3D = new window.Solar3DStage(
+        $('#view-mountain'),
+        $('#solar-3d-canvas'),
+        $('#mountain-pins'),
+        {
+          onHover: (row, rank, xPct, yPct) => {
+            showMountainTooltip(row, rank, xPct, yPct);
+            applyDawnLuminance(row[state.rankBy]);
+          },
+          onLeave: top => {
+            hideMountainTooltip();
+            applyDawnLuminance(top);
+          },
+          onClick: row => {
+            state.highlightedModelId = row.id;
+            renderTable(getFilteredRows());
+            openRolloutModal(row);
+          }
+        }
+      );
     }
-
-    $('#mountain-pins').innerHTML = pinsHtml;
-    bindPinInteractions($('#mountain-pins'), sorted, rows, metric, topScore);
+    if (solar3D) {
+      solar3D.setData(sorted, metric, getModelLogo);
+    }
   }
 
   function applyDawnMode(mode) {
@@ -511,16 +478,18 @@
 
   function renderTable(rows) {
     const schema = DATA.trackSchemas[state.track];
+    const hasPair = state.track !== 'real';
+    const suf = hasPair ? ' (SR/PS)' : ' (SR)';
     const cols = [
       { key: null, label: 'Rank' },
       { key: null, label: 'Model' },
       { key: null, label: 'Type' },
       { key: 'score', label: schema.scoreLabel },
       { key: 'sr', label: schema.srLabel },
-      { key: 'c1', label: schema.c1 },
-      { key: 'c2', label: schema.c2 },
-      { key: 'c3', label: schema.c3 },
-      { key: 'c4', label: schema.c4 }
+      { key: 'c1', label: schema.c1 + suf },
+      { key: 'c2', label: schema.c2 + suf },
+      { key: 'c3', label: schema.c3 + suf },
+      { key: 'c4', label: schema.c4 + suf }
     ];
 
     $('#lb-thead').innerHTML = `<tr>${cols
@@ -551,10 +520,10 @@
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
               <td class="score-cell">${r.score.toFixed(1)}</td>
               <td class="metric-cell">${r.sr.toFixed(1)}%</td>
-              <td class="metric-cell">${r.c1.toFixed(1)}</td>
-              <td class="metric-cell">${r.c2.toFixed(1)}</td>
-              <td class="metric-cell">${r.c3.toFixed(1)}</td>
-              <td class="metric-cell">${r.c4.toFixed(1)}</td>
+              <td class="metric-cell">${fmtSceneCell(r.c1, r.c1sr)}</td>
+              <td class="metric-cell">${fmtSceneCell(r.c2, r.c2sr)}</td>
+              <td class="metric-cell">${fmtSceneCell(r.c3, r.c3sr)}</td>
+              <td class="metric-cell">${fmtSceneCell(r.c4, r.c4sr)}</td>
             </tr>`)
           .join('')
       : `<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--muted);">No matching models. Try clearing filters.</td></tr>`;
@@ -615,25 +584,22 @@
     // Domain filter pills
     $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
 
-    // 3 Rendered Solar System themes switcher (Interstellar default)
-    const SOLAR_BG_MAP = {
-      interstellar: 'assets/solar-interstellar.jpg',
-      alabaster: 'assets/solar-alabaster.jpg',
-      sumi: 'assets/solar-sumi.jpg'
-    };
+    // 3D Solar System theme switcher & reset button
     $$('.dawn-bg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         $$('.dawn-bg-btn').forEach(b => b.classList.toggle('active', b === btn));
         const key = btn.dataset.solar;
         const card = $('#dawn-mountain-card');
-        const img = $('#solar-bg-img');
         if (card) {
           card.classList.remove('solar-theme-interstellar', 'solar-theme-alabaster', 'solar-theme-sumi');
           card.classList.add(`solar-theme-${key}`);
         }
-        if (img && SOLAR_BG_MAP[key]) img.src = SOLAR_BG_MAP[key];
+        if (solar3D) solar3D.setTheme(key);
       });
     });
+
+    const resetBtn = $('#solar-reset-btn');
+    if (resetBtn) resetBtn.addEventListener('click', () => { if (solar3D) solar3D.resetView(); });
 
     // Leaderboard track tabs
     $$('.track-tab').forEach(tab => {

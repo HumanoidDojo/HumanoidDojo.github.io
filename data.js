@@ -536,23 +536,23 @@ window.HUMANOIDDOJO_DATA = {
 
   leaderboard: {
     sim: [
-      { id: 'xiaomi-r1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'SONIC · BS 64', score: 44.0, sr: 30.8, c1: 37.6, c2: 35.1, c3: 54.9, c4: 48.3 },
-      { id: 'fastwam', short: 'FW', model: 'Fast-WAM', type: 'WAM', contributor: 'SONIC · BS 128', score: 38.1, sr: 27.0, c1: 41.9, c2: 33.8, c3: 29.7, c4: 47.2 },
-      { id: 'pi05', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'SONIC · BS 128', score: 35.9, sr: 21.5, c1: 39.8, c2: 31.7, c3: 31.7, c4: 40.6 },
-      { id: 'xr1', short: 'XR', model: 'XR-1', type: 'WAM', contributor: 'SONIC · BS 128', score: 28.5, sr: 18.5, c1: 33.1, c2: 26.6, c3: 26.8, c4: 27.6 },
-      { id: 'psi0', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'SONIC · BS 128', score: 23.0, sr: 12.0, c1: 24.9, c2: 20.1, c3: 22.2, c4: 24.7 },
-      { id: 'gpt6-astra', short: 'G6', model: 'GPT-6-Astra', type: 'Agent', contributor: 'Agentic · IK+WBC', score: 15.0, sr: 4.8, c1: 23.9, c2: 17.0, c3: 3.1, c4: 15.9 },
-      { id: 'groot17', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'SONIC · BS 128', score: 7.6, sr: 1.9, c1: 1.8, c2: 11.8, c3: 6.2, c4: 10.7 }
+      { id: 'xiaomi-r1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'SONIC · BS 64', score: 44.0, sr: 30.8, c1: 37.6, c1sr: 30.0, c2: 35.1, c2sr: 21.5, c3: 54.9, c3sr: 43.5, c4: 48.3, c4sr: 28.0 },
+      { id: 'fastwam', short: 'FW', model: 'Fast-WAM', type: 'WAM', contributor: 'SONIC · BS 128', score: 38.1, sr: 27.0, c1: 41.9, c1sr: 34.5, c2: 33.8, c2sr: 22.5, c3: 29.7, c3sr: 22.5, c4: 47.2, c4sr: 28.5 },
+      { id: 'pi05', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'SONIC · BS 128', score: 35.9, sr: 21.5, c1: 39.8, c1sr: 29.0, c2: 31.7, c2sr: 17.5, c3: 31.7, c3sr: 19.5, c4: 40.6, c4sr: 20.0 },
+      { id: 'xr1', short: 'XR', model: 'XR-1', type: 'WAM', contributor: 'SONIC · BS 128', score: 28.5, sr: 18.5, c1: 33.1, c1sr: 21.5, c2: 26.6, c2sr: 16.0, c3: 26.8, c3sr: 18.0, c4: 27.6, c4sr: 18.5 },
+      { id: 'psi0', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'SONIC · BS 128', score: 23.0, sr: 12.0, c1: 24.9, c1sr: 17.0, c2: 20.1, c2sr: 8.0, c3: 22.2, c3sr: 14.0, c4: 24.7, c4sr: 9.0 },
+      { id: 'gpt6-astra', short: 'G6', model: 'GPT-6-Astra', type: 'Agent', contributor: 'Agentic · IK+WBC', score: 15.0, sr: 4.8, c1: 23.9, c1sr: 11.0, c2: 17.0, c2sr: 6.0, c3: 3.1, c3sr: 0.0, c4: 15.9, c4sr: 2.0 },
+      { id: 'groot17', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'SONIC · BS 128', score: 7.6, sr: 1.9, c1: 1.8, c1sr: 0.5, c2: 11.8, c2sr: 3.0, c3: 6.2, c3sr: 0.5, c4: 10.7, c4sr: 3.5 }
     ],
     dex: [
-      { id: 'xr1-dex', short: 'XR', model: 'XR-1 (Wuji Hand)', type: 'WAM', contributor: 'w/o Tactile · 4 Tasks', score: 45.6, sr: 31.3, c1: 48.3, c2: 73.5, c3: 48.7, c4: 11.8 },
-      { id: 'psi0-dex', short: 'Ψ0', model: 'Ψ0 (Wuji Hand)', type: 'VLA', contributor: 'w/o Tactile · 4 Tasks', score: 29.5, sr: 16.3, c1: 15.3, c2: 55.3, c3: 31.3, c4: 16.2 }
+      { id: 'xr1-dex', short: 'XR', model: 'XR-1 (Wuji Hand)', type: 'WAM', contributor: 'w/o Tactile · 4 Tasks', score: 45.6, sr: 31.3, c1: 48.3, c1sr: 30.0, c2: 73.5, c2sr: 70.0, c3: 48.7, c3sr: 25.0, c4: 11.8, c4sr: 0.0 },
+      { id: 'psi0-dex', short: 'Ψ0', model: 'Ψ0 (Wuji Hand)', type: 'VLA', contributor: 'w/o Tactile · 4 Tasks', score: 29.5, sr: 16.3, c1: 15.3, c1sr: 5.0, c2: 55.3, c2sr: 50.0, c3: 31.3, c3sr: 5.0, c4: 16.2, c4sr: 5.0 }
     ],
     tac: [
-      { id: 'xr1-tac0', short: 'XR', model: 'XR-1 (w/o Tactile)', type: 'WAM', contributor: '8 Tasks · No TacMap', score: 33.3, sr: 20.6, c1: 11.4, c2: 42.4, c3: 0.0, c4: 30.2 },
-      { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0 (w/ Tactile)', type: 'VLA', contributor: '8 Tasks · TacMap', score: 29.0, sr: 14.4, c1: 8.6, c2: 39.1, c3: 30.0, c4: 61.4 },
-      { id: 'psi0-tac0', short: 'Ψ0', model: 'Ψ0 (w/o Tactile)', type: 'VLA', contributor: '8 Tasks · No TacMap', score: 28.6, sr: 15.0, c1: 14.3, c2: 52.3, c3: 20.0, c4: 23.8 },
-      { id: 'xr1-tac1', short: 'XR', model: 'XR-1 (w/ Tactile)', type: 'WAM', contributor: '8 Tasks · TacMap', score: 27.7, sr: 15.6, c1: 22.9, c2: 16.8, c3: 0.0, c4: 26.7 }
+      { id: 'xr1-tac0', short: 'XR', model: 'XR-1 (w/o Tactile)', type: 'WAM', contributor: '8 Tasks · No TacMap', score: 33.3, sr: 20.6, c1: 11.4, c1sr: 10.0, c2: 42.4, c2sr: 5.0, c3: 0.0, c3sr: 0.0, c4: 30.2, c4sr: 25.0 },
+      { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0 (w/ Tactile)', type: 'VLA', contributor: '8 Tasks · TacMap', score: 29.0, sr: 14.4, c1: 8.6, c1sr: 0.0, c2: 39.1, c2sr: 0.0, c3: 30.0, c3sr: 30.0, c4: 61.4, c4sr: 50.0 },
+      { id: 'psi0-tac0', short: 'Ψ0', model: 'Ψ0 (w/o Tactile)', type: 'VLA', contributor: '8 Tasks · No TacMap', score: 28.6, sr: 15.0, c1: 14.3, c1sr: 10.0, c2: 52.3, c2sr: 5.0, c3: 20.0, c3sr: 20.0, c4: 23.8, c4sr: 20.0 },
+      { id: 'xr1-tac1', short: 'XR', model: 'XR-1 (w/ Tactile)', type: 'WAM', contributor: '8 Tasks · TacMap', score: 27.7, sr: 15.6, c1: 22.9, c1sr: 20.0, c2: 16.8, c2sr: 5.0, c3: 0.0, c3sr: 0.0, c4: 26.7, c4sr: 20.0 }
     ],
     real: [
       { id: 'psi0-real', short: 'Ψ0', model: 'Ψ0 (Unitree G1)', type: 'VLA', contributor: 'Table 5 · Real SR', score: 10.0, sr: 10.0, c1: 0.0, c2: 20.0, c3: 0.0, c4: 20.0 },

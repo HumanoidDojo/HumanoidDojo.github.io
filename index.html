@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261205p" />
+  <link rel="stylesheet" href="styles.css?v=20261205q" />
 </head>
 <body>
 
@@ -227,41 +227,12 @@
         <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
           <div class="mountain-meta">
             <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% away from 100% Sun</span></span>
-            <div class="dawn-bg-switch" role="group" aria-label="Rendered Solar System styles">
-              <button class="dawn-bg-btn active" data-solar="interstellar" type="button">1 · Interstellar</button>
-              <button class="dawn-bg-btn" data-solar="alabaster" type="button">2 · Alabaster Light</button>
-              <button class="dawn-bg-btn" data-solar="sumi" type="button">3 · Ink Cosmos</button>
-            </div>
+            <button class="solar-reset-btn" id="solar-reset-btn" type="button" title="Reset 3D camera angle">↻ Reset 3D View</button>
           </div>
 
-          <div class="solar-stage" id="view-mountain">
-            <div class="dawn-photo-bg-wrap">
-              <img class="dawn-photo-bg" id="solar-bg-img" src="assets/solar-interstellar.jpg" alt="HumanoidDojo Solar System Distance to 100%" />
-            </div>
-
-            <svg class="solar-svg" id="solar-svg" viewBox="0 0 1100 460" preserveAspectRatio="none" aria-hidden="true">
-              <!-- Concentric orbital arcs centered on far-right Sun (1128, 230) -->
-              <!-- 100% = R118 (x=1010), 75% = R348 (x=780), 50% = R578 (x=550), 25% = R808 (x=320), 0% = R1038 (x=90) -->
-              <circle class="solar-arc arc-0" cx="1128" cy="230" r="1038" />
-              <circle class="solar-arc arc-25" cx="1128" cy="230" r="808" />
-              <circle class="solar-arc arc-50" cx="1128" cy="230" r="578" />
-              <circle class="solar-arc arc-75" cx="1128" cy="230" r="348" />
-              <circle class="solar-arc arc-90" cx="1128" cy="230" r="210" />
-
-              <!-- Dynamic per-model orbit arcs & hover distance vector to Sun -->
-              <g id="solar-dynamic-layer"></g>
-
-              <!-- Scale labels along the top orbital ticks -->
-              <text class="solar-arc-label" x="98" y="34">0% OUTER RIM</text>
-              <text class="solar-arc-label" x="328" y="34">25%</text>
-              <text class="solar-arc-label" x="558" y="34">50%</text>
-              <text class="solar-arc-label" x="788" y="34">75%</text>
-              <text class="solar-arc-label sun-label" x="992" y="34" text-anchor="end">100% SUN ☀</text>
-
-              <!-- Vast unconquered distance callout in the empty chasm between top model and 100% Sun -->
-              <g id="solar-gap-callout"></g>
-            </svg>
-
+          <div class="solar-stage solar-3d-stage" id="view-mountain">
+            <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
+            <div class="solar-3d-hint">Drag to rotate 3D · Hover planet to pause</div>
             <div id="mountain-pins"></div>
           </div>
 
@@ -428,8 +399,9 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261205p"></script>
-  <script src="data.js?v=20261205p"></script>
-  <script src="app.js?v=20261205p"></script>
+  <script src="dojo-bot.js?v=20261205q"></script>
+  <script src="data.js?v=20261205q"></script>
+  <script src="solar-3d.js?v=20261205q"></script>
+  <script src="app.js?v=20261205q"></script>
 </body>
 </html>
