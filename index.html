@@ -217,10 +217,19 @@
         <h2 class="section-title">Official Benchmark Results</h2>
         <p class="section-subtitle" style="margin-bottom:20px;">Exact results from HumanoidDojo V3 (Tables 1, 3, 4 &amp; 5). Sky luminance reflects progress from Midnight (0%) toward Daybreak (100%)—hover any model or slide the Dawn preview.</p>
 
-        <div class="track-tabs" role="tablist">
-          <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">HumanoidDojo-Main (Table 1)</button>
-          <button class="track-tab" data-track="wbc" role="tab" aria-selected="false" type="button">Dex &amp; Tac (Tables 3–4)</button>
-          <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">HumanoidDojo-Real (Table 5)</button>
+        <div class="dawn-mode-bar">
+          <div class="track-tabs" role="tablist" style="margin-bottom:0;">
+            <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">HumanoidDojo-Main (Table 1)</button>
+            <button class="track-tab" data-track="wbc" role="tab" aria-selected="false" type="button">Dex &amp; Tac (Tables 3–4)</button>
+            <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">HumanoidDojo-Real (Table 5)</button>
+          </div>
+
+          <div class="dawn-mode-tabs" role="group" aria-label="Dawn visualization style">
+            <button class="dawn-mode-btn active" data-dawn-mode="mountain" type="button">1 · Dawn Ascent</button>
+            <button class="dawn-mode-btn" data-dawn-mode="horizon" type="button">2 · Horizon Sunrise</button>
+            <button class="dawn-mode-btn" data-dawn-mode="ladder" type="button">3 · Luminance Ladder</button>
+            <button class="dawn-mode-btn" data-dawn-mode="stage" type="button">4 · 2D Dawn Frontier</button>
+          </div>
         </div>
 
         <div class="mountain-card" id="dawn-mountain-card">
@@ -232,7 +241,9 @@
               <span>100% Dawn 🌅</span>
             </div>
           </div>
-          <div class="mountain-svg-wrap">
+
+          <!-- View 1: Dawn Ascent Mountain -->
+          <div class="mountain-svg-wrap dawn-view" id="view-mountain">
             <svg class="mountain-svg" viewBox="0 0 1100 410" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
               <defs>
                 <linearGradient id="dawnSkyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -255,35 +266,86 @@
                 </linearGradient>
               </defs>
               <rect width="1100" height="410" fill="url(#dawnSkyGrad)" />
-              <!-- Subtle starfield (fades out as dawn brightens) -->
               <g id="dawn-stars" fill="#ffffff" opacity="0.55">
                 <circle cx="110" cy="54" r="1.4" /><circle cx="215" cy="92" r="1.1" /><circle cx="330" cy="44" r="1.5" />
                 <circle cx="445" cy="78" r="1.1" /><circle cx="660" cy="52" r="1.3" /><circle cx="775" cy="84" r="1.5" />
                 <circle cx="880" cy="48" r="1.2" /><circle cx="975" cy="96" r="1.4" /><circle cx="165" cy="148" r="1.0" />
                 <circle cx="925" cy="152" r="1.1" />
               </g>
-              <!-- Rising Dawn Sun behind summit -->
               <circle id="dawn-sun-halo" cx="550" cy="210" r="165" fill="url(#dawnSunGrad)" opacity="0.45" />
               <circle id="dawn-sun-core" cx="550" cy="210" r="36" fill="#fffbeb" opacity="0.5" />
-              <!-- Altitude guide lines -->
               <line x1="30" y1="110" x2="1070" y2="110" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 6" stroke-width="1" />
               <line x1="30" y1="205" x2="1070" y2="205" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 6" stroke-width="1" />
               <line x1="30" y1="300" x2="1070" y2="300" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 6" stroke-width="1" />
               <text x="36" y="104" fill="rgba(255,255,255,0.6)" font-family="Roboto Mono, monospace" font-size="11">75%</text>
               <text x="36" y="199" fill="rgba(255,255,255,0.6)" font-family="Roboto Mono, monospace" font-size="11">50%</text>
               <text x="36" y="294" fill="rgba(255,255,255,0.6)" font-family="Roboto Mono, monospace" font-size="11">25%</text>
-              <!-- Mountain silhouettes -->
               <polygon points="0,410 220,210 410,320 690,192 920,300 1100,236 1100,410" fill="rgba(15,23,42,0.34)" />
               <polygon points="80,410 550,62 1020,410" fill="url(#mtnMain)" />
               <polygon points="80,410 550,62 510,410" fill="url(#mtnShade)" />
               <polygon points="550,62 468,152 512,140 548,172 594,142 634,156" fill="#ffffff" opacity="0.92" />
-              <!-- Summit Flag -->
               <line x1="550" y1="62" x2="550" y2="22" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
               <polygon points="550,24 584,34 550,44" fill="#4db4bc" />
             </svg>
             <div id="mountain-pins"></div>
-            <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
           </div>
+
+          <!-- View 2: Horizon Sunrise Arc -->
+          <div class="mountain-svg-wrap dawn-view" id="view-horizon" hidden>
+            <svg class="mountain-svg" viewBox="0 0 1100 410" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="horSky" x1="0" y1="0" x2="1" y2="0">
+                  <stop id="horStopL" offset="0%" stop-color="#070d1f" />
+                  <stop id="horStopM" offset="52%" stop-color="#224da8" />
+                  <stop id="horStopR" offset="100%" stop-color="#fde68a" />
+                </linearGradient>
+                <radialGradient id="horSun" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+                  <stop offset="45%" stop-color="#62d5b4" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#2d5fd9" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="1100" height="410" fill="url(#horSky)" />
+              <!-- Sunrise orbital arc from 0% (left) to 100% (zenith right) -->
+              <path d="M 70 338 Q 540 24 1030 92" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="6 7" />
+              <circle id="hor-sun-orb" cx="1010" cy="96" r="140" fill="url(#horSun)" opacity="0.85" />
+              <circle cx="1010" cy="96" r="24" fill="#fffbeb" />
+              <text x="955" y="54" fill="#fffbeb" font-family="Roboto Mono, monospace" font-size="11" font-weight="700">100% DAYBREAK</text>
+              <text x="48" y="366" fill="rgba(255,255,255,0.65)" font-family="Roboto Mono, monospace" font-size="11">0% MIDNIGHT</text>
+              <!-- Curved dark planet horizon -->
+              <path d="M 0 360 Q 550 286 1100 360 L 1100 410 L 0 410 Z" fill="#0b1222" />
+              <path d="M 0 360 Q 550 286 1100 360" fill="none" stroke="rgba(98,213,180,0.55)" stroke-width="2" />
+            </svg>
+            <div id="horizon-pins"></div>
+          </div>
+
+          <!-- View 3: Luminance Ladder -->
+          <div class="dawn-view ladder-wrap" id="view-ladder" hidden></div>
+
+          <!-- View 4: 2D Dawn Frontier (PS x SR) -->
+          <div class="mountain-svg-wrap dawn-view" id="view-stage" hidden>
+            <svg class="mountain-svg" viewBox="0 0 1100 410" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="stageDiag" x1="0" y1="1" x2="1" y2="0">
+                  <stop id="stStop0" offset="0%" stop-color="#070c1a" />
+                  <stop id="stStop1" offset="50%" stop-color="#1e4294" />
+                  <stop id="stStop2" offset="82%" stop-color="#4db4bc" />
+                  <stop id="stStop3" offset="100%" stop-color="#fff8e1" />
+                </linearGradient>
+              </defs>
+              <rect width="1100" height="410" fill="url(#stageDiag)" />
+              <line x1="70" y1="360" x2="1050" y2="360" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+              <line x1="70" y1="360" x2="70" y2="35" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+              <line x1="70" y1="198" x2="1050" y2="198" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 6" />
+              <line x1="560" y1="35" x2="560" y2="360" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 6" />
+              <text x="860" y="54" fill="#0f172a" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700">DAWN MASTERY FRONTIER 🌅</text>
+              <text x="88" y="388" fill="rgba(255,255,255,0.75)" font-family="Roboto Mono, monospace" font-size="11">PROGRESS SCORE (PS 0 → 100) →</text>
+              <text x="16" y="196" fill="rgba(255,255,255,0.75)" font-family="Roboto Mono, monospace" font-size="11" transform="rotate(-90 16 196)">SUCCESS RATE (SR %)</text>
+            </svg>
+            <div id="stage-pins"></div>
+          </div>
+
+          <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
         </div>
 
         <div class="leaderboard-card">
