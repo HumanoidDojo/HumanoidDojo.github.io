@@ -398,7 +398,7 @@
         return `
           <button class="mountain-pin ${rankClass}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;" data-pin-id="${row.id}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" data-rank="${idx + 1}" type="button">
             <span class="pin-bubble">${bubbleInner}</span>
-            <span class="pin-label">${row.model.split(' ')[0]} · ${val.toFixed(1)}</span>
+            <span class="pin-label">${row.model}</span>
           </button>`;
       })
       .join('');
