@@ -1,72 +1,328 @@
 /* ============================================================================
-   HumanoidDojo — Interactive 3D Rotatable Solar System Leaderboard Engine
-   - True 3D perspective camera (drag to orbit 360°, tilt pitch, inertia glide)
-   - Higher score = strictly closer 3D orbit to the blazing 100% Sun
-   - Real-time 3D starfield parallax, depth-sorted orbits, Keplerian trails
-   - Synced 60fps 3D-projected official organization Logo pins
+   HumanoidDojo — GPU WebGL GLSL 3D Solar System Leaderboard
+   - Real-time GPU Fragment Shader: ray-marched 3D boiling-plasma Sun,
+     volumetric Mie corona, 3D Milky Way nebula, multi-layer 3D starfield,
+     and perspective-lit 3D orbital plane with dramatic vast distance to 100%.
+   - Full 360° drag-to-rotate + pitch tilt + inertia + hover orbit highlight.
    ============================================================================ */
 (function () {
+  const VERT_SRC = `
+    attribute vec2 a_pos;
+    varying vec2 v_uv;
+    void main() {
+      v_uv = a_pos * 0.5 + 0.5;
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
+
+  const FRAG_SRC = `
+    precision highp float;
+    varying vec2 v_uv;
+
+    uniform vec2 u_res;
+    uniform float u_time;
+    uniform float u_yaw;
+    uniform float u_pitch;
+    uniform float u_hoverR;   // > 0 when hovering a model orbit (normalized radius)
+    uniform float u_leadR;    // leading model normalized radius
+
+    // Compact 3D hash & smooth value noise
+    float hash31(vec3 p) {
+      p = fract(p * 0.1031);
+      p += dot(p, p.yzx + 33.33);
+      return fract((p.x + p.y) * p.z);
+    }
+
+    float noise3(vec3 p) {
+      vec3 i = floor(p);
+      vec3 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      float n000 = hash31(i + vec3(0,0,0));
+      float n100 = hash31(i + vec3(1,0,0));
+      float n010 = hash31(i + vec3(0,1,0));
+      float n110 = hash31(i + vec3(1,1,0));
+      float n001 = hash31(i + vec3(0,0,1));
+      float n101 = hash31(i + vec3(1,0,1));
+      float n011 = hash31(i + vec3(0,1,1));
+      float n111 = hash31(i + vec3(1,1,1));
+      return mix(
+        mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y),
+        mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y),
+        f.z
+      );
+    }
+
+    float fbm(vec3 p) {
+      float v = 0.0;
+      float a = 0.5;
+      for (int i = 0; i < 4; i++) {
+        v += a * noise3(p);
+        p = p * 2.03 + vec3(13.1, 7.7, 5.3);
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    mat2 rot2(float a) {
+      float c = cos(a), s = sin(a);
+      return mat2(c, -s, s, c);
+    }
+
+    void main() {
+      vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+
+      // Camera looking at the vast 3D solar system; target offset toward outer left so blazing 100% Sun sits majestically far right!
+      float camDist = 6.2;
+      vec3 target = vec3(-1.35 * cos(u_yaw), 0.0, -1.35 * sin(u_yaw));
+      vec3 camOffset = vec3(
+        camDist * cos(u_pitch) * sin(u_yaw),
+        camDist * sin(u_pitch),
+        camDist * cos(u_pitch) * cos(u_yaw)
+      );
+      vec3 ro = target + camOffset;
+
+      vec3 fwd = normalize(target - ro);
+      vec3 right = normalize(cross(fwd, vec3(0.0, 1.0, 0.0)));
+      vec3 up = cross(right, fwd);
+      vec3 rd = normalize(fwd * 1.48 + right * uv.x + up * uv.y);
+
+      // 1. Deep 3D Space & Volumetric Milky Way Nebula
+      vec3 col = vec3(0.012, 0.018, 0.042);
+      float band = exp(-pow(rd.y * 2.4 + rd.x * 0.45, 2.0) * 3.5);
+      float neb1 = fbm(rd * 3.4 + vec3(0.0, u_time * 0.008, 0.0));
+      float neb2 = fbm(rd * 7.2 + vec3(2.4, -1.1, 0.8));
+      vec3 nebCol = mix(vec3(0.05, 0.12, 0.28), vec3(0.28, 0.16, 0.10), smoothstep(0.25, 0.85, neb2));
+      col += nebCol * pow(neb1, 2.1) * band * 1.15;
+      col += vec3(0.04, 0.07, 0.16) * pow(neb2, 2.5) * 0.45;
+
+      // Crisp 3D procedural starfield (two depth layers)
+      vec3 sGrid1 = floor(rd * 190.0);
+      vec3 sFrac1 = fract(rd * 190.0) - 0.5;
+      float sHash1 = hash31(sGrid1);
+      if (sHash1 > 0.985) {
+        float d = length(sFrac1);
+        float br = smoothstep(0.32, 0.02, d) * pow((sHash1 - 0.985) / 0.015, 1.5);
+        vec3 sTint = mix(vec3(0.75, 0.88, 1.0), vec3(1.0, 0.88, 0.68), fract(sHash1 * 91.7));
+        col += sTint * br * 1.35;
+      }
+      vec3 sGrid2 = floor(rd * 340.0 + 17.3);
+      float sHash2 = hash31(sGrid2);
+      if (sHash2 > 0.992) {
+        float d2 = length(fract(rd * 340.0 + 17.3) - 0.5);
+        col += vec3(0.85, 0.9, 1.0) * smoothstep(0.35, 0.05, d2) * 0.55;
+      }
+
+      // 2. Ray-sphere intersection with 3D Sun at origin (0,0,0), radius = 0.44
+      float sunR = 0.44;
+      float b = dot(ro, rd);
+      float c = dot(ro, ro) - sunR * sunR;
+      float h = b * b - c;
+      float tSun = (h > 0.0) ? (-b - sqrt(h)) : 1e5;
+
+      // Closest approach of ray to Sun center for volumetric corona & Mie scattering
+      float tClosest = max(0.0, -b);
+      vec3 closestPt = ro + rd * tClosest;
+      float dSun = length(closestPt);
+
+      // 3. Ecliptic 3D Orbital Plane (y = 0) with glowing 3D rings & vast unconquered inner-system light falloff
+      if (abs(rd.y) > 0.001) {
+        float tPlane = -ro.y / rd.y;
+        if (tPlane > 0.0 && tPlane < tSun) {
+          vec3 hp = ro + rd * tPlane;
+          float r = length(hp.xz);
+          if (r > sunR * 1.05 && r < 4.75) {
+            // Subtle sunlit ecliptic dust disk (warm golden glow near Sun -> icy blue outer rim)
+            float dust = exp(-pow((r - 1.1) * 0.52, 2.0)) * 0.065;
+            float outerFade = smoothstep(4.75, 3.6, r);
+            vec3 dustCol = mix(vec3(1.0, 0.62, 0.18), vec3(0.24, 0.46, 0.88), smoothstep(0.6, 3.8, r));
+            col += dustCol * dust * outerFade;
+
+            // Exact score-mapped 3D concentric orbital rings:
+            // r = 0.56 (100% corona) -> r = 4.46 (0% outer rim), span = 3.90
+            // 90%=0.95, 75%=1.535, 50%=2.51, 25%=3.485, 0%=4.46
+            float ringMask = 0.0;
+            vec3 ringCol = vec3(0.0);
+
+            float r90 = 0.56 + 0.10 * 3.90;
+            float r75 = 0.56 + 0.25 * 3.90;
+            float r50 = 0.56 + 0.50 * 3.90;
+            float r25 = 0.56 + 0.75 * 3.90;
+            float r00 = 0.56 + 1.00 * 3.90;
+
+            float w = 0.011 * (1.0 + tPlane * 0.08);
+            float m90 = exp(-pow((r - r90) / w, 2.0));
+            float m75 = exp(-pow((r - r75) / w, 2.0));
+            float m50 = exp(-pow((r - r50) / (w * 1.35), 2.0));
+            float m25 = exp(-pow((r - r25) / w, 2.0));
+            float m00 = exp(-pow((r - r00) / w, 2.0));
+
+            // Dashed modulation on outer rings for astronomical precision
+            float ang = atan(hp.z, hp.x);
+            float dash = smoothstep(-0.1, 0.2, sin(ang * 48.0));
+
+            ringCol += vec3(1.0, 0.78, 0.30) * m90 * 0.42;
+            ringCol += vec3(1.0, 0.72, 0.26) * m75 * 0.48;
+            ringCol += vec3(0.65, 0.80, 1.00) * m50 * 0.52;
+            ringCol += vec3(0.45, 0.64, 0.96) * m25 * (0.24 + 0.22 * dash);
+            ringCol += vec3(0.38, 0.52, 0.82) * m00 * (0.16 + 0.18 * dash);
+
+            // Highlight the vast EMPTY UNCONQUERED inner zone between leading model and Sun!
+            if (u_leadR > 0.56 && r < u_leadR && r > 0.56) {
+              float pulseWave = 0.5 + 0.5 * sin(r * 5.0 - u_time * 1.4);
+              col += vec3(1.0, 0.68, 0.22) * (0.025 + 0.015 * pulseWave) * smoothstep(u_leadR, 0.56, r);
+            }
+
+            // Highlight hovered model's exact 3D orbit ring in blazing gold!
+            if (u_hoverR > 0.5) {
+              float mh = exp(-pow((r - u_hoverR) / (w * 1.8), 2.0));
+              ringCol += vec3(1.0, 0.86, 0.32) * mh * 1.35;
+            }
+
+            col += ringCol;
+          }
+        }
+      }
+
+      // 4. Volumetric 3D Solar Corona, God Rays & Anamorphic Lens Flare
+      float angSun = atan(closestPt.y, closestPt.x);
+      float rays = 0.72 + 0.28 * sin(angSun * 7.0 + u_time * 0.25) * cos(angSun * 11.0 - u_time * 0.18);
+      float cInner = exp(-max(0.0, dSun - sunR * 0.88) * 3.8);
+      float cMid = exp(-max(0.0, dSun - sunR * 0.7) * 1.65) * rays;
+      float cOuter = exp(-dSun * 0.62);
+
+      col += vec3(1.0, 0.94, 0.76) * cInner * 1.35;
+      col += vec3(1.0, 0.56, 0.14) * cMid * 0.68;
+      col += vec3(0.85, 0.36, 0.08) * cOuter * 0.22;
+
+      // Subtle cinema horizontal anamorphic streak passing through the projected Sun
+      vec3 sunDir = normalize(-ro);
+      float sunAlign = dot(rd, sunDir);
+      if (sunAlign > 0.0) {
+        vec3 sunScreenDiff = rd - sunDir * sunAlign;
+        float horiz = dot(sunScreenDiff, right);
+        float vert = dot(sunScreenDiff, up);
+        float streak = exp(-abs(vert) * 115.0) * exp(-abs(horiz) * 2.8);
+        col += vec3(1.0, 0.82, 0.45) * streak * 0.55;
+      }
+
+      // 5. Ray-Marched 3D Boiling Plasma Sun Surface
+      if (h > 0.0 && tSun > 0.0) {
+        vec3 sp = ro + rd * tSun;
+        vec3 n = normalize(sp);
+        // Slowly rotate solar surface in 3D
+        vec3 rotN = n;
+        rotN.xz = rot2(u_time * 0.12) * rotN.xz;
+
+        float gran1 = fbm(rotN * 5.2 + vec3(u_time * 0.08, -u_time * 0.05, 0.0));
+        float gran2 = fbm(rotN * 11.5 - vec3(0.0, u_time * 0.11, u_time * 0.06));
+        float plasma = gran1 * 0.65 + gran2 * 0.35;
+
+        float ndv = max(0.0, dot(n, -rd));
+        float limb = pow(ndv, 0.48);
+
+        vec3 hotCore = vec3(1.0, 0.99, 0.92);
+        vec3 midFire = vec3(1.0, 0.66, 0.16);
+        vec3 darkRim = vec3(0.88, 0.24, 0.04);
+
+        vec3 sunCol = mix(darkRim, midFire, smoothstep(0.15, 0.72, limb + (plasma - 0.5) * 0.35));
+        sunCol = mix(sunCol, hotCore, smoothstep(0.55, 0.98, limb + (plasma - 0.45) * 0.32));
+        // Fresnel incandescent rim glow
+        sunCol += vec3(1.0, 0.78, 0.35) * pow(1.0 - ndv, 2.8) * 0.85;
+        col = sunCol * 1.25;
+      }
+
+      // Filmic tone-mapping preserving luminous whites & deep velvety blacks
+      col = 1.0 - exp(-col * 1.32);
+      col = pow(max(col, 0.0), vec3(0.96));
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
   class Solar3DStage {
     constructor(stageEl, canvasEl, pinsEl, callbacks) {
       this.stage = stageEl;
       this.canvas = canvasEl;
-      this.ctx = canvasEl.getContext('2d');
       this.pinsEl = pinsEl;
       this.cb = callbacks || {};
 
-      // Camera state (dramatic low-angle Interstellar 3D ecliptic view, Sun offset slightly right to emphasize vast outer distance)
-      this.defaultCam = { yaw: -0.32, pitch: 0.34, zoom: 1.0, panX: 0.24 };
+      // Overlay 2D canvas for crisp HUD scale labels, orbital wake trails & hover distance vector
+      this.hudCanvas = document.createElement('canvas');
+      this.hudCanvas.className = 'solar-3d-canvas';
+      this.hudCanvas.style.pointerEvents = 'none';
+      this.stage.insertBefore(this.hudCanvas, this.pinsEl);
+      this.hudCtx = this.hudCanvas.getContext('2d');
+
+      // Camera: dramatic Interstellar 3D angle looking across the vast outer system toward the distant blazing Sun on the right
+      this.defaultCam = { yaw: 0.18, pitch: 0.42 };
       this.cam = { ...this.defaultCam };
       this.vel = { yaw: 0, pitch: 0 };
       this.dragging = false;
       this.lastPtr = { x: 0, y: 0 };
       this.hoveredId = null;
       this.paused = false;
-      this.theme = 'interstellar'; // 'interstellar' | 'alabaster' | 'sumi'
       this.time = 0;
 
-      // Data
       this.models = [];
       this.metric = 'score';
       this.topScore = 44.0;
       this.pinEls = new Map();
 
-      // Deterministic 3D spherical starfield (420 stars)
-      this.stars = [];
-      let s = 20261205;
-      const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
-      for (let i = 0; i < 420; i++) {
-        const u = rand() * 2 - 1;
-        const theta = rand() * Math.PI * 2;
-        const r = 1150 + rand() * 900;
-        const k = Math.sqrt(1 - u * u);
-        const tint = rand();
-        const color = tint < 0.28 ? [178, 215, 255] : tint < 0.78 ? [255, 252, 245] : [255, 212, 148];
-        this.stars.push({
-          x: r * k * Math.cos(theta),
-          y: r * u,
-          z: r * k * Math.sin(theta),
-          size: 0.6 + Math.pow(rand(), 3) * 2.1,
-          alpha: 0.25 + rand() * 0.75,
-          color
-        });
-      }
-
+      this.initWebGL();
       this.resize();
       this.bindEvents();
-      this.loop = this.loop.bind(this);
       this.lastFrame = performance.now();
+      this.loop = this.loop.bind(this);
       requestAnimationFrame(this.loop);
+    }
+
+    initWebGL() {
+      const gl = this.canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+      this.gl = gl;
+      if (!gl) return;
+
+      const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT_SRC));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG_SRC));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      this.prog = prog;
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      this.u = {
+        res: gl.getUniformLocation(prog, 'u_res'),
+        time: gl.getUniformLocation(prog, 'u_time'),
+        yaw: gl.getUniformLocation(prog, 'u_yaw'),
+        pitch: gl.getUniformLocation(prog, 'u_pitch'),
+        hoverR: gl.getUniformLocation(prog, 'u_hoverR'),
+        leadR: gl.getUniformLocation(prog, 'u_leadR')
+      };
     }
 
     resize() {
       const rect = this.stage.getBoundingClientRect();
       this.w = Math.max(320, rect.width);
-      this.h = Math.max(300, rect.height);
+      this.h = Math.max(320, rect.height);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
       this.canvas.width = Math.round(this.w * dpr);
       this.canvas.height = Math.round(this.h * dpr);
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (this.gl) this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+
+      this.hudCanvas.width = Math.round(this.w * dpr);
+      this.hudCanvas.height = Math.round(this.h * dpr);
+      this.hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     bindEvents() {
@@ -83,10 +339,10 @@
         const dx = x - this.lastPtr.x;
         const dy = y - this.lastPtr.y;
         this.lastPtr = { x, y };
-        const vy = dx * 0.0062;
+        const vy = -dx * 0.0065;
         const vp = dy * 0.0052;
         this.cam.yaw += vy;
-        this.cam.pitch = Math.max(0.08, Math.min(1.22, this.cam.pitch + vp));
+        this.cam.pitch = Math.max(0.10, Math.min(1.28, this.cam.pitch + vp));
         this.vel = { yaw: vy, pitch: vp };
       };
       const onUp = () => {
@@ -106,12 +362,9 @@
         onDown(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       window.addEventListener('touchmove', e => {
-        if (this.dragging && e.touches.length === 1) {
-          onMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
+        if (this.dragging && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       window.addEventListener('touchend', onUp);
-
       this.stage.addEventListener('dblclick', () => this.resetView());
     }
 
@@ -120,32 +373,26 @@
       this.vel = { yaw: 0, pitch: 0 };
     }
 
-    setTheme(theme) {
-      this.theme = theme;
-    }
+    setTheme() {}
 
     setData(sortedRows, metric, getLogoFn) {
       this.metric = metric;
       this.topScore = sortedRows.length ? sortedRows[0][metric] : 0;
 
-      // Place models on exact 3D radii: 100% -> R=78 (Sun corona), 0% -> R=520 (Outer Rim)
-      // Spread initial angles predominantly across the left hemisphere so the vast empty chasm to the Sun is immediately visible on load,
-      // while still orbiting smoothly in full 360° 3D!
-      const initAngles = [Math.PI * 0.94, Math.PI * 0.72, Math.PI * 1.18, Math.PI * 0.56, Math.PI * 1.38, Math.PI * 0.84, Math.PI * 1.06, Math.PI * 0.42];
+      // Exact world-space 3D orbital radius matching GLSL shader:
+      // 100% Sun corona = 0.56, 0% Outer Rim = 4.46 (span = 3.90)
+      // Spread initial angles across the left-front hemisphere (-X side) so ALL models start far across the vast chasm from the blazing Sun!
+      const initAngles = [Math.PI * 1.02, Math.PI * 0.84, Math.PI * 1.18, Math.PI * 0.72, Math.PI * 1.32, Math.PI * 0.93, Math.PI * 1.11, Math.PI * 0.62];
 
       this.models = sortedRows.map((row, idx) => {
         const val = Math.max(0, Math.min(100, Number(row[metric]) || 0));
-        const r = 78 + (1 - val / 100) * 442;
-        // Slight realistic orbital inclination so 3D feels truly volumetric
-        const incl = ((idx % 3) - 1) * 0.045;
-        // Keplerian angular speed (inner orbits slightly faster, calm & readable)
-        const speed = 0.045 + (val / 100) * 0.065;
+        const r = 0.56 + (1 - val / 100) * 3.90;
+        const speed = 0.022 + (val / 100) * 0.036; // serene astronomical orbital drift
         return {
           row,
           rank: idx + 1,
           val,
           r,
-          incl,
           angle: initAngles[idx % initAngles.length],
           speed,
           logo: getLogoFn(row.id)
@@ -187,246 +434,125 @@
       });
     }
 
-    // 3D world (x, y, z) -> 2D screen (sx, sy, scale, depth)
-    project(x, y, z) {
-      const cy = Math.cos(this.cam.yaw);
-      const sy = Math.sin(this.cam.yaw);
-      const cp = Math.cos(this.cam.pitch);
-      const sp = Math.sin(this.cam.pitch);
+    // Exact same camera matrix as GLSL fragment shader for pixel-perfect 3D alignment!
+    getCameraBasis() {
+      const camDist = 6.2;
+      const cy = Math.cos(this.cam.yaw), sy = Math.sin(this.cam.yaw);
+      const cp = Math.cos(this.cam.pitch), sp = Math.sin(this.cam.pitch);
+      const tx = -1.35 * cy, ty = 0, tz = -1.35 * sy;
+      const rox = tx + camDist * cp * sy;
+      const roy = ty + camDist * sp;
+      const roz = tz + camDist * cp * cy;
 
-      // Rotate around Y (yaw)
-      const x1 = x * cy - z * sy;
-      const z1 = x * sy + z * cy;
-      // Rotate around X (pitch)
-      const y2 = y * cp - z1 * sp;
-      const z2 = y * sp + z1 * cp;
+      const fx = tx - rox, fy = ty - roy, fz = tz - roz;
+      const fl = Math.hypot(fx, fy, fz);
+      const fwd = [fx / fl, fy / fl, fz / fl];
 
-      const camDist = 960 / this.cam.zoom;
-      const fov = Math.min(this.w, this.h * 2.15) * 0.92;
-      const denom = Math.max(120, camDist + z2);
-      const scale = fov / denom;
+      // right = normalize(cross(fwd, (0,1,0))) = (-fwd.z, 0, fwd.x)
+      let rx = -fwd[2], ry = 0, rz = fwd[0];
+      const rl = Math.hypot(rx, ry, rz) || 1;
+      const right = [rx / rl, 0, rz / rl];
 
-      // Offset Sun slightly right of center so the vast outer orbits sweep across the frame
-      const originX = this.w * (0.5 + this.cam.panX * Math.cos(this.cam.yaw) * 0.85);
-      const originY = this.h * 0.51;
-
-      return {
-        x: originX + x1 * scale,
-        y: originY + y2 * scale,
-        scale,
-        z: z2
-      };
+      // up = cross(right, fwd)
+      const up = [
+        right[1] * fwd[2] - right[2] * fwd[1],
+        right[2] * fwd[0] - right[0] * fwd[2],
+        right[0] * fwd[1] - right[1] * fwd[0]
+      ];
+      return { ro: [rox, roy, roz], fwd, right, up };
     }
 
-    drawBackground(ctx) {
-      const isDark = this.theme === 'interstellar';
-      const isAlabaster = this.theme === 'alabaster';
-
-      if (isDark) {
-        const grad = ctx.createRadialGradient(this.w * 0.72, this.h * 0.5, 20, this.w * 0.5, this.h * 0.5, this.w * 0.95);
-        grad.addColorStop(0, '#1e1b2e');
-        grad.addColorStop(0.45, '#0b1124');
-        grad.addColorStop(1, '#040712');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, this.w, this.h);
-      } else if (isAlabaster) {
-        const grad = ctx.createLinearGradient(0, 0, this.w, 0);
-        grad.addColorStop(0, '#eef2f7');
-        grad.addColorStop(0.55, '#ffffff');
-        grad.addColorStop(1, '#fffbeb');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, this.w, this.h);
-      } else {
-        const grad = ctx.createLinearGradient(0, 0, this.w, 0);
-        grad.addColorStop(0, '#e2e8f0');
-        grad.addColorStop(0.48, '#f8fafc');
-        grad.addColorStop(1, '#ffffff');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, this.w, this.h);
-      }
-
-      // 3D parallax starfield
-      for (let i = 0; i < this.stars.length; i++) {
-        const st = this.stars[i];
-        const p = this.project(st.x, st.y, st.z);
-        if (p.x < -10 || p.x > this.w + 10 || p.y < -10 || p.y > this.h + 10) continue;
-        const r = Math.max(0.4, st.size * p.scale * 0.9);
-        if (isDark) {
-          ctx.fillStyle = `rgba(${st.color[0]},${st.color[1]},${st.color[2]},${(st.alpha * 0.85).toFixed(2)})`;
-        } else {
-          ctx.fillStyle = `rgba(15,23,42,${(st.alpha * 0.14).toFixed(2)})`;
-        }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+    project3D(wx, wy, wz, basis) {
+      const dx = wx - basis.ro[0];
+      const dy = wy - basis.ro[1];
+      const dz = wz - basis.ro[2];
+      const z = dx * basis.fwd[0] + dy * basis.fwd[1] + dz * basis.fwd[2];
+      if (z <= 0.2) return null;
+      const x = dx * basis.right[0] + dy * basis.right[1] + dz * basis.right[2];
+      const y = dx * basis.up[0] + dy * basis.up[1] + dz * basis.up[2];
+      const fov = 1.48;
+      const u = (x / z) * fov;
+      const v = (y / z) * fov;
+      const sx = 0.5 * this.w + u * this.h;
+      const sy = 0.5 * this.h - v * this.h;
+      return { x: sx, y: sy, z, scale: (6.2 / z) };
     }
 
-    drawOrbitRing(ctx, radius, incl, style, label, isBackHalf) {
-      const segs = 96;
-      ctx.beginPath();
-      let started = false;
-      for (let i = 0; i <= segs; i++) {
-        const a = (i / segs) * Math.PI * 2;
-        const wx = radius * Math.cos(a);
-        const wz = radius * Math.sin(a);
-        const wy = radius * Math.sin(a) * Math.sin(incl);
-        const p = this.project(wx, wy, wz);
-        const inHalf = isBackHalf ? p.z > 0 : p.z <= 0;
-        if (inHalf) {
-          if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-          else ctx.lineTo(p.x, p.y);
-        } else {
-          started = false;
-        }
-      }
-      ctx.strokeStyle = style.stroke;
-      ctx.lineWidth = style.width;
-      ctx.setLineDash(style.dash || []);
-      ctx.stroke();
-      ctx.setLineDash([]);
+    drawHUD(basis) {
+      const ctx = this.hudCtx;
+      ctx.clearRect(0, 0, this.w, this.h);
 
-      if (label && !isBackHalf) {
-        // Place scale label on the leftmost front point of the ring
-        const lp = this.project(-radius, 0, 0);
-        ctx.font = '600 10.5px "Roboto Mono", monospace';
-        ctx.fillStyle = style.labelColor;
-        ctx.textAlign = 'center';
-        ctx.fillText(label, lp.x, lp.y - 7);
-      }
-    }
+      const sunP = this.project3D(0, 0, 0, basis);
 
-    drawSun(ctx) {
-      const sp = this.project(0, 0, 0);
-      const isDark = this.theme === 'interstellar';
-      const isInk = this.theme === 'sumi';
-      const pulse = 1 + Math.sin(this.time * 1.8) * 0.035;
-      const baseR = 46 * sp.scale * pulse;
-
-      // Wide volumetric corona
-      const coronaR = baseR * 4.4;
-      const cg = ctx.createRadialGradient(sp.x, sp.y, baseR * 0.3, sp.x, sp.y, coronaR);
-      if (isDark) {
-        cg.addColorStop(0, 'rgba(255, 255, 245, 0.98)');
-        cg.addColorStop(0.18, 'rgba(253, 224, 71, 0.72)');
-        cg.addColorStop(0.42, 'rgba(245, 158, 11, 0.28)');
-        cg.addColorStop(0.72, 'rgba(217, 119, 6, 0.08)');
-        cg.addColorStop(1, 'rgba(217, 119, 6, 0)');
-      } else if (isInk) {
-        cg.addColorStop(0, 'rgba(15, 23, 42, 0.22)');
-        cg.addColorStop(0.45, 'rgba(15, 23, 42, 0.08)');
-        cg.addColorStop(1, 'rgba(15, 23, 42, 0)');
-      } else {
-        cg.addColorStop(0, 'rgba(255, 251, 235, 1)');
-        cg.addColorStop(0.25, 'rgba(253, 224, 71, 0.55)');
-        cg.addColorStop(0.58, 'rgba(245, 158, 11, 0.16)');
-        cg.addColorStop(1, 'rgba(245, 158, 11, 0)');
-      }
-      ctx.fillStyle = cg;
-      ctx.beginPath();
-      ctx.arc(sp.x, sp.y, coronaR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Anamorphic horizontal cinema flare (Interstellar & Alabaster)
-      if (!isInk) {
-        const fw = baseR * 9.5;
-        const fg = ctx.createLinearGradient(sp.x - fw, sp.y, sp.x + fw, sp.y);
-        fg.addColorStop(0, 'rgba(253, 224, 71, 0)');
-        fg.addColorStop(0.44, isDark ? 'rgba(253, 224, 71, 0.22)' : 'rgba(245, 158, 11, 0.16)');
-        fg.addColorStop(0.5, isDark ? 'rgba(255, 255, 255, 0.72)' : 'rgba(254, 240, 138, 0.55)');
-        fg.addColorStop(0.56, isDark ? 'rgba(253, 224, 71, 0.22)' : 'rgba(245, 158, 11, 0.16)');
-        fg.addColorStop(1, 'rgba(253, 224, 71, 0)');
-        ctx.fillStyle = fg;
-        ctx.fillRect(sp.x - fw, sp.y - Math.max(1.5, baseR * 0.08), fw * 2, Math.max(3, baseR * 0.16));
-      }
-
-      // 3D Shaded Solar Photosphere Sphere
-      const sg = ctx.createRadialGradient(sp.x - baseR * 0.26, sp.y - baseR * 0.26, baseR * 0.1, sp.x, sp.y, baseR);
-      if (isInk) {
-        sg.addColorStop(0, '#334155');
-        sg.addColorStop(0.65, '#0f172a');
-        sg.addColorStop(1, '#020617');
-      } else {
-        sg.addColorStop(0, '#ffffff');
-        sg.addColorStop(0.45, '#fef08a');
-        sg.addColorStop(0.82, '#f59e0b');
-        sg.addColorStop(1, '#d97706');
-      }
-      ctx.fillStyle = sg;
-      ctx.beginPath();
-      ctx.arc(sp.x, sp.y, baseR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Sun Label
-      ctx.font = '700 10.5px "Roboto Mono", monospace';
-      ctx.fillStyle = isInk ? '#ffffff' : '#78350f';
+      // 1. Crisp 3D-projected orbital scale ticks along the -X ecliptic axis
+      const ticks = [
+        { r: 0.56 + 1.00 * 3.90, txt: '0% OUTER RIM', col: 'rgba(186,210,255,0.72)' },
+        { r: 0.56 + 0.75 * 3.90, txt: '25%', col: 'rgba(186,210,255,0.78)' },
+        { r: 0.56 + 0.50 * 3.90, txt: '50%', col: 'rgba(226,232,240,0.88)' },
+        { r: 0.56 + 0.25 * 3.90, txt: '75%', col: 'rgba(253,224,71,0.88)' },
+        { r: 0.56 + 0.10 * 3.90, txt: '90%', col: 'rgba(253,224,71,0.92)' }
+      ];
+      ctx.font = '600 10px "Roboto Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('100%', sp.x, sp.y + 1);
-      ctx.font = '700 8px "Roboto Mono", monospace';
-      ctx.fillStyle = isInk ? 'rgba(255,255,255,0.75)' : '#92400e';
-      ctx.fillText('SUN', sp.x, sp.y + 11);
-
-      return sp;
-    }
-
-    drawModelTrailAndRay(ctx, m, sunProj) {
-      const isHovered = this.hoveredId === m.row.id;
-      const isDark = this.theme === 'interstellar';
-
-      // Glowing Keplerian orbital wake trail behind each model
-      const trailSteps = 22;
-      ctx.beginPath();
-      for (let k = 0; k <= trailSteps; k++) {
-        const a = m.angle - (k / trailSteps) * 0.42;
-        const wx = m.r * Math.cos(a);
-        const wz = m.r * Math.sin(a);
-        const wy = m.r * Math.sin(a) * Math.sin(m.incl);
-        const p = this.project(wx, wy, wz);
-        if (k === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
+      for (const tk of ticks) {
+        const p = this.project3D(-tk.r, 0, 0, basis);
+        if (!p || p.x < 24 || p.x > this.w - 24 || p.y < 18 || p.y > this.h - 18) continue;
+        ctx.fillStyle = tk.col;
+        ctx.fillText(tk.txt, p.x, p.y - 6);
       }
-      ctx.strokeStyle = isHovered
-        ? '#fbbf24'
-        : isDark ? 'rgba(147, 197, 253, 0.36)' : 'rgba(45, 95, 217, 0.28)';
-      ctx.lineWidth = isHovered ? 2.4 : 1.4;
-      ctx.stroke();
 
-      // Highlight full 3D orbit + direct gravity vector to 100% Sun on hover
-      if (isHovered) {
-        const style = { stroke: isDark ? 'rgba(251,191,36,0.75)' : 'rgba(217,119,6,0.72)', width: 1.8, dash: [5, 4] };
-        this.drawOrbitRing(ctx, m.r, m.incl, style, null, true);
-        this.drawOrbitRing(ctx, m.r, m.incl, style, null, false);
+      if (sunP && sunP.x > 0 && sunP.x < this.w) {
+        ctx.font = '700 10.5px "Roboto Mono", monospace';
+        ctx.fillStyle = '#fef08a';
+        ctx.fillText('100% SUN ☀', sunP.x, sunP.y - 44 * Math.min(1.2, sunP.scale));
+      }
 
+      // 2. Glowing Keplerian wake trails & hover distance vector straight to the blazing 100% Sun
+      for (const m of this.models) {
+        const isHov = this.hoveredId === m.row.id;
         ctx.beginPath();
-        ctx.moveTo(m.proj.x, m.proj.y);
-        ctx.lineTo(sunProj.x, sunProj.y);
-        ctx.strokeStyle = isDark ? 'rgba(253,224,71,0.85)' : 'rgba(217,119,6,0.8)';
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([4, 4]);
+        let moved = false;
+        for (let k = 0; k <= 18; k++) {
+          const a = m.angle - (k / 18) * 0.28;
+          const p = this.project3D(m.r * Math.cos(a), 0, m.r * Math.sin(a), basis);
+          if (!p) continue;
+          if (!moved) { ctx.moveTo(p.x, p.y); moved = true; }
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.strokeStyle = isHov ? 'rgba(253,224,71,0.95)' : 'rgba(147,197,253,0.42)';
+        ctx.lineWidth = isHov ? 2.4 : 1.3;
         ctx.stroke();
-        ctx.setLineDash([]);
-      }
-    }
 
-    drawDistanceBanner(ctx) {
-      const isDark = this.theme === 'interstellar';
+        if (isHov && sunP && m.proj) {
+          ctx.beginPath();
+          ctx.moveTo(m.proj.x, m.proj.y);
+          ctx.lineTo(sunP.x, sunP.y);
+          ctx.strokeStyle = 'rgba(253,224,71,0.9)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([5, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      // 3. Unconquered distance telemetry pill at bottom-right
       const gap = (100 - this.topScore).toFixed(1);
       const unit = this.metric === 'sr' ? '% SR' : ' PS';
-      const text = `Leading ${this.topScore.toFixed(1)}${unit} · ${gap}${unit} still unconquered to 100% Sun`;
+      const label = `Leading ${this.topScore.toFixed(1)}${unit} · ${gap}${unit} unconquered chasm to 100% Sun`;
       ctx.font = '600 11px "Roboto Mono", monospace';
-      const tw = ctx.measureText(text).width + 26;
-      const x = this.w - tw - 16;
-      const y = this.h - 36;
-      ctx.fillStyle = isDark ? 'rgba(10, 15, 30, 0.72)' : 'rgba(255, 255, 255, 0.88)';
-      ctx.strokeStyle = isDark ? 'rgba(251, 191, 36, 0.42)' : 'rgba(180, 83, 9, 0.3)';
+      const tw = ctx.measureText(label).width + 26;
+      const bx = this.w - tw - 14;
+      const by = this.h - 36;
+      ctx.fillStyle = 'rgba(8, 12, 26, 0.74)';
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.42)';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(x, y, tw, 24, 12);
+      ctx.roundRect(bx, by, tw, 24, 12);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = isDark ? '#fef08a' : '#92400e';
+      ctx.fillStyle = '#fef08a';
       ctx.textAlign = 'center';
-      ctx.fillText(text, x + tw / 2, y + 15.5);
+      ctx.fillText(label, bx + tw / 2, by + 15.5);
     }
 
     loop(now) {
@@ -434,83 +560,63 @@
       this.lastFrame = now;
       this.time += dt;
 
-      // Apply smooth camera inertia after drag
       if (!this.dragging) {
         this.cam.yaw += this.vel.yaw;
-        this.cam.pitch = Math.max(0.08, Math.min(1.22, this.cam.pitch + this.vel.pitch));
+        this.cam.pitch = Math.max(0.10, Math.min(1.28, this.cam.pitch + this.vel.pitch));
         this.vel.yaw *= 0.92;
         this.vel.pitch *= 0.92;
       }
 
-      // Advance slow Keplerian orbits unless hovered
       if (!this.paused) {
-        for (const m of this.models) {
-          m.angle += m.speed * dt;
-        }
+        for (const m of this.models) m.angle += m.speed * dt;
       }
 
-      const ctx = this.ctx;
-      this.drawBackground(ctx);
-
-      const isDark = this.theme === 'interstellar';
-      const rings = [
-        { pct: 0, r: 520, label: '0% OUTER RIM', dash: [2, 6], alpha: isDark ? 0.14 : 0.11 },
-        { pct: 25, r: 409.5, label: '25%', dash: [3, 6], alpha: isDark ? 0.18 : 0.13 },
-        { pct: 50, r: 299, label: '50%', dash: [5, 5], alpha: isDark ? 0.26 : 0.18 },
-        { pct: 75, r: 188.5, label: '75%', dash: [4, 4], alpha: isDark ? 0.36 : 0.26 }
-      ];
-
-      const makeStyle = rg => ({
-        stroke: rg.pct === 75
-          ? (isDark ? `rgba(251,191,36,${rg.alpha})` : `rgba(217,119,6,${rg.alpha})`)
-          : (isDark ? `rgba(226,232,240,${rg.alpha})` : `rgba(15,23,42,${rg.alpha})`),
-        width: rg.pct === 50 || rg.pct === 75 ? 1.25 : 1,
-        dash: rg.dash,
-        labelColor: isDark ? 'rgba(226,232,240,0.72)' : 'rgba(71,85,105,0.75)'
-      });
-
-      // 1. Draw BACK halves of orbital rings (behind Sun)
-      for (const rg of rings) this.drawOrbitRing(ctx, rg.r, 0, makeStyle(rg), null, true);
-
-      // 2. Project all models in 3D
-      for (const m of this.models) {
-        const wx = m.r * Math.cos(m.angle);
-        const wz = m.r * Math.sin(m.angle);
-        const wy = m.r * Math.sin(m.angle) * Math.sin(m.incl);
-        m.proj = this.project(wx, wy, wz);
-        m.screenXPct = (m.proj.x / this.w) * 100;
-        m.screenYPct = (m.proj.y / this.h) * 100;
+      // 1. Render GPU WebGL 3D Sun, Volumetric Corona, Milky Way & 3D Orbital Plane
+      if (this.gl) {
+        const gl = this.gl;
+        const hovModel = this.hoveredId ? this.models.find(x => x.row.id === this.hoveredId) : null;
+        const leadR = this.models.length ? this.models[0].r : 0.0;
+        gl.uniform2f(this.u.res, this.canvas.width, this.canvas.height);
+        gl.uniform1f(this.u.time, this.time);
+        gl.uniform1f(this.u.yaw, this.cam.yaw);
+        gl.uniform1f(this.u.pitch, this.cam.pitch);
+        gl.uniform1f(this.u.hoverR, hovModel ? hovModel.r : 0.0);
+        gl.uniform1f(this.u.leadR, leadR);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
-      // 3. Draw trails for models behind Sun, then Sun, then front rings & front trails
-      const sunProj = this.project(0, 0, 0);
-      for (const m of this.models) {
-        if (m.proj.z > 0) this.drawModelTrailAndRay(ctx, m, sunProj);
-      }
+      // 2. Project all 3D models using the exact same camera basis & sync Logo pins
+      const basis = this.getCameraBasis();
+      const sunP = this.project3D(0, 0, 0, basis);
+      const sunZ = sunP ? sunP.z : 6.2;
 
-      this.drawSun(ctx);
-
-      for (const rg of rings) this.drawOrbitRing(ctx, rg.r, 0, makeStyle(rg), rg.label, false);
       for (const m of this.models) {
-        if (m.proj.z <= 0) this.drawModelTrailAndRay(ctx, m, sunProj);
-      }
-
-      // 4. Sync 3D-projected HTML Logo pins (real depth scale, z-index, atmospheric depth opacity)
-      for (const m of this.models) {
+        const p = this.project3D(m.r * Math.cos(m.angle), 0, m.r * Math.sin(m.angle), basis);
+        m.proj = p;
         const el = this.pinEls.get(m.row.id);
         if (!el) continue;
-        const depthScale = Math.max(0.72, Math.min(1.22, m.proj.scale * 1.02));
+        if (!p || p.x < -30 || p.x > this.w + 30 || p.y < -30 || p.y > this.h + 30) {
+          el.style.opacity = '0';
+          el.style.pointerEvents = 'none';
+          continue;
+        }
+        el.style.pointerEvents = 'auto';
+        m.screenXPct = (p.x / this.w) * 100;
+        m.screenYPct = (p.y / this.h) * 100;
+
+        const depthScale = Math.max(0.68, Math.min(1.24, p.scale * 0.92));
         const isHov = this.hoveredId === m.row.id;
-        const zIdx = isHov ? 50 : Math.max(1, Math.round(25 - m.proj.z / 30));
-        const op = isHov ? 1 : (m.proj.z > 140 ? 0.78 : 1);
-        el.style.left = `${m.proj.x.toFixed(1)}px`;
-        el.style.top = `${m.proj.y.toFixed(1)}px`;
+        const zIdx = isHov ? 50 : Math.max(2, Math.round(35 - p.z * 2.5));
+        const op = isHov ? 1 : (p.z > sunZ + 1.5 ? 0.72 : 1);
+
+        el.style.left = `${p.x.toFixed(1)}px`;
+        el.style.top = `${p.y.toFixed(1)}px`;
         el.style.zIndex = String(zIdx);
         el.style.opacity = String(op);
         el.style.transform = `translate(-50%, -19px) scale(${(isHov ? depthScale * 1.15 : depthScale).toFixed(3)})`;
       }
 
-      this.drawDistanceBanner(ctx);
+      this.drawHUD(basis);
       requestAnimationFrame(this.loop);
     }
   }
