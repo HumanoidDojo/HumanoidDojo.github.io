@@ -284,10 +284,15 @@
         if (q && !r.model.toLowerCase().includes(q) && !r.contributor.toLowerCase().includes(q)) return false;
         return true;
       })
-      .sort((a, b) => (state.sortDir === 'desc' ? b[state.sortKey] - a[state.sortKey] : a[state.sortKey] - b[state.sortKey]));
+      .sort((a, b) => {
+        const av = a[state.sortKey] ?? -1;
+        const bv = b[state.sortKey] ?? -1;
+        return state.sortDir === 'desc' ? bv - av : av - bv;
+      });
   }
 
   function fmtSceneCell(ps, sr) {
+    if (ps === null || ps === undefined) return '<span style="color:var(--soft);">—</span>';
     if (typeof sr === 'number') {
       return `<span class="sr-val">${sr.toFixed(1)}</span><span class="sr-ps-sep">/</span><span>${ps.toFixed(1)}</span>`;
     }
@@ -301,8 +306,20 @@
     tip.style.left = `${clampedX}%`;
     tip.style.top = `${yPct}%`;
     tip.classList.toggle('flip-below', yPct < 36);
-    const hasPair = typeof row.c1sr === 'number';
-    const pair = (ps, sr) => (hasPair ? `${sr.toFixed(1)} / ${ps.toFixed(1)}` : `${ps.toFixed(1)}%`);
+    const pair = (ps, sr) => {
+      if (ps === null || ps === undefined) return null;
+      return typeof sr === 'number' ? `${sr.toFixed(1)} / ${ps.toFixed(1)}` : `${ps.toFixed(1)}%`;
+    };
+    const items = [
+      [schema.c1, pair(row.c1, row.c1sr)],
+      [schema.c2, pair(row.c2, row.c2sr)],
+      [schema.c3, pair(row.c3, row.c3sr)],
+      [schema.c4, pair(row.c4, row.c4sr)],
+      schema.c5 ? [schema.c5, pair(row.c5, row.c5sr)] : null,
+      schema.c6 ? [schema.c6, pair(row.c6, row.c6sr)] : null,
+      schema.c7 ? [schema.c7, pair(row.c7, row.c7sr)] : null,
+      schema.c8 ? [schema.c8, pair(row.c8, row.c8sr)] : null
+    ].filter(x => x && x[1] !== null);
     tip.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
         <strong>#${rank} ${row.model}</strong>
@@ -312,14 +329,7 @@
         ${schema.srLabel}: ${row.sr.toFixed(1)}% · ${schema.scoreLabel}: ${row.score.toFixed(1)}
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-family:var(--font-mono);font-size:11px;color:#cbd5e1;">
-        <span>${schema.c1}: ${pair(row.c1, row.c1sr)}</span>
-        <span>${schema.c2}: ${pair(row.c2, row.c2sr)}</span>
-        <span>${schema.c3}: ${pair(row.c3, row.c3sr)}</span>
-        <span>${schema.c4}: ${pair(row.c4, row.c4sr)}</span>
-        ${schema.c5 ? `<span>${schema.c5}: ${pair(row.c5, row.c5sr)}</span>` : ''}
-        ${schema.c6 ? `<span>${schema.c6}: ${pair(row.c6, row.c6sr)}</span>` : ''}
-        ${schema.c7 ? `<span>${schema.c7}: ${pair(row.c7, row.c7sr)}</span>` : ''}
-        ${schema.c8 ? `<span>${schema.c8}: ${pair(row.c8, row.c8sr)}</span>` : ''}
+        ${items.map(([k, v]) => `<span>${k}: ${v}</span>`).join('')}
       </div>`;
     tip.classList.add('visible');
   }
@@ -370,7 +380,7 @@
   };
 
   function getModelLogo(id) {
-    const base = id.replace(/-(dex|tac0|tac1|real)$/, '');
+    const base = id.replace(/-(dex3|wuji)?-?(dex|tac0|tac1|real)$/, '');
     return MODEL_LOGOS[id] || MODEL_LOGOS[base] || '';
   }
 
