@@ -226,9 +226,10 @@
   }
 
   function renderTasks() {
-    $('#marquee-row-1').innerHTML = [...DATA.tasksRow1, ...DATA.tasksRow1].map(cardHTML).join('');
-    $('#marquee-row-2').innerHTML = [...DATA.tasksRow2, ...DATA.tasksRow2].map(cardHTML).join('');
-    $('#marquee-row-3').innerHTML = [...DATA.tasksRow3, ...DATA.tasksRow3].map(cardHTML).join('');
+    const loop = arr => [...arr, ...arr, ...arr, ...arr].map(cardHTML).join('');
+    $('#marquee-row-1').innerHTML = loop(DATA.tasksRow1);
+    $('#marquee-row-2').innerHTML = loop(DATA.tasksRow2);
+    $('#marquee-row-3').innerHTML = loop(DATA.tasksRow3);
     bindTaskClicks($('#marquee-wrapper'));
   }
 
