@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "source_snapshot_at": "2026-12-04 09:32:15",
   "source_workbook": {
     "name": "GuoBench_实时评测结果(1).xlsx",
@@ -2634,5 +2634,15 @@
       "episodes": 20,
       "representative_episode": "03"
     }
-  ]
+  ],
+  "additional_rounds": [
+    {
+      "id": "v4-16weights-20261205",
+      "provenance": "eval_data/rounds/v4-16weights-20261205/provenance.json",
+      "captured_at": "2026-12-06T12:30:00.040043+00:00",
+      "source_progress_sha256": "f04b7a5aef382a22b89e3d791c31a88df9ddf56ab5686892dcdd98bc385ddf4e"
+    }
+  ],
+  "sr_pending_policy": "Round V4 uses original/formally reviewed terminal outcomes; task groups with any REVIEW are omitted from the complete per_task_metrics contract and retained in pending_task_metrics.json and the round export.",
+  "dex_alias_policy": "Dex base model S01-S04 rows are exact aliases of the corresponding Tac base-tac0 Wuji rows and video paths."
 }

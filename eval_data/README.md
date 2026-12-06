@@ -1,8 +1,8 @@
 # Per-task evaluation data
 
 This directory contains data assets only. No website frontend files are changed.
-The current root frontend does not fetch this new JSON yet; its integration can
-read the following files without changing their format.
+The root frontend reads the per-task JSON. This update changes data assets only;
+new model/configuration rows can consume the same contract without changing it.
 
 ## Entry points
 
@@ -17,6 +17,11 @@ read the following files without changing their format.
 - `provenance.json`: source snapshot SHA256, metric definitions, rounding,
   source checkpoint IDs, and the reviewed source-to-website task mapping.
 - `coverage.json`: available coverage, pending five-finger cases, and gaps.
+- `pending_task_metrics.json`: task groups with complete PS/video but unresolved
+  original terminal verdicts; their `sr` is null and they are excluded from the
+  complete top-level leaderboard contract.
+- `rounds/v4-16weights-20261205/`: all 16 new configurations, 64 task groups,
+  1,280 episode/stage records, weight IDs, provenance, and terminal-review status.
 - `rollouts/<model-id>/<task-id>.mp4`: the compressed representative recordings.
 
 Example from a page at the repository root:
@@ -30,7 +35,43 @@ const task = tracks.sim['xiaomi-r1'].H01;
 // task.video is root-page-relative, or null when no video is available.
 ```
 
-## Coverage and missing records
+## Additional 16-weight round (2026-12-06)
+
+This round adds Fast-WAM, Xiaomi-Robotics-1, π0.5, and GR00T N1.7 under both
+Dex3-1 gripper and Wuji Hand, each with and without tactile input: **16 weight
+configurations × 4 tasks × 20 episodes = 1,280 episodes**. All stage scores
+and all 64 representative full-episode MP4s are included.
+
+The eight canonical IDs are `{fastwam,xiaomi-r1,pi05,groot17}-tac{0,1}`.
+Gripper records use `I01/H05/O03/R06`; Wuji records use `S01–S04`, so the
+two hand types share a model configuration ID without colliding on task IDs.
+The original `V4_XiaomiXR1_*` identifiers refer to **Xiaomi-Robotics-1**, as
+specified by the source plan, and do not refer to the separate XR-1 model.
+
+The source's **stage-scoring verdict** and **original terminal verdict** are
+separate. At the captured snapshot, 107 original terminal outcomes are SUCCESS,
+1,007 are FAILURE, and 166 remain REVIEW. All 1,280 stage scores are available.
+The 50 task groups with 20 confirmed terminal outcomes enter the complete
+top-level metrics. The other 14 groups retain PS, stages, videos, and a null SR
+in the round export and `pending_task_metrics.json`; pending is never counted
+as failure and SR over only the known subset is not presented as a 20-trial SR.
+
+The 16 no-tactile Wuji model × task rows are also exposed under the base model
+in `tracks.dex`. These are exact aliases of the Tac `-tac0` records, sharing the
+same episode data and MP4 file; they are not additional trials or duplicate
+video uploads. Original records and videos from the initial export are kept.
+
+Five-finger PS uses `s01-s04-stage-only-image-20261203`, with full 1000 Hz
+control reconstruction validated against all retained state anchors and contact
+sets. Its source ZIP hash and per-episode reconstruction proof hashes are in
+the versioned provenance. No new policy evaluations are run for this upload.
+
+For nearly motionless clips that remain below 200 KB even at CRF 4, a small
+H.264 CBR stream keeps the requested 200 KB–1.5 MB file range while preserving
+the original full timeline. All videos use 640px width, 20 fps, yuv420p, no audio,
+and faststart. Per-video encoding details and hashes are in `rollouts.json`.
+
+## Initial export coverage (2026-12-05)
 
 The supplied evaluation snapshot is dated **2026-12-04 09:32:15**; the data export
 is dated **2026-12-05**. It contains:
@@ -50,7 +91,8 @@ and `psi0-tac1`. These constitute **256 scored model × task records** over
 GPT-6-Astra per-task/episode logs and real-world raw evaluation records were not
 present in the supplied source. The 16 five-finger configuration × task groups
 (320 planned episodes) have no judgments and are marked `输入待核`. Accordingly,
-Dex and Real remain empty, and missing rows are listed in `coverage.json`.
+Dex and Real were empty in that initial snapshot; the new four-model Dex round
+is added above. Historical XR-1/Ψ0 five-finger and Real gaps remain explicit.
 Missing/unverified scores must be displayed as unavailable, not as zero.
 Published paper leaderboard values are not substituted for these raw records.
 

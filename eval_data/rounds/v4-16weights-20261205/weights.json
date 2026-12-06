@@ -1,0 +1,357 @@
+{
+  "updated_at": "2026-12-06",
+  "weights": [
+    {
+      "source_config": "V4_FastWAM_gripper_tactile_40545ef4eafe",
+      "model": "fastwam-tac1",
+      "base_model": "fastwam",
+      "name": "Fast-WAM",
+      "hand": "Dex3-1",
+      "tactile": true,
+      "source_tasks": [
+        "I01",
+        "H04",
+        "O02",
+        "R05"
+      ],
+      "tasks": [
+        "I01",
+        "H05",
+        "O03",
+        "R06"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_FastWAM_gripper_no_tactile_ea041d2d8210",
+      "model": "fastwam-tac0",
+      "base_model": "fastwam",
+      "name": "Fast-WAM",
+      "hand": "Dex3-1",
+      "tactile": false,
+      "source_tasks": [
+        "I01",
+        "H04",
+        "O02",
+        "R05"
+      ],
+      "tasks": [
+        "I01",
+        "H05",
+        "O03",
+        "R06"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_FastWAM_fivefinger_tactile_114252fc32eb",
+      "model": "fastwam-tac1",
+      "base_model": "fastwam",
+      "name": "Fast-WAM",
+      "hand": "Wuji Hand",
+      "tactile": true,
+      "source_tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_FastWAM_fivefinger_no_tactile_e2b834ed8415",
+      "model": "fastwam-tac0",
+      "base_model": "fastwam",
+      "name": "Fast-WAM",
+      "hand": "Wuji Hand",
+      "tactile": false,
+      "source_tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_XiaomiXR1_gripper_tactile_b4f1bb012182",
+      "model": "xiaomi-r1-tac1",
+      "base_model": "xiaomi-r1",
+      "name": "Xiaomi-Robotics-1",
+      "hand": "Dex3-1",
+      "tactile": true,
+      "source_tasks": [
+        "I01",
+        "H04",
+        "O02",
+        "R05"
+      ],
+      "tasks": [
+        "I01",
+        "H05",
+        "O03",
+        "R06"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_XiaomiXR1_gripper_no_tactile_2dfd38ff549e",
+      "model": "xiaomi-r1-tac0",
+      "base_model": "xiaomi-r1",
+      "name": "Xiaomi-Robotics-1",
+      "hand": "Dex3-1",
+      "tactile": false,
+      "source_tasks": [
+        "I01",
+        "H04",
+        "O02",
+        "R05"
+      ],
+      "tasks": [
+        "I01",
+        "H05",
+        "O03",
+        "R06"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_XiaomiXR1_fivefinger_tactile_f3206145d824",
+      "model": "xiaomi-r1-tac1",
+      "base_model": "xiaomi-r1",
+      "name": "Xiaomi-Robotics-1",
+      "hand": "Wuji Hand",
+      "tactile": true,
+      "source_tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_XiaomiXR1_fivefinger_no_tactile_74d89c717dad",
+      "model": "xiaomi-r1-tac0",
+      "base_model": "xiaomi-r1",
+      "name": "Xiaomi-Robotics-1",
+      "hand": "Wuji Hand",
+      "tactile": false,
+      "source_tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_pi05_gripper_tactile_69b08c73b6ec",
+      "model": "pi05-tac1",
+      "base_model": "pi05",
+      "name": "π0.5",
+      "hand": "Dex3-1",
+      "tactile": true,
+      "source_tasks": [
+        "I01",
+        "H04",
+        "O02",
+        "R05"
+      ],
+      "tasks": [
+        "I01",
+        "H05",
+        "O03",
+        "R06"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_pi05_gripper_no_tactile_cf2095ff2022",
+      "model": "pi05-tac0",
+      "base_model": "pi05",
+      "name": "π0.5",
+      "hand": "Dex3-1",
+      "tactile": false,
+      "source_tasks": [
+        "I01",
+        "H04",
+        "O02",
+        "R05"
+      ],
+      "tasks": [
+        "I01",
+        "H05",
+        "O03",
+        "R06"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_pi05_fivefinger_tactile_492173d21a5f",
+      "model": "pi05-tac1",
+      "base_model": "pi05",
+      "name": "π0.5",
+      "hand": "Wuji Hand",
+      "tactile": true,
+      "source_tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_pi05_fivefinger_no_tactile_5523660793e9",
+      "model": "pi05-tac0",
+      "base_model": "pi05",
+      "name": "π0.5",
+      "hand": "Wuji Hand",
+      "tactile": false,
+      "source_tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_GR00T_gripper_tactile_f0a69f311054",
+      "model": "groot17-tac1",
+      "base_model": "groot17",
+      "name": "GR00T N1.7",
+      "hand": "Dex3-1",
+      "tactile": true,
+      "source_tasks": [
+        "I01",
+        "H04",
+        "O02",
+        "R05"
+      ],
+      "tasks": [
+        "I01",
+        "H05",
+        "O03",
+        "R06"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_GR00T_gripper_no_tactile_98e548ebabfa",
+      "model": "groot17-tac0",
+      "base_model": "groot17",
+      "name": "GR00T N1.7",
+      "hand": "Dex3-1",
+      "tactile": false,
+      "source_tasks": [
+        "I01",
+        "H04",
+        "O02",
+        "R05"
+      ],
+      "tasks": [
+        "I01",
+        "H05",
+        "O03",
+        "R06"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_GR00T_fivefinger_tactile_33dae310f7b6",
+      "model": "groot17-tac1",
+      "base_model": "groot17",
+      "name": "GR00T N1.7",
+      "hand": "Wuji Hand",
+      "tactile": true,
+      "source_tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    },
+    {
+      "source_config": "V4_GR00T_fivefinger_no_tactile_5bc38b402263",
+      "model": "groot17-tac0",
+      "base_model": "groot17",
+      "name": "GR00T N1.7",
+      "hand": "Wuji Hand",
+      "tactile": false,
+      "source_tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "tasks": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "episodes_per_task": 20,
+      "total_episodes": 80
+    }
+  ]
+}

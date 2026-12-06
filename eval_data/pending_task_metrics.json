@@ -1,0 +1,180 @@
+{
+  "updated_at": "2026-12-06",
+  "round": "v4-16weights-20261205",
+  "tracks": {
+    "sim": {},
+    "dex": {},
+    "tac": {
+      "fastwam-tac1": {
+        "O03": {
+          "sr": null,
+          "ps": 10.0,
+          "episodes": 20,
+          "stage_rates": [
+            10.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/R06.mp4"
+        }
+      },
+      "fastwam-tac0": {
+        "O03": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/R06.mp4"
+        }
+      },
+      "xiaomi-r1-tac1": {
+        "I01": {
+          "sr": null,
+          "ps": 6.4,
+          "episodes": 20,
+          "stage_rates": [
+            10.0,
+            5.0,
+            5.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/I01.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/R06.mp4"
+        }
+      },
+      "xiaomi-r1-tac0": {
+        "I01": {
+          "sr": null,
+          "ps": 7.9,
+          "episodes": 20,
+          "stage_rates": [
+            15.0,
+            5.0,
+            5.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/I01.mp4"
+        },
+        "O03": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/R06.mp4"
+        }
+      },
+      "pi05-tac1": {
+        "R06": {
+          "sr": null,
+          "ps": 0.5,
+          "episodes": 20,
+          "stage_rates": [
+            5.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/R06.mp4"
+        }
+      },
+      "pi05-tac0": {
+        "H05": {
+          "sr": null,
+          "ps": 10.0,
+          "episodes": 20,
+          "stage_rates": [
+            40.0,
+            5.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/H05.mp4"
+        },
+        "I01": {
+          "sr": null,
+          "ps": 10.7,
+          "episodes": 20,
+          "stage_rates": [
+            25.0,
+            5.0,
+            5.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/I01.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/R06.mp4"
+        }
+      },
+      "groot17-tac0": {
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/R06.mp4"
+        }
+      }
+    },
+    "real": {}
+  }
+}

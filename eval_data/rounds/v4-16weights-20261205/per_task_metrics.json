@@ -1,0 +1,722 @@
+{
+  "updated_at": "2026-12-06",
+  "tracks": {
+    "sim": {},
+    "dex": {},
+    "tac": {
+      "fastwam-tac1": {
+        "H05": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/H05.mp4"
+        },
+        "I01": {
+          "sr": 25.0,
+          "ps": 29.3,
+          "episodes": 20,
+          "stage_rates": [
+            40.0,
+            25.0,
+            25.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/I01.mp4"
+        },
+        "O03": {
+          "sr": null,
+          "ps": 10.0,
+          "episodes": 20,
+          "stage_rates": [
+            10.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/R06.mp4"
+        },
+        "S01": {
+          "sr": 0.0,
+          "ps": 10.0,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/S01.mp4"
+        },
+        "S02": {
+          "sr": 80.0,
+          "ps": 82.4,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            80.0,
+            80.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/S02.mp4"
+        },
+        "S03": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/S03.mp4"
+        },
+        "S04": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac1/S04.mp4"
+        }
+      },
+      "fastwam-tac0": {
+        "H05": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/H05.mp4"
+        },
+        "I01": {
+          "sr": 30.0,
+          "ps": 34.3,
+          "episodes": 20,
+          "stage_rates": [
+            45.0,
+            30.0,
+            30.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/I01.mp4"
+        },
+        "O03": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/R06.mp4"
+        },
+        "S01": {
+          "sr": 0.0,
+          "ps": 10.0,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/S01.mp4"
+        },
+        "S02": {
+          "sr": 90.0,
+          "ps": 91.2,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            90.0,
+            90.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/S02.mp4"
+        },
+        "S03": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/S03.mp4"
+        },
+        "S04": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/fastwam-tac0/S04.mp4"
+        }
+      },
+      "xiaomi-r1-tac1": {
+        "H05": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/H05.mp4"
+        },
+        "I01": {
+          "sr": null,
+          "ps": 6.4,
+          "episodes": 20,
+          "stage_rates": [
+            10.0,
+            5.0,
+            5.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/I01.mp4"
+        },
+        "O03": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/R06.mp4"
+        },
+        "S01": {
+          "sr": 0.0,
+          "ps": 4.3,
+          "episodes": 20,
+          "stage_rates": [
+            20.0,
+            5.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/S01.mp4"
+        },
+        "S02": {
+          "sr": 0.0,
+          "ps": 1.8,
+          "episodes": 20,
+          "stage_rates": [
+            15.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/S02.mp4"
+        },
+        "S03": {
+          "sr": 5.0,
+          "ps": 10.3,
+          "episodes": 20,
+          "stage_rates": [
+            15.0,
+            15.0,
+            5.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/S03.mp4"
+        },
+        "S04": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac1/S04.mp4"
+        }
+      },
+      "xiaomi-r1-tac0": {
+        "H05": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/H05.mp4"
+        },
+        "I01": {
+          "sr": null,
+          "ps": 7.9,
+          "episodes": 20,
+          "stage_rates": [
+            15.0,
+            5.0,
+            5.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/I01.mp4"
+        },
+        "O03": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/R06.mp4"
+        },
+        "S01": {
+          "sr": 0.0,
+          "ps": 25.8,
+          "episodes": 20,
+          "stage_rates": [
+            55.0,
+            45.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/S01.mp4"
+        },
+        "S02": {
+          "sr": 30.0,
+          "ps": 35.9,
+          "episodes": 20,
+          "stage_rates": [
+            80.0,
+            30.0,
+            30.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/S02.mp4"
+        },
+        "S03": {
+          "sr": 10.0,
+          "ps": 57.4,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            100.0,
+            10.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/S03.mp4"
+        },
+        "S04": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/xiaomi-r1-tac0/S04.mp4"
+        }
+      },
+      "pi05-tac1": {
+        "H05": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/H05.mp4"
+        },
+        "I01": {
+          "sr": 5.0,
+          "ps": 6.4,
+          "episodes": 20,
+          "stage_rates": [
+            10.0,
+            5.0,
+            5.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/I01.mp4"
+        },
+        "O03": {
+          "sr": 20.0,
+          "ps": 20.0,
+          "episodes": 20,
+          "stage_rates": [
+            20.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.5,
+          "episodes": 20,
+          "stage_rates": [
+            5.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/R06.mp4"
+        },
+        "S01": {
+          "sr": 0.0,
+          "ps": 19.0,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            20.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/S01.mp4"
+        },
+        "S02": {
+          "sr": 70.0,
+          "ps": 73.5,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            70.0,
+            70.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/S02.mp4"
+        },
+        "S03": {
+          "sr": 15.0,
+          "ps": 59.7,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            100.0,
+            15.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/S03.mp4"
+        },
+        "S04": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac1/S04.mp4"
+        }
+      },
+      "pi05-tac0": {
+        "H05": {
+          "sr": null,
+          "ps": 10.0,
+          "episodes": 20,
+          "stage_rates": [
+            40.0,
+            5.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/H05.mp4"
+        },
+        "I01": {
+          "sr": null,
+          "ps": 10.7,
+          "episodes": 20,
+          "stage_rates": [
+            25.0,
+            5.0,
+            5.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/I01.mp4"
+        },
+        "O03": {
+          "sr": 20.0,
+          "ps": 20.0,
+          "episodes": 20,
+          "stage_rates": [
+            20.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/R06.mp4"
+        },
+        "S01": {
+          "sr": 35.0,
+          "ps": 55.0,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            65.0,
+            35.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/S01.mp4"
+        },
+        "S02": {
+          "sr": 75.0,
+          "ps": 77.9,
+          "episodes": 20,
+          "stage_rates": [
+            100.0,
+            75.0,
+            75.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/S02.mp4"
+        },
+        "S03": {
+          "sr": 0.0,
+          "ps": 14.7,
+          "episodes": 20,
+          "stage_rates": [
+            40.0,
+            20.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/S03.mp4"
+        },
+        "S04": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/pi05-tac0/S04.mp4"
+        }
+      },
+      "groot17-tac1": {
+        "H05": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac1/H05.mp4"
+        },
+        "I01": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac1/I01.mp4"
+        },
+        "O03": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac1/O03.mp4"
+        },
+        "R06": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac1/R06.mp4"
+        },
+        "S01": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac1/S01.mp4"
+        },
+        "S02": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac1/S02.mp4"
+        },
+        "S03": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac1/S03.mp4"
+        },
+        "S04": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac1/S04.mp4"
+        }
+      },
+      "groot17-tac0": {
+        "H05": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/H05.mp4"
+        },
+        "I01": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/I01.mp4"
+        },
+        "O03": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/O03.mp4"
+        },
+        "R06": {
+          "sr": null,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/R06.mp4"
+        },
+        "S01": {
+          "sr": 0.0,
+          "ps": 4.5,
+          "episodes": 20,
+          "stage_rates": [
+            45.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/S01.mp4"
+        },
+        "S02": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/S02.mp4"
+        },
+        "S03": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/S03.mp4"
+        },
+        "S04": {
+          "sr": 0.0,
+          "ps": 0.0,
+          "episodes": 20,
+          "stage_rates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "video": "eval_data/rollouts/groot17-tac0/S04.mp4"
+        }
+      }
+    },
+    "real": {}
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "tasks": {
+    "I01": {
+      "source_id": "I01",
+      "stages": [
+        {
+          "stage": 1,
+          "description_zh": "从带毂链轮盒取件",
+          "max_points": 28.6
+        },
+        {
+          "stage": 2,
+          "description_zh": "搬到小车接收盒",
+          "max_points": 28.6
+        },
+        {
+          "stage": 3,
+          "description_zh": "入盒松手并放稳",
+          "max_points": 42.9
+        }
+      ]
+    },
+    "H05": {
+      "source_id": "H04",
+      "stages": [
+        {
+          "stage": 1,
+          "description_zh": "建立瓶身控制",
+          "max_points": 18.2
+        },
+        {
+          "stage": 2,
+          "description_zh": "翻转扶正",
+          "max_points": 54.5
+        },
+        {
+          "stage": 3,
+          "description_zh": "瓶底落稳并释放",
+          "max_points": 27.3
+        }
+      ]
+    },
+    "O03": {
+      "source_id": "O02",
+      "stages": [
+        {
+          "stage": 1,
+          "description_zh": "抓起并保持马克笔",
+          "max_points": 100.0
+        }
+      ]
+    },
+    "R06": {
+      "source_id": "R05",
+      "stages": [
+        {
+          "stage": 1,
+          "description_zh": "柜台抓起饮料",
+          "max_points": 9.5
+        },
+        {
+          "stage": 2,
+          "description_zh": "转身搬至身后货架",
+          "max_points": 19.0
+        },
+        {
+          "stage": 3,
+          "description_zh": "对准预留空位",
+          "max_points": 28.6
+        },
+        {
+          "stage": 4,
+          "description_zh": "放入空位释放并稳定",
+          "max_points": 42.9
+        }
+      ]
+    },
+    "S01": {
+      "source_id": "S01",
+      "stages": [
+        {
+          "stage": 1,
+          "description_zh": "走到关东煮机操作侧并面朝关东煮机",
+          "max_points": 10.0
+        },
+        {
+          "stage": 2,
+          "description_zh": "夹住指定竹签、脱离外部支撑并连续保持0.5秒（无高度门槛）",
+          "max_points": 45.0
+        },
+        {
+          "stage": 3,
+          "description_zh": "三颗丸子完整在纸筒允许范围内、筒内支撑且双手松开",
+          "max_points": 45.0
+        }
+      ]
+    },
+    "S02": {
+      "source_id": "S02",
+      "stages": [
+        {
+          "stage": 1,
+          "description_zh": "走到烤肠机操作侧并面朝烤肠机",
+          "max_points": 11.8
+        },
+        {
+          "stage": 2,
+          "description_zh": "夹住指定竹签、脱离外部支撑并连续保持0.5秒（无高度门槛）",
+          "max_points": 52.9
+        },
+        {
+          "stage": 3,
+          "description_zh": "肉肠完整在锡纸盘内、盘底支撑且双手松开",
+          "max_points": 35.3
+        }
+      ]
+    },
+    "S03": {
+      "source_id": "S03",
+      "stages": [
+        {
+          "stage": 1,
+          "description_zh": "双手拿起簸箕与扫帚",
+          "max_points": 21.1
+        },
+        {
+          "stage": 2,
+          "description_zh": "携工具到白桌并面向工作区",
+          "max_points": 31.6
+        },
+        {
+          "stage": 3,
+          "description_zh": "刷毛扫入簸箕并稳定保持0.5秒",
+          "max_points": 47.4
+        }
+      ]
+    },
+    "S04": {
+      "source_id": "S04",
+      "stages": [
+        {
+          "stage": 1,
+          "description_zh": "到达咖啡操作区并面向糖碗与杯子",
+          "max_points": 11.8
+        },
+        {
+          "stage": 2,
+          "description_zh": "手部有效持握方糖、脱离环境支撑并连续保持0.5秒",
+          "max_points": 52.9
+        },
+        {
+          "stage": 3,
+          "description_zh": "方糖完整入杯、杯底支撑且双手松开",
+          "max_points": 35.3
+        }
+      ]
+    }
+  }
+}

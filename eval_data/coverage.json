@@ -7,14 +7,14 @@
       "episode_count": 4800
     },
     "dex": {
-      "model_ids": 0,
-      "model_task_pairs": 0,
-      "episode_count": 0
-    },
-    "tac": {
       "model_ids": 4,
       "model_task_pairs": 16,
       "episode_count": 320
+    },
+    "tac": {
+      "model_ids": 12,
+      "model_task_pairs": 66,
+      "episode_count": 1320
     },
     "real": {
       "model_ids": 0,
@@ -278,5 +278,28 @@
       ],
       "reason": "No raw real-world evaluation logs or recordings in the supplied snapshot."
     }
-  ]
+  ],
+  "updated_at": "2026-12-06",
+  "additional_rounds": [
+    {
+      "id": "v4-16weights-20261205",
+      "weights": 16,
+      "tasks_per_weight": 4,
+      "episodes": 1280,
+      "scored_episodes": 1280,
+      "terminal_counts": {
+        "SUCCESS": 107,
+        "FAILURE": 1007,
+        "REVIEW": 166
+      },
+      "model_task_pairs": 64,
+      "video_count": 64,
+      "complete_terminal_task_pairs": 50,
+      "pending_terminal_task_pairs": 14,
+      "dex_aliases": 16,
+      "path": "eval_data/rounds/v4-16weights-20261205/"
+    }
+  ],
+  "pending_metrics": "eval_data/pending_task_metrics.json",
+  "counting_note": "Dex no-tactile rows alias the same Wuji episodes/videos as Tac -tac0; do not count them as additional physical trials."
 }

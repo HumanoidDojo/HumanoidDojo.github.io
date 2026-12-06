@@ -1,0 +1,1001 @@
+{
+  "captured_at": "2026-12-06T12:30:00.040043+00:00",
+  "progress_at": "2026-12-06T20:29:18+08:00",
+  "weights": 16,
+  "model_task_pairs": 64,
+  "episodes": 1280,
+  "scored_episodes": 1280,
+  "terminal_counts": {
+    "SUCCESS": 107,
+    "FAILURE": 1007,
+    "REVIEW": 166
+  },
+  "complete_terminal_task_pairs": 50,
+  "groups": [
+    {
+      "model": "fastwam-tac1",
+      "task": "I01",
+      "source_config": "V4_FastWAM_gripper_tactile_40545ef4eafe",
+      "source_task": "I01",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "SUCCESS": 5,
+        "FAILURE": 15
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "03",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac1",
+      "task": "H05",
+      "source_config": "V4_FastWAM_gripper_tactile_40545ef4eafe",
+      "source_task": "H04",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac1",
+      "task": "O03",
+      "source_config": "V4_FastWAM_gripper_tactile_40545ef4eafe",
+      "source_task": "O02",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 16,
+        "SUCCESS": 2,
+        "REVIEW": 2
+      },
+      "pending_episodes": 2,
+      "judged_episodes": 18,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac1",
+      "task": "R06",
+      "source_config": "V4_FastWAM_gripper_tactile_40545ef4eafe",
+      "source_task": "R05",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "REVIEW": 20
+      },
+      "pending_episodes": 20,
+      "judged_episodes": 0,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac0",
+      "task": "I01",
+      "source_config": "V4_FastWAM_gripper_no_tactile_ea041d2d8210",
+      "source_task": "I01",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "SUCCESS": 6,
+        "FAILURE": 14
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "03",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac0",
+      "task": "H05",
+      "source_config": "V4_FastWAM_gripper_no_tactile_ea041d2d8210",
+      "source_task": "H04",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac0",
+      "task": "O03",
+      "source_config": "V4_FastWAM_gripper_no_tactile_ea041d2d8210",
+      "source_task": "O02",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 16,
+        "REVIEW": 4
+      },
+      "pending_episodes": 4,
+      "judged_episodes": 16,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac0",
+      "task": "R06",
+      "source_config": "V4_FastWAM_gripper_no_tactile_ea041d2d8210",
+      "source_task": "R05",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "REVIEW": 20
+      },
+      "pending_episodes": 20,
+      "judged_episodes": 0,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac1",
+      "task": "S01",
+      "source_config": "V4_FastWAM_fivefinger_tactile_114252fc32eb",
+      "source_task": "S01",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac1",
+      "task": "S02",
+      "source_config": "V4_FastWAM_fivefinger_tactile_114252fc32eb",
+      "source_task": "S02",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "SUCCESS": 16,
+        "FAILURE": 4
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "01",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac1",
+      "task": "S03",
+      "source_config": "V4_FastWAM_fivefinger_tactile_114252fc32eb",
+      "source_task": "S03",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "15",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac1",
+      "task": "S04",
+      "source_config": "V4_FastWAM_fivefinger_tactile_114252fc32eb",
+      "source_task": "S04",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac0",
+      "task": "S01",
+      "source_config": "V4_FastWAM_fivefinger_no_tactile_e2b834ed8415",
+      "source_task": "S01",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac0",
+      "task": "S02",
+      "source_config": "V4_FastWAM_fivefinger_no_tactile_e2b834ed8415",
+      "source_task": "S02",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "SUCCESS": 18,
+        "FAILURE": 2
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "08",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac0",
+      "task": "S03",
+      "source_config": "V4_FastWAM_fivefinger_no_tactile_e2b834ed8415",
+      "source_task": "S03",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "17",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "fastwam-tac0",
+      "task": "S04",
+      "source_config": "V4_FastWAM_fivefinger_no_tactile_e2b834ed8415",
+      "source_task": "S04",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac1",
+      "task": "I01",
+      "source_config": "V4_XiaomiXR1_gripper_tactile_b4f1bb012182",
+      "source_task": "I01",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 13,
+        "SUCCESS": 1,
+        "REVIEW": 6
+      },
+      "pending_episodes": 6,
+      "judged_episodes": 14,
+      "representative_episode": "02",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac1",
+      "task": "H05",
+      "source_config": "V4_XiaomiXR1_gripper_tactile_b4f1bb012182",
+      "source_task": "H04",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac1",
+      "task": "O03",
+      "source_config": "V4_XiaomiXR1_gripper_tactile_b4f1bb012182",
+      "source_task": "O02",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac1",
+      "task": "R06",
+      "source_config": "V4_XiaomiXR1_gripper_tactile_b4f1bb012182",
+      "source_task": "R05",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "REVIEW": 20
+      },
+      "pending_episodes": 20,
+      "judged_episodes": 0,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac0",
+      "task": "I01",
+      "source_config": "V4_XiaomiXR1_gripper_no_tactile_2dfd38ff549e",
+      "source_task": "I01",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "REVIEW": 8,
+        "FAILURE": 11,
+        "SUCCESS": 1
+      },
+      "pending_episodes": 8,
+      "judged_episodes": 12,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac0",
+      "task": "H05",
+      "source_config": "V4_XiaomiXR1_gripper_no_tactile_2dfd38ff549e",
+      "source_task": "H04",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac0",
+      "task": "O03",
+      "source_config": "V4_XiaomiXR1_gripper_no_tactile_2dfd38ff549e",
+      "source_task": "O02",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 18,
+        "REVIEW": 2
+      },
+      "pending_episodes": 2,
+      "judged_episodes": 18,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac0",
+      "task": "R06",
+      "source_config": "V4_XiaomiXR1_gripper_no_tactile_2dfd38ff549e",
+      "source_task": "R05",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "REVIEW": 20
+      },
+      "pending_episodes": 20,
+      "judged_episodes": 0,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac1",
+      "task": "S01",
+      "source_config": "V4_XiaomiXR1_fivefinger_tactile_f3206145d824",
+      "source_task": "S01",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac1",
+      "task": "S02",
+      "source_config": "V4_XiaomiXR1_fivefinger_tactile_f3206145d824",
+      "source_task": "S02",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac1",
+      "task": "S03",
+      "source_config": "V4_XiaomiXR1_fivefinger_tactile_f3206145d824",
+      "source_task": "S03",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 19,
+        "SUCCESS": 1
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "13",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac1",
+      "task": "S04",
+      "source_config": "V4_XiaomiXR1_fivefinger_tactile_f3206145d824",
+      "source_task": "S04",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac0",
+      "task": "S01",
+      "source_config": "V4_XiaomiXR1_fivefinger_no_tactile_74d89c717dad",
+      "source_task": "S01",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "01",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac0",
+      "task": "S02",
+      "source_config": "V4_XiaomiXR1_fivefinger_no_tactile_74d89c717dad",
+      "source_task": "S02",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 14,
+        "SUCCESS": 6
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "01",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac0",
+      "task": "S03",
+      "source_config": "V4_XiaomiXR1_fivefinger_no_tactile_74d89c717dad",
+      "source_task": "S03",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 18,
+        "SUCCESS": 2
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "17",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "xiaomi-r1-tac0",
+      "task": "S04",
+      "source_config": "V4_XiaomiXR1_fivefinger_no_tactile_74d89c717dad",
+      "source_task": "S04",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac1",
+      "task": "I01",
+      "source_config": "V4_pi05_gripper_tactile_69b08c73b6ec",
+      "source_task": "I01",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 19,
+        "SUCCESS": 1
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac1",
+      "task": "H05",
+      "source_config": "V4_pi05_gripper_tactile_69b08c73b6ec",
+      "source_task": "H04",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac1",
+      "task": "O03",
+      "source_config": "V4_pi05_gripper_tactile_69b08c73b6ec",
+      "source_task": "O02",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "SUCCESS": 4,
+        "FAILURE": 16
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "01",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac1",
+      "task": "R06",
+      "source_config": "V4_pi05_gripper_tactile_69b08c73b6ec",
+      "source_task": "R05",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "REVIEW": 20
+      },
+      "pending_episodes": 20,
+      "judged_episodes": 0,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac0",
+      "task": "I01",
+      "source_config": "V4_pi05_gripper_no_tactile_cf2095ff2022",
+      "source_task": "I01",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 16,
+        "REVIEW": 3,
+        "SUCCESS": 1
+      },
+      "pending_episodes": 3,
+      "judged_episodes": 17,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac0",
+      "task": "H05",
+      "source_config": "V4_pi05_gripper_no_tactile_cf2095ff2022",
+      "source_task": "H04",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 19,
+        "REVIEW": 1
+      },
+      "pending_episodes": 1,
+      "judged_episodes": 19,
+      "representative_episode": "02",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac0",
+      "task": "O03",
+      "source_config": "V4_pi05_gripper_no_tactile_cf2095ff2022",
+      "source_task": "O02",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 16,
+        "SUCCESS": 4
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac0",
+      "task": "R06",
+      "source_config": "V4_pi05_gripper_no_tactile_cf2095ff2022",
+      "source_task": "R05",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "REVIEW": 20
+      },
+      "pending_episodes": 20,
+      "judged_episodes": 0,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac1",
+      "task": "S01",
+      "source_config": "V4_pi05_fivefinger_tactile_492173d21a5f",
+      "source_task": "S01",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac1",
+      "task": "S02",
+      "source_config": "V4_pi05_fivefinger_tactile_492173d21a5f",
+      "source_task": "S02",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "SUCCESS": 14,
+        "FAILURE": 6
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "08",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac1",
+      "task": "S03",
+      "source_config": "V4_pi05_fivefinger_tactile_492173d21a5f",
+      "source_task": "S03",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 17,
+        "SUCCESS": 3
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac1",
+      "task": "S04",
+      "source_config": "V4_pi05_fivefinger_tactile_492173d21a5f",
+      "source_task": "S04",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac0",
+      "task": "S01",
+      "source_config": "V4_pi05_fivefinger_no_tactile_5523660793e9",
+      "source_task": "S01",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 13,
+        "SUCCESS": 7
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "10",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac0",
+      "task": "S02",
+      "source_config": "V4_pi05_fivefinger_no_tactile_5523660793e9",
+      "source_task": "S02",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "SUCCESS": 15,
+        "FAILURE": 5
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "03",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac0",
+      "task": "S03",
+      "source_config": "V4_pi05_fivefinger_no_tactile_5523660793e9",
+      "source_task": "S03",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "10",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "pi05-tac0",
+      "task": "S04",
+      "source_config": "V4_pi05_fivefinger_no_tactile_5523660793e9",
+      "source_task": "S04",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac1",
+      "task": "I01",
+      "source_config": "V4_GR00T_gripper_tactile_f0a69f311054",
+      "source_task": "I01",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac1",
+      "task": "H05",
+      "source_config": "V4_GR00T_gripper_tactile_f0a69f311054",
+      "source_task": "H04",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac1",
+      "task": "O03",
+      "source_config": "V4_GR00T_gripper_tactile_f0a69f311054",
+      "source_task": "O02",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac1",
+      "task": "R06",
+      "source_config": "V4_GR00T_gripper_tactile_f0a69f311054",
+      "source_task": "R05",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac0",
+      "task": "I01",
+      "source_config": "V4_GR00T_gripper_no_tactile_98e548ebabfa",
+      "source_task": "I01",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac0",
+      "task": "H05",
+      "source_config": "V4_GR00T_gripper_no_tactile_98e548ebabfa",
+      "source_task": "H04",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac0",
+      "task": "O03",
+      "source_config": "V4_GR00T_gripper_no_tactile_98e548ebabfa",
+      "source_task": "O02",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac0",
+      "task": "R06",
+      "source_config": "V4_GR00T_gripper_no_tactile_98e548ebabfa",
+      "source_task": "R05",
+      "hand": "Dex3-1",
+      "terminal_counts": {
+        "REVIEW": 20
+      },
+      "pending_episodes": 20,
+      "judged_episodes": 0,
+      "representative_episode": "00",
+      "scoring_version": "phase-completion-v1-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac1",
+      "task": "S01",
+      "source_config": "V4_GR00T_fivefinger_tactile_33dae310f7b6",
+      "source_task": "S01",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac1",
+      "task": "S02",
+      "source_config": "V4_GR00T_fivefinger_tactile_33dae310f7b6",
+      "source_task": "S02",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac1",
+      "task": "S03",
+      "source_config": "V4_GR00T_fivefinger_tactile_33dae310f7b6",
+      "source_task": "S03",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "19",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac1",
+      "task": "S04",
+      "source_config": "V4_GR00T_fivefinger_tactile_33dae310f7b6",
+      "source_task": "S04",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "11",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac0",
+      "task": "S01",
+      "source_config": "V4_GR00T_fivefinger_no_tactile_5bc38b402263",
+      "source_task": "S01",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "02",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac0",
+      "task": "S02",
+      "source_config": "V4_GR00T_fivefinger_no_tactile_5bc38b402263",
+      "source_task": "S02",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac0",
+      "task": "S03",
+      "source_config": "V4_GR00T_fivefinger_no_tactile_5bc38b402263",
+      "source_task": "S03",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    },
+    {
+      "model": "groot17-tac0",
+      "task": "S04",
+      "source_config": "V4_GR00T_fivefinger_no_tactile_5bc38b402263",
+      "source_task": "S04",
+      "hand": "Wuji Hand",
+      "terminal_counts": {
+        "FAILURE": 20
+      },
+      "pending_episodes": 0,
+      "judged_episodes": 20,
+      "representative_episode": "00",
+      "scoring_version": "s01-s04-stage-only-image-20261203",
+      "score_available_episodes": 20
+    }
+  ]
+}

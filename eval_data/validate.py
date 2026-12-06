@@ -130,4 +130,6 @@ def main():
     print(json.dumps(report,indent=2))
     return report
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    from validate_rounds import main as validate_with_rounds
+    validate_with_rounds()

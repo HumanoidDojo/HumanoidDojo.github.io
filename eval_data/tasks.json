@@ -971,19 +971,91 @@
     "dex": {
       "S01": {
         "source_description_zh": "夹持关东煮竹签，将三颗丸子放入纸筒并松手",
-        "availability": "input_unverified"
+        "source_id": "S01",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "走到关东煮机操作侧并面朝关东煮机",
+            "max_points": 10.0
+          },
+          {
+            "stage": 2,
+            "description_zh": "夹住指定竹签、脱离外部支撑并连续保持0.5秒（无高度门槛）",
+            "max_points": 45.0
+          },
+          {
+            "stage": 3,
+            "description_zh": "三颗丸子完整在纸筒允许范围内、筒内支撑且双手松开",
+            "max_points": 45.0
+          }
+        ],
+        "scoring_version": "s01-s04-stage-only-image-20261203"
       },
       "S02": {
         "source_description_zh": "将烤肠串放入锡盘并松手",
-        "availability": "input_unverified"
+        "source_id": "S02",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "走到烤肠机操作侧并面朝烤肠机",
+            "max_points": 11.8
+          },
+          {
+            "stage": 2,
+            "description_zh": "夹住指定竹签、脱离外部支撑并连续保持0.5秒（无高度门槛）",
+            "max_points": 52.9
+          },
+          {
+            "stage": 3,
+            "description_zh": "肉肠完整在锡纸盘内、盘底支撑且双手松开",
+            "max_points": 35.3
+          }
+        ],
+        "scoring_version": "s01-s04-stage-only-image-20261203"
       },
       "S03": {
         "source_description_zh": "用扫帚将纸团扫入簸箕",
-        "availability": "input_unverified"
+        "source_id": "S03",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "双手拿起簸箕与扫帚",
+            "max_points": 21.1
+          },
+          {
+            "stage": 2,
+            "description_zh": "携工具到白桌并面向工作区",
+            "max_points": 31.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "刷毛扫入簸箕并稳定保持0.5秒",
+            "max_points": 47.4
+          }
+        ],
+        "scoring_version": "s01-s04-stage-only-image-20261203"
       },
       "S04": {
         "source_description_zh": "从碗中夹起方糖并放入马克杯",
-        "availability": "input_unverified"
+        "source_id": "S04",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "到达咖啡操作区并面向糖碗与杯子",
+            "max_points": 11.8
+          },
+          {
+            "stage": 2,
+            "description_zh": "手部有效持握方糖、脱离环境支撑并连续保持0.5秒",
+            "max_points": 52.9
+          },
+          {
+            "stage": 3,
+            "description_zh": "方糖完整入杯、杯底支撑且双手松开",
+            "max_points": 35.3
+          }
+        ],
+        "scoring_version": "s01-s04-stage-only-image-20261203"
       }
     },
     "tac": {
@@ -1080,19 +1152,91 @@
       },
       "S01": {
         "source_description_zh": "夹持关东煮竹签，将三颗丸子放入纸筒并松手",
-        "availability": "input_unverified"
+        "source_id": "S01",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "走到关东煮机操作侧并面朝关东煮机",
+            "max_points": 10.0
+          },
+          {
+            "stage": 2,
+            "description_zh": "夹住指定竹签、脱离外部支撑并连续保持0.5秒（无高度门槛）",
+            "max_points": 45.0
+          },
+          {
+            "stage": 3,
+            "description_zh": "三颗丸子完整在纸筒允许范围内、筒内支撑且双手松开",
+            "max_points": 45.0
+          }
+        ],
+        "scoring_version": "s01-s04-stage-only-image-20261203"
       },
       "S02": {
         "source_description_zh": "将烤肠串放入锡盘并松手",
-        "availability": "input_unverified"
+        "source_id": "S02",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "走到烤肠机操作侧并面朝烤肠机",
+            "max_points": 11.8
+          },
+          {
+            "stage": 2,
+            "description_zh": "夹住指定竹签、脱离外部支撑并连续保持0.5秒（无高度门槛）",
+            "max_points": 52.9
+          },
+          {
+            "stage": 3,
+            "description_zh": "肉肠完整在锡纸盘内、盘底支撑且双手松开",
+            "max_points": 35.3
+          }
+        ],
+        "scoring_version": "s01-s04-stage-only-image-20261203"
       },
       "S03": {
         "source_description_zh": "用扫帚将纸团扫入簸箕",
-        "availability": "input_unverified"
+        "source_id": "S03",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "双手拿起簸箕与扫帚",
+            "max_points": 21.1
+          },
+          {
+            "stage": 2,
+            "description_zh": "携工具到白桌并面向工作区",
+            "max_points": 31.6
+          },
+          {
+            "stage": 3,
+            "description_zh": "刷毛扫入簸箕并稳定保持0.5秒",
+            "max_points": 47.4
+          }
+        ],
+        "scoring_version": "s01-s04-stage-only-image-20261203"
       },
       "S04": {
         "source_description_zh": "从碗中夹起方糖并放入马克杯",
-        "availability": "input_unverified"
+        "source_id": "S04",
+        "stages": [
+          {
+            "stage": 1,
+            "description_zh": "到达咖啡操作区并面向糖碗与杯子",
+            "max_points": 11.8
+          },
+          {
+            "stage": 2,
+            "description_zh": "手部有效持握方糖、脱离环境支撑并连续保持0.5秒",
+            "max_points": 52.9
+          },
+          {
+            "stage": 3,
+            "description_zh": "方糖完整入杯、杯底支撑且双手松开",
+            "max_points": 35.3
+          }
+        ],
+        "scoring_version": "s01-s04-stage-only-image-20261203"
       }
     },
     "real": {
