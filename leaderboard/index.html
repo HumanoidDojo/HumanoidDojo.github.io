@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leaderboard — HumanoidDojo Benchmark</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Official HumanoidDojo Leaderboard across Main (Table 1), Dex (Table 3), Tac (Table 4), and Real (Table 5) with 3D Daybreak visualization and 256 per-task rollout videos." />
+  <meta name="description" content="Official HumanoidDojo Leaderboard across Main (Table 1), Dex (Table 3), Tac (Table 4), and Real (Table 5) with interactive Escape-to-Daybreak visualization and 256 per-task rollout videos." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261206c" />
+  <link rel="stylesheet" href="../styles.css?v=20261206i" />
 </head>
 <body>
 
@@ -57,10 +57,10 @@
       <div class="container">
         <div class="subpage-head">
           <div>
-            <div class="eyebrow">OFFICIAL BENCHMARK LEADERBOARD · DARKNESS TO DAWN</div>
+            <div class="eyebrow">OFFICIAL BENCHMARK LEADERBOARD · ESCAPE THE HORIZON</div>
             <h1 class="paper-main-title" style="margin-bottom:10px;">HumanoidDojo Leaderboard</h1>
             <p class="section-subtitle" style="max-width:74ch;">
-              Verified evaluation results from HumanoidDojo V3 across four suites (Tables 1, 3, 4 &amp; 5). Orbit distance follows a non-linear difficulty scale from 0% Midnight toward the 100% Daybreak Sun—click any model to explore per-task scores, stage completion funnels, and 256 real rollout videos.
+              Verified evaluation results from HumanoidDojo V3 across four suites (Tables 1, 3, 4 &amp; 5). Every policy climbs from the 0% Event Horizon gravity well toward 100% Daybreak—sweep your cursor across the golden spacetime strings or click any logo to inspect per-task stage funnels and 256 real rollout videos.
             </p>
           </div>
           <div class="subpage-actions">
@@ -78,17 +78,13 @@
 
         <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
           <div class="mountain-meta">
-            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% away from 100% Sun</span></span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button class="solar-reset-btn solar-zoom-btn" id="solar-zoom-out" type="button" title="Zoom out">−</button>
-              <button class="solar-reset-btn solar-zoom-btn" id="solar-zoom-in" type="button" title="Zoom in">+</button>
-              <button class="solar-reset-btn" id="solar-reset-btn" type="button" title="Reset 3D camera angle">↻ Reset 3D</button>
-            </div>
+            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% unconquered to 100% Daybreak</span></span>
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--soft);">0% Event Horizon → 50% Escape Velocity → 100% Daybreak</span>
           </div>
 
           <div class="solar-stage solar-3d-stage" id="view-mountain">
             <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
-            <div class="solar-3d-hint">Drag to rotate · Ctrl+Scroll or ± to zoom · Hover planet to pause</div>
+            <div class="solar-3d-hint">Move cursor to pluck spacetime strings · Click any logo for rollout videos</div>
             <div id="mountain-pins"></div>
             <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
           </div>
@@ -229,13 +225,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
-  <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Welcome to the 3D Leaderboard ✨"></dojo-bot>
+  <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Sweep cursor to pluck the strings ✨"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261206c"></script>
-  <script src="../data.js?v=20261206c"></script>
-  <script src="../solar-3d.js?v=20261206c"></script>
-  <script src="../app.js?v=20261206c"></script>
-  <script src="../scroll-fx.js?v=20261206c"></script>
+  <script src="../dojo-bot.js?v=20261206i"></script>
+  <script src="../data.js?v=20261206i"></script>
+  <script src="../daybreak-2d.js?v=20261206i"></script>
+  <script src="../app.js?v=20261206i"></script>
+  <script src="../scroll-fx.js?v=20261206i"></script>
 </body>
 </html>
