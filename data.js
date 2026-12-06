@@ -55,7 +55,7 @@ window.HUMANOIDDOJO_DATA = {
     },
     {
       badge: 'MuJoCo Physics · Isaac Sim Rendering · 20-DoF Wuji Hand · Unitree G1 Real',
-      title: 'Six Sim & Real Worlds',
+      title: 'Six Environments',
       subtitle: '2,800 Whole-Body VR Teleoperation Demonstrations Across 4 Evaluation Settings',
       image: 'assets/four_scenes_preview.jpg',
       alt: 'HumanoidDojo four benchmark environments preview'
