@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261206c" />
+  <link rel="stylesheet" href="styles.css?v=20261206f" />
 </head>
 <body>
 
@@ -268,75 +268,67 @@
     </section>
 
     <!-- ====================================================================
-         7. Live Video-Synced Control & Scoring Stack (Apple ML-HALO Time River)
+         7. Real Stage-Wise Diagnostics & Policy Rollout Inspector
          ==================================================================== -->
     <section class="section section-alt" id="architecture" data-reveal>
       <div class="container">
         <div class="subpage-head" style="margin-bottom:24px;">
           <div>
-            <div class="eyebrow">UNIFIED ARCHITECTURE · LIVE TIME RIVER</div>
-            <h2 class="section-title" style="margin-bottom:8px;">One protocol, any humanoid, any policy.</h2>
+            <div class="eyebrow">STAGE-WISE DIAGNOSTICS · REAL ROLLOUT INSPECTOR</div>
+            <h2 class="section-title" style="margin-bottom:8px;">Beyond binary success: inspect every stage.</h2>
             <p class="section-subtitle" style="max-width:72ch;">
-              Watch how head-mounted RGB &amp; contact-depth TacMaps stream through VLA/WAM action chunks into the 50 Hz SONIC whole-body controller while stage-wise Progress Scores update in real time.
+              Switch between reference demonstrations and real 20-episode policy rollouts, paired directly with exact Table 6 verifiable completion criteria, stage weights (<strong>dᵢ, kᵢ</strong>), and empirical pass rates.
             </p>
           </div>
-          <div class="halo-clip-switch" role="group" aria-label="Select live telemetry task">
-            <button class="domain-pill active" data-hclip="0" type="button">I09 · Cart</button>
-            <button class="domain-pill" data-hclip="1" type="button">H08 · Fridge</button>
-            <button class="domain-pill" data-hclip="2" type="button">R07 · Basket</button>
-            <button class="domain-pill" data-hclip="3" type="button">H10 · Bin</button>
+          <div class="halo-clip-switch" role="group" aria-label="Select task to inspect">
+            <button class="domain-pill active" data-hclip="R07" type="button">R07 · Basket</button>
+            <button class="domain-pill" data-hclip="I09" type="button">I09 · Cart</button>
+            <button class="domain-pill" data-hclip="H08" type="button">H08 · Fridge</button>
+            <button class="domain-pill" data-hclip="H10" type="button">H10 · Bin</button>
           </div>
         </div>
 
         <div class="halo-stack-card" id="halo-stack-card">
           <div class="halo-grid">
-            <!-- Left: Synchronized Demo Video -->
+            <!-- Left: Real Rollout / Demo Video + Policy Switcher -->
             <div class="halo-col-left">
-              <div class="halo-col-title">Demo video</div>
+              <div class="halo-col-head">
+                <div class="halo-col-title">Evaluation video</div>
+                <div class="halo-lane-pills" id="halo-policy-pills" role="group" aria-label="Select policy rollout or reference demo"></div>
+              </div>
               <div class="halo-vid-wrap">
-                <video id="halo-demo-vid" autoplay loop muted playsinline poster="assets/tasks/i09.jpg">
-                  <source src="assets/videos/i09.mp4" type="video/mp4" />
+                <video id="halo-demo-vid" autoplay loop muted playsinline poster="assets/tasks/r07.jpg">
+                  <source src="eval_data/rollouts/xiaomi-r1/R07.mp4" type="video/mp4" />
                 </video>
-                <div class="halo-status-pill"><span class="halo-live-dot"></span> Autonomous · SONIC 50 Hz</div>
+                <div class="halo-status-pill"><span class="halo-live-dot"></span> <span id="halo-status-text">Xiaomi-R1 · 85.2 PS · 70.0% SR</span></div>
                 <div class="halo-prog-track"><div class="halo-prog-fill" id="halo-prog-fill"></div></div>
               </div>
               <div class="halo-prompt-row">
-                <span class="halo-prompt-badge">TASK</span>
-                <span id="halo-prompt-text">"Pack 3 parts into bin and transport cart"</span>
+                <span class="halo-prompt-badge" id="halo-task-badge">R07 · ELM</span>
+                <span id="halo-prompt-text">Bend down to lift a shopping basket from the floor and place it on the checkout counter.</span>
               </div>
             </div>
 
-            <!-- Right: Synchronized Time River Telemetry Stack -->
+            <!-- Right: Exact Table 6 Stage Rubric + Real 20-Episode Pass Rates -->
             <div class="halo-col-right">
               <div class="halo-col-head">
-                <div class="halo-col-title">HumanoidDojo control &amp; scoring stack</div>
-                <div class="halo-lane-pills" role="group" aria-label="Highlight stack layer">
-                  <button class="halo-lane-btn" data-hlane="A" type="button">A · RGB + TacMap</button>
-                  <button class="halo-lane-btn" data-hlane="B" type="button">B · Policy Chunk</button>
-                  <button class="halo-lane-btn" data-hlane="C" type="button">C · SONIC 50 Hz</button>
-                  <button class="halo-lane-btn" data-hlane="D" type="button">D · Stage PS</button>
-                </div>
+                <div class="halo-col-title">Verifiable Stage Rubric (Table 6)</div>
+                <div class="halo-kpi-badge" id="halo-kpi-badge">PS 85.2 / 100 · SR 70.0% (20 ep)</div>
               </div>
-              <div class="halo-canvas-wrap">
-                <canvas id="halo-river-cv"></canvas>
-              </div>
-              <div class="halo-stage-pills" id="halo-stage-pills"></div>
+              <div class="halo-weight-bar" id="halo-weight-bar"></div>
+              <div class="halo-stage-list" id="halo-stage-list"></div>
             </div>
           </div>
 
           <div class="halo-footer">
             <div class="halo-controls">
-              <button class="halo-play-btn" id="halo-play-btn" type="button" aria-label="Pause animation">❚❚</button>
+              <button class="halo-play-btn" id="halo-play-btn" type="button" aria-label="Pause video">❚❚</button>
               <div class="halo-speed-seg" role="group" aria-label="Playback speed">
                 <button class="active" data-hspeed="1" type="button">1×</button>
                 <button data-hspeed="0.5" type="button">½×</button>
               </div>
             </div>
-            <div class="halo-legend">
-              <span><i style="background:#f59e0b;"></i> Executed</span>
-              <span><i style="background:#38bdf8;"></i> Predicted Horizon</span>
-              <span><i style="background:#4db4bc;"></i> Contact TacMap</span>
-            </div>
+            <a class="halo-eval-link" href="evaluation/#task-browser">Inspect all 44 tasks &amp; 141 stage rubrics →</a>
           </div>
         </div>
 
@@ -459,9 +451,9 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261206c"></script>
-  <script src="data.js?v=20261206c"></script>
-  <script src="app.js?v=20261206c"></script>
-  <script src="scroll-fx.js?v=20261206c"></script>
+  <script src="dojo-bot.js?v=20261206f"></script>
+  <script src="data.js?v=20261206f"></script>
+  <script src="app.js?v=20261206f"></script>
+  <script src="scroll-fx.js?v=20261206f"></script>
 </body>
 </html>
