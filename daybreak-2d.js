@@ -57,7 +57,7 @@
           bg = document.createElement('img');
           bg.className = 'db2d-bg';
           bg.alt = '';
-          bg.src = BASE + 'assets/daybreak-imax-bg.jpg?v=20261206k';
+          bg.src = BASE + 'assets/daybreak-imax-bg.jpg?v=20261206m';
           this.stage.prepend(bg);
         }
 
@@ -205,15 +205,17 @@
       this.svg.innerHTML = `
         <defs>
           <linearGradient id="db-beam-solid" x1="${P0.x}" y1="${P0.y}" x2="${P100.x}" y2="${P100.y}" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#f97316" stop-opacity="0.92" />
-            <stop offset="25%" stop-color="#fbbf24" stop-opacity="0.98" />
-            <stop offset="65%" stop-color="#fef08a" stop-opacity="1" />
+            <stop offset="0%" stop-color="#7c2d12" stop-opacity="0.72" />
+            <stop offset="18%" stop-color="#c2591a" stop-opacity="0.88" />
+            <stop offset="42%" stop-color="#f5b942" stop-opacity="0.98" />
+            <stop offset="72%" stop-color="#fef08a" stop-opacity="1" />
             <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
           </linearGradient>
           <linearGradient id="db-beam-glow" x1="${P0.x}" y1="${P0.y}" x2="${P100.x}" y2="${P100.y}" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ea580c" stop-opacity="0.45" />
-            <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.55" />
-            <stop offset="100%" stop-color="#fffbeb" stop-opacity="0.85" />
+            <stop offset="0%" stop-color="#7c2d12" stop-opacity="0.20" />
+            <stop offset="35%" stop-color="#ea580c" stop-opacity="0.45" />
+            <stop offset="68%" stop-color="#fbbf24" stop-opacity="0.68" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
           </linearGradient>
           <filter id="db-soft-blur" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3.5" />
