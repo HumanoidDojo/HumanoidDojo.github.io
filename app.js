@@ -444,11 +444,34 @@
     hideMountainTooltip();
   }
 
+  function getTacRowsForHand(hand) {
+    const base = DATA.leaderboard.tac || [];
+    if (hand === 'dex3') {
+      return base.map(r => ({
+        ...r,
+        score: r.c1,
+        sr: r.c1sr,
+        ...(r.dex3Tasks || {})
+      }));
+    }
+    if (hand === 'wuji') {
+      return base.map(r => ({
+        ...r,
+        score: r.c2,
+        sr: r.c2sr,
+        ...(r.wujiTasks || {})
+      }));
+    }
+    return base;
+  }
+
   function renderLeaderboard() {
     const multiRoot = $('#lb-multi-root');
     if (multiRoot) {
       // Update top Frontier 2D visualizer for currently active state.track
-      const rawRows = DATA.leaderboard[state.track] || [];
+      const rawRows = state.track === 'tac'
+        ? getTacRowsForHand(multiBoardStates.tac.hand)
+        : (DATA.leaderboard[state.track] || []);
       if ($('#mountain-count')) $('#mountain-count').textContent = `${rawRows.length} models`;
       const metric = state.track === 'real' ? 'score' : state.rankBy;
       const sorted = [...rawRows].sort((a, b) => b[metric] - a[metric]);
@@ -475,7 +498,7 @@
   const multiBoardStates = {
     sim:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
     dex:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
-    tac:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
+    tac:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '', hand: 'all' },
     real: { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' }
   };
 
@@ -509,10 +532,17 @@
   function renderSingleBoardCard(meta) {
     const t = meta.track;
     const st = multiBoardStates[t];
-    const schema = DATA.trackSchemas[t];
+    const isTac = t === 'tac';
+    const hand = isTac ? (st.hand || 'all') : 'all';
+    const baseSchema = DATA.trackSchemas[t];
+    const schema = isTac && hand === 'dex3'
+      ? { ...baseSchema, c1: 'I01', c2: 'H05', c3: 'O03', c4: 'R06', scoreLabel: 'Dex3-1 PS', srLabel: 'Dex3-1 SR' }
+      : isTac && hand === 'wuji'
+      ? { ...baseSchema, c1: 'S01', c2: 'S02', c3: 'S03', c4: 'S04', scoreLabel: 'Wuji PS', srLabel: 'Wuji SR' }
+      : baseSchema;
     const isReal = t === 'real';
     const suf = isReal ? ' (SR)' : ' (SR/PS)';
-    const allRows = DATA.leaderboard[t] || [];
+    const allRows = isTac ? getTacRowsForHand(hand) : (DATA.leaderboard[t] || []);
 
     const filtered = allRows.filter(r => {
       if (st.typeFilter !== 'ALL' && r.type !== st.typeFilter) return false;
@@ -596,6 +626,13 @@
                 <option value="WAM" ${st.typeFilter === 'WAM' ? 'selected' : ''}>WAM</option>
                 <option value="Agent" ${st.typeFilter === 'Agent' ? 'selected' : ''}>Agent</option>
               </select>` : ''}
+            ${isTac ? `
+              <span style="font-size:11px;font-weight:700;color:var(--muted);margin-left:6px;">HAND</span>
+              <div class="lb-seg" role="group" aria-label="Filter Tactile leaderboard by hand">
+                <button class="${hand === 'all' ? 'active' : ''}" data-tac-hand="all" type="button">All (8)</button>
+                <button class="${hand === 'dex3' ? 'active' : ''}" data-tac-hand="dex3" type="button">Dex3-1</button>
+                <button class="${hand === 'wuji' ? 'active' : ''}" data-tac-hand="wuji" type="button">Wuji Hand</button>
+              </div>` : ''}
           </div>
           <input class="lb-search" data-b-search="${t}" type="search" value="${st.search}" placeholder="Search ${meta.anchor} model..." />
         </div>
@@ -650,6 +687,16 @@
       sel.addEventListener('change', () => {
         multiBoardStates[sel.dataset.bType].typeFilter = sel.value;
         renderMultiLeaderboards();
+      });
+    });
+
+    $$('[data-tac-hand]', root).forEach(btn => {
+      btn.addEventListener('click', () => {
+        multiBoardStates.tac.hand = btn.dataset.tacHand;
+        multiBoardStates.tac.sortKey = multiBoardStates.tac.rankBy;
+        multiBoardStates.tac.sortDir = 'desc';
+        if (state.track === 'tac') renderLeaderboard();
+        else renderMultiLeaderboards();
       });
     });
 
