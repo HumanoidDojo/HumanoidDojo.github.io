@@ -131,7 +131,7 @@
                   <td>${st.criterion}</td>
                   <td class="num">${st.d}</td>
                   <td class="num">${st.k}</td>
-                  <td class="num pts">${st.pts.toFixed(1)}</td>
+                  <td class="num pts">${st.pts.toFixed(2)}</td>
                   ${rateCell}
                 </tr>`;
             })
@@ -160,7 +160,7 @@
     const barSegments = item.stages
       .map(
         (st, idx) =>
-          `<div class="rubric-bar-seg" style="width:${st.pts}%;background:${STAGE_COLORS[idx % STAGE_COLORS.length]};" title="Stage ${st.s}: ${st.pts.toFixed(1)} pts"></div>`
+          `<div class="rubric-bar-seg" style="width:${st.pts}%;background:${STAGE_COLORS[idx % STAGE_COLORS.length]};" title="Stage ${st.s}: ${st.pts.toFixed(2)} pts"></div>`
       )
       .join('');
 
@@ -191,7 +191,7 @@
               .map(
                 opt => `
               <button class="modal-media-pill ${opt.id === activeOpt.id ? 'active' : ''}" data-feat-opt="${opt.id}" type="button">
-                ▶ ${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(1)} PS</span>` : ''}
+                ▶ ${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(2)} PS</span>` : ''}
               </button>`
               )
               .join('')}
@@ -205,9 +205,9 @@
               ? `<div class="modal-kpi-strip" style="margin-bottom:10px;">
                   <span><strong>${activeOpt.full}</strong></span>
                   <span>·</span>
-                  <span>SR: <strong>${activeOpt.sr.toFixed(1)}%</strong></span>
+                  <span>SR: <strong>${activeOpt.sr.toFixed(2)}%</strong></span>
                   <span>·</span>
-                  <span>PS: <strong>${activeOpt.ps.toFixed(1)} / 100</strong></span>
+                  <span>PS: <strong>${activeOpt.ps.toFixed(2)} / 100</strong></span>
                   <span>·</span>
                   <span>${activeOpt.episodes} Episodes</span>
                 </div>`
@@ -271,7 +271,7 @@
               .map(
                 opt => `
               <button class="modal-media-pill ${opt.id === activeOpt.id ? 'active' : ''}" data-modal-opt="${opt.id}" type="button">
-                ${opt.type === 'video' ? '▶ ' : ''}${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(1)} PS</span>` : ''}
+                ${opt.type === 'video' ? '▶ ' : ''}${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(2)} PS</span>` : ''}
               </button>`
               )
               .join('')}</div>`
@@ -292,9 +292,9 @@
         ? `<div class="modal-kpi-strip">
             <span><strong>${activeOpt.full}</strong></span>
             <span>·</span>
-            <span>Success Rate: <strong>${activeOpt.sr.toFixed(1)}%</strong></span>
+            <span>Success Rate: <strong>${activeOpt.sr.toFixed(2)}%</strong></span>
             <span>·</span>
-            <span>Progress Score: <strong>${activeOpt.ps.toFixed(1)} / 100</strong></span>
+            <span>Progress Score: <strong>${activeOpt.ps.toFixed(2)} / 100</strong></span>
             <span>·</span>
             <span>${activeOpt.episodes} Eval Episodes</span>
           </div>`
@@ -353,7 +353,7 @@
             const barSegments = item.stages
               .map(
                 (st, idx) =>
-                  `<div class="rubric-bar-seg" style="width:${st.pts}%;background:${STAGE_COLORS[idx % STAGE_COLORS.length]};" title="Stage ${st.s}: ${st.pts.toFixed(1)} pts"></div>`
+                  `<div class="rubric-bar-seg" style="width:${st.pts}%;background:${STAGE_COLORS[idx % STAGE_COLORS.length]};" title="Stage ${st.s}: ${st.pts.toFixed(2)} pts"></div>`
               )
               .join('');
 
@@ -374,7 +374,7 @@
                   <img src="${BASE + media.img}" alt="${item.code} · ${media.title}" loading="lazy" decoding="async" />
                   <span class="rubric-vid-badge">${
                     topModel
-                      ? `Top: ${topModel.label} · ${topModel.ps.toFixed(1)} PS`
+                      ? `Top: ${topModel.label} · ${topModel.ps.toFixed(2)} PS`
                       : item.code[0] === 'S'
                       ? 'Dex Store · Trajectory Figure'
                       : `${cat} · ${item.diff}`

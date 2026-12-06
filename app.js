@@ -68,8 +68,8 @@
       bg.style.filter = `brightness(${bright})`;
     }
     if (badge) {
-      const gap = (100 - s).toFixed(1);
-      badge.textContent = `Leading ${s.toFixed(1)}% · ${gap}% still unconquered to 100% Daybreak`;
+      const gap = (100 - s).toFixed(2);
+      badge.textContent = `Leading ${s.toFixed(2)}% · ${gap}% still unconquered to 100% Daybreak`;
     }
   }
 
@@ -310,9 +310,9 @@
   function fmtSceneCell(ps, sr) {
     if (ps === null || ps === undefined) return '<span style="color:var(--soft);">—</span>';
     if (typeof sr === 'number') {
-      return `<span class="sr-val">${sr.toFixed(1)}</span><span class="sr-ps-sep">/</span><span>${ps.toFixed(1)}</span>`;
+      return `<span class="sr-val">${sr.toFixed(2)}</span><span class="sr-ps-sep">/</span><span>${ps.toFixed(2)}</span>`;
     }
-    return `${ps.toFixed(1)}%`;
+    return `${ps.toFixed(2)}%`;
   }
 
   function showMountainTooltip(row, rank, xPct, yPct) {
@@ -324,7 +324,7 @@
     tip.classList.toggle('flip-below', yPct < 36);
     const pair = (ps, sr) => {
       if (ps === null || ps === undefined) return null;
-      return typeof sr === 'number' ? `${sr.toFixed(1)} / ${ps.toFixed(1)}` : `${ps.toFixed(1)}%`;
+      return typeof sr === 'number' ? `${sr.toFixed(2)} / ${ps.toFixed(2)}` : `${ps.toFixed(2)}%`;
     };
     const items = [
       schema.c1 ? [schema.c1, pair(row.c1, row.c1sr)] : null,
@@ -342,7 +342,7 @@
         <span class="type-badge type-${row.type}">${row.type}</span>
       </div>
       <div style="font-family:var(--font-mono);font-size:11.5px;color:#93c5fd;margin-bottom:6px;">
-        ${schema.srLabel}: ${row.sr.toFixed(1)}% · ${schema.scoreLabel}: ${row.score.toFixed(1)}
+        ${schema.srLabel}: ${row.sr.toFixed(2)}% · ${schema.scoreLabel}: ${row.score.toFixed(2)}
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-family:var(--font-mono);font-size:11px;color:#cbd5e1;">
         ${items.map(([k, v]) => `<span>${k}: ${v}</span>`).join('')}
@@ -578,16 +578,16 @@
             <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
             <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
             <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-            <td class="${psClass}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
-            ${!isReal ? `<td class="${srClass}">${r.sr.toFixed(1)}%</td>` : ''}
+            <td class="${psClass}">${isReal ? r.score.toFixed(2) + '%' : r.score.toFixed(2)}</td>
+            ${!isReal ? `<td class="${srClass}">${r.sr.toFixed(2)}%</td>` : ''}
             ${['c1', 'c2', 'c3', 'c4']
               .filter(k => schema[k])
               .map(k => {
-                if (isReal) return `<td class="metric-cell">${r[k] != null ? r[k].toFixed(1) + '%' : '—'}</td>`;
+                if (isReal) return `<td class="metric-cell">${r[k] != null ? r[k].toFixed(2) + '%' : '—'}</td>`;
                 const psVal = r[k], srVal = r[k + 'sr'];
                 if (psVal == null && srVal == null) return `<td class="metric-cell">—</td>`;
                 if (isSrRank) {
-                  return `<td class="metric-cell"><span class="ps-val">${srVal != null ? srVal.toFixed(1) : '—'}</span><span class="sr-ps-sep">/</span><span class="sr-val">${psVal != null ? psVal.toFixed(1) : '—'}</span></td>`;
+                  return `<td class="metric-cell"><span class="ps-val">${srVal != null ? srVal.toFixed(2) : '—'}</span><span class="sr-ps-sep">/</span><span class="sr-val">${psVal != null ? psVal.toFixed(2) : '—'}</span></td>`;
                 }
                 return `<td class="metric-cell">${fmtSceneCell(psVal, srVal)}</td>`;
               })
@@ -789,8 +789,8 @@
           <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
           <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}</td>
           <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-          <td class="score-cell">${r.score.toFixed(1)}</td>
-          <td class="metric-cell">${r.sr.toFixed(1)}%</td>
+          <td class="score-cell">${r.score.toFixed(2)}</td>
+          <td class="metric-cell">${r.sr.toFixed(2)}%</td>
           <td class="metric-cell">${fmtSceneCell(r.c1, r.c1sr)}</td>
           <td class="metric-cell">${fmtSceneCell(r.c2, r.c2sr)}</td>
           <td class="metric-cell">${fmtSceneCell(r.c3, r.c3sr)}</td>
@@ -895,8 +895,8 @@
             ${meta.desc ? `<p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;">${meta.desc}</p>` : ''}
           </div>
           <div class="rollout-diag-kpis">
-            <div class="rollout-kpi"><div class="rollout-kpi-lbl">Success (SR)</div><div class="rollout-kpi-val" style="color:var(--accent);">${Number(rec.sr).toFixed(1)}%</div></div>
-            <div class="rollout-kpi"><div class="rollout-kpi-lbl">Progress (PS)</div><div class="rollout-kpi-val">${Number(rec.ps).toFixed(1)}</div></div>
+            <div class="rollout-kpi"><div class="rollout-kpi-lbl">Success (SR)</div><div class="rollout-kpi-val" style="color:var(--accent);">${Number(rec.sr).toFixed(2)}%</div></div>
+            <div class="rollout-kpi"><div class="rollout-kpi-lbl">Progress (PS)</div><div class="rollout-kpi-val">${Number(rec.ps).toFixed(2)}</div></div>
             <div class="rollout-kpi"><div class="rollout-kpi-lbl">Stages</div><div class="rollout-kpi-val">${stages.length || '—'}</div></div>
           </div>
           ${stages.length ? `
@@ -922,10 +922,10 @@
           const sr = Number(item.sr || 0);
           const cls = sr >= 50 ? 'high' : sr >= 20 ? 'mid' : ps > 0 ? 'low' : 'zero';
           return `
-            <button class="rt-tile ${code === selCode ? 'active' : ''}" data-rt-code="${code}" type="button" title="${code} · ${tMeta.title} (${sr.toFixed(1)}% SR / ${ps.toFixed(1)} PS)">
+            <button class="rt-tile ${code === selCode ? 'active' : ''}" data-rt-code="${code}" type="button" title="${code} · ${tMeta.title} (${sr.toFixed(2)}% SR / ${ps.toFixed(2)} PS)">
               <div class="rt-head">
                 <span class="rt-code">${code}</span>
-                <span class="rt-score">${sr.toFixed(0)}% / ${ps.toFixed(1)}</span>
+                <span class="rt-score">${sr.toFixed(0)}% / ${ps.toFixed(2)}</span>
               </div>
               <div class="rt-name">${tMeta.title}</div>
               <div class="rt-bar"><div class="rt-bar-fill ${cls}" style="width:${Math.max(3, Math.min(100, ps)).toFixed(0)}%"></div></div>
@@ -954,7 +954,7 @@
     const schema = DATA.trackSchemas[state.track];
     const baseKey = row.id.replace(/-(dex3|wuji)?-?(dex|tac0|tac1|real)$/, '');
     const detail = (DATA.modelDetails && (DATA.modelDetails[row.id] || DATA.modelDetails[baseKey])) || null;
-    const fmtN = v => (typeof v === 'number' ? v.toFixed(1) : '—');
+    const fmtN = v => (typeof v === 'number' ? v.toFixed(2) : '—');
     const { evalTrack, evalKey } = resolveEvalMapping(row);
 
     if (!preserveTask || activeRolloutCtx.evalTrack !== evalTrack) {
@@ -965,7 +965,7 @@
     }
 
     $('#rollout-eyebrow').textContent = `${row.type} · ${row.contributor} · ${schema.title}`;
-    $('#rollout-title').textContent = `${row.model}  —  ${row.score.toFixed(1)} ${schema.scoreLabel} / ${row.sr.toFixed(1)}% ${schema.srLabel}`;
+    $('#rollout-title').textContent = `${row.model}  —  ${row.score.toFixed(2)} ${schema.scoreLabel} / ${row.sr.toFixed(2)}% ${schema.srLabel}`;
     $('#rollout-summary').textContent = detail
       ? `${detail.citation} — ${detail.summary}`
       : `Evaluated on ${schema.title} with ${row.contributor}.`;
@@ -1082,8 +1082,8 @@
               <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
               <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-              <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
-              ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(1)}%</td>` : ''}
+              <td class="score-cell">${isReal ? r.score.toFixed(2) + '%' : r.score.toFixed(2)}</td>
+              ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(2)}%</td>` : ''}
               ${['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']
                 .filter(k => schema[k])
                 .map(k => `<td class="metric-cell">${fmtSceneCell(r[k], r[k + 'sr'])}</td>`)
