@@ -78,11 +78,15 @@
       this.models = sortedRows.map((row, idx) => {
         const val = Number(row[metric]) || 0;
         const pt = beamPoint(val);
+        const rad = idx === 0 ? 25 : idx <= 2 ? 19 : 16;
         return {
           row,
           rank: idx + 1,
           val,
           logo: getLogoFn ? getLogoFn(row.id) : '',
+          rad,
+          rawDist: pt.t * BEAM_LEN,
+          visDist: pt.t * BEAM_LEN,
           bx: pt.x,
           by: pt.y,
           lx: pt.x,
@@ -91,9 +95,42 @@
         };
       });
 
+      this.separateLogosAlongBeam();
       this.computeNonOverlappingLabels();
       this.renderStaticSVG();
       this.renderPinsAndLabels();
+    }
+
+    // Guarantee EVERY logo sits strictly ON the luminous diagonal beam with clear visual separation
+    // even when scores are very close (e.g. Tac 29.0 vs 27.7, or Main 38.1 vs 35.9).
+    separateLogosAlongBeam() {
+      if (this.models.length < 2) return;
+      const minD = 42;
+      const maxD = BEAM_LEN - 54;
+
+      // Iterative 1D repulsion strictly along the diagonal beam axis (preserves exact rank ordering!)
+      for (let iter = 0; iter < 30; iter++) {
+        for (let i = 0; i < this.models.length - 1; i++) {
+          const hi = this.models[i];     // higher-ranked (further up-right)
+          const lo = this.models[i + 1]; // lower-ranked (closer to black hole)
+          const minGap = hi.rad + lo.rad + 14;
+          const gap = hi.visDist - lo.visDist;
+          if (gap < minGap) {
+            const need = minGap - gap;
+            // Anchor Agent strictly on its horizon rim if possible, and keep #1 close to its exact score
+            const hiShare = i === 0 ? 0.28 : (hi.row.type === 'Agent' ? 0.0 : 0.42);
+            const loShare = lo.row.type === 'Agent' ? 0.0 : (1 - hiShare);
+            const totalShare = hiShare + loShare || 1;
+            hi.visDist = Math.min(maxD, hi.visDist + need * (hiShare / totalShare));
+            lo.visDist = Math.max(minD, lo.visDist - need * (loShare / totalShare));
+          }
+        }
+      }
+
+      this.models.forEach(m => {
+        m.bx = P0.x + TX * m.visDist;
+        m.by = P0.y + TY * m.visDist;
+      });
     }
 
     // All LOGO circles stay DIRECTLY ON THE BEAM (bx, by).
