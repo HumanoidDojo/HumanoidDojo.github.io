@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261206b" />
+  <link rel="stylesheet" href="styles.css?v=20261206c" />
 </head>
 <body>
 
@@ -194,7 +194,7 @@
     <!-- ====================================================================
          5. RoboDojo Real-World / Dex & Tac Showcase (Editorial Split + 4-Col Bento)
          ==================================================================== -->
-    <section class="section section-alt" id="eval">
+    <section class="section section-alt" id="eval" data-reveal>
       <div class="container">
         <div class="eval-split">
           <div class="eval-media-frame">
@@ -216,7 +216,7 @@
     <!-- ====================================================================
          6. Leaderboard Summary Preview (Links to Dedicated /leaderboard/ Sub-Page)
          ==================================================================== -->
-    <section class="section" id="leaderboard">
+    <section class="section" id="leaderboard" data-reveal>
       <div class="container">
         <div class="subpage-head">
           <div>
@@ -268,21 +268,86 @@
     </section>
 
     <!-- ====================================================================
-         7. RoboDojo Architecture & Supported Policies (+ <dojo-bot>)
+         7. Live Video-Synced Control & Scoring Stack (Apple ML-HALO Time River)
          ==================================================================== -->
-    <section class="section section-alt" id="architecture">
+    <section class="section section-alt" id="architecture" data-reveal>
       <div class="container">
-        <div class="two-col">
+        <div class="subpage-head" style="margin-bottom:24px;">
           <div>
-            <div class="eyebrow">ARCHITECTURE</div>
-            <h2 class="section-title">One protocol, any humanoid, any policy.</h2>
-            <p class="section-subtitle">HumanoidDojo pairs 640×480 head-mounted D435i RGB, proprioception, and 24×32 hand TacMaps with the SONIC whole-body controller under a unified stage-wise evaluation rubric.</p>
-            <div style="margin-top:20px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--soft);">CURRENTLY WE SUPPORT</div>
+            <div class="eyebrow">UNIFIED ARCHITECTURE · LIVE TIME RIVER</div>
+            <h2 class="section-title" style="margin-bottom:8px;">One protocol, any humanoid, any policy.</h2>
+            <p class="section-subtitle" style="max-width:72ch;">
+              Watch how head-mounted RGB &amp; contact-depth TacMaps stream through VLA/WAM action chunks into the 50 Hz SONIC whole-body controller while stage-wise Progress Scores update in real time.
+            </p>
+          </div>
+          <div class="halo-clip-switch" role="group" aria-label="Select live telemetry task">
+            <button class="domain-pill active" data-hclip="0" type="button">I09 · Cart</button>
+            <button class="domain-pill" data-hclip="1" type="button">H08 · Fridge</button>
+            <button class="domain-pill" data-hclip="2" type="button">R07 · Basket</button>
+            <button class="domain-pill" data-hclip="3" type="button">H10 · Bin</button>
+          </div>
+        </div>
+
+        <div class="halo-stack-card" id="halo-stack-card">
+          <div class="halo-grid">
+            <!-- Left: Synchronized Demo Video -->
+            <div class="halo-col-left">
+              <div class="halo-col-title">Demo video</div>
+              <div class="halo-vid-wrap">
+                <video id="halo-demo-vid" autoplay loop muted playsinline poster="assets/tasks/i09.jpg">
+                  <source src="assets/videos/i09.mp4" type="video/mp4" />
+                </video>
+                <div class="halo-status-pill"><span class="halo-live-dot"></span> Autonomous · SONIC 50 Hz</div>
+                <div class="halo-prog-track"><div class="halo-prog-fill" id="halo-prog-fill"></div></div>
+              </div>
+              <div class="halo-prompt-row">
+                <span class="halo-prompt-badge">TASK</span>
+                <span id="halo-prompt-text">"Pack 3 parts into bin and transport cart"</span>
+              </div>
+            </div>
+
+            <!-- Right: Synchronized Time River Telemetry Stack -->
+            <div class="halo-col-right">
+              <div class="halo-col-head">
+                <div class="halo-col-title">HumanoidDojo control &amp; scoring stack</div>
+                <div class="halo-lane-pills" role="group" aria-label="Highlight stack layer">
+                  <button class="halo-lane-btn" data-hlane="A" type="button">A · RGB + TacMap</button>
+                  <button class="halo-lane-btn" data-hlane="B" type="button">B · Policy Chunk</button>
+                  <button class="halo-lane-btn" data-hlane="C" type="button">C · SONIC 50 Hz</button>
+                  <button class="halo-lane-btn" data-hlane="D" type="button">D · Stage PS</button>
+                </div>
+              </div>
+              <div class="halo-canvas-wrap">
+                <canvas id="halo-river-cv"></canvas>
+              </div>
+              <div class="halo-stage-pills" id="halo-stage-pills"></div>
+            </div>
+          </div>
+
+          <div class="halo-footer">
+            <div class="halo-controls">
+              <button class="halo-play-btn" id="halo-play-btn" type="button" aria-label="Pause animation">❚❚</button>
+              <div class="halo-speed-seg" role="group" aria-label="Playback speed">
+                <button class="active" data-hspeed="1" type="button">1×</button>
+                <button data-hspeed="0.5" type="button">½×</button>
+              </div>
+            </div>
+            <div class="halo-legend">
+              <span><i style="background:#f59e0b;"></i> Executed</span>
+              <span><i style="background:#38bdf8;"></i> Predicted Horizon</span>
+              <span><i style="background:#4db4bc;"></i> Contact TacMap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:34px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--soft);">CURRENTLY WE SUPPORT</div>
             <div class="pill-wall" id="pill-wall"></div>
             <a class="outline-cta" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Explore HumanoidDojo on GitHub ↗</a>
           </div>
           <div class="bot-stage-card">
-            <dojo-bot id="inline-dojo-bot" size="200" expression="idle" track-mouse="true" interactive="true" bubble="true"></dojo-bot>
+            <dojo-bot id="inline-dojo-bot" size="180" expression="idle" track-mouse="true" interactive="true" bubble="true"></dojo-bot>
             <div style="font-size:12px;color:var(--soft);font-family:var(--font-mono);margin-top:6px;">DojoBot · Move mouse or click to interact</div>
           </div>
         </div>
@@ -394,8 +459,9 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261206b"></script>
-  <script src="data.js?v=20261206b"></script>
-  <script src="app.js?v=20261206b"></script>
+  <script src="dojo-bot.js?v=20261206c"></script>
+  <script src="data.js?v=20261206c"></script>
+  <script src="app.js?v=20261206c"></script>
+  <script src="scroll-fx.js?v=20261206c"></script>
 </body>
 </html>
