@@ -4,6 +4,8 @@
 
 (function () {
   const DATA = window.HUMANOIDDOJO_DATA;
+  const BASE = window.ASSET_BASE || '';
+  const asset = p => (p && !/^https?:|^\//.test(p) ? BASE + p : p);
 
   const state = {
     heroIndex: 0,
@@ -75,11 +77,12 @@
      2. RoboDojo Peek Hero Carousel (Pause-on-hover + Keyboard + Swipe)
      ------------------------------------------------------------------------ */
   function renderHero() {
+    if (!$('#hero-slides')) return;
     const slides = DATA.hero;
     $('#hero-slides').innerHTML = slides
       .map((s, idx) => `
         <div class="hero-slide ${idx === state.heroIndex ? 'active' : ''}">
-          <img src="${s.image}" alt="${s.alt}" />
+          <img src="${asset(s.image)}" alt="${s.alt}" />
           <div class="hero-scrim"></div>
           <div class="hero-overlay-copy">
             <h1 class="hero-title">${s.title}</h1>
@@ -106,6 +109,7 @@
   }
 
   function updateHeroActive() {
+    if (!$('#peek-left-img')) return;
     const slides = DATA.hero;
     const len = slides.length;
     $$('.hero-slide').forEach((el, idx) => el.classList.toggle('active', idx === state.heroIndex));
@@ -113,8 +117,8 @@
 
     const prevIdx = (state.heroIndex - 1 + len) % len;
     const nextIdx = (state.heroIndex + 1) % len;
-    $('#peek-left-img').src = slides[prevIdx].image;
-    $('#peek-right-img').src = slides[nextIdx].image;
+    $('#peek-left-img').src = asset(slides[prevIdx].image);
+    $('#peek-right-img').src = asset(slides[nextIdx].image);
   }
 
   function stepHero(delta) {
@@ -125,6 +129,7 @@
   }
 
   function resetHeroTimer() {
+    if (!$('#hero-slides')) return;
     clearInterval(state.heroTimer);
     if (!state.heroPaused) {
       state.heroTimer = setInterval(() => stepHero(1), 6500);
@@ -135,52 +140,62 @@
      3. Paper Metadata, 15 Affiliations, News, Real-Eval & Key Findings
      ------------------------------------------------------------------------ */
   function renderStaticSections() {
-    $('#authors-list').innerHTML = DATA.authors.join(', &nbsp;');
-    $('#uni-grid').innerHTML = DATA.universities
-      .map((f, i) => `<img class="uni-logo" src="assets/universities/${f}" alt="${DATA.affiliations[i] || 'Institution'}" title="${DATA.affiliations[i] || ''}" loading="lazy" />`)
-      .join('');
-    $('#affil-text').innerHTML = DATA.affiliations.join(' &nbsp;·&nbsp; ');
+    if ($('#authors-list')) $('#authors-list').innerHTML = DATA.authors.join(', &nbsp;');
+    if ($('#uni-grid')) {
+      $('#uni-grid').innerHTML = DATA.universities
+        .map((f, i) => `<img class="uni-logo" src="${asset('assets/universities/' + f)}" alt="${DATA.affiliations[i] || 'Institution'}" title="${DATA.affiliations[i] || ''}" loading="lazy" />`)
+        .join('');
+    }
+    if ($('#affil-text')) $('#affil-text').innerHTML = DATA.affiliations.join(' &nbsp;·&nbsp; ');
 
-    $('#news-list').innerHTML = DATA.news
-      .map(n => {
-        const d = new Date(n.date + 'T00:00:00');
-        const monthDay = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        const yr = d.getFullYear();
-        return `
-          <div class="news-item ${n.latest ? 'latest' : ''}">
-            <div>
-              <div class="news-date-main">${monthDay}</div>
-              <div class="news-date-yr">${yr}</div>
-            </div>
-            <div class="news-track"><span class="news-dot"></span></div>
-            <div class="news-body">${n.en}</div>
-          </div>`;
-      })
-      .join('');
+    if ($('#news-list')) {
+      $('#news-list').innerHTML = DATA.news
+        .map(n => {
+          const d = new Date(n.date + 'T00:00:00');
+          const monthDay = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          const yr = d.getFullYear();
+          return `
+            <div class="news-item ${n.latest ? 'latest' : ''}">
+              <div>
+                <div class="news-date-main">${monthDay}</div>
+                <div class="news-date-yr">${yr}</div>
+              </div>
+              <div class="news-track"><span class="news-dot"></span></div>
+              <div class="news-body">${n.en}</div>
+            </div>`;
+        })
+        .join('');
+    }
 
-    $('#arena-specs').innerHTML = DATA.arenaSpecs
-      .map(sp => `
-        <div class="spec-tile">
-          <div class="spec-tile-label">${sp.label}</div>
-          <div class="spec-tile-val">${sp.val}</div>
-          <div class="spec-tile-sub">${sp.sub}</div>
-        </div>`)
-      .join('');
+    if ($('#arena-specs')) {
+      $('#arena-specs').innerHTML = DATA.arenaSpecs
+        .map(sp => `
+          <div class="spec-tile">
+            <div class="spec-tile-label">${sp.label}</div>
+            <div class="spec-tile-val">${sp.val}</div>
+            <div class="spec-tile-sub">${sp.sub}</div>
+          </div>`)
+        .join('');
+    }
 
-    $('#findings-grid').innerHTML = DATA.keyFindings
-      .map(f => `
-        <div class="finding-card">
-          <div class="finding-tag">${f.tag}</div>
-          <div class="finding-stat">${f.stat}</div>
-          <p class="finding-desc">${f.desc}</p>
-        </div>`)
-      .join('');
+    if ($('#findings-grid')) {
+      $('#findings-grid').innerHTML = DATA.keyFindings
+        .map(f => `
+          <div class="finding-card">
+            <div class="finding-tag">${f.tag}</div>
+            <div class="finding-stat">${f.stat}</div>
+            <p class="finding-desc">${f.desc}</p>
+          </div>`)
+        .join('');
+    }
 
-    $('#pill-wall').innerHTML = DATA.ecosystemPills
-      .map(p => `<span class="eco-pill">${p}</span>`)
-      .join('');
+    if ($('#pill-wall')) {
+      $('#pill-wall').innerHTML = DATA.ecosystemPills
+        .map(p => `<span class="eco-pill">${p}</span>`)
+        .join('');
+    }
 
-    $('#bibtex-code').textContent = DATA.bibtex;
+    if ($('#bibtex-code')) $('#bibtex-code').textContent = DATA.bibtex;
 
     [$('#inline-dojo-bot'), $('#floating-dojo-bot')].forEach(bot => {
       if (bot && typeof bot.setMessages === 'function') {
@@ -198,8 +213,8 @@
       <button class="task-card" data-task-id="${item.id}" type="button">
         ${
           item.video
-            ? `<video class="task-card-img" autoplay loop muted playsinline preload="metadata" poster="${item.img}"><source src="${item.video}" type="video/mp4" /></video>`
-            : `<img class="task-card-img" src="${item.img}" alt="${item.id}" loading="lazy" />`
+            ? `<video class="task-card-img" autoplay loop muted playsinline preload="metadata" poster="${asset(item.img)}"><source src="${asset(item.video)}" type="video/mp4" /></video>`
+            : `<img class="task-card-img" src="${asset(item.img)}" alt="${item.id}" loading="lazy" />`
         }
         <div class="task-card-overlay">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;">
@@ -222,6 +237,7 @@
   }
 
   function renderTasks() {
+    if (!$('#marquee-row-1')) return;
     const loop = arr => [...arr, ...arr, ...arr, ...arr].map(cardHTML).join('');
     $('#marquee-row-1').innerHTML = loop(DATA.tasksRow1);
     $('#marquee-row-2').innerHTML = loop(DATA.tasksRow2);
@@ -252,8 +268,8 @@
   function openTaskModal(task) {
     $('#modal-title').textContent = task.id;
     $('#modal-img-wrap').innerHTML = task.video
-      ? `<video id="modal-video" autoplay loop muted playsinline controls poster="${task.img}" style="width:100%;display:block;background:#0f172a;"><source src="${task.video}" type="video/mp4" /></video>`
-      : `<img src="${task.img}" alt="${task.id}" style="width:100%;display:block;" />`;
+      ? `<video id="modal-video" autoplay loop muted playsinline controls poster="${asset(task.img)}" style="width:100%;display:block;background:#0f172a;"><source src="${asset(task.video)}" type="video/mp4" /></video>`
+      : `<img src="${asset(task.img)}" alt="${task.id}" style="width:100%;display:block;" />`;
     $('#modal-desc').textContent = task.en;
     $('#modal-meta').innerHTML = `
       <div class="spec-tile"><div class="spec-tile-label">Environment</div><div class="spec-tile-val">${task.cat}</div></div>
@@ -381,7 +397,8 @@
 
   function getModelLogo(id) {
     const base = id.replace(/-(dex3|wuji)?-?(dex|tac0|tac1|real)$/, '');
-    return MODEL_LOGOS[id] || MODEL_LOGOS[base] || '';
+    const raw = MODEL_LOGOS[id] || MODEL_LOGOS[base] || '';
+    return raw ? asset(raw) : '';
   }
 
   let solar3D = null;
@@ -428,15 +445,37 @@
   }
 
   function renderLeaderboard() {
+    if (!$('#lb-tbody')) return;
     const rows = getFilteredRows();
-    $('#mountain-count').textContent = `${rows.length} models`;
+    if ($('#mountain-count')) $('#mountain-count').textContent = `${rows.length} models`;
 
     const metric = state.rankBy;
     const sorted = [...rows].sort((a, b) => b[metric] - a[metric]);
     const topScore = sorted.length ? sorted[0][metric] : 0;
     applyDawnLuminance(topScore);
-    renderAllDawnViews(sorted, rows, metric, topScore);
+    if ($('#solar-3d-canvas')) renderAllDawnViews(sorted, rows, metric, topScore);
     renderTable(rows);
+  }
+
+  function renderHomeLeaderboardPreview() {
+    const tbody = $('#home-lb-tbody');
+    if (!tbody) return;
+    const rows = DATA.leaderboard.sim || [];
+    const medals = ['🥇', '🥈', '🥉'];
+    tbody.innerHTML = rows
+      .map((r, i) => `
+        <tr onclick="window.location.href='leaderboard/#main'" style="cursor:pointer;" title="Open full 3D Leaderboard & ${r.model} rollouts">
+          <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
+          <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}</td>
+          <td><span class="type-badge type-${r.type}">${r.type}</span></td>
+          <td class="score-cell">${r.score.toFixed(1)}</td>
+          <td class="metric-cell">${r.sr.toFixed(1)}%</td>
+          <td class="metric-cell">${fmtSceneCell(r.c1, r.c1sr)}</td>
+          <td class="metric-cell">${fmtSceneCell(r.c2, r.c2sr)}</td>
+          <td class="metric-cell">${fmtSceneCell(r.c3, r.c3sr)}</td>
+          <td class="metric-cell">${fmtSceneCell(r.c4, r.c4sr)}</td>
+        </tr>`)
+      .join('');
   }
 
   let evalDataPromise = null;
@@ -444,7 +483,7 @@
 
   function loadEvalData() {
     if (!evalDataPromise) {
-      evalDataPromise = fetch('eval_data/per_task_metrics.json?v=20261205zd')
+      evalDataPromise = fetch(asset('eval_data/per_task_metrics.json?v=20261206b'))
         .then(r => (r.ok ? r.json() : null))
         .catch(() => null);
     }
@@ -468,7 +507,7 @@
     const cat = hit ? hit.cat : (code[0] === 'H' ? 'Apartment' : code[0] === 'O' ? 'Office' : code[0] === 'R' ? 'Retail' : 'Industry');
     const diff = hit ? hit.diff : '';
     const desc = hit ? hit.en : '';
-    return { code, title, cat, diff, desc, poster: `assets/tasks/${code.toLowerCase()}.jpg` };
+    return { code, title, cat, diff, desc, poster: asset(`assets/tasks/${code.toLowerCase()}.jpg`) };
   }
 
   function renderRolloutExplorer(evalData, row, evalTrack, evalKey) {
@@ -522,7 +561,7 @@
       <div class="rollout-stage-box">
         <div class="rollout-player-wrap">
           <video id="rollout-main-video" autoplay loop muted playsinline controls poster="${meta.poster}">
-            <source src="${rec.video}" type="video/mp4" />
+            <source src="${asset(rec.video)}" type="video/mp4" />
           </video>
         </div>
         <div class="rollout-diag-panel">
@@ -659,7 +698,7 @@
       $('#rollout-videos').innerHTML = clips
         .map(c => `
           <div class="rollout-item">
-            <video autoplay loop muted playsinline controls poster="${c.poster}"><source src="${c.video}" type="video/mp4" /></video>
+            <video autoplay loop muted playsinline controls poster="${asset(c.poster)}"><source src="${asset(c.video)}" type="video/mp4" /></video>
             <div class="rollout-item-meta">
               <div><strong style="color:var(--text);">${c.env}</strong> · <span style="color:var(--muted);">${c.task}</span></div>
               <span style="font-family:var(--font-mono);font-weight:700;color:var(--accent);white-space:nowrap;">${c.score}</span>
@@ -752,14 +791,16 @@
   function setupScroll() {
     const header = $('#site-header');
     const backBtn = $('#back-to-top');
+    const isHomePage = Boolean($('#hero'));
     const navLinks = $$('.nav-center .nav-link');
     const sections = ['hero', 'home-paper', 'benchmark', 'eval', 'leaderboard', 'cite'];
 
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
-      header.classList.toggle('scrolled', y > 40);
-      backBtn.classList.toggle('visible', y > 420);
+      if (header) header.classList.toggle('scrolled', y > 40);
+      if (backBtn) backBtn.classList.toggle('visible', y > 420);
 
+      if (!isHomePage) return;
       let activeId = 'hero';
       const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
       if (atBottom) {
@@ -770,10 +811,38 @@
           if (el && el.offsetTop - 160 <= y) activeId = id;
         }
       }
-      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
+      navLinks.forEach(a => {
+        const href = a.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          a.classList.toggle('active', href === `#${activeId}`);
+        }
+      });
     }, { passive: true });
 
-    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    if (backBtn) backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  function selectTrack(track, pushHash = false) {
+    const valid = ['sim', 'dex', 'tac', 'real'];
+    const mapHash = { main: 'sim', robodojo: 'sim', sim: 'sim', dex: 'dex', tac: 'tac', real: 'real' };
+    const resolved = mapHash[track] || (valid.includes(track) ? track : 'sim');
+    state.track = resolved;
+    state.highlightedModelId = null;
+    state.sortKey = state.rankBy;
+    state.sortDir = 'desc';
+    state.typeFilter = 'ALL';
+    const sel = $('#lb-type-select');
+    if (sel) sel.value = 'ALL';
+    $$('.track-tab').forEach(x => {
+      const active = x.dataset.track === resolved;
+      x.classList.toggle('active', active);
+      x.setAttribute('aria-selected', String(active));
+    });
+    if (pushHash && window.history && window.history.replaceState) {
+      const hashName = resolved === 'sim' ? 'main' : resolved;
+      window.history.replaceState(null, '', `#${hashName}`);
+    }
+    renderLeaderboard();
   }
 
   /* ------------------------------------------------------------------------
@@ -783,35 +852,34 @@
     renderHero();
     renderStaticSections();
     renderTasks();
-    renderLeaderboard();
+    renderHomeLeaderboardPreview();
+
+    if ($('#lb-tbody')) {
+      const initHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      if (initHash) selectTrack(initHash, false);
+      else renderLeaderboard();
+      window.addEventListener('hashchange', () => {
+        const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+        if (h) selectTrack(h, false);
+      });
+    }
+
     setupScroll();
     resetHeroTimer();
 
     // Hero controls & pause-on-hover
-    $('#hero-prev').addEventListener('click', () => stepHero(-1));
-    $('#hero-next').addEventListener('click', () => stepHero(1));
-    $('#hero-peek-left').addEventListener('click', () => stepHero(-1));
-    $('#hero-peek-right').addEventListener('click', () => stepHero(1));
+    if ($('#hero-prev')) $('#hero-prev').addEventListener('click', () => stepHero(-1));
+    if ($('#hero-next')) $('#hero-next').addEventListener('click', () => stepHero(1));
+    if ($('#hero-peek-left')) $('#hero-peek-left').addEventListener('click', () => stepHero(-1));
+    if ($('#hero-peek-right')) $('#hero-peek-right').addEventListener('click', () => stepHero(1));
     const heroEl = $('#hero');
-    heroEl.addEventListener('mouseenter', () => { state.heroPaused = true; clearInterval(state.heroTimer); });
-    heroEl.addEventListener('mouseleave', () => { state.heroPaused = false; resetHeroTimer(); });
+    if (heroEl) {
+      heroEl.addEventListener('mouseenter', () => { state.heroPaused = true; clearInterval(state.heroTimer); });
+      heroEl.addEventListener('mouseleave', () => { state.heroPaused = false; resetHeroTimer(); });
+    }
 
     // Domain filter pills
     $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
-
-    // 3D Solar System theme switcher & reset button
-    $$('.dawn-bg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        $$('.dawn-bg-btn').forEach(b => b.classList.toggle('active', b === btn));
-        const key = btn.dataset.solar;
-        const card = $('#dawn-mountain-card');
-        if (card) {
-          card.classList.remove('solar-theme-interstellar', 'solar-theme-alabaster', 'solar-theme-sumi');
-          card.classList.add(`solar-theme-${key}`);
-        }
-        if (solar3D) solar3D.setTheme(key);
-      });
-    });
 
     const resetBtn = $('#solar-reset-btn');
     if (resetBtn) resetBtn.addEventListener('click', () => { if (solar3D) solar3D.resetView(); });
@@ -820,22 +888,10 @@
     const zoomOut = $('#solar-zoom-out');
     if (zoomOut) zoomOut.addEventListener('click', () => { if (solar3D) solar3D.zoomBy(0.82); });
 
-    // Leaderboard track tabs (reset stale sortKey & typeFilter on switch)
+    // Leaderboard track tabs (reset stale sortKey & typeFilter on switch + sync URL hash)
     $$('.track-tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        state.track = tab.dataset.track;
-        state.highlightedModelId = null;
-        state.sortKey = state.rankBy;
-        state.sortDir = 'desc';
-        state.typeFilter = 'ALL';
-        const sel = $('#lb-type-select');
-        if (sel) sel.value = 'ALL';
-        $$('.track-tab').forEach(x => {
-          const active = x === tab;
-          x.classList.toggle('active', active);
-          x.setAttribute('aria-selected', String(active));
-        });
-        renderLeaderboard();
+        selectTrack(tab.dataset.track, Boolean($('#solar-3d-canvas')));
         reactBot('curious', `Switched to ${DATA.trackSchemas[state.track].title.split(' (')[0]}`);
       });
     });
@@ -850,23 +906,32 @@
       });
     });
 
-    $('#lb-type-select').addEventListener('change', e => { state.typeFilter = e.target.value; renderLeaderboard(); });
-    $('#lb-search').addEventListener('input', e => { state.searchQuery = e.target.value; renderLeaderboard(); });
+    if ($('#lb-type-select')) $('#lb-type-select').addEventListener('change', e => { state.typeFilter = e.target.value; renderLeaderboard(); });
+    if ($('#lb-search')) $('#lb-search').addEventListener('input', e => { state.searchQuery = e.target.value; renderLeaderboard(); });
 
-    $('#copy-bibtex-btn').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(DATA.bibtex); } catch {}
-      showToast('Copied BibTeX to clipboard!');
-      reactBot('happy', 'BibTeX copied! Thanks for citing ✨', true);
+    if ($('#copy-bibtex-btn')) {
+      $('#copy-bibtex-btn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(DATA.bibtex); } catch {}
+        showToast('Copied BibTeX to clipboard!');
+        reactBot('happy', 'BibTeX copied! Thanks for citing ✨', true);
+      });
+    }
+
+    if ($('#modal-close-btn')) $('#modal-close-btn').addEventListener('click', closeTaskModal);
+    if ($('#task-modal')) $('#task-modal').addEventListener('click', e => { if (e.target === $('#task-modal')) closeTaskModal(); });
+    if ($('#rollout-close-btn')) $('#rollout-close-btn').addEventListener('click', closeRolloutModal);
+    if ($('#rollout-modal')) $('#rollout-modal').addEventListener('click', e => { if (e.target === $('#rollout-modal')) closeRolloutModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if ($('#task-modal')) closeTaskModal();
+        if ($('#rollout-modal')) closeRolloutModal();
+      }
     });
 
-    $('#modal-close-btn').addEventListener('click', closeTaskModal);
-    $('#task-modal').addEventListener('click', e => { if (e.target === $('#task-modal')) closeTaskModal(); });
-    $('#rollout-close-btn').addEventListener('click', closeRolloutModal);
-    $('#rollout-modal').addEventListener('click', e => { if (e.target === $('#rollout-modal')) closeRolloutModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTaskModal(); closeRolloutModal(); } });
-
     const drawer = $('#mobile-drawer');
-    $('#mobile-menu-btn').addEventListener('click', () => drawer.classList.toggle('open'));
-    $$('a', drawer).forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+    if (drawer && $('#mobile-menu-btn')) {
+      $('#mobile-menu-btn').addEventListener('click', () => drawer.classList.toggle('open'));
+      $$('a', drawer).forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+    }
   });
 })();

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261206a" />
+  <link rel="stylesheet" href="styles.css?v=20261206b" />
 </head>
 <body>
 
@@ -29,8 +29,8 @@
         <a class="nav-link active" href="#hero">Home</a>
         <a class="nav-link" href="#home-paper">Overview</a>
         <a class="nav-link" href="#benchmark">Benchmark</a>
-        <a class="nav-link" href="#eval">Real-Eval</a>
-        <a class="nav-link" href="#leaderboard">Leaderboard</a>
+        <a class="nav-link" href="evaluation/">Evaluation</a>
+        <a class="nav-link" href="leaderboard/">Leaderboard</a>
         <a class="nav-link" href="#cite">Cite</a>
       </div>
 
@@ -47,10 +47,11 @@
     <a class="nav-link" href="#hero">Home</a>
     <a class="nav-link" href="#home-paper">Overview</a>
     <a class="nav-link" href="#benchmark">Benchmark</a>
-    <a class="nav-link" href="#leaderboard">Leaderboard</a>
-    <a class="nav-link" href="#eval">Real-Eval</a>
+    <a class="nav-link" href="evaluation/">Evaluation</a>
+    <a class="nav-link" href="leaderboard/">Leaderboard</a>
     <a class="nav-link" href="#cite">Cite</a>
     <a class="nav-link" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Code ↗</a>
+    <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues" target="_blank" rel="noopener">Community ↗</a>
   </div>
 
   <main>
@@ -124,9 +125,10 @@
           </div>
 
           <div class="meta-row">
-            <div class="meta-label">LEADERBOARD</div>
+            <div class="meta-label">SUB-PAGES</div>
             <div class="meta-val">
-              <a class="meta-link" href="#leaderboard">View leaderboard</a>
+              <a class="meta-link" href="leaderboard/">3D Leaderboard &amp; 256 Rollouts →</a>
+              <a class="meta-link" href="evaluation/">Evaluation Protocol &amp; 56 Tasks →</a>
             </div>
           </div>
         </div>
@@ -202,6 +204,9 @@
             <div class="eyebrow">REAL-WORLD · DEX · TAC</div>
             <h2 class="section-title eval-title">Beyond simulation: Dexterity, Touch &amp; Real Robots.</h2>
             <p class="section-subtitle">Extending evaluation from 40 core workflow tasks to 20-DoF five-finger Wuji Hand v1 dexterity, 3×11 &amp; 24×32 contact-depth TacMap tactile feedback, and physical Unitree G1 whole-body loco-manipulation.</p>
+            <div style="margin-top:18px;">
+              <a class="outline-cta" href="evaluation/">Explore Evaluation Protocol &amp; All Tasks →</a>
+            </div>
           </div>
         </div>
         <div class="specs-grid-4" id="arena-specs"></div>
@@ -209,68 +214,52 @@
     </section>
 
     <!-- ====================================================================
-         6. 3D Daybreak Solar System Leaderboard (Tables 1, 3, 4, 5)
+         6. Leaderboard Summary Preview (Links to Dedicated /leaderboard/ Sub-Page)
          ==================================================================== -->
     <section class="section" id="leaderboard">
       <div class="container">
-        <div class="eyebrow">SIMULATION &amp; REAL LEADERBOARD · DARKNESS TO DAWN</div>
-        <h2 class="section-title">Official Benchmark Results</h2>
-        <p class="section-subtitle" style="margin-bottom:20px;">Exact results from HumanoidDojo V3 (Tables 1, 3, 4 &amp; 5). Orbit distance follows a non-linear difficulty scale from 0% Midnight toward the 100% Daybreak Sun—drag to rotate 3D, click any model to inspect rollouts.</p>
-
-        <div class="track-tabs" role="tablist">
-          <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main (Table 1)</button>
-          <button class="track-tab" data-track="dex" role="tab" aria-selected="false" type="button">Dex (Table 3)</button>
-          <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac (Table 4)</button>
-          <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real (Table 5)</button>
+        <div class="subpage-head">
+          <div>
+            <div class="eyebrow">OFFICIAL BENCHMARK RESULTS</div>
+            <h2 class="section-title" style="margin-bottom:8px;">HumanoidDojo Leaderboard</h2>
+            <p class="section-subtitle" style="max-width:68ch;">
+              Summary of HumanoidDojo-Main (Table 1 · 40 tasks). Open the dedicated Leaderboard page for the interactive 3D Daybreak universe, all 4 tracks (Main, Dex, Tac, Real), and 256 per-task rollout videos with stage completion funnels.
+            </p>
+          </div>
+          <div class="subpage-actions">
+            <a class="primary-cta" href="leaderboard/#main">Open 3D Leaderboard &amp; Rollouts →</a>
+          </div>
         </div>
 
-        <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
-          <div class="mountain-meta">
-            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% away from 100% Sun</span></span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button class="solar-reset-btn solar-zoom-btn" id="solar-zoom-out" type="button" title="Zoom out">−</button>
-              <button class="solar-reset-btn solar-zoom-btn" id="solar-zoom-in" type="button" title="Zoom in">+</button>
-              <button class="solar-reset-btn" id="solar-reset-btn" type="button" title="Reset 3D camera angle">↻ Reset 3D</button>
-            </div>
-          </div>
-
-          <div class="solar-stage solar-3d-stage" id="view-mountain">
-            <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
-            <div class="solar-3d-hint">Drag to rotate · Ctrl+Scroll or ± to zoom · Hover planet to pause</div>
-            <div id="mountain-pins"></div>
-            <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
-          </div>
+        <div class="track-tabs" style="margin-top:20px;">
+          <a class="track-tab active" href="leaderboard/#main">Main (Table 1) →</a>
+          <a class="track-tab" href="leaderboard/#dex">Dex (Table 3) →</a>
+          <a class="track-tab" href="leaderboard/#tac">Tac (Table 4) →</a>
+          <a class="track-tab" href="leaderboard/#real">Real (Table 5) →</a>
         </div>
 
         <div class="leaderboard-card">
-          <div class="lb-toolbar">
-            <div class="lb-controls">
-              <span style="font-size:11.5px;font-weight:700;color:var(--muted)">RANK BY</span>
-              <div class="lb-seg">
-                <button class="active" data-rankby="score" type="button">Score (PS)</button>
-                <button data-rankby="sr" type="button">SR (%)</button>
-              </div>
-              <span style="font-size:11.5px;font-weight:700;color:var(--muted);margin-left:6px;">TYPE</span>
-              <select class="lb-select" id="lb-type-select" aria-label="Filter by type">
-                <option value="ALL">All</option>
-                <option value="VLA">VLA</option>
-                <option value="WAM">WAM</option>
-                <option value="Agent">Agent</option>
-              </select>
-            </div>
-            <input class="lb-search" id="lb-search" type="search" placeholder="Search model..." />
-          </div>
-
           <div class="table-scroll">
             <table class="lb-table">
-              <thead id="lb-thead"></thead>
-              <tbody id="lb-tbody"></tbody>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Model</th>
+                  <th>Type</th>
+                  <th>Avg PS ↓</th>
+                  <th>Avg SR</th>
+                  <th>Apartment (SR/PS)</th>
+                  <th>Office (SR/PS)</th>
+                  <th>Retail (SR/PS)</th>
+                  <th>Industry (SR/PS)</th>
+                </tr>
+              </thead>
+              <tbody id="home-lb-tbody"></tbody>
             </table>
           </div>
-
           <div class="lb-footnote">
-            <span>Learned policies use SONIC WBC (40k steps, BS 128 / 64 for Xiaomi, 20 ep/task); GPT-6-Astra uses IK + decoupled WBC.</span>
-            <span>Paper V3 · Dec 4, 2026</span>
+            <span>Click any model row to launch the full 3D Leaderboard &amp; 256-video per-task rollout explorer.</span>
+            <a href="leaderboard/#main" style="color:var(--accent);font-weight:600;">Explore all 4 tracks ↗</a>
           </div>
         </div>
 
@@ -338,17 +327,18 @@
           <ul>
             <li><a href="#hero">Home</a></li>
             <li><a href="#home-paper">Overview</a></li>
-            <li><a href="#benchmark">Benchmark</a></li>
-            <li><a href="#leaderboard">Leaderboard</a></li>
+            <li><a href="evaluation/">Evaluation Protocol</a></li>
+            <li><a href="leaderboard/">3D Leaderboard</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Resources</h4>
+          <h4>Leaderboard Tracks</h4>
           <ul>
-            <li><a href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">HumanoidDojo/HumanoidDojo</a></li>
-            <li><a href="#architecture">Unified Protocol</a></li>
-            <li><a href="#cite">BibTeX Citation</a></li>
+            <li><a href="leaderboard/#main">Main (Table 1)</a></li>
+            <li><a href="leaderboard/#dex">Dex (Table 3)</a></li>
+            <li><a href="leaderboard/#tac">Tac (Table 4)</a></li>
+            <li><a href="leaderboard/#real">Real (Table 5)</a></li>
           </ul>
         </div>
 
@@ -404,9 +394,8 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261206a"></script>
-  <script src="data.js?v=20261206a"></script>
-  <script src="solar-3d.js?v=20261206a"></script>
-  <script src="app.js?v=20261206a"></script>
+  <script src="dojo-bot.js?v=20261206b"></script>
+  <script src="data.js?v=20261206b"></script>
+  <script src="app.js?v=20261206b"></script>
 </body>
 </html>

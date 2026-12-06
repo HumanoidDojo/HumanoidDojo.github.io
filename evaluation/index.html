@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluation Protocol &amp; Task Suite — HumanoidDojo</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <meta name="description" content="HumanoidDojo Evaluation Protocol: 56 tasks, 164 verifiable stages, weighted Progress Score formula, tactile TacMaps, Unitree G1 real-world setup, and complete task browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261206b" />
+</head>
+<body>
+
+  <!-- Shared RoboDojo Navbar -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-bar" aria-label="Site">
+      <a class="brand-logo" href="../" aria-label="HumanoidDojo Home">
+        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+          <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
+          <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+        </video>
+      </a>
+
+      <div class="nav-center">
+        <a class="nav-link" href="../">Home</a>
+        <a class="nav-link" href="../#home-paper">Overview</a>
+        <a class="nav-link" href="../#benchmark">Benchmark</a>
+        <a class="nav-link active" href="./">Evaluation</a>
+        <a class="nav-link" href="../leaderboard/">Leaderboard</a>
+        <a class="nav-link" href="../#cite">Cite</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-link" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Code</a>
+        <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues" target="_blank" rel="noopener">Community</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">☰</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="../">Home</a>
+    <a href="../#home-paper">Overview</a>
+    <a href="../#benchmark">Benchmark</a>
+    <a href="./">Evaluation</a>
+    <a href="../leaderboard/">Leaderboard</a>
+    <a href="../#cite">Cite</a>
+    <a href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Code ↗</a>
+    <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues" target="_blank" rel="noopener">Community ↗</a>
+  </div>
+
+  <main>
+    <!-- 1. Hero Header & 4 Benchmark Suites -->
+    <section class="section subpage-hero-section">
+      <div class="container">
+        <div class="subpage-head">
+          <div>
+            <div class="eyebrow">EVALUATION PROTOCOL &amp; TASK SUITE</div>
+            <h1 class="paper-main-title" style="margin-bottom:10px;">Unified Whole-Body Evaluation</h1>
+            <p class="section-subtitle" style="max-width:74ch;">
+              56 tasks across four benchmark settings, 164 verifiable stages, and 2,800 whole-body teleoperation demonstrations—combining MuJoCo contact physics, synchronized NVIDIA Isaac Sim photorealistic rendering, contact-depth TacMaps, and real Unitree G1 trials.
+            </p>
+          </div>
+          <div class="subpage-actions">
+            <a class="outline-cta" href="../leaderboard/">View 3D Leaderboard →</a>
+            <a class="outline-cta" href="#task-browser">Browse All Tasks ↓</a>
+          </div>
+        </div>
+
+        <div class="specs-grid-4" id="arena-specs"></div>
+      </div>
+    </section>
+
+    <!-- 2. Scoring Metrics & Training Protocol -->
+    <section class="section section-alt" id="protocol">
+      <div class="container">
+        <div class="eyebrow">METRICS &amp; REPRODUCIBILITY</div>
+        <h2 class="section-title">Stage-Wise Rubric &amp; Hardware Specifications</h2>
+        <p class="section-subtitle" style="max-width:74ch;">
+          Long-horizon loco-manipulation fails abruptly under binary-only evaluation. HumanoidDojo pairs strict end-to-end Success Rate (SR) with weighted stage-wise Progress Scores (PS) across Basic (BLM), Extended (ELM), and Coupled (CLM) workflows.
+        </p>
+
+        <div class="findings-grid" style="margin-top:24px;">
+          <div class="finding-card">
+            <div class="finding-tag">METRIC 1 · BINARY SUCCESS RATE</div>
+            <div class="finding-stat">SR (%) · Strict Hold</div>
+            <p class="finding-desc">An episode counts as successful only when every mandatory stage is completed in sequence, the final goal configuration remains stable at termination (≥1s hold), and all operational constraints are satisfied.</p>
+          </div>
+          <div class="finding-card">
+            <div class="finding-tag">METRIC 2 · PROGRESS SCORE (0–100)</div>
+            <div class="finding-stat">wᵢ = dᵢkᵢ / Σ dⱼkⱼ</div>
+            <p class="finding-desc">Each verifiable stage i receives weight proportional to difficulty dᵢ and criticality kᵢ, yielding PS = 100 · Σ wᵢ cᵢ. Completed-stage credit is retained even when downstream stages fail.</p>
+          </div>
+          <div class="finding-card">
+            <div class="finding-tag">TRAINING &amp; EVALUATION BUDGET</div>
+            <div class="finding-stat">40k Steps · 20 Ep/Task</div>
+            <p class="finding-desc">Each learned VLA/WAM is jointly fine-tuned per setting for 40,000 steps (BS 128; BS 64 for Xiaomi-Robotics-1) with SONIC WBC and evaluated over M = 20 episodes/task. GPT-6-Astra uses IK + decoupled WBC with 2-demo experience graphs.</p>
+          </div>
+        </div>
+
+        <!-- Hardware & Sensor Spec Table -->
+        <div class="leaderboard-card" style="margin-top:26px;">
+          <div class="lb-toolbar">
+            <strong style="font-size:13px;color:var(--text);">Embodiment, Tactile &amp; Simulation Stack</strong>
+            <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--soft);">Unitree G1 · MuJoCo + Isaac Sim</span>
+          </div>
+          <div class="table-scroll">
+            <table class="lb-table eval-spec-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Specification</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="model-cell">Humanoid Embodiment</td>
+                  <td style="font-family:var(--font-mono);color:var(--accent);font-weight:600;">Unitree G1 (29-DoF)</td>
+                  <td style="color:var(--muted);">6-DoF per leg, 7-DoF per arm, 3-DoF waist controlled via SONIC whole-body controller.</td>
+                </tr>
+                <tr>
+                  <td class="model-cell">Dex3-1 Hand &amp; TacMap</td>
+                  <td style="font-family:var(--font-mono);color:var(--accent);font-weight:600;">7-DoF/hand · 3×11 (33 taxels)</td>
+                  <td style="color:var(--muted);">Three-finger hands (14 DoF total); 33 virtual contact-depth taxels across 9 surface regions per hand (0.015 m ref depth).</td>
+                </tr>
+                <tr>
+                  <td class="model-cell">Wuji Hand v1 &amp; TacMap</td>
+                  <td style="font-family:var(--font-mono);color:var(--accent);font-weight:600;">20-DoF/hand · 24×32 (643 pts)</td>
+                  <td style="color:var(--muted);">Five-finger dexterous hands (40 DoF total); 643 surface sampling points mapped to 431 valid TacMap pixels per hand → 8 tactile tokens.</td>
+                </tr>
+                <tr>
+                  <td class="model-cell">Visual Observations</td>
+                  <td style="font-family:var(--font-mono);color:var(--accent);font-weight:600;">640×480 RGB Head Camera</td>
+                  <td style="color:var(--muted);">Simulated Intel RealSense D435i in Isaac Sim; ZED Mini stereo RGB head-camera in HumanoidDojo-Real.</td>
+                </tr>
+                <tr>
+                  <td class="model-cell">Teleoperation &amp; Rendering</td>
+                  <td style="font-family:var(--font-mono);color:var(--accent);font-weight:600;">PICO VR · MuJoCo + Isaac Sim</td>
+                  <td style="color:var(--muted);">PICO headset + ankle trackers + VR controllers (50 demos/task). Blender 3D assets, MuJoCo physics, synchronized Isaac Sim rendering.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Real-World Unitree G1 Setup -->
+    <section class="section" id="real-world">
+      <div class="container">
+        <div class="eval-split">
+          <div class="eval-media-frame">
+            <img src="../assets/real-world-g1.jpg" alt="HumanoidDojo-Real Unitree G1 Drawer Retrieval" />
+          </div>
+          <div class="eval-copy">
+            <div class="eyebrow">HUMANOIDDOJO-REAL · TABLE 5</div>
+            <h2 class="section-title eval-title">Physical Unitree G1 Evaluation (RW1–RW4)</h2>
+            <p class="section-subtitle">
+              Four real-world loco-manipulation workflows collected with 50 expert teleoperation demonstrations per task (200 real episodes) using ZED Mini RGB + SONIC WBC. Currently, Ψ0 reaches 20% SR on RW2 &amp; RW4 (10.0% avg) while articulated tasks RW1 &amp; RW3 remain unsolved (0.0%).
+            </p>
+            <div style="margin-top:20px;">
+              <a class="outline-cta" href="../leaderboard/#real">Inspect Real-World Leaderboard →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-grid-4" style="margin-top:28px;">
+          <div class="spec-tile">
+            <div class="spec-tile-label">RW1 · ARTICULATED</div>
+            <div class="spec-tile-val">Drawer Retrieval</div>
+            <div class="spec-tile-sub">Approach cabinet, pull drawer open, grasp plushie inside, and retrieve cleanly. (Ψ0: 0% · GR00T: 0%)</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-label">RW2 · POSTURE</div>
+            <div class="spec-tile-val">Cushion Transfer</div>
+            <div class="spec-tile-sub">Crouch to lift floor cushion bimanually, rise smoothly, and place onto chair. (Ψ0: 20% · GR00T: 0%)</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-label">RW3 · WHOLE-BODY</div>
+            <div class="spec-tile-val">Pedal Waste Disposal</div>
+            <div class="spec-tile-sub">Hold bottle, turn to trash bin, step on foot pedal while balancing, and drop bottle in. (Ψ0: 0% · GR00T: 0%)</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-label">RW4 · MULTI-STAGE</div>
+            <div class="spec-tile-val">Kneel &amp; Basket Lift</div>
+            <div class="spec-tile-sub">Kneel to pack toy into floor basket, stand up, and lift loaded basket onto table. (Ψ0: 20% · GR00T: 0%)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Complete Searchable Task Inventory Browser -->
+    <section class="section section-alt" id="task-browser">
+      <div class="container">
+        <div class="eyebrow">COMPLETE TASK INVENTORY · TABLES 6, 7 &amp; 9</div>
+        <h2 class="section-title">Searchable Task &amp; Stage Rubric Browser</h2>
+        <p class="section-subtitle" style="max-width:74ch;">
+          Explore all 40 HumanoidDojo-Main workflows plus 4 Dexterous Store tasks (S01–S04). Click any task card to inspect its full trajectory figure, real video clip (where available), and stage completion criterion.
+        </p>
+
+        <div class="eval-filter-bar">
+          <div class="domain-filters" id="eval-env-filters" style="margin:0;">
+            <button class="domain-pill active" data-eval-env="ALL" type="button">All (44)</button>
+            <button class="domain-pill" data-eval-env="Apartment" type="button">Apartment (10)</button>
+            <button class="domain-pill" data-eval-env="Office" type="button">Office (10)</button>
+            <button class="domain-pill" data-eval-env="Retail" type="button">Retail (10)</button>
+            <button class="domain-pill" data-eval-env="Industry" type="button">Industry (10)</button>
+            <button class="domain-pill" data-eval-env="Dex Store" type="button">Dex Store (4)</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <select class="lb-select" id="eval-diff-select" aria-label="Filter by difficulty">
+              <option value="ALL">All Difficulties</option>
+              <option value="BLM">BLM (Basic)</option>
+              <option value="ELM">ELM (Extended)</option>
+              <option value="CLM">CLM (Coupled)</option>
+              <option value="DEX">Dex (20-DoF)</option>
+            </select>
+            <input class="lb-search" id="eval-task-search" type="search" placeholder="Search task ID or keyword..." />
+          </div>
+        </div>
+
+        <div class="eval-task-grid" id="eval-task-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../" aria-label="HumanoidDojo">
+            <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+              <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
+            </video>
+          </a>
+          <p style="margin:12px 0 0;font-size:13.5px;max-width:290px;">Whole-Body Coordination · Long-Horizon · Dex &amp; Tactile Benchmark</p>
+        </div>
+        <div>
+          <h4>Benchmark</h4>
+          <a href="../#home-paper">Overview</a>
+          <a href="../#benchmark">Task Suite</a>
+          <a href="./">Evaluation Protocol</a>
+          <a href="../leaderboard/#main">Main Leaderboard</a>
+        </div>
+        <div>
+          <h4>Tracks</h4>
+          <a href="../leaderboard/#main">Main (Table 1)</a>
+          <a href="../leaderboard/#dex">Dex (Table 3)</a>
+          <a href="../leaderboard/#tac">Tac (Table 4)</a>
+          <a href="../leaderboard/#real">Real (Table 5)</a>
+        </div>
+        <div>
+          <h4>Open Source</h4>
+          <a href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">GitHub Organization</a>
+          <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io" target="_blank" rel="noopener">Website &amp; Data Repo</a>
+          <a href="../#cite">BibTeX Citation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HumanoidDojo Team · Open Research Initiative across 15 Institutions</span>
+        <span>56 Tasks · 164 Verifiable Stages · 2,800 Episodes · 6 Environments</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Task Spec Modal -->
+  <div class="modal-backdrop" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="modal-title" style="margin:0;font-size:17px;color:var(--text);"></h3>
+        <button class="outline-cta" id="modal-close-btn" style="padding:5px 14px;font-size:12px;" type="button">Close</button>
+      </div>
+      <div id="modal-img-wrap" style="border-radius:12px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);"></div>
+      <p id="modal-desc" style="margin:0 0 14px;font-size:14px;color:var(--muted);"></p>
+      <div class="specs-grid" id="modal-meta" style="margin-top:0;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
+  <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 56 tasks & rubrics 🔍"></dojo-bot>
+
+  <script>window.ASSET_BASE = '../';</script>
+  <script src="../dojo-bot.js?v=20261206b"></script>
+  <script src="../data.js?v=20261206b"></script>
+  <script src="../app.js?v=20261206b"></script>
+  <script src="eval-page.js?v=20261206b"></script>
+</body>
+</html>

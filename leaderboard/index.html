@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard — HumanoidDojo Benchmark</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <meta name="description" content="Official HumanoidDojo Leaderboard across Main (Table 1), Dex (Table 3), Tac (Table 4), and Real (Table 5) with 3D Daybreak visualization and 256 per-task rollout videos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261206b" />
+</head>
+<body>
+
+  <!-- Shared RoboDojo Navbar -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-bar" aria-label="Site">
+      <a class="brand-logo" href="../" aria-label="HumanoidDojo Home">
+        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+          <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
+          <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+        </video>
+      </a>
+
+      <div class="nav-center">
+        <a class="nav-link" href="../">Home</a>
+        <a class="nav-link" href="../#home-paper">Overview</a>
+        <a class="nav-link" href="../#benchmark">Benchmark</a>
+        <a class="nav-link" href="../evaluation/">Evaluation</a>
+        <a class="nav-link active" href="./">Leaderboard</a>
+        <a class="nav-link" href="../#cite">Cite</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-link" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Code</a>
+        <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues" target="_blank" rel="noopener">Community</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">☰</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="../">Home</a>
+    <a href="../#home-paper">Overview</a>
+    <a href="../#benchmark">Benchmark</a>
+    <a href="../evaluation/">Evaluation</a>
+    <a href="./">Leaderboard</a>
+    <a href="../#cite">Cite</a>
+    <a href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Code ↗</a>
+    <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues" target="_blank" rel="noopener">Community ↗</a>
+  </div>
+
+  <main>
+    <section class="section subpage-hero-section">
+      <div class="container">
+        <div class="subpage-head">
+          <div>
+            <div class="eyebrow">OFFICIAL BENCHMARK LEADERBOARD · DARKNESS TO DAWN</div>
+            <h1 class="paper-main-title" style="margin-bottom:10px;">HumanoidDojo Leaderboard</h1>
+            <p class="section-subtitle" style="max-width:74ch;">
+              Verified evaluation results from HumanoidDojo V3 across four suites (Tables 1, 3, 4 &amp; 5). Orbit distance follows a non-linear difficulty scale from 0% Midnight toward the 100% Daybreak Sun—click any model to explore per-task scores, stage completion funnels, and 256 real rollout videos.
+            </p>
+          </div>
+          <div class="subpage-actions">
+            <a class="outline-cta" href="../evaluation/">Evaluation Protocol →</a>
+            <a class="outline-cta" href="#submit-model">Submit Model ↓</a>
+          </div>
+        </div>
+
+        <div class="track-tabs" role="tablist" style="margin-top:24px;">
+          <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main (Table 1)</button>
+          <button class="track-tab" data-track="dex" role="tab" aria-selected="false" type="button">Dex (Table 3)</button>
+          <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac (Table 4)</button>
+          <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real (Table 5)</button>
+        </div>
+
+        <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
+          <div class="mountain-meta">
+            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% away from 100% Sun</span></span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="solar-reset-btn solar-zoom-btn" id="solar-zoom-out" type="button" title="Zoom out">−</button>
+              <button class="solar-reset-btn solar-zoom-btn" id="solar-zoom-in" type="button" title="Zoom in">+</button>
+              <button class="solar-reset-btn" id="solar-reset-btn" type="button" title="Reset 3D camera angle">↻ Reset 3D</button>
+            </div>
+          </div>
+
+          <div class="solar-stage solar-3d-stage" id="view-mountain">
+            <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
+            <div class="solar-3d-hint">Drag to rotate · Ctrl+Scroll or ± to zoom · Hover planet to pause</div>
+            <div id="mountain-pins"></div>
+            <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
+          </div>
+        </div>
+
+        <div class="leaderboard-card">
+          <div class="lb-toolbar">
+            <div class="lb-controls">
+              <span style="font-size:11.5px;font-weight:700;color:var(--muted)">RANK BY</span>
+              <div class="lb-seg">
+                <button class="active" data-rankby="score" type="button">Score (PS)</button>
+                <button data-rankby="sr" type="button">SR (%)</button>
+              </div>
+              <span style="font-size:11.5px;font-weight:700;color:var(--muted);margin-left:6px;">TYPE</span>
+              <select class="lb-select" id="lb-type-select" aria-label="Filter by type">
+                <option value="ALL">All</option>
+                <option value="VLA">VLA</option>
+                <option value="WAM">WAM</option>
+                <option value="Agent">Agent</option>
+              </select>
+            </div>
+            <input class="lb-search" id="lb-search" type="search" placeholder="Search model..." />
+          </div>
+
+          <div class="table-scroll">
+            <table class="lb-table">
+              <thead id="lb-thead"></thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="lb-footnote">
+            <span>Learned policies use SONIC WBC (40k steps, BS 128 / 64 for Xiaomi, 20 ep/task); GPT-6-Astra uses IK + decoupled WBC. Click any row for 40-task rollouts &amp; stage funnels.</span>
+            <span>Paper V3 · Dec 4, 2026</span>
+          </div>
+        </div>
+
+        <div class="findings-grid" id="findings-grid"></div>
+      </div>
+    </section>
+
+    <!-- Submission & Verification Protocol -->
+    <section class="section section-alt" id="submit-model">
+      <div class="container">
+        <div class="eyebrow">OPEN SUBMISSIONS</div>
+        <h2 class="section-title">Submit Your Policy to the Leaderboard</h2>
+        <p class="section-subtitle" style="max-width:74ch;">
+          HumanoidDojo welcomes open community submissions across all four benchmark suites. To keep comparisons fair and reproducible, submissions include per-task metrics and representative H.264 rollout recordings.
+        </p>
+
+        <div class="specs-grid-4" style="margin-top:24px;">
+          <div class="spec-tile">
+            <div class="spec-tile-label">STEP 1 · EVALUATE</div>
+            <div class="spec-tile-val">20 Episodes / Task</div>
+            <div class="spec-tile-sub">Run the unified MuJoCo + Isaac Sim evaluator with SONIC WBC (or clearly declare your low-level controller).</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-label">STEP 2 · PACKAGE JSON</div>
+            <div class="spec-tile-val">eval_data/ Schema</div>
+            <div class="spec-tile-sub">Export <code>per_task_metrics.json</code> containing exact SR, PS, episode counts, and per-stage completion rates.</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-label">STEP 3 · ROLLOUT CLIPS</div>
+            <div class="spec-tile-val">H.264 · Faststart</div>
+            <div class="spec-tile-sub">Include one representative MP4 per task (closest to mean PS, 640px, 20fps, silent) under <code>eval_data/rollouts/</code>.</div>
+          </div>
+          <div class="spec-tile">
+            <div class="spec-tile-label">STEP 4 · OPEN PR</div>
+            <div class="spec-tile-val">GitHub Verification</div>
+            <div class="spec-tile-sub">Submit a pull request to <code>HumanoidDojo/HumanoidDojo.github.io</code>; verified entries go live immediately.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="outline-cta" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener">Open Submission PR on GitHub ↗</a>
+          <a class="outline-cta" href="../evaluation/">Read Full Evaluation Protocol →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../" aria-label="HumanoidDojo">
+            <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+              <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
+            </video>
+          </a>
+          <p style="margin:12px 0 0;font-size:13.5px;max-width:290px;">Whole-Body Coordination · Long-Horizon · Dex &amp; Tactile Benchmark</p>
+        </div>
+        <div>
+          <h4>Benchmark</h4>
+          <a href="../#home-paper">Overview</a>
+          <a href="../#benchmark">Task Suite</a>
+          <a href="../evaluation/">Evaluation Protocol</a>
+          <a href="./#main">Main Leaderboard</a>
+        </div>
+        <div>
+          <h4>Tracks</h4>
+          <a href="./#main">Main (Table 1)</a>
+          <a href="./#dex">Dex (Table 3)</a>
+          <a href="./#tac">Tac (Table 4)</a>
+          <a href="./#real">Real (Table 5)</a>
+        </div>
+        <div>
+          <h4>Open Source</h4>
+          <a href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">GitHub Organization</a>
+          <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io" target="_blank" rel="noopener">Website &amp; Data Repo</a>
+          <a href="../#cite">BibTeX Citation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HumanoidDojo Team · Open Research Initiative across 15 Institutions</span>
+        <span>56 Tasks · 164 Verifiable Stages · 2,800 Episodes · 6 Environments</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Model Rollouts & Per-Task Diagnostics Modal -->
+  <div class="modal-backdrop" id="rollout-modal" role="dialog" aria-modal="true" aria-labelledby="rollout-title">
+    <div class="rollout-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <div class="eyebrow" id="rollout-eyebrow" style="margin-bottom:4px;">MODEL ROLLOUTS &amp; DIAGNOSTICS</div>
+          <h3 id="rollout-title" style="margin:0;font-size:21px;color:var(--text);"></h3>
+        </div>
+        <button class="outline-cta" id="rollout-close-btn" style="padding:6px 14px;font-size:12px;" type="button">Close</button>
+      </div>
+      <div class="rollout-model-switch" id="rollout-model-switch"></div>
+      <p id="rollout-summary" style="margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6;"></p>
+      <div class="diff-strip" id="rollout-diff"></div>
+      <div id="rollout-explorer"></div>
+      <div class="rollout-grid" id="rollout-videos"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
+  <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Welcome to the 3D Leaderboard ✨"></dojo-bot>
+
+  <script>window.ASSET_BASE = '../';</script>
+  <script src="../dojo-bot.js?v=20261206b"></script>
+  <script src="../data.js?v=20261206b"></script>
+  <script src="../solar-3d.js?v=20261206b"></script>
+  <script src="../app.js?v=20261206b"></script>
+</body>
+</html>
