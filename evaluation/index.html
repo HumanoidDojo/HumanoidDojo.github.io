@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261206d" />
+  <link rel="stylesheet" href="../styles.css?v=20261206e" />
 </head>
 <body>
 
@@ -197,9 +197,9 @@
     <section class="section section-alt" id="task-browser" data-reveal>
       <div class="container">
         <div class="eyebrow">STAGE-BY-STAGE SCORING RUBRICS · TABLES 6 &amp; 7</div>
-        <h2 class="section-title">Stage-Wise Scoring &amp; Verifiable Rubric Explorer</h2>
-        <p class="section-subtitle" style="max-width:76ch;">
-          Every task is decomposed into verifiable sub-stages weighted by difficulty (<strong>dᵢ</strong>) and criticality (<strong>kᵢ</strong>), summing to <strong>100.0 points</strong>. Inspect all 44 simulation tasks (141 verifiable stages) directly below, or click <em>Video / Figure ↗</em> on any card to view its rollout.
+        <h2 class="section-title">Stage-Wise Scoring &amp; Video Rollout Explorer</h2>
+        <p class="section-subtitle" style="max-width:78ch;">
+          Every task pairs a real evaluation video with its exact stage-by-stage scoring rubric weighted by difficulty (<strong>dᵢ</strong>) and criticality (<strong>kᵢ</strong>), summing to <strong>100.0 points</strong>. Click any video to compare all 6 evaluated policies alongside live per-stage pass rates.
         </p>
 
         <div class="eval-filter-bar">
@@ -270,13 +270,14 @@
 
   <!-- Task Spec Modal -->
   <div class="modal-backdrop" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div class="modal-card" style="max-width:820px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
         <h3 id="modal-title" style="margin:0;font-size:17px;color:var(--text);"></h3>
         <button class="outline-cta" id="modal-close-btn" style="padding:5px 14px;font-size:12px;" type="button">Close</button>
       </div>
-      <div id="modal-img-wrap" style="border-radius:12px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line);"></div>
-      <p id="modal-desc" style="margin:0 0 14px;font-size:14px;color:var(--muted);"></p>
+      <div id="modal-img-wrap" style="border-radius:12px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line);background:#0b1120;"></div>
+      <div id="modal-switcher-wrap"></div>
+      <p id="modal-desc" style="margin:0 0 12px;font-size:14px;color:var(--muted);"></p>
       <div class="specs-grid" id="modal-meta" style="margin-top:0;"></div>
     </div>
   </div>
@@ -286,10 +287,10 @@
   <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 56 tasks & rubrics 🔍"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261206d"></script>
-  <script src="../data.js?v=20261206d"></script>
-  <script src="../app.js?v=20261206d"></script>
-  <script src="../scroll-fx.js?v=20261206d"></script>
-  <script src="eval-page.js?v=20261206d"></script>
+  <script src="../dojo-bot.js?v=20261206e"></script>
+  <script src="../data.js?v=20261206e"></script>
+  <script src="../app.js?v=20261206e"></script>
+  <script src="../scroll-fx.js?v=20261206e"></script>
+  <script src="eval-page.js?v=20261206e"></script>
 </body>
 </html>
