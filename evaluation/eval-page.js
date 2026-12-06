@@ -1,7 +1,9 @@
 /* ============================================================================
-   HumanoidDojo — Evaluation Sub-Page: Stage-Wise Scoring & Video Rollout Explorer
-   Pairs real MP4 rollout/demo videos (all 40 Main tasks × 6 models + 13 demos)
-   with exact Table 6 & Table 7 verifiable stage rubrics (141 stages, sum = 100).
+   HumanoidDojo — Evaluation Sub-Page: Stage-Wise Scoring & Task Rubric Explorer
+   Fast-load architecture:
+   - 1 Featured Video Example at top (loads only 1 MP4 at a time)
+   - All 44 Task Rubric Cards use lightweight lazy images (~107 KB avg)
+   - Clicking any card streams that single task's 6-model rollout videos on demand
    ============================================================================ */
 (function () {
   const DATA = window.HUMANOIDDOJO_DATA;
@@ -11,6 +13,7 @@
 
   const CAT_MAP = { H: 'Apartment', O: 'Office', R: 'Retail', I: 'Industry', S: 'Dex Store' };
   const STAGE_COLORS = ['#4db4bc', '#3ba7f0', '#2d5fd9', '#6366f1', '#8b5cf6', '#ec4899'];
+  const FEATURED_CODES = ['R07', 'I09', 'H08', 'O01'];
   const MODEL_META = {
     'xiaomi-r1': { label: 'Xiaomi-R1', full: 'Xiaomi-Robotics-1' },
     fastwam: { label: 'Fast-WAM', full: 'Fast-WAM' },
@@ -25,7 +28,8 @@
   let envFilter = 'ALL';
   let diffFilter = 'ALL';
   let query = '';
-  let videoObserver = null;
+  let featCode = 'R07';
+  let featOptId = null;
 
   function findTaskMedia(code) {
     const pool = (DATA && DATA.allTasks) || [];
@@ -39,17 +43,6 @@
   function getMediaOptions(code) {
     const media = findTaskMedia(code);
     const options = [];
-
-    if (media.demoVideo) {
-      options.push({
-        id: 'demo',
-        label: 'Reference Demo',
-        full: 'Reference Demonstration',
-        type: 'video',
-        src: BASE + media.demoVideo,
-        poster: BASE + media.img,
-      });
-    }
 
     const modelOpts = [];
     Object.keys(MODEL_META).forEach(modKey => {
@@ -73,6 +66,17 @@
     modelOpts.sort((a, b) => (b.ps - a.ps) || (b.sr - a.sr));
     options.push(...modelOpts);
 
+    if (media.demoVideo) {
+      options.push({
+        id: 'demo',
+        label: 'Reference Demo',
+        full: 'Reference Demonstration',
+        type: 'video',
+        src: BASE + media.demoVideo,
+        poster: BASE + media.img,
+      });
+    }
+
     options.push({
       id: 'figure',
       label: 'Paper Figure',
@@ -91,11 +95,157 @@
     return '#94a3b8';
   }
 
+  function renderStageTableHtml(item, cat, activeOpt) {
+    const hasRates = activeOpt && Array.isArray(activeOpt.stage_rates) && activeOpt.stage_rates.length === item.stages.length;
+    return `
+      <table class="rubric-stage-table">
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Verifiable Completion Criterion (${cat} · ${item.diff})</th>
+            <th class="num">dᵢ</th>
+            <th class="num">kᵢ</th>
+            <th class="num">Pts</th>
+            ${hasRates ? `<th class="num" style="width:92px;">Pass Rate</th>` : ''}
+          </tr>
+        </thead>
+        <tbody>
+          ${item.stages
+            .map((st, idx) => {
+              const rateCell = hasRates
+                ? (() => {
+                    const r = activeOpt.stage_rates[idx];
+                    return `<td class="num">
+                      <div class="modal-rate-bar-wrap">
+                        <div class="modal-rate-track"><div class="modal-rate-fill" style="width:${r}%;background:${rateColor(r)};"></div></div>
+                        <span style="font-weight:700;color:${rateColor(r)};">${r.toFixed(0)}%</span>
+                      </div>
+                    </td>`;
+                  })()
+                : '';
+              return `
+                <tr>
+                  <td class="st-idx"><i class="st-dot" style="background:${STAGE_COLORS[idx % STAGE_COLORS.length]};"></i>S${st.s}</td>
+                  <td>${st.criterion}</td>
+                  <td class="num">${st.d}</td>
+                  <td class="num">${st.k}</td>
+                  <td class="num pts">${st.pts.toFixed(1)}</td>
+                  ${rateCell}
+                </tr>`;
+            })
+            .join('')}
+        </tbody>
+      </table>`;
+  }
+
+  /* --------------------------------------------------------------------------
+     1. Single Featured Live Video Example (only 1 <video> on the entire page)
+     -------------------------------------------------------------------------- */
+  function renderFeaturedExample() {
+    const host = $('#eval-featured-example');
+    if (!host || !rubrics.length) return;
+
+    const item = rubrics.find(r => r.code === featCode) || rubrics[0];
+    if (!item) return;
+    const { media, options } = getMediaOptions(item.code);
+    const videoOpts = options.filter(o => o.type === 'video');
+    const activeOpt = videoOpts.find(o => o.id === featOptId) || videoOpts[0] || options[0];
+    if (!activeOpt) return;
+    featOptId = activeOpt.id;
+
+    const cat = CAT_MAP[item.code[0]] || 'Main';
+    const hasRates = Array.isArray(activeOpt.stage_rates) && activeOpt.stage_rates.length === item.stages.length;
+    const barSegments = item.stages
+      .map(
+        (st, idx) =>
+          `<div class="rubric-bar-seg" style="width:${st.pts}%;background:${STAGE_COLORS[idx % STAGE_COLORS.length]};" title="Stage ${st.s}: ${st.pts.toFixed(1)} pts"></div>`
+      )
+      .join('');
+
+    host.innerHTML = `
+      <div class="eval-feat-head">
+        <div>
+          <span class="eval-feat-eyebrow">FEATURED VIDEO EXAMPLE · ON-DEMAND STREAMING</span>
+          <h3 class="eval-feat-title">${item.code} · ${media.title}</h3>
+        </div>
+        <div class="eval-feat-tasks" role="group" aria-label="Switch featured example task">
+          ${FEATURED_CODES.map(c => {
+            const m = findTaskMedia(c);
+            const short = (m.title || c).split(' ').slice(0, 2).join(' ');
+            return `<button class="modal-media-pill ${c === item.code ? 'active' : ''}" data-feat-task="${c}" type="button">${c} · ${short}</button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="eval-feat-grid">
+        <div class="eval-feat-left">
+          <div class="eval-feat-vid-wrap">
+            <video autoplay loop muted playsinline controls poster="${activeOpt.poster || BASE + media.img}">
+              <source src="${activeOpt.src}" type="video/mp4" />
+            </video>
+          </div>
+          <div class="modal-media-switcher" style="margin:10px 0 0;">
+            ${videoOpts
+              .map(
+                opt => `
+              <button class="modal-media-pill ${opt.id === activeOpt.id ? 'active' : ''}" data-feat-opt="${opt.id}" type="button">
+                ▶ ${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(1)} PS</span>` : ''}
+              </button>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="eval-feat-right">
+          <p class="rubric-desc" style="margin-bottom:8px;">${item.desc}</p>
+          ${
+            hasRates
+              ? `<div class="modal-kpi-strip" style="margin-bottom:10px;">
+                  <span><strong>${activeOpt.full}</strong></span>
+                  <span>·</span>
+                  <span>SR: <strong>${activeOpt.sr.toFixed(1)}%</strong></span>
+                  <span>·</span>
+                  <span>PS: <strong>${activeOpt.ps.toFixed(1)} / 100</strong></span>
+                  <span>·</span>
+                  <span>${activeOpt.episodes} Episodes</span>
+                </div>`
+              : `<div class="modal-kpi-strip" style="margin-bottom:10px;">
+                  <span><strong>Reference Demonstration</strong></span>
+                  <span>·</span>
+                  <span>${item.stages.length} Verifiable Stages · 100.0 pts</span>
+                </div>`
+          }
+          <div class="rubric-weight-wrap" style="margin-bottom:10px;">
+            <div class="rubric-weight-bar">${barSegments}</div>
+          </div>
+          ${renderStageTableHtml(item, cat, activeOpt)}
+        </div>
+      </div>
+    `;
+
+    $$('[data-feat-task]', host).forEach(btn => {
+      btn.addEventListener('click', () => {
+        featCode = btn.dataset.featTask;
+        featOptId = null;
+        renderFeaturedExample();
+      });
+    });
+
+    $$('[data-feat-opt]', host).forEach(btn => {
+      btn.addEventListener('click', () => {
+        featOptId = btn.dataset.featOpt;
+        renderFeaturedExample();
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     2. On-Demand Cinema Modal (loads video ONLY when user clicks a task card)
+     -------------------------------------------------------------------------- */
   function openRubricModal(item, initialOptId) {
     const { media, options } = getMediaOptions(item.code);
     const cat = CAT_MAP[item.code[0]] || 'Main';
 
-    // Default to first video (Reference Demo if available, else top-scoring policy rollout)
     let activeOpt =
       options.find(o => o.id === initialOptId) ||
       options.find(o => o.type === 'video') ||
@@ -151,44 +301,7 @@
       $('#modal-meta').innerHTML = `
         <div style="grid-column:1 / -1;">
           ${kpiHtml}
-          <table class="rubric-stage-table">
-            <thead>
-              <tr>
-                <th>Stage</th>
-                <th>Verifiable Completion Criterion (${cat} · ${item.diff})</th>
-                <th class="num">dᵢ</th>
-                <th class="num">kᵢ</th>
-                <th class="num">Max Pts</th>
-                ${hasRates ? `<th class="num" style="width:92px;">Pass Rate</th>` : ''}
-              </tr>
-            </thead>
-            <tbody>
-              ${item.stages
-                .map((st, idx) => {
-                  const rateCell = hasRates
-                    ? (() => {
-                        const r = activeOpt.stage_rates[idx];
-                        return `<td class="num">
-                          <div class="modal-rate-bar-wrap">
-                            <div class="modal-rate-track"><div class="modal-rate-fill" style="width:${r}%;background:${rateColor(r)};"></div></div>
-                            <span style="font-weight:700;color:${rateColor(r)};">${r.toFixed(0)}%</span>
-                          </div>
-                        </td>`;
-                      })()
-                    : '';
-                  return `
-                    <tr>
-                      <td class="st-idx"><i class="st-dot" style="background:${STAGE_COLORS[idx % STAGE_COLORS.length]};"></i>S${st.s}</td>
-                      <td>${st.criterion}</td>
-                      <td class="num">${st.d}</td>
-                      <td class="num">${st.k}</td>
-                      <td class="num pts">${st.pts.toFixed(2)}</td>
-                      ${rateCell}
-                    </tr>`;
-                })
-                .join('')}
-            </tbody>
-          </table>
+          ${renderStageTableHtml(item, cat, activeOpt)}
         </div>`;
     }
 
@@ -197,44 +310,9 @@
     $('#task-modal').classList.add('open');
   }
 
-  function setupLazyVideoObserver(grid) {
-    if (videoObserver) {
-      videoObserver.disconnect();
-      videoObserver = null;
-    }
-    const vids = $$('video.rubric-video', grid);
-    if (!vids.length) return;
-
-    if (!('IntersectionObserver' in window)) {
-      vids.forEach(v => {
-        if (!v.src && v.dataset.src) {
-          v.src = v.dataset.src;
-          v.play().catch(() => {});
-        }
-      });
-      return;
-    }
-
-    videoObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          const v = entry.target;
-          if (entry.isIntersecting) {
-            if (!v.src && v.dataset.src) {
-              v.src = v.dataset.src;
-            }
-            v.play().catch(() => {});
-          } else if (!v.paused) {
-            v.pause();
-          }
-        });
-      },
-      { rootMargin: '180px 0px', threshold: 0.08 }
-    );
-
-    vids.forEach(v => videoObserver.observe(v));
-  }
-
+  /* --------------------------------------------------------------------------
+     3. Lightweight 44-Task Rubric Grid (fast lazy images only; click for video)
+     -------------------------------------------------------------------------- */
   function renderRubrics() {
     const grid = $('#eval-task-grid');
     if (!grid) return;
@@ -255,8 +333,7 @@
     const countEl = $('#eval-rubric-count');
     if (countEl) {
       const stageTotal = list.reduce((acc, x) => acc + x.stages.length, 0);
-      const vidTasks = list.filter(x => getMediaOptions(x.code).options.some(o => o.type === 'video')).length;
-      countEl.textContent = `Showing ${list.length} tasks · ${stageTotal} verifiable stages · ${vidTasks} live video rollouts`;
+      countEl.textContent = `Showing ${list.length} tasks · ${stageTotal} verifiable stages (click any card to stream rollout videos on demand)`;
     }
 
     grid.innerHTML = list.length
@@ -264,29 +341,14 @@
           .map(item => {
             const { media, options, modelCount } = getMediaOptions(item.code);
             const cat = CAT_MAP[item.code[0]] || 'Main';
-            const primaryVid = options.find(o => o.type === 'video');
+            const topModel = options.find(o => typeof o.ps === 'number');
+            const hasVideo = options.some(o => o.type === 'video');
             const barSegments = item.stages
               .map(
                 (st, idx) =>
                   `<div class="rubric-bar-seg" style="width:${st.pts}%;background:${STAGE_COLORS[idx % STAGE_COLORS.length]};" title="Stage ${st.s}: ${st.pts.toFixed(1)} pts"></div>`
               )
               .join('');
-
-            const mediaBoxHtml = primaryVid
-              ? `<div class="rubric-media-box" data-open-rubric="${item.code}" role="button" tabindex="0" aria-label="Open ${item.code} rollout video and stage pass rates">
-                  <video class="rubric-video" loop muted playsinline preload="none" data-src="${primaryVid.src}" poster="${BASE + media.img}"></video>
-                  <span class="rubric-vid-badge">${
-                    primaryVid.id === 'demo'
-                      ? '▶ Reference Demo'
-                      : `▶ ${primaryVid.label} · ${primaryVid.ps.toFixed(1)} PS`
-                  }</span>
-                  <span class="rubric-expand-btn">${modelCount > 0 ? `Compare ${modelCount} Models ↗` : 'Expand Video ↗'}</span>
-                </div>`
-              : `<div class="rubric-media-box" data-open-rubric="${item.code}" role="button" tabindex="0" aria-label="Inspect ${item.code} figure">
-                  <img src="${BASE + media.img}" alt="${item.code}" loading="lazy" />
-                  <span class="rubric-vid-badge">Dex Store · Trajectory Figure</span>
-                  <span class="rubric-expand-btn">Inspect ↗</span>
-                </div>`;
 
             return `
               <article class="rubric-card">
@@ -301,7 +363,15 @@
                   </div>
                 </div>
 
-                ${mediaBoxHtml}
+                <div class="rubric-media-box" data-open-rubric="${item.code}" role="button" tabindex="0" aria-label="Open ${item.code} rollout video and stage pass rates">
+                  <img src="${BASE + media.img}" alt="${item.code} · ${media.title}" loading="lazy" />
+                  <span class="rubric-vid-badge">${
+                    topModel
+                      ? `Top: ${topModel.label} · ${topModel.ps.toFixed(1)} PS`
+                      : 'Dex Store · Trajectory Figure'
+                  }</span>
+                  <span class="rubric-expand-btn">${hasVideo ? `▶ Play Video · ${modelCount} Models ↗` : 'Inspect Figure ↗'}</span>
+                </div>
 
                 <p class="rubric-desc">${item.desc}</p>
 
@@ -313,31 +383,7 @@
                   <div class="rubric-weight-bar">${barSegments}</div>
                 </div>
 
-                <table class="rubric-stage-table">
-                  <thead>
-                    <tr>
-                      <th>Stage</th>
-                      <th>Verifiable Completion Criterion</th>
-                      <th class="num" title="Difficulty weight d_i (1–3)">dᵢ</th>
-                      <th class="num" title="Criticality weight k_i (1–3)">kᵢ</th>
-                      <th class="num">Pts</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${item.stages
-                      .map(
-                        (st, idx) => `
-                      <tr>
-                        <td class="st-idx"><i class="st-dot" style="background:${STAGE_COLORS[idx % STAGE_COLORS.length]};"></i>S${st.s}</td>
-                        <td>${st.criterion}</td>
-                        <td class="num">${st.d}</td>
-                        <td class="num">${st.k}</td>
-                        <td class="num pts">${st.pts.toFixed(1)}</td>
-                      </tr>`
-                      )
-                      .join('')}
-                  </tbody>
-                </table>
+                ${renderStageTableHtml(item, cat, null)}
               </article>`;
           })
           .join('')
@@ -356,15 +402,13 @@
         }
       });
     });
-
-    setupLazyVideoObserver(grid);
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
     try {
       const [rubRes, evalRes] = await Promise.all([
-        fetch('stage_rubrics.json?v=20261206e'),
-        fetch(BASE + 'eval_data/per_task_metrics.json?v=20261206e'),
+        fetch('stage_rubrics.json?v=20261206g'),
+        fetch(BASE + 'eval_data/per_task_metrics.json?v=20261206g'),
       ]);
       if (rubRes.ok) rubrics = await rubRes.json();
       if (evalRes.ok) {
@@ -372,6 +416,7 @@
         evalSim = (payload && payload.tracks && payload.tracks.sim) || {};
       }
     } catch {}
+    renderFeaturedExample();
     renderRubrics();
 
     $$('[data-eval-env]').forEach(btn => {

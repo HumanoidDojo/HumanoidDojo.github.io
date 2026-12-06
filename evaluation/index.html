@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261206e" />
+  <link rel="stylesheet" href="../styles.css?v=20261206g" />
 </head>
 <body>
 
@@ -197,10 +197,13 @@
     <section class="section section-alt" id="task-browser" data-reveal>
       <div class="container">
         <div class="eyebrow">STAGE-BY-STAGE SCORING RUBRICS · TABLES 6 &amp; 7</div>
-        <h2 class="section-title">Stage-Wise Scoring &amp; Video Rollout Explorer</h2>
+        <h2 class="section-title">Stage-Wise Scoring &amp; Task Rubric Explorer</h2>
         <p class="section-subtitle" style="max-width:78ch;">
-          Every task pairs a real evaluation video with its exact stage-by-stage scoring rubric weighted by difficulty (<strong>dᵢ</strong>) and criticality (<strong>kᵢ</strong>), summing to <strong>100.0 points</strong>. Click any video to compare all 6 evaluated policies alongside live per-stage pass rates.
+          Every task is decomposed into verifiable sub-stages weighted by difficulty (<strong>dᵢ</strong>) and criticality (<strong>kᵢ</strong>), summing to <strong>100.0 points</strong>. Watch one featured rollout example below, and browse all 44 tasks as lightweight rubric cards — click any card to load its 6-model rollout videos on demand.
         </p>
+
+        <!-- Single Featured Live Video Scoring Example (fast load: only 1 video on page) -->
+        <div class="eval-featured-card" id="eval-featured-example"></div>
 
         <div class="eval-filter-bar">
           <div class="domain-filters" id="eval-env-filters" style="margin:0;">
@@ -287,10 +290,10 @@
   <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 56 tasks & rubrics 🔍"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261206e"></script>
-  <script src="../data.js?v=20261206e"></script>
-  <script src="../app.js?v=20261206e"></script>
-  <script src="../scroll-fx.js?v=20261206e"></script>
-  <script src="eval-page.js?v=20261206e"></script>
+  <script src="../dojo-bot.js?v=20261206g"></script>
+  <script src="../data.js?v=20261206g"></script>
+  <script src="../app.js?v=20261206g"></script>
+  <script src="../scroll-fx.js?v=20261206g"></script>
+  <script src="eval-page.js?v=20261206g"></script>
 </body>
 </html>
