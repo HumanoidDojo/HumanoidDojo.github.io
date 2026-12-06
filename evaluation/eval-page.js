@@ -191,7 +191,7 @@
               .map(
                 opt => `
               <button class="modal-media-pill ${opt.id === activeOpt.id ? 'active' : ''}" data-feat-opt="${opt.id}" type="button">
-                ▶ ${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(2)} PS</span>` : ''}
+                ▶ ${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(1)} PS</span>` : ''}
               </button>`
               )
               .join('')}
@@ -205,9 +205,9 @@
               ? `<div class="modal-kpi-strip" style="margin-bottom:10px;">
                   <span><strong>${activeOpt.full}</strong></span>
                   <span>·</span>
-                  <span>SR: <strong>${activeOpt.sr.toFixed(2)}%</strong></span>
+                  <span>SR: <strong>${activeOpt.sr.toFixed(1)}%</strong></span>
                   <span>·</span>
-                  <span>PS: <strong>${activeOpt.ps.toFixed(2)} / 100</strong></span>
+                  <span>PS: <strong>${activeOpt.ps.toFixed(1)} / 100</strong></span>
                   <span>·</span>
                   <span>${activeOpt.episodes} Episodes</span>
                 </div>`
@@ -271,7 +271,7 @@
               .map(
                 opt => `
               <button class="modal-media-pill ${opt.id === activeOpt.id ? 'active' : ''}" data-modal-opt="${opt.id}" type="button">
-                ${opt.type === 'video' ? '▶ ' : ''}${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(2)} PS</span>` : ''}
+                ${opt.type === 'video' ? '▶ ' : ''}${opt.label}${typeof opt.ps === 'number' ? `<span class="pill-ps">${opt.ps.toFixed(1)} PS</span>` : ''}
               </button>`
               )
               .join('')}</div>`
@@ -292,9 +292,9 @@
         ? `<div class="modal-kpi-strip">
             <span><strong>${activeOpt.full}</strong></span>
             <span>·</span>
-            <span>Success Rate: <strong>${activeOpt.sr.toFixed(2)}%</strong></span>
+            <span>Success Rate: <strong>${activeOpt.sr.toFixed(1)}%</strong></span>
             <span>·</span>
-            <span>Progress Score: <strong>${activeOpt.ps.toFixed(2)} / 100</strong></span>
+            <span>Progress Score: <strong>${activeOpt.ps.toFixed(1)} / 100</strong></span>
             <span>·</span>
             <span>${activeOpt.episodes} Eval Episodes</span>
           </div>`
@@ -374,7 +374,7 @@
                   <img src="${BASE + media.img}" alt="${item.code} · ${media.title}" loading="lazy" decoding="async" />
                   <span class="rubric-vid-badge">${
                     topModel
-                      ? `Top: ${topModel.label} · ${topModel.ps.toFixed(2)} PS`
+                      ? `Top: ${topModel.label} · ${topModel.ps.toFixed(1)} PS`
                       : item.code[0] === 'S'
                       ? 'Dex Store · Trajectory Figure'
                       : `${cat} · ${item.diff}`

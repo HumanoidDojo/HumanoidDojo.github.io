@@ -1,7 +1,7 @@
 /* ==========================================================================
-   HumanoidDojo — Official Paper V3(2) Data (2026-12-04)
+   HumanoidDojo — Official Paper V3(4) Data (2026-12-06)
    56 Tasks Across 4 Settings · 164 Verifiable Stages · 2,800 Demos
-   29 Authors · 15 Collaborating Institutions · Tables 1–5 Exact Results
+   29 Authors · 15 Collaborating Institutions · Tables 1–6 Exact Results
    ========================================================================== */
 
 window.HUMANOIDDOJO_DATA = {
@@ -510,7 +510,7 @@ window.HUMANOIDDOJO_DATA = {
     }
   ],
 
-  /* Dynamic Per-Track Schemas & Exact V3 (5) Tables 1, 4, 5, 6 (4 Separate Tracks) */
+  /* Dynamic Per-Track Schemas & Exact V3 (4) Tables 1, 4, 5, 6 (4 Separate Tracks) */
   trackSchemas: {
     sim: {
       title: 'HumanoidDojo-Main (40 Tasks)',
@@ -553,11 +553,11 @@ window.HUMANOIDDOJO_DATA = {
       { id: 'groot17-dex', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'Wuji Hand · 4 Tasks', score: 1.1, sr: 0.0, c1: 4.5, c1sr: 0.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 }
     ],
     tac: [
-      { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 29.0, sr: 14.4, c1: 34.78, c1sr: 20.0, c2: 23.23, c2sr: 8.75, dex3Tasks: { c1: 8.6, c1sr: 0.0, c2: 39.1, c2sr: 0.0, c3: 30.0, c3sr: 30.0, c4: 61.4, c4sr: 50.0 }, wujiTasks: { c1: 13.5, c1sr: 5.0, c2: 32.9, c2sr: 20.0, c3: 32.1, c3sr: 10.0, c4: 14.4, c4sr: 0.0 } },
-      { id: 'xr1-tac1', short: 'XR', model: 'XR-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 27.7, sr: 15.6, c1: 16.6, c1sr: 11.25, c2: 38.93, c2sr: 20.0, dex3Tasks: { c1: 22.9, c1sr: 20.0, c2: 16.8, c2sr: 5.0, c3: 0.0, c3sr: 0.0, c4: 26.7, c4sr: 20.0 }, wujiTasks: { c1: 34.8, c1sr: 5.0, c2: 73.5, c2sr: 70.0, c3: 30.3, c3sr: 5.0, c4: 17.1, c4sr: 0.0 } },
-      { id: 'pi05-tac1', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 22.4, sr: 13.8, c1: 6.73, c1sr: 6.25, c2: 38.05, c2sr: 21.25, dex3Tasks: { c1: 6.4, c1sr: 5.0, c2: 0.0, c2sr: 0.0, c3: 20.0, c3sr: 20.0, c4: 0.5, c4sr: 0.0 }, wujiTasks: { c1: 19.0, c1sr: 0.0, c2: 73.5, c2sr: 70.0, c3: 59.7, c3sr: 15.0, c4: 0.0, c4sr: 0.0 } },
-      { id: 'fastwam-tac1', short: 'FW', model: 'Fast-WAM', type: 'WAM', contributor: 'w/ Tactile · 8 Tasks', score: 16.5, sr: 14.4, c1: 9.83, c1sr: 8.75, c2: 23.1, c2sr: 20.0, dex3Tasks: { c1: 29.3, c1sr: 25.0, c2: 0.0, c2sr: 0.0, c3: 10.0, c3sr: 10.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 10.0, c1sr: 0.0, c2: 82.4, c2sr: 80.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 } },
-      { id: 'xiaomi-r1-tac1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 2.8, sr: 1.3, c1: 1.6, c1sr: 1.25, c2: 4.1, c2sr: 1.25, dex3Tasks: { c1: 6.4, c1sr: 5.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 4.3, c1sr: 0.0, c2: 1.8, c2sr: 0.0, c3: 10.3, c3sr: 5.0, c4: 0.0, c4sr: 0.0 } },
+      { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 29.0, sr: 14.4, c1: 34.8, c1sr: 20.0, c2: 23.2, c2sr: 8.8, dex3Tasks: { c1: 8.6, c1sr: 0.0, c2: 39.1, c2sr: 0.0, c3: 30.0, c3sr: 30.0, c4: 61.4, c4sr: 50.0 }, wujiTasks: { c1: 13.5, c1sr: 5.0, c2: 32.9, c2sr: 20.0, c3: 32.1, c3sr: 10.0, c4: 14.4, c4sr: 0.0 } },
+      { id: 'xr1-tac1', short: 'XR', model: 'XR-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 27.7, sr: 15.6, c1: 16.6, c1sr: 11.3, c2: 38.9, c2sr: 20.0, dex3Tasks: { c1: 22.9, c1sr: 20.0, c2: 16.8, c2sr: 5.0, c3: 0.0, c3sr: 0.0, c4: 26.7, c4sr: 20.0 }, wujiTasks: { c1: 34.8, c1sr: 5.0, c2: 73.5, c2sr: 70.0, c3: 30.3, c3sr: 5.0, c4: 17.1, c4sr: 0.0 } },
+      { id: 'pi05-tac1', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 22.4, sr: 13.8, c1: 6.7, c1sr: 6.3, c2: 38.1, c2sr: 21.3, dex3Tasks: { c1: 6.4, c1sr: 5.0, c2: 0.0, c2sr: 0.0, c3: 20.0, c3sr: 20.0, c4: 0.5, c4sr: 0.0 }, wujiTasks: { c1: 19.0, c1sr: 0.0, c2: 73.5, c2sr: 70.0, c3: 59.7, c3sr: 15.0, c4: 0.0, c4sr: 0.0 } },
+      { id: 'fastwam-tac1', short: 'FW', model: 'Fast-WAM', type: 'WAM', contributor: 'w/ Tactile · 8 Tasks', score: 16.5, sr: 14.4, c1: 9.8, c1sr: 8.8, c2: 23.1, c2sr: 20.0, dex3Tasks: { c1: 29.3, c1sr: 25.0, c2: 0.0, c2sr: 0.0, c3: 10.0, c3sr: 10.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 10.0, c1sr: 0.0, c2: 82.4, c2sr: 80.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 } },
+      { id: 'xiaomi-r1-tac1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 2.8, sr: 1.3, c1: 1.6, c1sr: 1.3, c2: 4.1, c2sr: 1.3, dex3Tasks: { c1: 6.4, c1sr: 5.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 4.3, c1sr: 0.0, c2: 1.8, c2sr: 0.0, c3: 10.3, c3sr: 5.0, c4: 0.0, c4sr: 0.0 } },
       { id: 'groot17-tac1', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 0.0, sr: 0.0, c1: 0.0, c1sr: 0.0, c2: 0.0, c2sr: 0.0, dex3Tasks: { c1: 0.0, c1sr: 0.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 0.0, c1sr: 0.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 } }
     ],
     real: [
@@ -629,7 +629,7 @@ window.HUMANOIDDOJO_DATA = {
     'gpt6-astra': {
       citation: 'OpenAI (2026) · Agentic Policy',
       summary: 'Agentic policy using IK + decoupled WBC with conditional experience graphs extracted from 2 expert trajectories per task (4.8% SR / 15.0 PS overall), with standout wins on O07 (60.0% SR / 71.4 PS) and I04 (20.0% / 80.0).',
-      blm: 'Agentic (2-Demo Exp.)', elm: 'IK + Decoupled WBC', clm: 'Table 10 Per-Task',
+      blm: 'Agentic (2-Demo Exp.)', elm: 'IK + Decoupled WBC', clm: 'Table 11 Per-Task',
       rollouts: [
         { env: 'Apartment', score: '11.0% SR · 23.9 PS', video: 'assets/videos/h07.mp4', poster: 'assets/tasks/h07.jpg', task: 'H07 · Transfer cup to side table' },
         { env: 'Office', score: '6.0% SR · 17.0 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o06.jpg', task: 'O06 · Open drawer & stapler' },

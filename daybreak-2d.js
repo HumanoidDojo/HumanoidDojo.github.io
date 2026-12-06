@@ -202,12 +202,12 @@
       const bestAgent = agents.length ? agents[0] : null;
       const agentRadius = bestAgent ? Math.max(36, (bestAgent.val / 100) * BEAM_LEN) : 0.15 * BEAM_LEN;
       const agentLabel = bestAgent
-        ? `AGENT HORIZON · ${bestAgent.row.model} (${this.metric === 'sr' ? bestAgent.val.toFixed(2) + '%' : bestAgent.val.toFixed(2)})`
+        ? `AGENT HORIZON · ${bestAgent.row.model} (${this.metric === 'sr' ? bestAgent.val.toFixed(1) + '%' : bestAgent.val.toFixed(1)})`
         : 'EVENT HORIZON';
 
       const angleDeg = (Math.atan2(DY, DX) * 180) / Math.PI;
       const midFrontier = beamPoint(Math.min(72, (topVal + 100) * 0.48));
-      const remain = Math.max(0, 100 - topVal).toFixed(2);
+      const remain = Math.max(0, 100 - topVal).toFixed(1);
 
       // Short subtle stems connecting each ON-BEAM logo to its alternating caption pill
       const stemsSvg = this.models
@@ -315,7 +315,7 @@
       ordered.forEach(m => {
         const isTop = m.rank === 1;
         const isPodium = m.rank <= 3;
-        const scoreStr = this.metric === 'sr' ? `${m.val.toFixed(2)}%` : m.val.toFixed(2);
+        const scoreStr = this.metric === 'sr' ? `${m.val.toFixed(1)}%` : m.val.toFixed(1);
         const logoInner = m.logo
           ? `<img class="db2d-logo-img" src="${m.logo}" alt="${m.row.model}" />`
           : `<span class="db2d-logo-fallback">${m.row.model.slice(0, 2)}</span>`;
