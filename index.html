@@ -281,10 +281,10 @@
             </p>
           </div>
           <div class="halo-clip-switch" role="group" aria-label="Select task to inspect">
-            <button class="domain-pill active" data-hclip="R07" type="button">R07 · Basket</button>
-            <button class="domain-pill" data-hclip="I09" type="button">I09 · Cart</button>
-            <button class="domain-pill" data-hclip="H08" type="button">H08 · Fridge</button>
+            <button class="domain-pill active" data-hclip="H08" type="button">H08 · Fridge</button>
+            <button class="domain-pill" data-hclip="R07" type="button">R07 · Basket</button>
             <button class="domain-pill" data-hclip="H10" type="button">H10 · Bin</button>
+            <button class="domain-pill" data-hclip="I09" type="button">I09 · Cart</button>
           </div>
         </div>
 
@@ -297,15 +297,15 @@
                 <div class="halo-lane-pills" id="halo-policy-pills" role="group" aria-label="Select policy rollout or reference demo"></div>
               </div>
               <div class="halo-vid-wrap">
-                <video id="halo-demo-vid" autoplay loop muted playsinline poster="assets/tasks/r07.jpg">
-                  <source src="eval_data/rollouts/xiaomi-r1/R07.mp4" type="video/mp4" />
+                <video id="halo-demo-vid" autoplay loop muted playsinline poster="assets/tasks/h08.jpg">
+                  <source src="assets/videos/h08.mp4" type="video/mp4" />
                 </video>
-                <div class="halo-status-pill"><span class="halo-live-dot"></span> <span id="halo-status-text">Xiaomi-R1 · 85.2 PS · 70.0% SR</span></div>
+                <div class="halo-status-pill"><span class="halo-live-dot"></span> <span id="halo-status-text">Reference Demo · Full Trajectory</span></div>
                 <div class="halo-prog-track"><div class="halo-prog-fill" id="halo-prog-fill"></div></div>
               </div>
               <div class="halo-prompt-row">
-                <span class="halo-prompt-badge" id="halo-task-badge">R07 · ELM</span>
-                <span id="halo-prompt-text">Bend down to lift a shopping basket from the floor and place it on the checkout counter.</span>
+                <span class="halo-prompt-badge" id="halo-task-badge">H08 · CLM</span>
+                <span id="halo-prompt-text">Open the refrigerator and transfer the apple to the sink.</span>
               </div>
             </div>
 
@@ -451,9 +451,10 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
   <dojo-bot id="floating-dojo-bot" size="92" floating greeting="Hi! Welcome to HumanoidDojo ✨"></dojo-bot>
 
-  <script src="dojo-bot.js?v=20261206f"></script>
-  <script src="data.js?v=20261206f"></script>
-  <script src="app.js?v=20261206f"></script>
-  <script src="scroll-fx.js?v=20261206f"></script>
+  <script src="dojo-bot.js?v=20261206h"></script>
+  <script src="data.js?v=20261206h"></script>
+  <script src="evaluation/stage_rubrics.js?v=20261206h"></script>
+  <script src="app.js?v=20261206h"></script>
+  <script src="scroll-fx.js?v=20261206h"></script>
 </body>
 </html>

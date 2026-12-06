@@ -4,9 +4,9 @@
    2. Viewport gating (.is-off) to pause off-screen marquees & videos
    3. Subtle Hero scroll-depth parallax morph
    4. Real Stage-Wise Diagnostics & Policy Rollout Inspector (#architecture)
-      - 100% real data from evaluation/stage_rubrics.json (Table 6) &
-        eval_data/per_task_metrics.json (20-episode empirical stage pass rates)
-      - Zero synthetic telemetry or approximated scores
+      - Instant synchronous render from window.HUMANOIDDOJO_RUBRICS (0 ms wait)
+      - Defaults to ultra-lightweight Reference Demo (~54 KB) for instant load
+      - Hydrates real 20-episode policy rollouts asynchronously in background
    ============================================================================ */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
@@ -15,9 +15,6 @@
   const asset = p => (p && !/^https?:|^\//.test(p) ? BASE + p : p);
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* --------------------------------------------------------------------------
-     1. Scroll-Triggered Reveals & Viewport Gating (.is-off)
-     -------------------------------------------------------------------------- */
   function initScrollChoreography() {
     const revealEls = $$('[data-reveal]');
     if (reducedMotion || !('IntersectionObserver' in window)) {
@@ -49,7 +46,6 @@
       $$('.marquee-wrapper, #halo-stack-card').forEach(el => gateObs.observe(el));
     }
 
-    // Subtle Apple-style Hero scroll-depth morph as user scrolls into Paper Overview
     const heroFrame = $('.hero-main-frame');
     if (heroFrame && !reducedMotion) {
       let ticking = false;
@@ -73,9 +69,6 @@
     }
   }
 
-  /* --------------------------------------------------------------------------
-     2. Real Stage-Wise Diagnostics & Policy Rollout Inspector (#architecture)
-     -------------------------------------------------------------------------- */
   const STAGE_COLORS = ['#4db4bc', '#3ba7f0', '#2d5fd9', '#6366f1', '#8b5cf6', '#ec4899'];
   const MODEL_ORDER = [
     { id: 'xiaomi-r1', label: 'Xiaomi-R1', full: 'Xiaomi-Robotics-1' },
@@ -86,10 +79,10 @@
     { id: 'groot17', label: 'GR00T N1.7', full: 'GR00T N1.7' },
   ];
   const DEMO_MAP = {
-    R07: { video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg' },
-    I09: { video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg' },
     H08: { video: 'assets/videos/h08.mp4', poster: 'assets/tasks/h08.jpg' },
+    R07: { video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg' },
     H10: { video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg' },
+    I09: { video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg' },
   };
 
   function rateColor(pct) {
@@ -99,7 +92,7 @@
     return '#64748b';
   }
 
-  async function initRealStageInspector() {
+  function initRealStageInspector() {
     const card = $('#halo-stack-card');
     const vid = $('#halo-demo-vid');
     const stageList = $('#halo-stage-list');
@@ -115,40 +108,15 @@
     const playBtn = $('#halo-play-btn');
 
     let rubricsByCode = {};
+    if (Array.isArray(window.HUMANOIDDOJO_RUBRICS)) {
+      window.HUMANOIDDOJO_RUBRICS.forEach(item => { rubricsByCode[item.code] = item; });
+    }
     let evalSim = {};
 
-    try {
-      const [rubRes, evalRes] = await Promise.all([
-        fetch(asset('evaluation/stage_rubrics.json?v=20261206f')),
-        fetch(asset('eval_data/per_task_metrics.json?v=20261206f')),
-      ]);
-      if (rubRes.ok) {
-        const list = await rubRes.json();
-        list.forEach(item => { rubricsByCode[item.code] = item; });
-      }
-      if (evalRes.ok) {
-        const payload = await evalRes.json();
-        evalSim = (payload && payload.tracks && payload.tracks.sim) || {};
-      }
-    } catch {}
-
-    let activeTask = 'R07';
-    let activeSource = null; // policy id or 'demo'
+    let activeTask = 'H08';
+    let activeSource = 'demo';
     let paused = false;
     let speed = 1.0;
-
-    function getBestPolicyId(code) {
-      let bestId = 'demo';
-      let bestPs = -1;
-      MODEL_ORDER.forEach(m => {
-        const e = evalSim[m.id] && evalSim[m.id][code];
-        if (e && e.ps > bestPs) {
-          bestPs = e.ps;
-          bestId = m.id;
-        }
-      });
-      return bestId;
-    }
 
     function renderInspector() {
       const rubric = rubricsByCode[activeTask];
@@ -156,10 +124,21 @@
 
       const demo = DEMO_MAP[activeTask] || {};
       const opts = [];
+      if (demo.video) {
+        opts.push({
+          id: 'demo',
+          label: 'Demo',
+          full: 'Reference Teleop Demonstration',
+          video: demo.video,
+          isDemo: true,
+        });
+      }
+
+      const polOpts = [];
       MODEL_ORDER.forEach(m => {
         const e = evalSim[m.id] && evalSim[m.id][activeTask];
         if (e && e.video) {
-          opts.push({
+          polOpts.push({
             id: m.id,
             label: m.label,
             full: m.full,
@@ -171,27 +150,14 @@
           });
         }
       });
-      opts.sort((a, b) => (b.ps - a.ps) || (b.sr - a.sr));
-      if (demo.video) {
-        opts.push({
-          id: 'demo',
-          label: 'Demo',
-          full: 'Reference Teleop Demonstration',
-          video: demo.video,
-          isDemo: true,
-        });
-      }
+      polOpts.sort((a, b) => (b.ps - a.ps) || (b.sr - a.sr));
+      opts.push(...polOpts);
 
-      if (!activeSource || !opts.some(o => o.id === activeSource)) {
-        activeSource = getBestPolicyId(activeTask);
-      }
       const cur = opts.find(o => o.id === activeSource) || opts[0];
       if (!cur) return;
 
-      // Update task tabs
       $$('[data-hclip]').forEach(b => b.classList.toggle('active', b.dataset.hclip === activeTask));
 
-      // Render policy pills
       if (policyPills) {
         policyPills.innerHTML = opts
           .map(
@@ -208,7 +174,6 @@
         });
       }
 
-      // Update video
       const nextSrc = asset(cur.video);
       if (vid.dataset.loadedSrc !== nextSrc) {
         vid.dataset.loadedSrc = nextSrc;
@@ -266,11 +231,10 @@
         .join('');
     }
 
-    // Task switcher
     $$('[data-hclip]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeTask = btn.dataset.hclip;
-        activeSource = getBestPolicyId(activeTask);
+        activeSource = 'demo';
         renderInspector();
       });
     });
@@ -293,14 +257,35 @@
       });
     });
 
-    // Smooth real video playback bar (no synthetic waves)
     vid.addEventListener('timeupdate', () => {
       if (progFill && vid.duration && isFinite(vid.duration) && vid.duration > 0) {
         progFill.style.width = `${((vid.currentTime / vid.duration) * 100).toFixed(1)}%`;
       }
     });
 
-    renderInspector();
+    // 1. Instant render from synchronous rubrics
+    if (Object.keys(rubricsByCode).length) {
+      renderInspector();
+    } else {
+      fetch(asset('evaluation/stage_rubrics.json?v=20261206h'))
+        .then(r => (r.ok ? r.json() : []))
+        .then(list => {
+          list.forEach(item => { rubricsByCode[item.code] = item; });
+          renderInspector();
+        })
+        .catch(() => {});
+    }
+
+    // 2. Non-blocking background hydration of real 20-episode policy rollouts
+    fetch(asset('eval_data/per_task_metrics.json?v=20261206h'))
+      .then(r => (r.ok ? r.json() : null))
+      .then(payload => {
+        if (payload && payload.tracks && payload.tracks.sim) {
+          evalSim = payload.tracks.sim;
+          renderInspector();
+        }
+      })
+      .catch(() => {});
   }
 
   document.addEventListener('DOMContentLoaded', () => {

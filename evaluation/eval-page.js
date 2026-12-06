@@ -1,9 +1,10 @@
 /* ============================================================================
    HumanoidDojo — Evaluation Sub-Page: Stage-Wise Scoring & Task Rubric Explorer
-   Fast-load architecture:
-   - 1 Featured Video Example at top (loads only 1 MP4 at a time)
-   - All 44 Task Rubric Cards use lightweight lazy images (~107 KB avg)
-   - Clicking any card streams that single task's 6-model rollout videos on demand
+   Instant-render, low-bandwidth architecture:
+   - Loads 44 rubrics synchronously from window.HUMANOIDDOJO_RUBRICS (0 ms wait)
+   - Hydrates eval_data/per_task_metrics.json asynchronously without blocking UI
+   - 1 Featured Video Example defaults to lightweight Reference Demo (~54 KB)
+   - Grid defaults to 10 cards on All(44) with "Show all" button + lazy images
    ============================================================================ */
 (function () {
   const DATA = window.HUMANOIDDOJO_DATA;
@@ -13,7 +14,7 @@
 
   const CAT_MAP = { H: 'Apartment', O: 'Office', R: 'Retail', I: 'Industry', S: 'Dex Store' };
   const STAGE_COLORS = ['#4db4bc', '#3ba7f0', '#2d5fd9', '#6366f1', '#8b5cf6', '#ec4899'];
-  const FEATURED_CODES = ['R07', 'I09', 'H08', 'O01'];
+  const FEATURED_CODES = ['H08', 'R07', 'H10', 'I09'];
   const MODEL_META = {
     'xiaomi-r1': { label: 'Xiaomi-R1', full: 'Xiaomi-Robotics-1' },
     fastwam: { label: 'Fast-WAM', full: 'Fast-WAM' },
@@ -23,13 +24,14 @@
     groot17: { label: 'GR00T N1.7', full: 'GR00T N1.7' },
   };
 
-  let rubrics = [];
+  let rubrics = Array.isArray(window.HUMANOIDDOJO_RUBRICS) ? window.HUMANOIDDOJO_RUBRICS : [];
   let evalSim = {};
   let envFilter = 'ALL';
   let diffFilter = 'ALL';
   let query = '';
-  let featCode = 'R07';
-  let featOptId = null;
+  let showAllInAllTab = false;
+  let featCode = 'H08';
+  let featOptId = 'demo';
 
   function findTaskMedia(code) {
     const pool = (DATA && DATA.allTasks) || [];
@@ -43,6 +45,17 @@
   function getMediaOptions(code) {
     const media = findTaskMedia(code);
     const options = [];
+
+    if (media.demoVideo) {
+      options.push({
+        id: 'demo',
+        label: 'Reference Demo',
+        full: 'Reference Demonstration (Fast Preview)',
+        type: 'video',
+        src: BASE + media.demoVideo,
+        poster: BASE + media.img,
+      });
+    }
 
     const modelOpts = [];
     Object.keys(MODEL_META).forEach(modKey => {
@@ -65,17 +78,6 @@
 
     modelOpts.sort((a, b) => (b.ps - a.ps) || (b.sr - a.sr));
     options.push(...modelOpts);
-
-    if (media.demoVideo) {
-      options.push({
-        id: 'demo',
-        label: 'Reference Demo',
-        full: 'Reference Demonstration',
-        type: 'video',
-        src: BASE + media.demoVideo,
-        poster: BASE + media.img,
-      });
-    }
 
     options.push({
       id: 'figure',
@@ -139,7 +141,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     1. Single Featured Live Video Example (only 1 <video> on the entire page)
+     1. Single Featured Live Video Example (defaults to fast ~54 KB Reference Demo)
      -------------------------------------------------------------------------- */
   function renderFeaturedExample() {
     const host = $('#eval-featured-example');
@@ -165,7 +167,7 @@
     host.innerHTML = `
       <div class="eval-feat-head">
         <div>
-          <span class="eval-feat-eyebrow">FEATURED VIDEO EXAMPLE · ON-DEMAND STREAMING</span>
+          <span class="eval-feat-eyebrow">FEATURED VIDEO EXAMPLE · FAST PREVIEW</span>
           <h3 class="eval-feat-title">${item.code} · ${media.title}</h3>
         </div>
         <div class="eval-feat-tasks" role="group" aria-label="Switch featured example task">
@@ -180,7 +182,7 @@
       <div class="eval-feat-grid">
         <div class="eval-feat-left">
           <div class="eval-feat-vid-wrap">
-            <video autoplay loop muted playsinline controls poster="${activeOpt.poster || BASE + media.img}">
+            <video autoplay loop muted playsinline controls preload="metadata" poster="${activeOpt.poster || BASE + media.img}">
               <source src="${activeOpt.src}" type="video/mp4" />
             </video>
           </div>
@@ -226,7 +228,7 @@
     $$('[data-feat-task]', host).forEach(btn => {
       btn.addEventListener('click', () => {
         featCode = btn.dataset.featTask;
-        featOptId = null;
+        featOptId = 'demo';
         renderFeaturedExample();
       });
     });
@@ -257,7 +259,7 @@
     function renderModalContent() {
       const wrap = $('#modal-img-wrap');
       if (activeOpt.type === 'video') {
-        wrap.innerHTML = `<video id="modal-video" autoplay loop muted playsinline controls poster="${activeOpt.poster || ''}" style="width:100%;max-height:430px;display:block;object-fit:contain;background:#0b1120;"><source src="${activeOpt.src}" type="video/mp4" /></video>`;
+        wrap.innerHTML = `<video id="modal-video" autoplay loop muted playsinline controls preload="metadata" poster="${activeOpt.poster || ''}" style="width:100%;max-height:430px;display:block;object-fit:contain;background:#0b1120;"><source src="${activeOpt.src}" type="video/mp4" /></video>`;
       } else {
         wrap.innerHTML = `<img src="${activeOpt.src}" alt="${item.code}" style="width:100%;display:block;background:#ffffff;" />`;
       }
@@ -311,7 +313,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     3. Lightweight 44-Task Rubric Grid (fast lazy images only; click for video)
+     3. Fast Rubric Grid (10 cards initially on All tab; lazy async images)
      -------------------------------------------------------------------------- */
   function renderRubrics() {
     const grid = $('#eval-task-grid');
@@ -330,14 +332,19 @@
       return true;
     });
 
+    const isCapped = envFilter === 'ALL' && diffFilter === 'ALL' && !q && !showAllInAllTab && list.length > 10;
+    const visibleList = isCapped ? list.slice(0, 10) : list;
+
     const countEl = $('#eval-rubric-count');
     if (countEl) {
       const stageTotal = list.reduce((acc, x) => acc + x.stages.length, 0);
-      countEl.textContent = `Showing ${list.length} tasks · ${stageTotal} verifiable stages (click any card to stream rollout videos on demand)`;
+      countEl.textContent = isCapped
+        ? `Showing first 10 of ${list.length} tasks (${stageTotal} total verifiable stages · filter by scene or click below to load all)`
+        : `Showing ${list.length} tasks · ${stageTotal} verifiable stages (click any card to stream rollout videos on demand)`;
     }
 
-    grid.innerHTML = list.length
-      ? list
+    const cardsHtml = visibleList.length
+      ? visibleList
           .map(item => {
             const { media, options, modelCount } = getMediaOptions(item.code);
             const cat = CAT_MAP[item.code[0]] || 'Main';
@@ -364,13 +371,21 @@
                 </div>
 
                 <div class="rubric-media-box" data-open-rubric="${item.code}" role="button" tabindex="0" aria-label="Open ${item.code} rollout video and stage pass rates">
-                  <img src="${BASE + media.img}" alt="${item.code} · ${media.title}" loading="lazy" />
+                  <img src="${BASE + media.img}" alt="${item.code} · ${media.title}" loading="lazy" decoding="async" />
                   <span class="rubric-vid-badge">${
                     topModel
                       ? `Top: ${topModel.label} · ${topModel.ps.toFixed(1)} PS`
-                      : 'Dex Store · Trajectory Figure'
+                      : item.code[0] === 'S'
+                      ? 'Dex Store · Trajectory Figure'
+                      : `${cat} · ${item.diff}`
                   }</span>
-                  <span class="rubric-expand-btn">${hasVideo ? `▶ Play Video · ${modelCount} Models ↗` : 'Inspect Figure ↗'}</span>
+                  <span class="rubric-expand-btn">${
+                    hasVideo
+                      ? modelCount > 0
+                        ? `▶ Play Video · ${modelCount} Models ↗`
+                        : '▶ Play Video ↗'
+                      : 'Inspect Figure ↗'
+                  }</span>
                 </div>
 
                 <p class="rubric-desc">${item.desc}</p>
@@ -389,6 +404,22 @@
           .join('')
       : `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);">No matching tasks or stages found. Try clearing filters.</div>`;
 
+    const showMoreHtml = isCapped
+      ? `<div style="grid-column:1/-1;text-align:center;padding:12px 0 6px;">
+          <button class="outline-cta" id="eval-show-all-btn" type="button">Show all ${list.length} tasks (${list.length - visibleList.length} more) ↓</button>
+        </div>`
+      : '';
+
+    grid.innerHTML = cardsHtml + showMoreHtml;
+
+    const showAllBtn = $('#eval-show-all-btn', grid);
+    if (showAllBtn) {
+      showAllBtn.addEventListener('click', () => {
+        showAllInAllTab = true;
+        renderRubrics();
+      });
+    }
+
     $$('[data-open-rubric]', grid).forEach(el => {
       const open = () => {
         const hit = rubrics.find(x => x.code === el.dataset.openRubric);
@@ -404,20 +435,35 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', async () => {
-    try {
-      const [rubRes, evalRes] = await Promise.all([
-        fetch('stage_rubrics.json?v=20261206g'),
-        fetch(BASE + 'eval_data/per_task_metrics.json?v=20261206g'),
-      ]);
-      if (rubRes.ok) rubrics = await rubRes.json();
-      if (evalRes.ok) {
-        const payload = await evalRes.json();
-        evalSim = (payload && payload.tracks && payload.tracks.sim) || {};
-      }
-    } catch {}
-    renderFeaturedExample();
-    renderRubrics();
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Render IMMEDIATELY from synchronous stage_rubrics.js (0 ms wait!)
+    if (rubrics.length) {
+      renderFeaturedExample();
+      renderRubrics();
+    } else {
+      fetch('stage_rubrics.json?v=20261206h')
+        .then(r => (r.ok ? r.json() : []))
+        .then(data => {
+          if (Array.isArray(data) && data.length) {
+            rubrics = data;
+            renderFeaturedExample();
+            renderRubrics();
+          }
+        })
+        .catch(() => {});
+    }
+
+    // 2. Hydrate per_task_metrics.json asynchronously in background (never blocks page!)
+    fetch(BASE + 'eval_data/per_task_metrics.json?v=20261206h')
+      .then(r => (r.ok ? r.json() : null))
+      .then(payload => {
+        if (payload && payload.tracks && payload.tracks.sim) {
+          evalSim = payload.tracks.sim;
+          renderFeaturedExample();
+          renderRubrics();
+        }
+      })
+      .catch(() => {});
 
     $$('[data-eval-env]').forEach(btn => {
       btn.addEventListener('click', () => {
