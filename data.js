@@ -12,7 +12,7 @@ window.HUMANOIDDOJO_DATA = {
     'Jiangbo Pei<sup>1,*,§,‡</sup>', 'Feifan Wen<sup>1,§</sup>', 'Senrong Chen<sup>4,§</sup>',
     'Maosheng Sun<sup>1,§</sup>', 'Yujie Wei<sup>1,§</sup>', 'Zerong Guan<sup>1</sup>',
     'Kaiyang Li<sup>1</sup>', 'Xuhua Song<sup>1</sup>', 'Wenxun Zheng<sup>1</sup>',
-    'Shangchen Zhou<sup>5</sup>', 'Huiping Cao<sup>2</sup>', 'Weili Guan<sup>1,3</sup>',
+    'Shangchen Zhou<sup>5</sup>', 'Guiping Cao<sup>2</sup>', 'Weili Guan<sup>1,3</sup>',
     'Ruiheng Zhang<sup>6</sup>', 'Xiu Su<sup>7</sup>', 'Xiaoxiao Long<sup>8</sup>',
     'Qiang Zhang<sup>9</sup>', 'Sicheng Zhao<sup>4</sup>', 'Xiaobo Xia<sup>9</sup>',
     'Jufeng Yang<sup>10</sup>', 'Bo Zhao<sup>11</sup>', 'Tongliang Liu<sup>12</sup>',
@@ -672,7 +672,7 @@ window.HUMANOIDDOJO_DATA = {
 
   bibtex: `@article{guo2026humanoiddojo,
   title   = {HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks},
-  author  = {Guo, Erxin and Kang, Jiaxu and Huang, Yucheng and Pei, Jiangbo and Wen, Feifan and Chen, Senrong and Sun, Maosheng and Wei, Yujie and Guan, Zerong and Li, Kaiyang and Song, Xuhua and Zheng, Wenxun and Zhou, Shangchen and Cao, Huiping and Guan, Weili and Zhang, Ruiheng and Su, Xiu and Long, Xiaoxiao and Zhang, Qiang and Zhao, Sicheng and Xia, Xiaobo and Yang, Jufeng and Zhao, Bo and Liu, Tongliang and Lin, Liang and Lu, Cewu and Gong, Yihong and Wang, Tianmiao and Yang, Shuo},
+  author  = {Guo, Erxin and Kang, Jiaxu and Huang, Yucheng and Pei, Jiangbo and Wen, Feifan and Chen, Senrong and Sun, Maosheng and Wei, Yujie and Guan, Zerong and Li, Kaiyang and Song, Xuhua and Zheng, Wenxun and Zhou, Shangchen and Cao, Guiping and Guan, Weili and Zhang, Ruiheng and Su, Xiu and Long, Xiaoxiao and Zhang, Qiang and Zhao, Sicheng and Xia, Xiaobo and Yang, Jufeng and Zhao, Bo and Liu, Tongliang and Lin, Liang and Lu, Cewu and Gong, Yihong and Wang, Tianmiao and Yang, Shuo},
   journal = {arXiv preprint arXiv:2612.xxxxx},
   year    = {2026},
   url     = {https://humanoiddojo.github.io/}
