@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HumanoidDojo — Official Paper V3(4) Data (2026-12-06)
+   HumanoidDojo — Official Paper V3(6) Data (2026-12-06)
    56 Tasks Across 4 Settings · 164 Verifiable Stages · 2,800 Demos
    29 Authors · 15 Collaborating Institutions · Tables 1–6 Exact Results
    ========================================================================== */
@@ -95,7 +95,7 @@ window.HUMANOIDDOJO_DATA = {
   keyFindings: [
     {
       tag: 'DIFFICULTY CLIFF',
-      stat: '27.6% → 19.2% → 3.6%',
+      stat: '28.9% → 18.4% → 3.6%',
       desc: 'Average SR across 6 learned policies drops sharply from Basic (BLM) to Extended (ELM) and Coupled (CLM) tasks—hitting 0.0% on Office CLM.'
     },
     {
@@ -569,12 +569,12 @@ window.HUMANOIDDOJO_DATA = {
     ]
   },
 
-  /* Table 2 Difficulty Breakdown (BLM / ELM / CLM Average SR & PS across 4 envs) */
+  /* Table 2 Difficulty Breakdown (BLM / ELM / CLM Average SR & PS across 4 envs, V3(6)) */
   modelDetails: {
     'xiaomi-r1': {
       citation: 'X. R. Team et al. (2026)',
       summary: 'Highest overall SR (30.8%) and PS (44.0) on HumanoidDojo-Main, with a standout +21 pp lead in Retail (43.5% SR / 54.9 PS).',
-      blm: '46.3% / 54.1', elm: '31.0% / 46.5', clm: '6.9% / 22.8',
+      blm: '46.3% / 53.2', elm: '31.0% / 47.0', clm: '6.9% / 22.8',
       rollouts: [
         { env: 'Apartment', score: '30.0% SR · 37.6 PS', video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: 'H10 · Pack toy & transport bin' },
         { env: 'Office', score: '21.5% SR · 35.1 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
@@ -585,7 +585,7 @@ window.HUMANOIDDOJO_DATA = {
     'fastwam': {
       citation: 'Yuan et al. (2026)',
       summary: 'Strongest World-Action Model (27.0% SR / 38.1 PS), achieving the highest SR in Apartment (34.5%), Office (22.5%), and Industry (28.5%).',
-      blm: '40.4% / 45.9', elm: '28.5% / 40.9', clm: '3.1% / 19.8',
+      blm: '37.9% / 42.1', elm: '30.0% / 43.1', clm: '3.1% / 19.8',
       rollouts: [
         { env: 'Apartment', score: '34.5% SR · 41.9 PS', video: 'assets/videos/h08.mp4', poster: 'assets/tasks/h08.jpg', task: 'H08 · Open fridge & retrieve apple' },
         { env: 'Office', score: '22.5% SR · 33.8 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o08.jpg', task: 'O04 · Retrieve slanted file box' },
@@ -596,7 +596,7 @@ window.HUMANOIDDOJO_DATA = {
     'pi05': {
       citation: 'Black et al. (2025)',
       summary: 'Balanced generalist VLA (21.5% SR / 35.9 PS), leading all policies on Coupled Loco-Manipulation (CLM) tasks in Apartment (20.0% SR) and Industry (12.5% SR).',
-      blm: '28.8% / 39.5', elm: '22.5% / 37.8', clm: '8.1% / 25.9',
+      blm: '32.9% / 40.8', elm: '20.0% / 37.0', clm: '8.1% / 25.9',
       rollouts: [
         { env: 'Apartment', score: '29.0% SR · 39.8 PS', video: 'assets/videos/h07.mp4', poster: 'assets/tasks/h07.jpg', task: 'H07 · Transfer cup to side table' },
         { env: 'Office', score: '17.5% SR · 31.7 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
@@ -607,7 +607,7 @@ window.HUMANOIDDOJO_DATA = {
     'xr1': {
       citation: 'Fan et al. (2026)',
       summary: 'Strong dexterous generalization: 18.5% SR / 28.5 PS on Main and #1 on HumanoidDojo-Dex (31.3% SR / 45.6 PS with 20-DoF Wuji Hand v1).',
-      blm: '29.6% / 37.3', elm: '18.3% / 28.6', clm: '2.5% / 15.3',
+      blm: '34.6% / 40.4', elm: '15.3% / 26.7', clm: '2.5% / 15.3',
       rollouts: [
         { env: 'Apartment', score: '21.5% SR · 33.1 PS', video: 'assets/videos/h04.mp4', poster: 'assets/tasks/h06.jpg', task: 'H04 · Open washing machine' },
         { env: 'Office', score: '16.0% SR · 26.6 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o08.jpg', task: 'O04 · Retrieve file box' },
@@ -618,7 +618,7 @@ window.HUMANOIDDOJO_DATA = {
     'psi0': {
       citation: 'Wei, Jing, et al. (2026)',
       summary: 'Humanoid-focused VLA evaluated across all 4 settings (12.0% SR / 23.0 PS on Main, #1 PS on Tac at 29.0, and the only policy to solve RW4 on physical Unitree G1).',
-      blm: '18.3% / 22.9', elm: '12.5% / 26.6', clm: '1.3% / 14.0',
+      blm: '19.2% / 23.6', elm: '12.0% / 26.2', clm: '1.3% / 14.1',
       rollouts: [
         { env: 'Apartment', score: '17.0% SR · 24.9 PS', video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: 'H10 · Pack toy & transport bin' },
         { env: 'Office', score: '8.0% SR · 20.1 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
@@ -640,7 +640,7 @@ window.HUMANOIDDOJO_DATA = {
     'groot17': {
       citation: 'NVIDIA (2025)',
       summary: 'Generalist VLA baseline (1.9% SR / 7.6 PS on Main; 0.0% on Real), highlighting the difficulty of multi-stage whole-body loco-manipulation.',
-      blm: '2.1% / 7.2', elm: '2.5% / 8.7', clm: '0.0% / 5.6',
+      blm: '2.5% / 7.6', elm: '2.3% / 8.4', clm: '0.0% / 5.6',
       rollouts: [
         { env: 'Apartment', score: '0.5% SR · 1.8 PS', video: 'assets/videos/h04.mp4', poster: 'assets/tasks/h04.jpg', task: 'H04 · Open washing machine' },
         { env: 'Office', score: '3.0% SR · 11.8 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o04.jpg', task: 'O04 · Retrieve file box' },
