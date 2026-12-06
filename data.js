@@ -76,7 +76,7 @@ window.HUMANOIDDOJO_DATA = {
     {
       date: '2026-11-28',
       latest: false,
-      en: 'Completed systematic <strong>HumanoidDojo-Main</strong> benchmarking (Table 1): <strong>Xiaomi-Robotics-1</strong> leads at <strong>30.8% SR / 44.0 PS</strong>, followed by <strong>Fast-WAM</strong> (27.0% / 38.1) and <strong>π0.5</strong> (21.5% / 35.9).'
+      en: 'Completed systematic <strong>HumanoidDojo-Main</strong> benchmarking (Table 1): <strong>Xiaomi-Robotics-1</strong> leads at <strong>30.8% SR / 44.0 PS</strong>, followed by <strong>Fast-WAM</strong> (27.0% / 38.1) and <strong>π0.5</strong> (21.5% / 36.0).'
     },
     {
       date: '2026-11-20',
@@ -536,9 +536,9 @@ window.HUMANOIDDOJO_DATA = {
 
   leaderboard: {
     sim: [
-      { id: 'xiaomi-r1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'SONIC · BS 64', score: 44.0, sr: 30.8, c1: 37.6, c1sr: 30.0, c2: 35.1, c2sr: 21.5, c3: 54.9, c3sr: 43.5, c4: 48.3, c4sr: 28.0 },
+      { id: 'xiaomi-r1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'SONIC · BS 64', score: 44.0, sr: 30.8, c1: 37.6, c1sr: 30.0, c2: 35.1, c2sr: 21.5, c3: 54.9, c3sr: 43.5, c4: 48.4, c4sr: 28.0 },
       { id: 'fastwam', short: 'FW', model: 'Fast-WAM', type: 'WAM', contributor: 'SONIC · BS 128', score: 38.1, sr: 27.0, c1: 41.9, c1sr: 34.5, c2: 33.8, c2sr: 22.5, c3: 29.7, c3sr: 22.5, c4: 47.2, c4sr: 28.5 },
-      { id: 'pi05', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'SONIC · BS 128', score: 35.9, sr: 21.5, c1: 39.8, c1sr: 29.0, c2: 31.7, c2sr: 17.5, c3: 31.7, c3sr: 19.5, c4: 40.6, c4sr: 20.0 },
+      { id: 'pi05', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'SONIC · BS 128', score: 36.0, sr: 21.5, c1: 39.8, c1sr: 29.0, c2: 31.7, c2sr: 17.5, c3: 31.7, c3sr: 19.5, c4: 40.6, c4sr: 20.0 },
       { id: 'xr1', short: 'XR', model: 'XR-1', type: 'VLA', contributor: 'SONIC · BS 128', score: 28.5, sr: 18.5, c1: 33.1, c1sr: 21.5, c2: 26.6, c2sr: 16.0, c3: 26.8, c3sr: 18.0, c4: 27.6, c4sr: 18.5 },
       { id: 'psi0', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'SONIC · BS 128', score: 23.0, sr: 12.0, c1: 24.9, c1sr: 17.0, c2: 20.1, c2sr: 8.0, c3: 22.2, c3sr: 14.0, c4: 24.7, c4sr: 9.0 },
       { id: 'gpt6-astra', short: 'G6', model: 'GPT-6-Astra', type: 'Agent', contributor: 'Agentic · IK+WBC', score: 15.0, sr: 4.8, c1: 23.9, c1sr: 11.0, c2: 17.0, c2sr: 6.0, c3: 3.1, c3sr: 0.0, c4: 15.9, c4sr: 2.0 },
@@ -554,10 +554,10 @@ window.HUMANOIDDOJO_DATA = {
     ],
     tac: [
       { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 29.0, sr: 14.4, c1: 34.8, c1sr: 20.0, c2: 23.2, c2sr: 8.8, dex3Tasks: { c1: 8.6, c1sr: 0.0, c2: 39.1, c2sr: 0.0, c3: 30.0, c3sr: 30.0, c4: 61.4, c4sr: 50.0 }, wujiTasks: { c1: 13.5, c1sr: 5.0, c2: 32.9, c2sr: 20.0, c3: 32.1, c3sr: 10.0, c4: 14.4, c4sr: 0.0 } },
-      { id: 'xr1-tac1', short: 'XR', model: 'XR-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 27.7, sr: 15.6, c1: 16.6, c1sr: 11.3, c2: 38.9, c2sr: 20.0, dex3Tasks: { c1: 22.9, c1sr: 20.0, c2: 16.8, c2sr: 5.0, c3: 0.0, c3sr: 0.0, c4: 26.7, c4sr: 20.0 }, wujiTasks: { c1: 34.8, c1sr: 5.0, c2: 73.5, c2sr: 70.0, c3: 30.3, c3sr: 5.0, c4: 17.1, c4sr: 0.0 } },
+      { id: 'xr1-tac1', short: 'XR', model: 'XR-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 27.8, sr: 15.6, c1: 16.6, c1sr: 11.3, c2: 38.9, c2sr: 20.0, dex3Tasks: { c1: 22.9, c1sr: 20.0, c2: 16.8, c2sr: 5.0, c3: 0.0, c3sr: 0.0, c4: 26.7, c4sr: 20.0 }, wujiTasks: { c1: 34.8, c1sr: 5.0, c2: 73.5, c2sr: 70.0, c3: 30.3, c3sr: 5.0, c4: 17.1, c4sr: 0.0 } },
       { id: 'pi05-tac1', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 22.4, sr: 13.8, c1: 6.7, c1sr: 6.3, c2: 38.1, c2sr: 21.3, dex3Tasks: { c1: 6.4, c1sr: 5.0, c2: 0.0, c2sr: 0.0, c3: 20.0, c3sr: 20.0, c4: 0.5, c4sr: 0.0 }, wujiTasks: { c1: 19.0, c1sr: 0.0, c2: 73.5, c2sr: 70.0, c3: 59.7, c3sr: 15.0, c4: 0.0, c4sr: 0.0 } },
       { id: 'fastwam-tac1', short: 'FW', model: 'Fast-WAM', type: 'WAM', contributor: 'w/ Tactile · 8 Tasks', score: 16.5, sr: 14.4, c1: 9.8, c1sr: 8.8, c2: 23.1, c2sr: 20.0, dex3Tasks: { c1: 29.3, c1sr: 25.0, c2: 0.0, c2sr: 0.0, c3: 10.0, c3sr: 10.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 10.0, c1sr: 0.0, c2: 82.4, c2sr: 80.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 } },
-      { id: 'xiaomi-r1-tac1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 2.8, sr: 1.3, c1: 1.6, c1sr: 1.3, c2: 4.1, c2sr: 1.3, dex3Tasks: { c1: 6.4, c1sr: 5.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 4.3, c1sr: 0.0, c2: 1.8, c2sr: 0.0, c3: 10.3, c3sr: 5.0, c4: 0.0, c4sr: 0.0 } },
+      { id: 'xiaomi-r1-tac1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 2.9, sr: 1.3, c1: 1.6, c1sr: 1.3, c2: 4.1, c2sr: 1.3, dex3Tasks: { c1: 6.4, c1sr: 5.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 4.3, c1sr: 0.0, c2: 1.8, c2sr: 0.0, c3: 10.3, c3sr: 5.0, c4: 0.0, c4sr: 0.0 } },
       { id: 'groot17-tac1', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 0.0, sr: 0.0, c1: 0.0, c1sr: 0.0, c2: 0.0, c2sr: 0.0, dex3Tasks: { c1: 0.0, c1sr: 0.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 }, wujiTasks: { c1: 0.0, c1sr: 0.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 } }
     ],
     real: [
@@ -579,7 +579,7 @@ window.HUMANOIDDOJO_DATA = {
         { env: 'Apartment', score: '30.0% SR · 37.6 PS', video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: 'H10 · Pack toy & transport bin' },
         { env: 'Office', score: '21.5% SR · 35.1 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
         { env: 'Retail', score: '43.5% SR · 54.9 PS', video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: 'R07 · Lift floor basket' },
-        { env: 'Industry', score: '28.0% SR · 48.3 PS', video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: 'I09 · Pack parts & push cart' }
+        { env: 'Industry', score: '28.0% SR · 48.4 PS', video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: 'I09 · Pack parts & push cart' }
       ]
     },
     'fastwam': {
@@ -595,8 +595,8 @@ window.HUMANOIDDOJO_DATA = {
     },
     'pi05': {
       citation: 'Black et al. (2025)',
-      summary: 'Balanced generalist VLA (21.5% SR / 35.9 PS), leading all policies on Coupled Loco-Manipulation (CLM) tasks in Apartment (20.0% SR) and Industry (12.5% SR).',
-      blm: '32.9% / 40.8', elm: '20.0% / 37.0', clm: '8.1% / 25.9',
+      summary: 'Balanced generalist VLA (21.5% SR / 36.0 PS), leading all policies on Coupled Loco-Manipulation (CLM) tasks in Apartment (20.0% SR) and Industry (12.5% SR).',
+      blm: '32.9% / 40.8', elm: '20.0% / 37.1', clm: '8.1% / 25.9',
       rollouts: [
         { env: 'Apartment', score: '29.0% SR · 39.8 PS', video: 'assets/videos/h07.mp4', poster: 'assets/tasks/h07.jpg', task: 'H07 · Transfer cup to side table' },
         { env: 'Office', score: '17.5% SR · 31.7 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
