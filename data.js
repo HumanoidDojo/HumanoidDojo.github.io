@@ -100,13 +100,13 @@ window.HUMANOIDDOJO_DATA = {
     },
     {
       tag: 'TACTILE TRADE-OFF',
-      stat: '+6.3 pp vs −11.3 pp',
-      desc: 'Contact-depth TacMaps boost 3-finger Dex3-1 SR (+6.3 pp Ψ₀, +1.3 pp XR-1) but currently hinder 20-DoF Wuji Hand policies (−7.5 / −11.3 pp).'
+      stat: '31→38 vs 86→57',
+      desc: 'Across 6 policies (Table 5), contact-depth TacMaps raise Dex3-1 successes (31 → 38) but reduce 20-DoF Wuji Hand successes (86 → 57).'
     },
     {
       tag: 'REAL-WORLD GAP',
-      stat: '10.0% Peak Real SR',
-      desc: 'On real Unitree G1 (Table 5), Ψ₀ achieves 20% SR on RW2 & RW4 (10% avg) while articulated/coordinated tasks RW1 & RW3 remain at 0%.'
+      stat: '20.0% Peak Real SR',
+      desc: 'On physical Unitree G1 (Table 6), π0.5, Xiaomi-Robotics-1, and XR-1 tie at 20.0% avg SR with complementary per-task strengths, followed by Ψ0 (10.0%) and GR00T N1.7 (0.0%).'
     }
   ],
 
@@ -510,25 +510,25 @@ window.HUMANOIDDOJO_DATA = {
     }
   ],
 
-  /* Dynamic Per-Track Schemas & Exact V3 (2) Tables 1, 3, 4, 5 (4 Separate Tracks) */
+  /* Dynamic Per-Track Schemas & Exact V3 (5) Tables 1, 4, 5, 6 (4 Separate Tracks) */
   trackSchemas: {
     sim: {
-      title: 'HumanoidDojo-Main (Table 1 · 40 Tasks)',
+      title: 'HumanoidDojo-Main (40 Tasks)',
       c1: 'Apartment', c2: 'Office', c3: 'Retail', c4: 'Industry',
       scoreLabel: 'Avg PS', srLabel: 'Avg SR'
     },
     dex: {
-      title: 'HumanoidDojo-Dex (Table 3 · 20-DoF Wuji Hand)',
+      title: 'HumanoidDojo-Dex (20-DoF Wuji Hand)',
       c1: 'S01', c2: 'S02', c3: 'S03', c4: 'S04',
       scoreLabel: 'Avg PS', srLabel: 'Avg SR'
     },
     tac: {
-      title: 'HumanoidDojo-Tac (Table 4 · Tactile Policies)',
+      title: 'HumanoidDojo-Tac (Tactile Policies)',
       c1: 'Dex3-1', c2: 'Wuji Hand',
       scoreLabel: 'Avg PS', srLabel: 'Avg SR'
     },
     real: {
-      title: 'HumanoidDojo-Real (Table 5 · Unitree G1)',
+      title: 'HumanoidDojo-Real (Unitree G1)',
       c1: 'RW1 Drawer', c2: 'RW2 Cushion', c3: 'RW3 Pedal', c4: 'RW4 Kneel',
       scoreLabel: 'Avg SR', srLabel: 'Avg SR'
     }
@@ -545,16 +545,27 @@ window.HUMANOIDDOJO_DATA = {
       { id: 'groot17', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'SONIC · BS 128', score: 7.6, sr: 1.9, c1: 1.8, c1sr: 0.5, c2: 11.8, c2sr: 3.0, c3: 6.2, c3sr: 0.5, c4: 10.7, c4sr: 3.5 }
     ],
     dex: [
-      { id: 'xr1-dex', short: 'XR', model: 'XR-1 (Wuji Hand)', type: 'WAM', contributor: 'w/o Tactile · 4 Tasks', score: 45.6, sr: 31.3, c1: 48.3, c1sr: 30.0, c2: 73.5, c2sr: 70.0, c3: 48.7, c3sr: 25.0, c4: 11.8, c4sr: 0.0 },
-      { id: 'psi0-dex', short: 'Ψ0', model: 'Ψ0 (Wuji Hand)', type: 'VLA', contributor: 'w/o Tactile · 4 Tasks', score: 29.5, sr: 16.3, c1: 15.3, c1sr: 5.0, c2: 55.3, c2sr: 50.0, c3: 31.3, c3sr: 5.0, c4: 16.2, c4sr: 5.0 }
+      { id: 'xr1-dex', short: 'XR', model: 'XR-1', type: 'WAM', contributor: 'Wuji Hand · 4 Tasks', score: 45.6, sr: 31.3, c1: 48.3, c1sr: 30.0, c2: 73.5, c2sr: 70.0, c3: 48.7, c3sr: 25.0, c4: 11.8, c4sr: 0.0 },
+      { id: 'pi05-dex', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'Wuji Hand · 4 Tasks', score: 36.9, sr: 27.5, c1: 55.0, c1sr: 35.0, c2: 77.9, c2sr: 75.0, c3: 14.7, c3sr: 0.0, c4: 0.0, c4sr: 0.0 },
+      { id: 'xiaomi-r1-dex', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'Wuji Hand · 4 Tasks', score: 29.8, sr: 10.0, c1: 25.8, c1sr: 0.0, c2: 35.9, c2sr: 30.0, c3: 57.4, c3sr: 10.0, c4: 0.0, c4sr: 0.0 },
+      { id: 'psi0-dex', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'Wuji Hand · 4 Tasks', score: 29.5, sr: 16.3, c1: 15.3, c1sr: 5.0, c2: 55.3, c2sr: 50.0, c3: 31.3, c3sr: 5.0, c4: 16.2, c4sr: 5.0 },
+      { id: 'fastwam-dex', short: 'FW', model: 'Fast-WAM', type: 'WAM', contributor: 'Wuji Hand · 4 Tasks', score: 25.3, sr: 22.5, c1: 10.0, c1sr: 0.0, c2: 91.2, c2sr: 90.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 },
+      { id: 'groot17-dex', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'Wuji Hand · 4 Tasks', score: 1.1, sr: 0.0, c1: 4.5, c1sr: 0.0, c2: 0.0, c2sr: 0.0, c3: 0.0, c3sr: 0.0, c4: 0.0, c4sr: 0.0 }
     ],
     tac: [
       { id: 'psi0-tac1', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 29.0, sr: 14.4, c1: 34.8, c1sr: 20.0, c2: 23.2, c2sr: 8.8 },
-      { id: 'xr1-tac1', short: 'XR', model: 'XR-1', type: 'WAM', contributor: 'w/ Tactile · 8 Tasks', score: 27.7, sr: 15.6, c1: 16.6, c1sr: 11.3, c2: 38.9, c2sr: 20.0 }
+      { id: 'xr1-tac1', short: 'XR', model: 'XR-1', type: 'WAM', contributor: 'w/ Tactile · 8 Tasks', score: 27.7, sr: 15.6, c1: 16.6, c1sr: 11.3, c2: 38.9, c2sr: 20.0 },
+      { id: 'pi05-tac1', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 22.4, sr: 13.8, c1: 6.7, c1sr: 6.3, c2: 38.0, c2sr: 21.3 },
+      { id: 'fastwam-tac1', short: 'FW', model: 'Fast-WAM', type: 'WAM', contributor: 'w/ Tactile · 8 Tasks', score: 16.5, sr: 14.4, c1: 9.8, c1sr: 8.8, c2: 23.1, c2sr: 20.0 },
+      { id: 'xiaomi-r1-tac1', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 2.8, sr: 1.3, c1: 1.6, c1sr: 1.3, c2: 4.1, c2sr: 1.3 },
+      { id: 'groot17-tac1', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'w/ Tactile · 8 Tasks', score: 0.0, sr: 0.0, c1: 0.0, c1sr: 0.0, c2: 0.0, c2sr: 0.0 }
     ],
     real: [
-      { id: 'psi0-real', short: 'Ψ0', model: 'Ψ0 (Unitree G1)', type: 'VLA', contributor: 'Table 5 · Real SR', score: 10.0, sr: 10.0, c1: 0.0, c2: 20.0, c3: 0.0, c4: 20.0 },
-      { id: 'groot-real', short: 'GR', model: 'GR00T N1.7 (G1)', type: 'VLA', contributor: 'Table 5 · Real SR', score: 0.0, sr: 0.0, c1: 0.0, c2: 0.0, c3: 0.0, c4: 0.0 }
+      { id: 'xiaomi-r1-real', short: 'XM', model: 'Xiaomi-Robotics-1', type: 'VLA', contributor: 'Table 6 · Real SR', score: 20.0, sr: 20.0, c1: 40.0, c2: 20.0, c3: 20.0, c4: 0.0 },
+      { id: 'pi05-real', short: 'π0.5', model: 'π0.5', type: 'VLA', contributor: 'Table 6 · Real SR', score: 20.0, sr: 20.0, c1: 20.0, c2: 0.0, c3: 60.0, c4: 0.0 },
+      { id: 'xr1-real', short: 'XR', model: 'XR-1', type: 'WAM', contributor: 'Table 6 · Real SR', score: 20.0, sr: 20.0, c1: 20.0, c2: 0.0, c3: 60.0, c4: 0.0 },
+      { id: 'psi0-real', short: 'Ψ0', model: 'Ψ0', type: 'VLA', contributor: 'Table 6 · Real SR', score: 10.0, sr: 10.0, c1: 0.0, c2: 20.0, c3: 0.0, c4: 20.0 },
+      { id: 'groot17-real', short: 'GR', model: 'GR00T N1.7', type: 'VLA', contributor: 'Table 6 · Real SR', score: 0.0, sr: 0.0, c1: 0.0, c2: 0.0, c3: 0.0, c4: 0.0 }
     ]
   },
 
@@ -606,7 +617,7 @@ window.HUMANOIDDOJO_DATA = {
     },
     'psi0': {
       citation: 'Wei, Jing, et al. (2026)',
-      summary: 'Humanoid-focused VLA evaluated across all 4 settings (12.0% SR / 23.0 PS on Main; #1 on HumanoidDojo-Real at 10.0% SR on physical Unitree G1).',
+      summary: 'Humanoid-focused VLA evaluated across all 4 settings (12.0% SR / 23.0 PS on Main, #1 PS on Tac at 29.0, and the only policy to solve RW4 on physical Unitree G1).',
       blm: '18.3% / 22.9', elm: '12.5% / 26.6', clm: '1.3% / 14.0',
       rollouts: [
         { env: 'Apartment', score: '17.0% SR · 24.9 PS', video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: 'H10 · Pack toy & transport bin' },
@@ -654,9 +665,9 @@ window.HUMANOIDDOJO_DATA = {
   mascotQuips: [
     '56 Tasks · 164 Verifiable Stages!',
     '2,800 VR Teleop Demos ready!',
-    'From Midnight to 100% Dawn 🌅',
+    'Escape the Black Hole → 100% Daybreak 🌅',
     'SONIC Whole-Body Control active!',
-    'Drag the 3D galaxy to explore orbits ☀'
+    'Click any model logo to inspect 256 rollouts ✨'
   ],
 
   bibtex: `@article{guo2026humanoiddojo,

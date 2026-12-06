@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261206g" />
+  <link rel="stylesheet" href="../styles.css?v=20261206q" />
 </head>
 <body>
 
@@ -53,24 +53,110 @@
   </div>
 
   <main>
-    <!-- 1. Hero Header & 4 Benchmark Suites -->
+    <!-- 1. Hero Header & RoboDojo-Style Evaluation Application Portal -->
     <section class="section subpage-hero-section">
       <div class="container">
         <div class="subpage-head">
           <div>
-            <div class="eyebrow">EVALUATION PROTOCOL &amp; TASK SUITE</div>
-            <h1 class="paper-main-title" style="margin-bottom:10px;">Unified Whole-Body Evaluation</h1>
+            <div class="eyebrow">HUMANOIDDOJO EVAL · PROTOCOL, SUBMISSION &amp; TASK RUBRICS</div>
+            <h1 class="paper-main-title" style="margin-bottom:10px;">Apply for Evaluation &amp; Protocol</h1>
             <p class="section-subtitle" style="max-width:74ch;">
-              56 tasks across four benchmark settings, 164 verifiable stages, and 2,800 whole-body teleoperation demonstrations—combining MuJoCo contact physics, synchronized NVIDIA Isaac Sim photorealistic rendering, contact-depth TacMaps, and real Unitree G1 trials.
+              Submit your policy for verified benchmarking across <strong>56 tasks</strong>, <strong>164 verifiable stages</strong>, and <strong>4 evaluation suites</strong> (Main, Dex, Tac, and physical Unitree G1 Real), or inspect the complete scoring protocol and stage rubrics below.
             </p>
           </div>
           <div class="subpage-actions">
-            <a class="outline-cta" href="../leaderboard/">View 3D Leaderboard →</a>
-            <a class="outline-cta" href="#task-browser">Browse All Tasks ↓</a>
+            <a class="outline-cta" href="../leaderboard/">View Leaderboard →</a>
+            <a class="outline-cta" href="#task-browser">Stage Rubrics ↓</a>
           </div>
         </div>
 
         <div class="specs-grid-4" id="arena-specs"></div>
+
+        <!-- RoboDojo-Style Evaluation Application Portal (#apply-eval) -->
+        <div id="apply-eval" style="margin-top:32px;scroll-margin-top:104px;">
+          <div class="eval-protocol-banner">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:var(--accent);">PROTOCOL · PAPER V3 (DEC 2026)</div>
+              <strong style="font-size:15px;color:var(--text);">Evaluation Integrity &amp; Reproducibility Protocol</strong>
+              <div style="font-size:13px;color:var(--muted);">20 episodes/task · Fixed SONIC WBC (or IK+WBC for agents) · Exact stage-weighted Progress Score (Tables 7–10).</div>
+            </div>
+            <a class="outline-cta" href="#protocol" style="padding:6px 14px;font-size:12px;">Read the protocol ↓</a>
+          </div>
+
+          <form class="eval-apply-card" id="eval-apply-form">
+            <div style="margin-bottom:16px;">
+              <div class="eyebrow" style="margin-bottom:4px;">HUMANOIDDOJO EVAL APPLICATION</div>
+              <h2 style="margin:0 0 4px;font-size:21px;color:var(--text);">Apply for Official Evaluation</h2>
+              <p style="margin:0;font-size:13.5px;color:var(--muted);">Tell us your team, target evaluation track, and policy details—submitting generates a pre-filled official evaluation request on GitHub and copies a ready-to-share summary.</p>
+            </div>
+
+            <div class="eval-field" style="margin-bottom:14px;">
+              <label>Evaluation Track *</label>
+              <div class="eval-seg-group" id="eval-track-group" role="radiogroup" aria-label="Evaluation track">
+                <button class="eval-seg-opt active" data-eval-mode="Simulation (Main / Dex / Tac)" type="button">
+                  <strong>Simulation</strong>
+                  <span>Main · Dex · Tac</span>
+                </button>
+                <button class="eval-seg-opt" data-eval-mode="Real Robot (Unitree G1)" type="button">
+                  <strong>Real robot</strong>
+                  <span>Unitree G1 (RW1–RW4)</span>
+                </button>
+                <button class="eval-seg-opt" data-eval-mode="Both (Sim + Real)" type="button">
+                  <strong>Both</strong>
+                  <span>Sim + Real G1</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="eval-form-grid">
+              <div class="eval-field">
+                <label for="ea-team">Team name *</label>
+                <input id="ea-team" type="text" required placeholder="e.g. HumanoidLab" />
+              </div>
+              <div class="eval-field">
+                <label for="ea-org">Organization *</label>
+                <input id="ea-org" type="text" required placeholder="e.g. University / Research Lab" />
+              </div>
+              <div class="eval-field">
+                <label for="ea-policy">Policy name *</label>
+                <input id="ea-policy" type="text" required placeholder="e.g. my_policy_v1" />
+              </div>
+              <div class="eval-field">
+                <label for="ea-email">Email / Contact *</label>
+                <input id="ea-email" type="email" required placeholder="name@institution.edu" />
+              </div>
+            </div>
+
+            <div class="eval-field" style="margin-top:14px;">
+              <label>Submission type * <span style="font-weight:400;color:var(--soft);">(choose one or more)</span></label>
+              <div class="eval-seg-group cols-4" id="eval-type-group">
+                <button class="eval-seg-opt" data-eval-ptype="Agent" type="button"><strong>Agent</strong></button>
+                <button class="eval-seg-opt active" data-eval-ptype="VLA" type="button"><strong>VLA</strong></button>
+                <button class="eval-seg-opt" data-eval-ptype="WAM" type="button"><strong>WAM</strong></button>
+                <button class="eval-seg-opt" data-eval-ptype="IL" type="button"><strong>IL</strong></button>
+              </div>
+            </div>
+
+            <div class="eval-form-grid" style="margin-top:14px;">
+              <div class="eval-field">
+                <label for="ea-repo">Code / Checkpoint / Paper URL</label>
+                <input id="ea-repo" type="url" placeholder="https://github.com/..." />
+              </div>
+              <div class="eval-field">
+                <label for="ea-channel">Preferred Contact (WeChat / Feishu / Discord)</label>
+                <input id="ea-channel" type="text" placeholder="Optional handle for direct coordination" />
+              </div>
+            </div>
+
+            <div class="eval-attest-row">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;">
+                <input id="ea-agree" type="checkbox" required style="width:16px;height:16px;accent-color:var(--accent);" />
+                <span>I confirm our policy follows the <a href="#protocol" style="color:var(--accent);text-decoration:underline;">HumanoidDojo Evaluation Protocol</a> (20 ep/task, no privileged ground-truth cheating).</span>
+              </label>
+              <button class="primary-cta" type="submit">Submit application →</button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -157,10 +243,10 @@
             <img src="../assets/real-world-g1.jpg" alt="HumanoidDojo-Real Unitree G1 Drawer Retrieval" />
           </div>
           <div class="eval-copy">
-            <div class="eyebrow">HUMANOIDDOJO-REAL · TABLE 5</div>
+            <div class="eyebrow">HUMANOIDDOJO-REAL · TABLES 6 &amp; 10</div>
             <h2 class="section-title eval-title">Physical Unitree G1 Evaluation (RW1–RW4)</h2>
             <p class="section-subtitle">
-              Four real-world loco-manipulation workflows collected with 50 expert teleoperation demonstrations per task (200 real episodes) using ZED Mini RGB + SONIC WBC. Currently, Ψ0 reaches 20% SR on RW2 &amp; RW4 (10.0% avg) while articulated tasks RW1 &amp; RW3 remain unsolved (0.0%).
+              Four real-world loco-manipulation workflows collected with 50 expert teleoperation demonstrations per task (200 real episodes) using ZED Mini stereo RGB + SONIC WBC. Across five evaluated policies (Table 6), <strong>π0.5</strong>, <strong>Xiaomi-Robotics-1</strong>, and <strong>XR-1</strong> tie at <strong>20.0% avg SR</strong> with complementary per-task wins, followed by <strong>Ψ0</strong> (10.0%) and <strong>GR00T N1.7</strong> (0.0%).
             </p>
             <div style="margin-top:20px;">
               <a class="outline-cta" href="../leaderboard/#real">Inspect Real-World Leaderboard →</a>
@@ -171,23 +257,23 @@
         <div class="specs-grid-4" style="margin-top:28px;">
           <div class="spec-tile">
             <div class="spec-tile-label">RW1 · ARTICULATED</div>
-            <div class="spec-tile-val">Drawer Retrieval</div>
-            <div class="spec-tile-sub">Approach cabinet, pull drawer open, grasp plushie inside, and retrieve cleanly. (Ψ0: 0% · GR00T: 0%)</div>
+            <div class="spec-tile-val">Drawer Toy Retrieval</div>
+            <div class="spec-tile-sub">Retrieve a toy from the drawer. (Xiaomi-R1: 40% · π0.5: 20% · XR-1: 20%)</div>
           </div>
           <div class="spec-tile">
-            <div class="spec-tile-label">RW2 · POSTURE</div>
-            <div class="spec-tile-val">Cushion Transfer</div>
-            <div class="spec-tile-sub">Crouch to lift floor cushion bimanually, rise smoothly, and place onto chair. (Ψ0: 20% · GR00T: 0%)</div>
+            <div class="spec-tile-label">RW2 · TRANSFER</div>
+            <div class="spec-tile-val">Cushion to Chair</div>
+            <div class="spec-tile-sub">Pick up a cushion from the table and place it on the chair. (Xiaomi-R1: 20% · Ψ0: 20%)</div>
           </div>
           <div class="spec-tile">
             <div class="spec-tile-label">RW3 · WHOLE-BODY</div>
             <div class="spec-tile-val">Pedal Waste Disposal</div>
-            <div class="spec-tile-sub">Hold bottle, turn to trash bin, step on foot pedal while balancing, and drop bottle in. (Ψ0: 0% · GR00T: 0%)</div>
+            <div class="spec-tile-sub">Pick up a bottle from the table and discard it in the trash bin. (π0.5: 60% · XR-1: 60% · Xiaomi-R1: 20%)</div>
           </div>
           <div class="spec-tile">
             <div class="spec-tile-label">RW4 · MULTI-STAGE</div>
             <div class="spec-tile-val">Kneel &amp; Basket Lift</div>
-            <div class="spec-tile-sub">Kneel to pack toy into floor basket, stand up, and lift loaded basket onto table. (Ψ0: 20% · GR00T: 0%)</div>
+            <div class="spec-tile-sub">Retrieve a toy while kneeling, place it in the basket on the table, and lift the loaded basket. (Ψ0: 20%)</div>
           </div>
         </div>
       </div>
@@ -196,7 +282,7 @@
     <!-- 4. Complete Stage-by-Stage Scoring Rubric Browser -->
     <section class="section section-alt" id="task-browser" data-reveal>
       <div class="container">
-        <div class="eyebrow">STAGE-BY-STAGE SCORING RUBRICS · TABLES 6 &amp; 7</div>
+        <div class="eyebrow">STAGE-BY-STAGE SCORING RUBRICS · TABLES 7 &amp; 8</div>
         <h2 class="section-title">Stage-Wise Scoring &amp; Task Rubric Explorer</h2>
         <p class="section-subtitle" style="max-width:78ch;">
           Every task is decomposed into verifiable sub-stages weighted by difficulty (<strong>dᵢ</strong>) and criticality (<strong>kᵢ</strong>), summing to <strong>100.0 points</strong>. Watch one featured rollout example below, and browse all 44 tasks as lightweight rubric cards — click any card to load its 6-model rollout videos on demand.
@@ -252,10 +338,10 @@
         </div>
         <div>
           <h4>Tracks</h4>
-          <a href="../leaderboard/#main">Main (Table 1)</a>
-          <a href="../leaderboard/#dex">Dex (Table 3)</a>
-          <a href="../leaderboard/#tac">Tac (Table 4)</a>
-          <a href="../leaderboard/#real">Real (Table 5)</a>
+          <a href="../leaderboard/#main">HumanoidDojo-Main</a>
+          <a href="../leaderboard/#dex">HumanoidDojo-Dex</a>
+          <a href="../leaderboard/#tac">HumanoidDojo-Tac</a>
+          <a href="../leaderboard/#real">HumanoidDojo-Real</a>
         </div>
         <div>
           <h4>Open Source</h4>
@@ -290,11 +376,11 @@
   <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 56 tasks & rubrics 🔍"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261206h"></script>
-  <script src="../data.js?v=20261206h"></script>
-  <script src="stage_rubrics.js?v=20261206h"></script>
-  <script src="../app.js?v=20261206h"></script>
-  <script src="../scroll-fx.js?v=20261206h"></script>
-  <script src="eval-page.js?v=20261206h"></script>
+  <script src="../dojo-bot.js?v=20261206q"></script>
+  <script src="../data.js?v=20261206q"></script>
+  <script src="stage_rubrics.js?v=20261206q"></script>
+  <script src="../app.js?v=20261206q"></script>
+  <script src="../scroll-fx.js?v=20261206q"></script>
+  <script src="eval-page.js?v=20261206q"></script>
 </body>
 </html>

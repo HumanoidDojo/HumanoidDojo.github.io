@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leaderboard — HumanoidDojo Benchmark</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Official HumanoidDojo Leaderboard across Main (Table 1), Dex (Table 3), Tac (Table 4), and Real (Table 5) with interactive Escape-to-Daybreak visualization and 256 per-task rollout videos." />
+  <meta name="description" content="Official HumanoidDojo Leaderboard across Main (Table 1), Dex (Table 4), Tac (Table 5), and Real (Table 6) with interactive Escape-to-Daybreak visualization and 256 per-task rollout videos." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261206n" />
+  <link rel="stylesheet" href="../styles.css?v=20261206q" />
 </head>
 <body>
 
@@ -35,9 +35,8 @@
       <div class="nav-right">
         <a class="nav-link" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Code</a>
         <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues" target="_blank" rel="noopener">Community</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">☰</button>
       </div>
-
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">☰</button>
     </nav>
   </header>
 
@@ -53,114 +52,119 @@
   </div>
 
   <main>
-    <section class="section subpage-hero-section">
-      <div class="container">
+    <section class="section subpage-hero-section" style="padding-bottom:64px;">
+      <div class="container lb-wide-container">
         <div class="subpage-head">
           <div>
-            <div class="eyebrow">OFFICIAL BENCHMARK LEADERBOARD · ESCAPE THE HORIZON</div>
+            <div class="eyebrow">OFFICIAL BENCHMARK LEADERBOARD · FOUR SUITES</div>
             <h1 class="paper-main-title" style="margin-bottom:10px;">HumanoidDojo Leaderboard</h1>
-            <p class="section-subtitle" style="max-width:74ch;">
-              Verified evaluation results from HumanoidDojo V3 across four suites (Tables 1, 3, 4 &amp; 5). Every policy climbs from the 0% Event Horizon gravity well toward 100% Daybreak—sweep your cursor across the golden spacetime strings or click any logo to inspect per-task stage funnels and 256 real rollout videos.
+            <p class="section-subtitle" style="max-width:76ch;">
+              Verified evaluation results across all four benchmark suites—<strong>Main</strong> (40 tasks), <strong>Dex</strong> (20-DoF Wuji Hand), <strong>Tac</strong> (contact-depth TacMaps), and <strong>Real</strong> (physical Unitree G1). Click any policy to explore per-task stage funnels and 256 real rollout videos.
             </p>
           </div>
           <div class="subpage-actions">
-            <a class="outline-cta" href="../evaluation/">Evaluation Protocol →</a>
-            <a class="outline-cta" href="#submit-model">Submit Model ↓</a>
+            <a class="outline-cta" href="../evaluation/#apply-eval">Apply for Evaluation →</a>
+            <a class="outline-cta" href="../evaluation/#task-browser">Stage Rubrics →</a>
           </div>
         </div>
 
-        <div class="track-tabs" role="tablist" style="margin-top:24px;">
-          <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main (Table 1)</button>
-          <button class="track-tab" data-track="dex" role="tab" aria-selected="false" type="button">Dex (Table 3)</button>
-          <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac (Table 4)</button>
-          <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real (Table 5)</button>
-        </div>
-
-        <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
-          <div class="mountain-meta">
-            <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% unconquered to 100% Daybreak</span></span>
-            <span style="font-family:var(--font-mono);font-size:11px;color:var(--soft);">Black Hole Radius = Best Agent (GPT-6-Astra) → 100% Daybreak</span>
-          </div>
-
-          <div class="solar-stage solar-3d-stage" id="view-mountain">
-            <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
-            <div class="solar-3d-hint">Click any model logo to inspect per-task stage funnels &amp; rollout videos</div>
-            <div id="mountain-pins"></div>
-            <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
-          </div>
-        </div>
-
-        <div class="leaderboard-card">
-          <div class="lb-toolbar">
-            <div class="lb-controls">
-              <span style="font-size:11.5px;font-weight:700;color:var(--muted)">RANK BY</span>
-              <div class="lb-seg">
-                <button class="active" data-rankby="score" type="button">Score (PS)</button>
-                <button data-rankby="sr" type="button">SR (%)</button>
-              </div>
-              <span style="font-size:11.5px;font-weight:700;color:var(--muted);margin-left:6px;">TYPE</span>
-              <select class="lb-select" id="lb-type-select" aria-label="Filter by type">
-                <option value="ALL">All</option>
-                <option value="VLA">VLA</option>
-                <option value="WAM">WAM</option>
-                <option value="Agent">Agent</option>
-              </select>
+        <!-- Two-Column RoboDojo Layout: Sticky Left TOC + 4 Separate Stacked Leaderboards -->
+        <div class="lb-page-layout">
+          <aside class="lb-toc" aria-label="On this page">
+            <div class="lb-toc-inner">
+              <div class="lb-toc-title">ON THIS PAGE</div>
+              <nav class="lb-toc-nav" id="lb-toc-nav">
+                <a class="lb-toc-link active" href="#frontier" data-toc-id="frontier"><span class="toc-num">01</span><span>Escape Frontier</span></a>
+                <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">02</span><span>HumanoidDojo-Main<br><small>40 Tasks · 7 Models</small></span></a>
+                <a class="lb-toc-link" href="#dex" data-toc-id="dex"><span class="toc-num">03</span><span>HumanoidDojo-Dex<br><small>Wuji Hand · 6 Models</small></span></a>
+                <a class="lb-toc-link" href="#tac" data-toc-id="tac"><span class="toc-num">04</span><span>HumanoidDojo-Tac<br><small>Tactile · 6 Models</small></span></a>
+                <a class="lb-toc-link" href="#real" data-toc-id="real"><span class="toc-num">05</span><span>HumanoidDojo-Real<br><small>Unitree G1 · 5 Models</small></span></a>
+                <a class="lb-toc-link" href="#findings" data-toc-id="findings"><span class="toc-num">06</span><span>Key Findings</span></a>
+                <a class="lb-toc-link" href="#submit-model" data-toc-id="submit-model"><span class="toc-num">07</span><span>Submit Policy</span></a>
+              </nav>
             </div>
-            <input class="lb-search" id="lb-search" type="search" placeholder="Search model..." />
-          </div>
+          </aside>
 
-          <div class="table-scroll">
-            <table class="lb-table">
-              <thead id="lb-thead"></thead>
-              <tbody id="lb-tbody"></tbody>
-            </table>
-          </div>
+          <div class="lb-main-col">
+            <!-- 01. Interactive Escape-the-Black-Hole 2D Frontier Visual -->
+            <div id="frontier" class="lb-anchor-block">
+              <div class="lb-frontier-bar">
+                <div class="track-tabs" role="tablist" style="margin:0;">
+                  <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main</button>
+                  <button class="track-tab" data-track="dex" role="tab" aria-selected="false" type="button">Dex</button>
+                  <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac</button>
+                  <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real</button>
+                </div>
+                <div class="lb-seg" aria-label="Frontier visualization metric">
+                  <button class="active" data-rankby="score" type="button">Score (PS)</button>
+                  <button data-rankby="sr" type="button">SR (%)</button>
+                </div>
+              </div>
 
-          <div class="lb-footnote">
-            <span>Learned policies use SONIC WBC (40k steps, BS 128 / 64 for Xiaomi, 20 ep/task); GPT-6-Astra uses IK + decoupled WBC. Click any row for 40-task rollouts &amp; stage funnels.</span>
-            <span>Paper V3 · Dec 4, 2026</span>
-          </div>
-        </div>
+              <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
+                <div class="mountain-meta">
+                  <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% unconquered to 100% Daybreak</span></span>
+                  <span style="font-family:var(--font-mono);font-size:11px;color:var(--soft);">Black Hole Radius = Best Agent (GPT-6-Astra) → 100% Daybreak</span>
+                </div>
 
-        <div class="findings-grid" id="findings-grid"></div>
-      </div>
-    </section>
+                <div class="solar-stage solar-3d-stage" id="view-mountain">
+                  <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
+                  <div class="solar-3d-hint">Click any model logo to inspect per-task stage funnels &amp; rollout videos</div>
+                  <div id="mountain-pins"></div>
+                  <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
+                </div>
+              </div>
+            </div>
 
-    <!-- Submission & Verification Protocol -->
-    <section class="section section-alt" id="submit-model">
-      <div class="container">
-        <div class="eyebrow">OPEN SUBMISSIONS</div>
-        <h2 class="section-title">Submit Your Policy to the Leaderboard</h2>
-        <p class="section-subtitle" style="max-width:74ch;">
-          HumanoidDojo welcomes open community submissions across all four benchmark suites. To keep comparisons fair and reproducible, submissions include per-task metrics and representative H.264 rollout recordings.
-        </p>
+            <!-- 02–05. Four Separate Stacked Leaderboard Cards (rendered by app.js) -->
+            <div id="lb-multi-root" class="lb-multi-stack"></div>
 
-        <div class="specs-grid-4" style="margin-top:24px;">
-          <div class="spec-tile">
-            <div class="spec-tile-label">STEP 1 · EVALUATE</div>
-            <div class="spec-tile-val">20 Episodes / Task</div>
-            <div class="spec-tile-sub">Run the unified MuJoCo + Isaac Sim evaluator with SONIC WBC (or clearly declare your low-level controller).</div>
-          </div>
-          <div class="spec-tile">
-            <div class="spec-tile-label">STEP 2 · PACKAGE JSON</div>
-            <div class="spec-tile-val">eval_data/ Schema</div>
-            <div class="spec-tile-sub">Export <code>per_task_metrics.json</code> containing exact SR, PS, episode counts, and per-stage completion rates.</div>
-          </div>
-          <div class="spec-tile">
-            <div class="spec-tile-label">STEP 3 · ROLLOUT CLIPS</div>
-            <div class="spec-tile-val">H.264 · Faststart</div>
-            <div class="spec-tile-sub">Include one representative MP4 per task (closest to mean PS, 640px, 20fps, silent) under <code>eval_data/rollouts/</code>.</div>
-          </div>
-          <div class="spec-tile">
-            <div class="spec-tile-label">STEP 4 · OPEN PR</div>
-            <div class="spec-tile-val">GitHub Verification</div>
-            <div class="spec-tile-sub">Submit a pull request to <code>HumanoidDojo/HumanoidDojo.github.io</code>; verified entries go live immediately.</div>
-          </div>
-        </div>
+            <!-- 06. Key Findings -->
+            <div id="findings" class="lb-anchor-block">
+              <div class="eyebrow" style="margin-bottom:6px;">BENCHMARK INSIGHTS</div>
+              <h2 class="section-title" style="font-size:24px;margin-bottom:14px;">Key Findings Across All Four Suites</h2>
+              <div class="findings-grid" id="findings-grid" style="margin-top:0;"></div>
+            </div>
 
-        <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
-          <a class="outline-cta" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener">Open Submission PR on GitHub ↗</a>
-          <a class="outline-cta" href="../evaluation/">Read Full Evaluation Protocol →</a>
+            <!-- 07. Open Submissions -->
+            <div id="submit-model" class="lb-anchor-block">
+              <div class="leaderboard-card" style="padding:26px 28px;">
+                <div class="subpage-head" style="margin-bottom:18px;">
+                  <div>
+                    <div class="eyebrow">OPEN SUBMISSIONS · REPRODUCIBLE EVALUATION</div>
+                    <h2 class="section-title" style="font-size:24px;margin-bottom:6px;">Submit Your Policy to HumanoidDojo</h2>
+                    <p class="section-subtitle" style="max-width:68ch;">
+                      We welcome VLA, World-Action Model (WAM), and Agentic policy submissions evaluated under the unified HumanoidDojo protocol (20 episodes/task with verifiable stage scoring).
+                    </p>
+                  </div>
+                  <a class="primary-cta" href="../evaluation/#apply-eval">Apply for Evaluation →</a>
+                </div>
+
+                <div class="specs-grid-4">
+                  <div class="spec-tile">
+                    <div class="spec-tile-label">STEP 01 · EVALUATE</div>
+                    <div class="spec-tile-val">Run 20 Ep / Task</div>
+                    <div class="spec-tile-sub">Train &amp; evaluate with SONIC WBC (or IK+WBC for agents) across Main, Dex, Tac, or Real.</div>
+                  </div>
+                  <div class="spec-tile">
+                    <div class="spec-tile-label">STEP 02 · EXPORT</div>
+                    <div class="spec-tile-val">Stage JSON &amp; MP4</div>
+                    <div class="spec-tile-sub">Log per-stage completion flags, weighted Progress Scores, and representative rollout clips.</div>
+                  </div>
+                  <div class="spec-tile">
+                    <div class="spec-tile-label">STEP 03 · APPLY</div>
+                    <div class="spec-tile-val">Eval Application</div>
+                    <div class="spec-tile-sub">Submit your team details via our Evaluation Portal or open a Pull Request in the repo.</div>
+                  </div>
+                  <div class="spec-tile">
+                    <div class="spec-tile-label">STEP 04 · VERIFY</div>
+                    <div class="spec-tile-val">Official Listing</div>
+                    <div class="spec-tile-sub">Our team validates reproducibility and publishes your model with logo &amp; stage funnels.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -181,15 +185,15 @@
           <h4>Benchmark</h4>
           <a href="../#home-paper">Overview</a>
           <a href="../#benchmark">Task Suite</a>
-          <a href="../evaluation/">Evaluation Protocol</a>
+          <a href="../evaluation/">Evaluation &amp; Apply</a>
           <a href="./#main">Main Leaderboard</a>
         </div>
         <div>
           <h4>Tracks</h4>
-          <a href="./#main">Main (Table 1)</a>
-          <a href="./#dex">Dex (Table 3)</a>
-          <a href="./#tac">Tac (Table 4)</a>
-          <a href="./#real">Real (Table 5)</a>
+          <a href="./#main">HumanoidDojo-Main</a>
+          <a href="./#dex">HumanoidDojo-Dex</a>
+          <a href="./#tac">HumanoidDojo-Tac</a>
+          <a href="./#real">HumanoidDojo-Real</a>
         </div>
         <div>
           <h4>Open Source</h4>
@@ -225,13 +229,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
-  <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Sweep cursor to pluck the strings ✨"></dojo-bot>
+  <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 4 leaderboards ✨"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261206p"></script>
-  <script src="../data.js?v=20261206p"></script>
-  <script src="../daybreak-2d.js?v=20261206p"></script>
-  <script src="../app.js?v=20261206p"></script>
-  <script src="../scroll-fx.js?v=20261206p"></script>
+  <script src="../dojo-bot.js?v=20261206q"></script>
+  <script src="../data.js?v=20261206q"></script>
+  <script src="../daybreak-2d.js?v=20261206q"></script>
+  <script src="../app.js?v=20261206q"></script>
+  <script src="../scroll-fx.js?v=20261206q"></script>
 </body>
 </html>

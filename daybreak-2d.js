@@ -385,8 +385,8 @@
         el.classList.toggle('is-hovered', key === this.hoveredId);
         el.classList.toggle('is-dimmed', Boolean(this.hoveredId && key !== this.hoveredId));
       });
-      // Sync highlight back to table rows when hovering directly on the stage
-      document.querySelectorAll('#lb-tbody tr[data-row-id]').forEach(tr => {
+      // Sync highlight back to table rows across all stacked leaderboard tables
+      document.querySelectorAll('tr[data-row-id]').forEach(tr => {
         tr.classList.toggle('row-stage-hover', Boolean(this.hoveredId && tr.dataset.rowId === this.hoveredId));
       });
     }

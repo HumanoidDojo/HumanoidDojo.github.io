@@ -3489,6 +3489,305 @@ section[id] {
   .eval-feat-grid { grid-template-columns: 1fr; }
 }
 
+/* ==========================================================================
+   RoboDojo-Style Leaderboard Two-Column Layout (Left Sticky TOC + 4 Boards)
+   ========================================================================== */
+.lb-wide-container {
+  max-width: 1200px;
+}
+
+.lb-page-layout {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 26px;
+}
+
+.lb-toc {
+  position: sticky;
+  top: 108px;
+}
+
+.lb-toc-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--soft);
+  padding-left: 12px;
+  margin-bottom: 10px;
+}
+
+.lb-toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1px solid var(--line);
+}
+
+.lb-toc-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px 8px 12px;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.35;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.lb-toc-link small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.lb-toc-link .toc-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--soft);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.lb-toc-link:hover {
+  color: var(--text);
+}
+
+.lb-toc-link.active {
+  color: var(--accent);
+  font-weight: 700;
+  border-left-color: var(--accent);
+}
+
+.lb-toc-link.active .toc-num,
+.lb-toc-link.active small {
+  color: var(--accent);
+}
+
+.lb-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.lb-anchor-block {
+  scroll-margin-top: 104px;
+}
+
+.lb-frontier-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lb-multi-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lb-board-card {
+  margin-top: 0 !important;
+}
+
+.lb-board-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.lb-board-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.lb-board-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lb-board-sub {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  max-width: 72ch;
+}
+
+/* ==========================================================================
+   RoboDojo-Style Evaluation Application Portal (/evaluation/#apply-eval)
+   ========================================================================== */
+.eval-apply-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px 28px;
+  box-shadow: 0 10px 30px -22px rgba(15, 23, 42, 0.16);
+}
+
+.eval-protocol-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+
+.eval-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.eval-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.eval-field input,
+.eval-field textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.eval-field input:focus,
+.eval-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.eval-seg-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.eval-seg-group.cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.eval-seg-opt {
+  text-align: center;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.eval-seg-opt strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.eval-seg-opt span {
+  display: block;
+  font-size: 11px;
+  color: var(--soft);
+  margin-top: 1px;
+}
+
+.eval-seg-opt.active {
+  background: #ffffff;
+  border-color: rgba(45, 95, 217, 0.35);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.eval-seg-opt.active strong {
+  color: var(--accent);
+}
+
+.eval-attest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+@media (max-width: 980px) {
+  .lb-page-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lb-toc {
+    position: static;
+  }
+  .lb-toc-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-left: none;
+    gap: 6px;
+  }
+  .lb-toc-link {
+    border-left: none;
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    padding: 5px 11px;
+    background: #ffffff;
+  }
+  .lb-toc-link br,
+  .lb-toc-link small {
+    display: none;
+  }
+  .lb-toc-link.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .eval-form-grid,
+  .eval-seg-group,
+  .eval-seg-group.cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .rubric-vid-badge {
   position: absolute;
   top: 9px;

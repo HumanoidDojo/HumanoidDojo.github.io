@@ -476,5 +476,54 @@
     if (diffSel) diffSel.addEventListener('change', e => { diffFilter = e.target.value; renderRubrics(); });
     const searchEl = $('#eval-task-search');
     if (searchEl) searchEl.addEventListener('input', e => { query = e.target.value; renderRubrics(); });
+
+    // Wire RoboDojo-style Evaluation Application Form (#eval-apply-form)
+    const form = $('#eval-apply-form');
+    if (form) {
+      let selectedMode = 'Simulation (Main / Dex / Tac)';
+      $$('[data-eval-mode]', form).forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedMode = btn.dataset.evalMode;
+          $$('[data-eval-mode]', form).forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+      $$('[data-eval-ptype]', form).forEach(btn => {
+        btn.addEventListener('click', () => btn.classList.toggle('active'));
+      });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const team = ($('#ea-team') && $('#ea-team').value.trim()) || '';
+        const org = ($('#ea-org') && $('#ea-org').value.trim()) || '';
+        const policy = ($('#ea-policy') && $('#ea-policy').value.trim()) || '';
+        const email = ($('#ea-email') && $('#ea-email').value.trim()) || '';
+        const repo = ($('#ea-repo') && $('#ea-repo').value.trim()) || 'N/A';
+        const channel = ($('#ea-channel') && $('#ea-channel').value.trim()) || 'N/A';
+        const ptypes = $$('[data-eval-ptype].active', form).map(b => b.dataset.evalPtype).join(', ') || 'VLA';
+
+        const title = `[Eval Application] ${policy} (${team} / ${org})`;
+        const body = [
+          '### HumanoidDojo Official Evaluation Application',
+          `- **Evaluation Track**: ${selectedMode}`,
+          `- **Team**: ${team}`,
+          `- **Organization**: ${org}`,
+          `- **Policy Name**: ${policy}`,
+          `- **Submission Type**: ${ptypes}`,
+          `- **Email**: ${email}`,
+          `- **Code / Checkpoint / Paper**: ${repo}`,
+          `- **Preferred Contact**: ${channel}`,
+          '- **Protocol Attestation**: Confirmed (20 episodes/task, unified WBC & stage scoring).'
+        ].join('\n');
+
+        try { navigator.clipboard.writeText(body); } catch {}
+        const url = `https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+        window.open(url, '_blank', 'noopener');
+        const toast = $('#toast');
+        if (toast) {
+          toast.textContent = 'Evaluation request copied & opened on GitHub!';
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+      });
+    }
   });
 })();

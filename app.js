@@ -445,6 +445,20 @@
   }
 
   function renderLeaderboard() {
+    const multiRoot = $('#lb-multi-root');
+    if (multiRoot) {
+      // Update top Frontier 2D visualizer for currently active state.track
+      const rawRows = DATA.leaderboard[state.track] || [];
+      if ($('#mountain-count')) $('#mountain-count').textContent = `${rawRows.length} models`;
+      const metric = state.track === 'real' ? 'score' : state.rankBy;
+      const sorted = [...rawRows].sort((a, b) => b[metric] - a[metric]);
+      const topScore = sorted.length ? sorted[0][metric] : 0;
+      applyDawnLuminance(topScore);
+      if ($('#solar-3d-canvas')) renderAllDawnViews(sorted, rawRows, metric, topScore);
+      renderMultiLeaderboards();
+      return;
+    }
+
     if (!$('#lb-tbody')) return;
     const rows = getFilteredRows();
     if ($('#mountain-count')) $('#mountain-count').textContent = `${rows.length} models`;
@@ -455,6 +469,253 @@
     applyDawnLuminance(topScore);
     if ($('#solar-3d-canvas')) renderAllDawnViews(sorted, rows, metric, topScore);
     renderTable(rows);
+  }
+
+  /* Multi-Board Renderer for /leaderboard/ (All 4 Tables Separate + Left Sticky TOC) */
+  const multiBoardStates = {
+    sim:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
+    dex:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
+    tac:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
+    real: { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' }
+  };
+
+  const MULTI_BOARD_META = [
+    {
+      track: 'sim', anchor: 'main', badge: '40 TASKS · 4 ENVIRONMENTS',
+      title: 'HumanoidDojo-Main',
+      sub: 'General whole-body loco-manipulation across Apartment, Office, Retail, and Industry (20 episodes/task; SONIC WBC for learned policies, IK + decoupled WBC for GPT-6-Astra).',
+      footnote: 'Learned policies trained for 40k steps (BS 128; BS 64 for Xiaomi-Robotics-1). Click any row to inspect 40-task rollouts & stage funnels.'
+    },
+    {
+      track: 'dex', anchor: 'dex', badge: '20-DOF WUJI HAND · 4 TASKS',
+      title: 'HumanoidDojo-Dex',
+      sub: 'Five-finger dexterous whole-body manipulation in the Store environment without tactile input across S01–S04 (20 episodes/task).',
+      footnote: 'S01: Meatball Skewer · S02: Sausage Skewer · S03: Broom & Dustpan · S04: Sugar Cube Pinch.'
+    },
+    {
+      track: 'tac', anchor: 'tac', badge: 'TACTILE TACMAP · 8 TASKS',
+      title: 'HumanoidDojo-Tac',
+      sub: 'Tactile-conditioned policies (w/ TacMap) evaluated across 8 tasks spanning 3-finger Dex3-1 (I01, H05, O03, R06) and 5-finger Wuji Hand (S01–S04).',
+      footnote: 'Shows tactile-conditioned (w/) models grouped across Dex3-1 and Wuji Hand averages (4 tasks per hand).'
+    },
+    {
+      track: 'real', anchor: 'real', badge: 'UNITREE G1 · 4 TASKS',
+      title: 'HumanoidDojo-Real',
+      sub: 'Physical Unitree G1 deployment with ZED Mini stereo RGB + SONIC WBC across RW1–RW4 (Success Rate %).',
+      footnote: 'RW1: Drawer Toy Retrieval · RW2: Cushion to Chair · RW3: Foot-Pedal Bottle Disposal · RW4: Kneel & Lift Loaded Basket.'
+    }
+  ];
+
+  function renderSingleBoardCard(meta) {
+    const t = meta.track;
+    const st = multiBoardStates[t];
+    const schema = DATA.trackSchemas[t];
+    const isReal = t === 'real';
+    const suf = isReal ? ' (SR)' : ' (SR/PS)';
+    const allRows = DATA.leaderboard[t] || [];
+
+    const filtered = allRows.filter(r => {
+      if (st.typeFilter !== 'ALL' && r.type !== st.typeFilter) return false;
+      if (st.search.trim()) {
+        const q = st.search.trim().toLowerCase();
+        if (!`${r.model} ${r.type}`.toLowerCase().includes(q)) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      const av = a[st.sortKey] ?? -1;
+      const bv = b[st.sortKey] ?? -1;
+      return st.sortDir === 'desc' ? bv - av : av - bv;
+    });
+
+    const cols = [
+      { key: null, label: 'Rank' },
+      { key: null, label: 'Model' },
+      { key: null, label: 'Type' },
+      { key: 'score', label: schema.scoreLabel }
+    ];
+    if (!isReal) cols.push({ key: 'sr', label: schema.srLabel });
+    ['c1', 'c2', 'c3', 'c4'].forEach(k => {
+      if (schema[k]) cols.push({ key: k, label: schema[k] + suf });
+    });
+
+    const medals = ['🥇', '🥈', '🥉'];
+    const tbodyHtml = filtered.length
+      ? filtered.map((r, i) => `
+          <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="Click to inspect ${r.model} rollouts & breakdown">
+            <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
+            <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
+            <td><span class="type-badge type-${r.type}">${r.type}</span></td>
+            <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
+            ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(1)}%</td>` : ''}
+            ${['c1', 'c2', 'c3', 'c4']
+              .filter(k => schema[k])
+              .map(k => `<td class="metric-cell">${isReal ? (r[k] != null ? r[k].toFixed(1) + '%' : '—') : fmtSceneCell(r[k], r[k + 'sr'])}</td>`)
+              .join('')}
+          </tr>`).join('')
+      : `<tr><td colspan="${cols.length}" style="text-align:center;padding:24px;color:var(--muted);">No matching models.</td></tr>`;
+
+    return `
+      <section class="leaderboard-card lb-board-card lb-anchor-block" id="${meta.anchor}" data-board-track="${t}">
+        <div class="lb-board-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2 class="lb-board-title">${meta.title}</h2>
+              <span class="lb-board-badge">${meta.badge}</span>
+            </div>
+            <p class="lb-board-sub">${meta.sub}</p>
+          </div>
+          <button class="outline-cta lb-sync-frontier-btn" data-sync-frontier="${t}" type="button" style="padding:5px 12px;font-size:11.5px;white-space:nowrap;">
+            ${state.track === t ? '● On Frontier' : 'Show on Frontier ↑'}
+          </button>
+        </div>
+
+        <div class="lb-toolbar">
+          <div class="lb-controls">
+            ${!isReal ? `
+              <span style="font-size:11px;font-weight:700;color:var(--muted)">RANK BY</span>
+              <div class="lb-seg">
+                <button class="${st.rankBy === 'score' ? 'active' : ''}" data-b-rankby="score" data-b-track="${t}" type="button">Score (PS)</button>
+                <button class="${st.rankBy === 'sr' ? 'active' : ''}" data-b-rankby="sr" data-b-track="${t}" type="button">SR (%)</button>
+              </div>` : `<span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);font-weight:600;">RANKED BY AVG SUCCESS RATE (%)</span>`}
+            ${t === 'sim' ? `
+              <span style="font-size:11px;font-weight:700;color:var(--muted);margin-left:6px;">TYPE</span>
+              <select class="lb-select" data-b-type="${t}" aria-label="Filter Main by type">
+                <option value="ALL" ${st.typeFilter === 'ALL' ? 'selected' : ''}>All</option>
+                <option value="VLA" ${st.typeFilter === 'VLA' ? 'selected' : ''}>VLA</option>
+                <option value="WAM" ${st.typeFilter === 'WAM' ? 'selected' : ''}>WAM</option>
+                <option value="Agent" ${st.typeFilter === 'Agent' ? 'selected' : ''}>Agent</option>
+              </select>` : ''}
+          </div>
+          <input class="lb-search" data-b-search="${t}" type="search" value="${st.search}" placeholder="Search ${meta.anchor} model..." />
+        </div>
+
+        <div class="table-scroll">
+          <table class="lb-table">
+            <thead>
+              <tr>${cols.map(c => {
+                if (!c.key) return `<th>${c.label}</th>`;
+                const isSorted = st.sortKey === c.key;
+                const arrow = isSorted ? (st.sortDir === 'desc' ? ' ↓' : ' ↑') : '';
+                return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-b-sort="${c.key}" data-b-track="${t}">${c.label}${arrow}</th>`;
+              }).join('')}</tr>
+            </thead>
+            <tbody>${tbodyHtml}</tbody>
+          </table>
+        </div>
+        <div class="table-footnote">
+          <span>${meta.footnote}</span>
+          <span>Paper V3 · Dec 2026</span>
+        </div>
+      </section>`;
+  }
+
+  function renderMultiLeaderboards() {
+    const root = $('#lb-multi-root');
+    if (!root) return;
+    root.innerHTML = MULTI_BOARD_META.map(renderSingleBoardCard).join('');
+
+    // Wire per-board controls
+    $$('[data-sync-frontier]', root).forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectTrack(btn.dataset.syncFrontier, false);
+        const fEl = $('#frontier');
+        if (fEl) fEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    $$('[data-b-rankby]', root).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.bTrack;
+        multiBoardStates[t].rankBy = btn.dataset.bRankby;
+        multiBoardStates[t].sortKey = btn.dataset.bRankby;
+        multiBoardStates[t].sortDir = 'desc';
+        renderMultiLeaderboards();
+      });
+    });
+
+    $$('[data-b-type]', root).forEach(sel => {
+      sel.addEventListener('change', () => {
+        multiBoardStates[sel.dataset.bType].typeFilter = sel.value;
+        renderMultiLeaderboards();
+      });
+    });
+
+    $$('[data-b-search]', root).forEach(inp => {
+      inp.addEventListener('input', () => {
+        const t = inp.dataset.bSearch;
+        const pos = inp.selectionStart;
+        multiBoardStates[t].search = inp.value;
+        renderMultiLeaderboards();
+        const nextInp = root.querySelector(`[data-b-search="${t}"]`);
+        if (nextInp) { nextInp.focus(); try { nextInp.setSelectionRange(pos, pos); } catch {} }
+      });
+    });
+
+    $$('[data-b-sort]', root).forEach(th => {
+      th.addEventListener('click', () => {
+        const t = th.dataset.bTrack;
+        const key = th.dataset.bSort;
+        if (multiBoardStates[t].sortKey === key) {
+          multiBoardStates[t].sortDir = multiBoardStates[t].sortDir === 'desc' ? 'asc' : 'desc';
+        } else {
+          multiBoardStates[t].sortKey = key;
+          multiBoardStates[t].sortDir = 'desc';
+        }
+        renderMultiLeaderboards();
+      });
+    });
+
+    $$('tr[data-row-id]', root).forEach(tr => {
+      tr.addEventListener('mouseenter', () => {
+        const t = tr.dataset.rowTrack;
+        if (solar3D && state.track === t && typeof solar3D.setExternalHover === 'function') {
+          solar3D.setExternalHover(tr.dataset.rowId);
+        }
+      });
+      tr.addEventListener('mouseleave', () => {
+        if (solar3D && typeof solar3D.setExternalHover === 'function') {
+          solar3D.setExternalHover(null);
+        }
+      });
+      tr.addEventListener('click', () => {
+        const t = tr.dataset.rowTrack;
+        const row = (DATA.leaderboard[t] || []).find(x => x.id === tr.dataset.rowId);
+        if (row) {
+          state.track = t;
+          state.highlightedModelId = row.id;
+          openRolloutModal(row);
+        }
+      });
+    });
+  }
+
+  function setupLeaderboardTocSpy() {
+    const tocNav = $('#lb-toc-nav');
+    if (!tocNav) return;
+    const links = $$('.lb-toc-link', tocNav);
+    const ids = links.map(a => a.dataset.tocId).filter(Boolean);
+
+    const updateActive = () => {
+      const y = window.scrollY + 150;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      }
+      links.forEach(a => a.classList.toggle('active', a.dataset.tocId === current));
+    };
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+
+    // Clicking a TOC track link also syncs the Frontier visualization seamlessly
+    const tocTrackMap = { main: 'sim', dex: 'dex', tac: 'tac', real: 'real' };
+    links.forEach(a => {
+      a.addEventListener('click', () => {
+        const t = tocTrackMap[a.dataset.tocId];
+        if (t && state.track !== t) selectTrack(t, false);
+      });
+    });
   }
 
   function renderHomeLeaderboardPreview() {
@@ -854,13 +1115,17 @@
     renderTasks();
     renderHomeLeaderboardPreview();
 
-    if ($('#lb-tbody')) {
+    if ($('#lb-multi-root') || $('#lb-tbody')) {
       const initHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
-      if (initHash) selectTrack(initHash, false);
-      else renderLeaderboard();
+      if (initHash && ['main', 'robodojo', 'sim', 'dex', 'tac', 'real'].includes(initHash)) {
+        selectTrack(initHash, false);
+      } else {
+        renderLeaderboard();
+      }
+      setupLeaderboardTocSpy();
       window.addEventListener('hashchange', () => {
         const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
-        if (h) selectTrack(h, false);
+        if (h && ['main', 'robodojo', 'sim', 'dex', 'tac', 'real'].includes(h)) selectTrack(h, false);
       });
     }
 
