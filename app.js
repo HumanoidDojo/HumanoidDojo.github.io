@@ -539,17 +539,28 @@
     });
 
     const medals = ['🥇', '🥈', '🥉'];
+    const isSrRank = !isReal && (st.sortKey === 'sr' || (st.sortKey !== 'score' && st.rankBy === 'sr'));
+    const psClass = isReal ? 'score-cell' : (isSrRank ? 'metric-cell' : 'score-cell');
+    const srClass = isSrRank ? 'score-cell' : 'metric-cell';
     const tbodyHtml = filtered.length
       ? filtered.map((r, i) => `
           <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="Click to inspect ${r.model} rollouts & breakdown">
             <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
             <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
             <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-            <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
-            ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(1)}%</td>` : ''}
+            <td class="${psClass}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
+            ${!isReal ? `<td class="${srClass}">${r.sr.toFixed(1)}%</td>` : ''}
             ${['c1', 'c2', 'c3', 'c4']
               .filter(k => schema[k])
-              .map(k => `<td class="metric-cell">${isReal ? (r[k] != null ? r[k].toFixed(1) + '%' : '—') : fmtSceneCell(r[k], r[k + 'sr'])}</td>`)
+              .map(k => {
+                if (isReal) return `<td class="metric-cell">${r[k] != null ? r[k].toFixed(1) + '%' : '—'}</td>`;
+                const psVal = r[k], srVal = r[k + 'sr'];
+                if (psVal == null && srVal == null) return `<td class="metric-cell">—</td>`;
+                if (isSrRank) {
+                  return `<td class="metric-cell"><span class="ps-val">${srVal != null ? srVal.toFixed(1) : '—'}</span><span class="sr-ps-sep">/</span><span class="sr-val">${psVal != null ? psVal.toFixed(1) : '—'}</span></td>`;
+                }
+                return `<td class="metric-cell">${fmtSceneCell(psVal, srVal)}</td>`;
+              })
               .join('')}
           </tr>`).join('')
       : `<tr><td colspan="${cols.length}" style="text-align:center;padding:24px;color:var(--muted);">No matching models.</td></tr>`;
@@ -625,6 +636,12 @@
         multiBoardStates[t].rankBy = btn.dataset.bRankby;
         multiBoardStates[t].sortKey = btn.dataset.bRankby;
         multiBoardStates[t].sortDir = 'desc';
+        if (state.track === t) {
+          state.rankBy = btn.dataset.bRankby;
+          $$('[data-rankby]').forEach(x => x.classList.toggle('active', x.dataset.rankby === state.rankBy));
+          renderLeaderboard();
+          return;
+        }
         renderMultiLeaderboards();
       });
     });
