@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261206c" />
+  <link rel="stylesheet" href="../styles.css?v=20261206d" />
 </head>
 <body>
 
@@ -193,13 +193,13 @@
       </div>
     </section>
 
-    <!-- 4. Complete Searchable Task Inventory Browser -->
+    <!-- 4. Complete Stage-by-Stage Scoring Rubric Browser -->
     <section class="section section-alt" id="task-browser" data-reveal>
       <div class="container">
-        <div class="eyebrow">COMPLETE TASK INVENTORY · TABLES 6, 7 &amp; 9</div>
-        <h2 class="section-title">Searchable Task &amp; Stage Rubric Browser</h2>
-        <p class="section-subtitle" style="max-width:74ch;">
-          Explore all 40 HumanoidDojo-Main workflows plus 4 Dexterous Store tasks (S01–S04). Click any task card to inspect its full trajectory figure, real video clip (where available), and stage completion criterion.
+        <div class="eyebrow">STAGE-BY-STAGE SCORING RUBRICS · TABLES 6 &amp; 7</div>
+        <h2 class="section-title">Stage-Wise Scoring &amp; Verifiable Rubric Explorer</h2>
+        <p class="section-subtitle" style="max-width:76ch;">
+          Every task is decomposed into verifiable sub-stages weighted by difficulty (<strong>dᵢ</strong>) and criticality (<strong>kᵢ</strong>), summing to <strong>100.0 points</strong>. Inspect all 44 simulation tasks (141 verifiable stages) directly below, or click <em>Video / Figure ↗</em> on any card to view its rollout.
         </p>
 
         <div class="eval-filter-bar">
@@ -219,11 +219,12 @@
               <option value="CLM">CLM (Coupled)</option>
               <option value="DEX">Dex (20-DoF)</option>
             </select>
-            <input class="lb-search" id="eval-task-search" type="search" placeholder="Search task ID or keyword..." />
+            <input class="lb-search" id="eval-task-search" type="search" placeholder="Search task or stage criterion..." />
           </div>
         </div>
 
-        <div class="eval-task-grid" id="eval-task-grid"></div>
+        <div id="eval-rubric-count" style="font-family:var(--font-mono);font-size:12px;color:var(--soft);margin-bottom:14px;"></div>
+        <div class="rubric-grid" id="eval-task-grid"></div>
       </div>
     </section>
   </main>
@@ -285,10 +286,10 @@
   <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 56 tasks & rubrics 🔍"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261206c"></script>
-  <script src="../data.js?v=20261206c"></script>
-  <script src="../app.js?v=20261206c"></script>
-  <script src="../scroll-fx.js?v=20261206c"></script>
-  <script src="eval-page.js?v=20261206c"></script>
+  <script src="../dojo-bot.js?v=20261206d"></script>
+  <script src="../data.js?v=20261206d"></script>
+  <script src="../app.js?v=20261206d"></script>
+  <script src="../scroll-fx.js?v=20261206d"></script>
+  <script src="eval-page.js?v=20261206d"></script>
 </body>
 </html>
