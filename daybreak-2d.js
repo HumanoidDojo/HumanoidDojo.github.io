@@ -57,7 +57,7 @@
           bg = document.createElement('img');
           bg.className = 'db2d-bg';
           bg.alt = '';
-          bg.src = BASE + 'assets/daybreak-imax-bg.jpg?v=20261206m';
+          bg.src = BASE + 'assets/daybreak-imax-bg.jpg?v=20261206n';
           this.stage.prepend(bg);
         }
 
@@ -169,25 +169,8 @@
         : 'EVENT HORIZON';
 
       const angleDeg = (Math.atan2(DY, DX) * 180) / Math.PI;
-      const midFrontier = beamPoint(Math.min(82, (topVal + 100) * 0.52));
+      const midFrontier = beamPoint(Math.min(72, (topVal + 100) * 0.48));
       const remain = Math.max(0, 100 - topVal).toFixed(1);
-
-      // Ticks along the luminous beam
-      const tickVals = [25, 50, 75, 90];
-      const ticksSvg = tickVals
-        .map(v => {
-          const p = beamPoint(v);
-          const x1 = (p.x - NX * 6).toFixed(1);
-          const y1 = (p.y - NY * 6).toFixed(1);
-          const x2 = (p.x + NX * 6).toFixed(1);
-          const y2 = (p.y + NY * 6).toFixed(1);
-          const tx = (p.x - NX * 20).toFixed(1);
-          const ty = (p.y - NY * 20 + 3).toFixed(1);
-          return `
-            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(255,236,188,0.72)" stroke-width="1.4" />
-            <text x="${tx}" y="${ty}" fill="rgba(255,232,182,0.82)" font-family="Roboto Mono, monospace" font-size="10.5" font-weight="600" text-anchor="middle">${v}%</text>`;
-        })
-        .join('');
 
       // Short subtle stems connecting each ON-BEAM logo to its alternating caption pill
       const stemsSvg = this.models
@@ -198,54 +181,75 @@
         })
         .join('');
 
-      // Label along top edge of Agent Event Horizon circle
-      const arcLabelX = P0.x + agentRadius * 0.28;
+      // Label along top edge of Agent Event Horizon
+      const arcLabelX = P0.x + agentRadius * 0.25;
       const arcLabelY = Math.max(54, P0.y - agentRadius - 10);
 
       this.svg.innerHTML = `
         <defs>
           <linearGradient id="db-beam-solid" x1="${P0.x}" y1="${P0.y}" x2="${P100.x}" y2="${P100.y}" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#7c2d12" stop-opacity="0.72" />
-            <stop offset="18%" stop-color="#c2591a" stop-opacity="0.88" />
-            <stop offset="42%" stop-color="#f5b942" stop-opacity="0.98" />
-            <stop offset="72%" stop-color="#fef08a" stop-opacity="1" />
+            <stop offset="0%" stop-color="#9a3412" stop-opacity="0.78" />
+            <stop offset="18%" stop-color="#d9671e" stop-opacity="0.92" />
+            <stop offset="44%" stop-color="#f7c04a" stop-opacity="0.98" />
+            <stop offset="74%" stop-color="#fef08a" stop-opacity="1" />
             <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
           </linearGradient>
           <linearGradient id="db-beam-glow" x1="${P0.x}" y1="${P0.y}" x2="${P100.x}" y2="${P100.y}" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#7c2d12" stop-opacity="0.20" />
-            <stop offset="35%" stop-color="#ea580c" stop-opacity="0.45" />
-            <stop offset="68%" stop-color="#fbbf24" stop-opacity="0.68" />
+            <stop offset="0%" stop-color="#9a3412" stop-opacity="0.24" />
+            <stop offset="35%" stop-color="#ea580c" stop-opacity="0.48" />
+            <stop offset="68%" stop-color="#fbbf24" stop-opacity="0.70" />
             <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+          </linearGradient>
+          <linearGradient id="db-horizon-comet" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+            <stop offset="38%" stop-color="#f59e0b" stop-opacity="0.88" />
+            <stop offset="75%" stop-color="#c2410c" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#7c2d12" stop-opacity="0" />
           </linearGradient>
           <filter id="db-soft-blur" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3.5" />
           </filter>
+          <filter id="db-ring-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.6" />
+          </filter>
         </defs>
 
-        <!-- Dynamic Black Hole Event Horizon Ring = Best Agent Capability Radius -->
+        <!-- Dynamic Black Hole Event Horizon = Best Agent Capability Radius (Flowing Relativistic Light Ring) -->
         <circle cx="${P0.x}" cy="${P0.y}" r="${agentRadius.toFixed(1)}"
-          fill="none" stroke="rgba(255,196,118,0.68)" stroke-width="1.35" stroke-dasharray="5 5" />
+          fill="none" stroke="rgba(245,158,66,0.28)" stroke-width="1.2" />
+        <g class="db2d-horizon-spin" style="transform-origin:${P0.x}px ${P0.y}px;">
+          <circle cx="${P0.x}" cy="${P0.y}" r="${agentRadius.toFixed(1)}"
+            fill="none" stroke="url(#db-horizon-comet)" stroke-width="5.5" stroke-linecap="round"
+            pathLength="100" stroke-dasharray="36 64" filter="url(#db-ring-glow)" opacity="0.72" />
+          <circle cx="${P0.x}" cy="${P0.y}" r="${agentRadius.toFixed(1)}"
+            fill="none" stroke="url(#db-horizon-comet)" stroke-width="2" stroke-linecap="round"
+            pathLength="100" stroke-dasharray="34 66" />
+        </g>
+        <g class="db2d-horizon-spin-slow" style="transform-origin:${P0.x}px ${P0.y}px;">
+          <circle cx="${P0.x}" cy="${P0.y}" r="${agentRadius.toFixed(1)}"
+            fill="none" stroke="url(#db-horizon-comet)" stroke-width="1.5" stroke-linecap="round"
+            pathLength="100" stroke-dasharray="22 78" opacity="0.65" />
+        </g>
         <text x="${arcLabelX.toFixed(1)}" y="${arcLabelY.toFixed(1)}"
-          fill="rgba(255,204,138,0.88)" font-family="Roboto Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.06em">
+          fill="rgba(255,212,148,0.9)" font-family="Roboto Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.06em">
           ${agentLabel}
         </text>
 
-        <!-- Bold Luminous Diagonal Escape Beam (Black Hole 0% -> Daybreak Sun 100%) -->
+        <!-- Continuous Luminous Diagonal Escape Beam with Flowing Light Stream (Black Hole -> Daybreak Sun, zero dashes) -->
         <line x1="${P0.x}" y1="${P0.y}" x2="${P100.x}" y2="${P100.y}"
-          stroke="url(#db-beam-glow)" stroke-width="9" stroke-linecap="round" filter="url(#db-soft-blur)" />
-        <line x1="${P0.x}" y1="${P0.y}" x2="${pTop.x.toFixed(1)}" y2="${pTop.y.toFixed(1)}"
-          stroke="url(#db-beam-solid)" stroke-width="3.2" stroke-linecap="round" />
-        <line x1="${pTop.x.toFixed(1)}" y1="${pTop.y.toFixed(1)}" x2="${P100.x}" y2="${P100.y}"
-          stroke="url(#db-beam-solid)" stroke-width="2.4" stroke-dasharray="9 6" stroke-linecap="round" opacity="0.92" />
+          stroke="url(#db-beam-glow)" stroke-width="8.5" stroke-linecap="round" filter="url(#db-soft-blur)" />
+        <line x1="${P0.x}" y1="${P0.y}" x2="${P100.x}" y2="${P100.y}"
+          stroke="url(#db-beam-solid)" stroke-width="2.4" stroke-linecap="round" />
+        <line class="db2d-beam-flow" x1="${P0.x}" y1="${P0.y}" x2="${P100.x}" y2="${P100.y}"
+          stroke="#fffbeb" stroke-width="3.2" stroke-linecap="round"
+          pathLength="100" stroke-dasharray="18 82" filter="url(#db-ring-glow)" opacity="0.82" />
 
-        <!-- Milestone Ticks & Unconquered Span -->
-        ${ticksSvg}
         ${
           topVal < 95
-            ? `<text x="${(midFrontier.x + NX * 22).toFixed(1)}" y="${(midFrontier.y + NY * 22).toFixed(1)}"
-                 transform="rotate(${angleDeg.toFixed(2)} ${(midFrontier.x + NX * 22).toFixed(1)} ${(midFrontier.y + NY * 22).toFixed(1)})"
-                 fill="rgba(255,244,212,0.9)" font-family="Roboto Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.07em" text-anchor="middle">
-                 ${remain}% UNCONQUERED TO DAYBREAK
+            ? `<text x="${(midFrontier.x + NX * 20).toFixed(1)}" y="${(midFrontier.y + NY * 20).toFixed(1)}"
+                 transform="rotate(${angleDeg.toFixed(2)} ${(midFrontier.x + NX * 20).toFixed(1)} ${(midFrontier.y + NY * 20).toFixed(1)})"
+                 fill="rgba(255,244,212,0.92)" font-family="Roboto Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.07em" text-anchor="middle">
+                 ${remain}% TO DAYBREAK
                </text>`
             : ''
         }
@@ -254,7 +258,7 @@
         <text x="20" y="26" fill="rgba(250,222,166,0.85)" font-family="Roboto Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.08em">
           HUMANOIDDOJO · ESCAPE THE BLACK HOLE
         </text>
-        <text x="980" y="72" fill="#fffaf0" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" text-anchor="end">
+        <text x="978" y="88" fill="#fffaf0" stroke="rgba(18,10,2,0.58)" stroke-width="3" paint-order="stroke" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" text-anchor="end">
           100% DAYBREAK
         </text>
 
@@ -344,6 +348,15 @@
         el.classList.toggle('is-hovered', key === this.hoveredId);
         el.classList.toggle('is-dimmed', Boolean(this.hoveredId && key !== this.hoveredId));
       });
+      // Sync highlight back to table rows when hovering directly on the stage
+      document.querySelectorAll('#lb-tbody tr[data-row-id]').forEach(tr => {
+        tr.classList.toggle('row-stage-hover', Boolean(this.hoveredId && tr.dataset.rowId === this.hoveredId));
+      });
+    }
+
+    // Called by app.js when hovering any row in the leaderboard table
+    setExternalHover(id) {
+      this.setHovered(id);
     }
 
     resetView() {}
