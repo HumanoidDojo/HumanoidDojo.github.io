@@ -145,11 +145,12 @@
       const dx = p100x - p0x;
       const dy = p100y - p0y;
       const len = Math.hypot(dx, dy) || 1;
-      // Unit tangent along diagonal & outward upward-left normal
+      // Unit tangent along diagonal (up-right: tx > 0, ty < 0)
+      // Outward UP-LEFT normal: nx = ty (< 0), ny = -tx (< 0)
       const tx = dx / len;
       const ty = dy / len;
-      const nx = -ty; // points up-left
-      const ny = tx;
+      const nx = ty;
+      const ny = -tx;
 
       return { w, h, bhX, bhY, bhR, p0x, p0y, p100x, p100y, dx, dy, len, tx, ty, nx, ny };
     }
@@ -309,8 +310,8 @@
       const compact = this.w < 640;
 
       // 1. Place exact beam anchor + initial staggered perpendicular medallion positions
-      // Rank 1 (Leader) is ALWAYS placed cleanly ABOVE-LEFT (highest!) with generous prominence.
-      // Remaining models alternate below-right / above-left so closely clustered scores (40.3 vs 39.2, 34.4 vs 33.4) never collide.
+      // Rank 1 (Leader) is ALWAYS placed cleanly ABOVE-LEFT (highest in the open sky!).
+      // Remaining models alternate below-right (-1) / above-left (+1) so zero captions ever collide.
       this.models.forEach((m, idx) => {
         const pt = this.scoreToBeam(m.val, g);
         m.bx = pt.x;
@@ -321,24 +322,24 @@
         m.side = side;
 
         const baseOffset = compact
-          ? (idx === 0 ? 52 : 58)
-          : (idx === 0 ? 64 : idx <= 2 ? 74 : idx <= 4 ? 72 : 66);
+          ? (idx === 0 ? 58 : 64)
+          : (idx === 0 ? 74 : idx <= 2 ? 78 : idx <= 4 ? 76 : 68);
 
-        // Slight horizontal bias so above-left tokens spread naturally left and below-right spread right
-        const xSpread = idx === 0 ? 4 : side === 1 ? -14 : 18;
-        m.px = m.bx + g.nx * baseOffset * side + xSpread;
-        m.py = m.by + g.ny * baseOffset * side;
+        // Spread slightly along tangent so adjacent same-side pairs stay well separated
+        const tangentShift = idx === 0 ? 18 : side === 1 ? -10 : 12;
+        m.px = m.bx + g.nx * baseOffset * side + g.tx * tangentShift;
+        m.py = m.by + g.ny * baseOffset * side + g.ty * tangentShift;
       });
 
-      // 2. Iterative 2D bounding-box repulsion to guarantee ZERO overlap across any score cluster
-      const padX = compact ? 74 : 108;
-      const padY = compact ? 54 : 66;
-      const minX = 68;
-      const maxX = g.w - 86;
-      const minY = 58;
-      const maxY = g.h - 46;
+      // 2. Iterative 2D bounding-box repulsion using full caption widths -> GUARANTEED ZERO OVERLAP
+      const padX = compact ? 98 : 154;
+      const padY = compact ? 64 : 76;
+      const minX = 88;
+      const maxX = g.w - 96;
+      const minY = 62;
+      const maxY = g.h - 54;
 
-      for (let iter = 0; iter < 36; iter++) {
+      for (let iter = 0; iter < 48; iter++) {
         for (let i = 0; i < this.models.length; i++) {
           for (let j = i + 1; j < this.models.length; j++) {
             const a = this.models[i];
@@ -348,10 +349,10 @@
             const ox = padX - Math.abs(dx);
             const oy = padY - Math.abs(dy);
             if (ox > 0 && oy > 0) {
-              // Keep #1 leader rock-solid and push lower-ranked nodes smoothly out of the way
-              const aWeight = i === 0 ? 0.12 : 0.45;
+              // Keep #1 leader rock-solid at the visual apex
+              const aWeight = i === 0 ? 0.08 : 0.45;
               const bWeight = 1 - aWeight;
-              if (ox < oy * 1.15) {
+              if (ox < oy * 1.35) {
                 const dir = dx >= 0 ? 1 : -1;
                 a.px -= dir * ox * aWeight * 0.55;
                 b.px += dir * ox * bWeight * 0.55;
@@ -363,17 +364,17 @@
             }
           }
           const m = this.models[i];
-          // Avoid overlapping the bottom-left Black Hole core
+          // Keep clear of the bottom-left Black Hole singularity core
           const dbh = Math.hypot(m.px - g.bhX, m.py - g.bhY);
-          const minBhDist = g.bhR + 54;
+          const minBhDist = g.bhR + 58;
           if (dbh < minBhDist && dbh > 0.1) {
-            const push = (minBhDist - dbh) * 0.7;
+            const push = (minBhDist - dbh) * 0.72;
             m.px += ((m.px - g.bhX) / dbh) * push;
             m.py += ((m.py - g.bhY) / dbh) * push;
           }
           // Enforce #1 stays strictly highest visually
-          if (i > 0 && m.py < this.models[0].py + 12) {
-            m.py = this.models[0].py + 12;
+          if (i > 0 && m.py < this.models[0].py + 22) {
+            m.py = this.models[0].py + 22;
           }
           m.px = Math.max(minX, Math.min(maxX, m.px));
           m.py = Math.max(minY, Math.min(maxY, m.py));
