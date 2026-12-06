@@ -379,7 +379,7 @@
       pin.addEventListener('click', () => {
         state.highlightedModelId = pin.dataset.pinId;
         renderTable(rows);
-        if (row) openRolloutModal(row);
+        if (row) openModelHomepage(row);
       });
     });
   }
@@ -395,10 +395,32 @@
     'groot': 'assets/models/nvidia.png'
   };
 
+  const MODEL_URLS = {
+    'xiaomi-r1': 'https://robotics.xiaomi.com/robot-static-resource/xiaomi-robotics-1/',
+    'fastwam': 'https://yuantianyuan01.github.io/FastWAM/',
+    'pi05': 'https://www.physicalintelligence.company/blog/pi05',
+    'xr1': 'https://github.com/Open-X-Humanoid/XR-1',
+    'psi0': 'https://psi-lab.ai/Psi0/',
+    'gpt6-astra': 'https://openai.com/',
+    'groot17': 'https://www.nvidia.com/en-us/industries/robotics/isaac-groot/',
+    'groot': 'https://www.nvidia.com/en-us/industries/robotics/isaac-groot/'
+  };
+
   function getModelLogo(id) {
     const base = id.replace(/-(dex3|wuji)?-?(dex|tac0|tac1|real)$/, '');
     const raw = MODEL_LOGOS[id] || MODEL_LOGOS[base] || '';
     return raw ? asset(raw) : '';
+  }
+
+  function getModelUrl(id) {
+    const base = id.replace(/-(dex3|wuji)?-?(dex|tac0|tac1|real)$/, '');
+    return MODEL_URLS[id] || MODEL_URLS[base] || '';
+  }
+
+  function openModelHomepage(row) {
+    if (!row) return;
+    const url = row.url || getModelUrl(row.id);
+    if (url) window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   let solar3D = null;
@@ -421,7 +443,7 @@
           onClick: row => {
             state.highlightedModelId = row.id;
             renderTable(getFilteredRows());
-            openRolloutModal(row);
+            openModelHomepage(row);
           }
         }
       );
@@ -573,10 +595,12 @@
     const psClass = isReal ? 'score-cell' : (isSrRank ? 'metric-cell' : 'score-cell');
     const srClass = isSrRank ? 'score-cell' : 'metric-cell';
     const tbodyHtml = filtered.length
-      ? filtered.map((r, i) => `
-          <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="Click to inspect ${r.model} rollouts & breakdown">
+      ? filtered.map((r, i) => {
+          const extUrl = r.url || getModelUrl(r.id);
+          return `
+          <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="${extUrl ? `Visit ${r.model} official website ↗` : r.model}">
             <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
-            <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
+            <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;">${r.model}<span class="rollout-pill">Website ↗</span></a>` : r.model}</td>
             <td><span class="type-badge type-${r.type}">${r.type}</span></td>
             <td class="${psClass}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
             ${!isReal ? `<td class="${srClass}">${r.sr.toFixed(1)}%</td>` : ''}
@@ -592,7 +616,8 @@
                 return `<td class="metric-cell">${fmtSceneCell(psVal, srVal)}</td>`;
               })
               .join('')}
-          </tr>`).join('')
+          </tr>`;
+        }).join('')
       : `<tr><td colspan="${cols.length}" style="text-align:center;padding:24px;color:var(--muted);">No matching models.</td></tr>`;
 
     return `
@@ -737,14 +762,11 @@
           solar3D.setExternalHover(null);
         }
       });
-      tr.addEventListener('click', () => {
+      tr.addEventListener('click', e => {
+        if (e.target.closest('a.model-ext-link')) return;
         const t = tr.dataset.rowTrack;
         const row = (DATA.leaderboard[t] || []).find(x => x.id === tr.dataset.rowId);
-        if (row) {
-          state.track = t;
-          state.highlightedModelId = row.id;
-          openRolloutModal(row);
-        }
+        if (row) openModelHomepage(row);
       });
     });
   }
@@ -784,10 +806,12 @@
     const rows = DATA.leaderboard.sim || [];
     const medals = ['🥇', '🥈', '🥉'];
     tbody.innerHTML = rows
-      .map((r, i) => `
-        <tr onclick="window.location.href='leaderboard/#main'" style="cursor:pointer;" title="Open full Leaderboard & ${r.model} rollouts">
+      .map((r, i) => {
+        const extUrl = r.url || getModelUrl(r.id);
+        return `
+        <tr onclick="window.open('${extUrl}', '_blank', 'noopener,noreferrer')" style="cursor:pointer;" title="Visit ${r.model} official website ↗">
           <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
-          <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}</td>
+          <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Website ↗</span></td>
           <td><span class="type-badge type-${r.type}">${r.type}</span></td>
           <td class="score-cell">${r.score.toFixed(1)}</td>
           <td class="metric-cell">${r.sr.toFixed(1)}%</td>
@@ -795,7 +819,8 @@
           <td class="metric-cell">${fmtSceneCell(r.c2, r.c2sr)}</td>
           <td class="metric-cell">${fmtSceneCell(r.c3, r.c3sr)}</td>
           <td class="metric-cell">${fmtSceneCell(r.c4, r.c4sr)}</td>
-        </tr>`)
+        </tr>`;
+      })
       .join('');
   }
 
@@ -1077,10 +1102,12 @@
     const medals = ['🥇', '🥈', '🥉'];
     $('#lb-tbody').innerHTML = rows.length
       ? rows
-          .map((r, i) => `
-            <tr data-row-id="${r.id}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="Click to inspect ${r.model} rollouts & breakdown">
+          .map((r, i) => {
+            const extUrl = r.url || getModelUrl(r.id);
+            return `
+            <tr data-row-id="${r.id}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="${extUrl ? `Visit ${r.model} official website ↗` : r.model}">
               <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
-              <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Rollouts →</span></td>
+              <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;">${r.model}<span class="rollout-pill">Website ↗</span></a>` : r.model}</td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
               <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
               ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(1)}%</td>` : ''}
@@ -1088,7 +1115,8 @@
                 .filter(k => schema[k])
                 .map(k => `<td class="metric-cell">${fmtSceneCell(r[k], r[k + 'sr'])}</td>`)
                 .join('')}
-            </tr>`)
+            </tr>`;
+          })
           .join('')
       : `<tr><td colspan="${cols.length}" style="text-align:center;padding:28px;color:var(--muted);">No matching models. Try clearing filters.</td></tr>`;
 
@@ -1099,9 +1127,10 @@
       tr.addEventListener('mouseleave', () => {
         if (solar3D && typeof solar3D.setExternalHover === 'function') solar3D.setExternalHover(null);
       });
-      tr.addEventListener('click', () => {
+      tr.addEventListener('click', e => {
+        if (e.target.closest('a.model-ext-link')) return;
         const row = rows.find(x => x.id === tr.dataset.rowId);
-        if (row) openRolloutModal(row);
+        if (row) openModelHomepage(row);
       });
     });
   }

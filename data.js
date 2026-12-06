@@ -667,7 +667,7 @@ window.HUMANOIDDOJO_DATA = {
     '2,800 VR Teleop Demos ready!',
     'Escape the Black Hole → 100% Daybreak 🌅',
     'SONIC Whole-Body Control active!',
-    'Click any model logo to inspect 256 rollouts ✨'
+    'Click any model logo to visit its official page ↗'
   ],
 
   bibtex: `@article{guo2026humanoiddojo,
