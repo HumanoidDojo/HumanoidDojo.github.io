@@ -66,7 +66,7 @@ window.HUMANOIDDOJO_DATA = {
     {
       date: '2026-12-04',
       latest: true,
-      en: 'Released <strong>HumanoidDojo V3</strong> paper & official interactive leaderboard across <strong>15 partner institutions</strong>, featuring <strong>56 tasks</strong>, <strong>164 stages</strong>, and <strong>2,800</strong> whole-body teleoperation demonstrations.'
+      en: 'Released <strong>HumanoidDojo</strong> paper & official interactive leaderboard across <strong>15 partner institutions</strong>, featuring <strong>56 tasks</strong>, <strong>164 stages</strong>, and <strong>2,800</strong> whole-body teleoperation demonstrations.'
     },
     {
       date: '2026-12-01',

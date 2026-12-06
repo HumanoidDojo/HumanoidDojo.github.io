@@ -602,10 +602,6 @@
             <tbody>${tbodyHtml}</tbody>
           </table>
         </div>
-        <div class="table-footnote">
-          <span>${meta.footnote}</span>
-          <span>Paper V3 · Dec 2026</span>
-        </div>
       </section>`;
   }
 
