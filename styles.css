@@ -131,7 +131,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .site-header.scrolled .nav-bar {
-  max-width: 960px;
+  max-width: 1080px;
   height: 60px;
   padding: 0 26px;
   border-radius: 9999px;
