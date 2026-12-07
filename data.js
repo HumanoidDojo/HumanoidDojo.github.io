@@ -100,8 +100,8 @@ window.HUMANOIDDOJO_DATA = {
     },
     {
       tag: 'TACTILE TRADE-OFF',
-      stat: '31→38 vs 86→57',
-      desc: 'Across 6 policies (Table 5), contact-depth TacMaps raise Dex3-1 successes (31 → 38) but reduce 20-DoF Wuji Hand successes (86 → 57).'
+      stat: '6.5%→7.9% vs 17.9%→11.9%',
+      desc: 'Across 6 policies (Table 5), contact-depth TacMaps raise Dex3-1 mean SR (6.46% → 7.92%) but reduce 20-DoF Wuji Hand mean SR (17.92% → 11.88%).'
     },
     {
       tag: 'REAL-WORLD GAP',

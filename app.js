@@ -315,9 +315,20 @@
     return `${ps.toFixed(1)}%`;
   }
 
+  function getActiveSchema(track) {
+    const base = DATA.trackSchemas[track];
+    if (track === 'tac') {
+      const hand = (multiBoardStates && multiBoardStates.tac && multiBoardStates.tac.hand) || 'dex3';
+      return hand === 'wuji'
+        ? { ...base, c1: 'S01', c2: 'S02', c3: 'S03', c4: 'S04', scoreLabel: 'Wuji PS', srLabel: 'Wuji SR' }
+        : { ...base, c1: 'I01', c2: 'H05', c3: 'O03', c4: 'R06', scoreLabel: 'Dex3-1 PS', srLabel: 'Dex3-1 SR' };
+    }
+    return base;
+  }
+
   function showMountainTooltip(row, rank, xPct, yPct) {
     const tip = $('#mountain-tooltip');
-    const schema = DATA.trackSchemas[state.track];
+    const schema = getActiveSchema(state.track);
     const clampedX = Math.max(18, Math.min(82, xPct));
     tip.style.left = `${clampedX}%`;
     tip.style.top = `${yPct}%`;
@@ -468,14 +479,6 @@
 
   function getTacRowsForHand(hand) {
     const base = DATA.leaderboard.tac || [];
-    if (hand === 'dex3') {
-      return base.map(r => ({
-        ...r,
-        score: r.c1,
-        sr: r.c1sr,
-        ...(r.dex3Tasks || {})
-      }));
-    }
     if (hand === 'wuji') {
       return base.map(r => ({
         ...r,
@@ -484,12 +487,25 @@
         ...(r.wujiTasks || {})
       }));
     }
-    return base;
+    return base.map(r => ({
+      ...r,
+      score: r.c1,
+      sr: r.c1sr,
+      ...(r.dex3Tasks || {})
+    }));
   }
 
   function renderLeaderboard() {
     const multiRoot = $('#lb-multi-root');
     if (multiRoot) {
+      // Sync top Frontier Tac Hand toggle (Dex3-1 | Wuji Hand) when Tac track is active
+      const fTacHand = $('#frontier-tac-hand');
+      if (fTacHand) {
+        fTacHand.hidden = state.track !== 'tac';
+        $$('[data-frontier-hand]', fTacHand).forEach(b => {
+          b.classList.toggle('active', b.dataset.frontierHand === multiBoardStates.tac.hand);
+        });
+      }
       // Update top Frontier 2D visualizer for currently active state.track
       const rawRows = state.track === 'tac'
         ? getTacRowsForHand(multiBoardStates.tac.hand)
@@ -520,7 +536,7 @@
   const multiBoardStates = {
     sim:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
     dex:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
-    tac:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '', hand: 'all' },
+    tac:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '', hand: 'dex3' },
     real: { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' }
   };
 
@@ -538,10 +554,10 @@
       footnote: 'S01: Meatball Skewer · S02: Sausage Skewer · S03: Broom & Dustpan · S04: Sugar Cube Pinch.'
     },
     {
-      track: 'tac', anchor: 'tac', badge: 'TACTILE TACMAP · 8 TASKS',
+      track: 'tac', anchor: 'tac', badge: 'TACTILE TACMAP · 4 TASKS / HAND',
       title: 'HumanoidDojo-Tac',
-      sub: 'Tactile-conditioned policies (w/ TacMap) evaluated across 8 tasks spanning 3-finger Dex3-1 (I01, H05, O03, R06) and 5-finger Wuji Hand (S01–S04).',
-      footnote: 'Shows tactile-conditioned (w/) models grouped across Dex3-1 and Wuji Hand averages (4 tasks per hand).'
+      sub: 'Tactile-conditioned policies (w/ TacMap) evaluated separately per hand: 3-finger Dex3-1 (I01, H05, O03, R06) and 5-finger Wuji Hand (S01–S04) (20 episodes/task).',
+      footnote: 'Each hand average is computed independently across its four tasks.'
     },
     {
       track: 'real', anchor: 'real', badge: 'UNITREE G1 · 4 TASKS',
@@ -555,13 +571,8 @@
     const t = meta.track;
     const st = multiBoardStates[t];
     const isTac = t === 'tac';
-    const hand = isTac ? (st.hand || 'all') : 'all';
-    const baseSchema = DATA.trackSchemas[t];
-    const schema = isTac && hand === 'dex3'
-      ? { ...baseSchema, c1: 'I01', c2: 'H05', c3: 'O03', c4: 'R06', scoreLabel: 'Dex3-1 PS', srLabel: 'Dex3-1 SR' }
-      : isTac && hand === 'wuji'
-      ? { ...baseSchema, c1: 'S01', c2: 'S02', c3: 'S03', c4: 'S04', scoreLabel: 'Wuji PS', srLabel: 'Wuji SR' }
-      : baseSchema;
+    const hand = isTac ? (st.hand || 'dex3') : 'dex3';
+    const schema = getActiveSchema(t);
     const isReal = t === 'real';
     const suf = isReal ? ' (SR)' : ' (SR/PS)';
     const allRows = isTac ? getTacRowsForHand(hand) : (DATA.leaderboard[t] || []);
@@ -653,8 +664,7 @@
               </select>` : ''}
             ${isTac ? `
               <span style="font-size:11px;font-weight:700;color:var(--muted);margin-left:6px;">HAND</span>
-              <div class="lb-seg" role="group" aria-label="Filter Tactile leaderboard by hand">
-                <button class="${hand === 'all' ? 'active' : ''}" data-tac-hand="all" type="button">All (8)</button>
+              <div class="lb-seg" role="group" aria-label="Select tactile hand embodiment">
                 <button class="${hand === 'dex3' ? 'active' : ''}" data-tac-hand="dex3" type="button">Dex3-1</button>
                 <button class="${hand === 'wuji' ? 'active' : ''}" data-tac-hand="wuji" type="button">Wuji Hand</button>
               </div>` : ''}
@@ -1256,6 +1266,15 @@
         state.sortKey = state.rankBy;
         state.sortDir = 'desc';
         $$('[data-rankby]').forEach(x => x.classList.toggle('active', x === btn));
+        renderLeaderboard();
+      });
+    });
+
+    $$('[data-frontier-hand]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        multiBoardStates.tac.hand = btn.dataset.frontierHand;
+        multiBoardStates.tac.sortKey = multiBoardStates.tac.rankBy;
+        multiBoardStates.tac.sortDir = 'desc';
         renderLeaderboard();
       });
     });

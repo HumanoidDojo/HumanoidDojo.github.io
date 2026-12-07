@@ -94,9 +94,15 @@
                   <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac</button>
                   <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real</button>
                 </div>
-                <div class="lb-seg" aria-label="Frontier visualization metric">
-                  <button class="active" data-rankby="score" type="button">Score (PS)</button>
-                  <button data-rankby="sr" type="button">SR (%)</button>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div class="lb-seg" id="frontier-tac-hand" aria-label="Tac hand embodiment" hidden>
+                    <button class="active" data-frontier-hand="dex3" type="button">Dex3-1</button>
+                    <button data-frontier-hand="wuji" type="button">Wuji Hand</button>
+                  </div>
+                  <div class="lb-seg" aria-label="Frontier visualization metric">
+                    <button class="active" data-rankby="score" type="button">Score (PS)</button>
+                    <button data-rankby="sr" type="button">SR (%)</button>
+                  </div>
                 </div>
               </div>
 
@@ -224,10 +230,10 @@
   <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 4 leaderboards ✨"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261207a"></script>
-  <script src="../data.js?v=20261207a"></script>
-  <script src="../daybreak-2d.js?v=20261207a"></script>
-  <script src="../app.js?v=20261207a"></script>
-  <script src="../scroll-fx.js?v=20261207a"></script>
+  <script src="../dojo-bot.js?v=20261207b"></script>
+  <script src="../data.js?v=20261207b"></script>
+  <script src="../daybreak-2d.js?v=20261207b"></script>
+  <script src="../app.js?v=20261207b"></script>
+  <script src="../scroll-fx.js?v=20261207b"></script>
 </body>
 </html>
