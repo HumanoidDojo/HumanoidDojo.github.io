@@ -5,7 +5,7 @@
    ========================================================================== */
 
 window.HUMANOIDDOJO_DATA = {
-  repoUrl: 'https://github.com/HumanoidDojo',
+  repoUrl: 'https://github.com/HumanoidDojo/HumanoidDojo-Benchmark',
 
   authors: [
     'Erxin Guo<sup>1,2,*,§</sup>', 'Jiaxu Kang<sup>1,3,*,§</sup>', 'Yucheng Huang<sup>1,*,§</sup>',
