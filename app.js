@@ -598,7 +598,7 @@
     ];
     if (!isReal) cols.push({ key: 'sr', label: schema.srLabel });
     ['c1', 'c2', 'c3', 'c4'].forEach(k => {
-      if (schema[k]) cols.push({ key: k, label: schema[k] + suf });
+      if (schema[k]) cols.push({ key: k, label: schema[k], sub: isReal ? 'SR' : 'SR / PS' });
     });
 
     const medals = ['🥇', '🥈', '🥉'];
@@ -611,7 +611,7 @@
           return `
           <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="${extUrl ? `Visit ${r.model} official website ↗` : r.model}">
             <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
-            <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;">${r.model}<span class="rollout-pill">Website ↗</span></a>` : r.model}</td>
+            <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
             <td><span class="type-badge type-${r.type}">${r.type}</span></td>
             <td class="${psClass}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
             ${!isReal ? `<td class="${srClass}">${r.sr.toFixed(1)}%</td>` : ''}
@@ -679,7 +679,7 @@
                 if (!c.key) return `<th>${c.label}</th>`;
                 const isSorted = st.sortKey === c.key;
                 const arrow = isSorted ? (st.sortDir === 'desc' ? ' ↓' : ' ↑') : '';
-                return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-b-sort="${c.key}" data-b-track="${t}">${c.label}${arrow}</th>`;
+                return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-b-sort="${c.key}" data-b-track="${t}"><span>${c.label}${arrow}</span>${c.sub ? `<span class="th-sub">${c.sub}</span>` : ''}</th>`;
               }).join('')}</tr>
             </thead>
             <tbody>${tbodyHtml}</tbody>
@@ -821,7 +821,7 @@
         return `
         <tr onclick="window.open('${extUrl}', '_blank', 'noopener,noreferrer')" style="cursor:pointer;" title="Visit ${r.model} official website ↗">
           <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
-          <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="rollout-pill">Website ↗</span></td>
+          <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></td>
           <td><span class="type-badge type-${r.type}">${r.type}</span></td>
           <td class="score-cell">${r.score.toFixed(1)}</td>
           <td class="metric-cell">${r.sr.toFixed(1)}%</td>
@@ -1117,7 +1117,7 @@
             return `
             <tr data-row-id="${r.id}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="${extUrl ? `Visit ${r.model} official website ↗` : r.model}">
               <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
-              <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;">${r.model}<span class="rollout-pill">Website ↗</span></a>` : r.model}</td>
+              <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
               <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
               ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(1)}%</td>` : ''}
