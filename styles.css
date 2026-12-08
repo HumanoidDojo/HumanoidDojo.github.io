@@ -884,13 +884,334 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .solar-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 16 / 9;
   min-height: 320px;
   border-radius: 14px;
   overflow: hidden;
   user-select: none;
-  background: #030305;
+  background: #000000;
   cursor: default;
+}
+
+/* Before Daybreak — 4-Route Obsidian Peak HUD, Labels & Unified-Gold Route Pills */
+.db-hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 16;
+}
+
+.db-masthead {
+  position: absolute;
+  top: 4%;
+  left: 3.6%;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.96);
+}
+
+.db-mh-eyebrow {
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: clamp(8.5px, 0.72vw, 11.5px);
+  letter-spacing: 0.28em;
+  color: rgba(246, 214, 142, 0.90);
+  margin-bottom: 4px;
+}
+
+.db-mh-title {
+  font-size: clamp(14px, 1.55vw, 24px);
+  font-weight: 300;
+  letter-spacing: 0.24em;
+  color: #faf8f3;
+  line-height: 1.12;
+}
+
+.db-mh-sub {
+  margin-top: 5px;
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: clamp(8px, 0.64vw, 10.5px);
+  letter-spacing: 0.20em;
+  color: rgba(224, 230, 242, 0.76);
+}
+
+.db-status-top {
+  position: absolute;
+  top: 4%;
+  right: 3.6%;
+  text-align: right;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.96);
+}
+
+.db-score-big {
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: clamp(20px, 2.2vw, 34px);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: #faf8f3;
+  line-height: 1;
+}
+
+.db-score-big .db-unit {
+  font-size: 0.38em;
+  letter-spacing: 0.20em;
+  color: rgba(248, 220, 152, 0.92);
+  margin-left: 4px;
+}
+
+.db-phase-txt {
+  margin-top: 6px;
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: clamp(8.5px, 0.70vw, 11px);
+  letter-spacing: 0.10em;
+  color: rgba(248, 230, 188, 0.88);
+}
+
+.db-mini-dock {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 9999px;
+  background: rgba(5, 7, 12, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 210, 138, 0.20);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+}
+
+#frontier-tac-hand[hidden] {
+  display: none !important;
+}
+
+.db-dock-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  color: rgba(232, 224, 206, 0.72);
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.db-dock-btn:hover {
+  color: #fff8e4;
+  border-color: rgba(246, 214, 140, 0.36);
+}
+
+.db-dock-btn.active {
+  background: rgba(244, 204, 116, 0.20);
+  border-color: rgba(248, 216, 138, 0.68);
+  color: #fce29f;
+}
+
+.db-dock-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(244, 210, 138, 0.22);
+  margin: 0 2px;
+}
+
+#mountain-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.db-beacon-hit {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 18;
+}
+
+.db-ridge-lbl {
+  position: absolute;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  white-space: nowrap;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 2px 14px rgba(0, 0, 0, 0.98), 0 0 24px rgba(0, 0, 0, 0.98);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.18s ease, transform 0.16s ease;
+  z-index: 16;
+}
+
+.db-ridge-lbl.align-right {
+  transform: translate(-100%, -50%);
+  text-align: right;
+}
+
+.db-ridge-lbl.align-left {
+  transform: translate(0%, -50%);
+  text-align: left;
+}
+
+.db-ridge-lbl .db-lbl-meta {
+  display: block;
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: clamp(8.5px, 0.72vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--col);
+}
+
+.db-ridge-lbl .db-lbl-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+}
+
+.db-ridge-lbl .db-lbl-nm {
+  font-size: clamp(10px, 0.88vw, 13.5px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(248, 248, 244, 0.94);
+}
+
+.db-ridge-lbl .db-lbl-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 2px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  flex-shrink: 0;
+}
+
+.db-ridge-lbl .db-lbl-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.db-ridge-lbl.is-leader .db-lbl-meta {
+  color: #f8d882;
+  font-size: clamp(9px, 0.78vw, 12px);
+}
+
+.db-ridge-lbl.is-leader .db-lbl-nm {
+  color: #fffdf6;
+  font-size: clamp(11px, 0.98vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.db-ridge-lbl.is-leader .db-lbl-logo {
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 0 10px rgba(248, 212, 128, 0.72);
+}
+
+.db-ridge-lbl:hover,
+.db-ridge-lbl.is-hovered {
+  z-index: 30;
+}
+
+.db-ridge-lbl:hover .db-lbl-meta,
+.db-ridge-lbl.is-hovered .db-lbl-meta {
+  color: #ffe299;
+}
+
+.db-ridge-lbl:hover .db-lbl-nm,
+.db-ridge-lbl.is-hovered .db-lbl-nm {
+  color: #ffffff;
+}
+
+.db-ridge-lbl.is-dimmed {
+  opacity: 0.28;
+}
+
+/* Unified Obsidian + Champagne-Gold Route Base-Camp Pills (luminance-only distinction!) */
+.db-route-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(6, 8, 13, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 210, 140, 0.22);
+  color: rgba(238, 222, 186, 0.54);
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: clamp(8.5px, 0.72vw, 10.5px);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.68);
+  transition: all 0.18s ease;
+  z-index: 15;
+}
+
+.db-route-pill .db-rp-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(246, 214, 142, 0.42);
+  transition: all 0.18s ease;
+}
+
+.db-route-pill .db-rp-name {
+  font-weight: 700;
+}
+
+.db-route-pill .db-rp-score {
+  opacity: 0.75;
+}
+
+.db-route-pill:hover {
+  border-color: rgba(248, 218, 146, 0.64);
+  color: rgba(255, 244, 216, 0.92);
+  background: rgba(14, 12, 8, 0.84);
+}
+
+.db-route-pill:hover .db-rp-dot {
+  background: rgba(255, 228, 156, 0.92);
+  box-shadow: 0 0 8px rgba(255, 216, 124, 0.85);
+}
+
+.db-route-pill.is-active {
+  background: rgba(18, 14, 7, 0.88);
+  border-color: rgba(252, 220, 144, 0.84);
+  color: #fff6dc;
+  box-shadow: 0 0 16px rgba(248, 200, 96, 0.34), 0 4px 14px rgba(0, 0, 0, 0.75);
+  z-index: 20;
+}
+
+.db-route-pill.is-active .db-rp-dot {
+  background: #ffefc2;
+  box-shadow: 0 0 10px rgba(255, 224, 138, 1);
+}
+
+.db-route-pill.is-active .db-rp-score {
+  color: #f8d47e;
+  opacity: 1;
 }
 
 .db2d-bg {

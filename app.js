@@ -436,6 +436,15 @@
 
   let solar3D = null;
 
+  function getTrackTopScore(trackKey, preferredMetric) {
+    const raw = trackKey === 'tac'
+      ? getTacRowsForHand(multiBoardStates.tac.hand)
+      : (DATA.leaderboard[trackKey] || []);
+    const m = trackKey === 'real' ? 'score' : (preferredMetric || 'score');
+    if (!raw.length) return 0;
+    return Math.max(...raw.map(r => Number(r[m]) || 0));
+  }
+
   function renderAllDawnViews(sorted, rows, metric, topScore) {
     if (!solar3D && window.Solar3DStage) {
       solar3D = new window.Solar3DStage(
@@ -445,7 +454,7 @@
         {
           onHover: (row, rank, xPct, yPct) => {
             showMountainTooltip(row, rank, xPct, yPct);
-            applyDawnLuminance(row[state.rankBy]);
+            applyDawnLuminance(row[state.track === 'real' ? 'score' : state.rankBy]);
           },
           onLeave: top => {
             hideMountainTooltip();
@@ -453,14 +462,27 @@
           },
           onClick: row => {
             state.highlightedModelId = row.id;
-            renderTable(getFilteredRows());
+            if ($('#lb-tbody')) renderTable(getFilteredRows());
             openModelHomepage(row);
+          },
+          onSelectTrack: trackKey => {
+            selectTrack(trackKey, true);
+            reactBot('curious', `Switched to ${DATA.trackSchemas[state.track].title.split(' (')[0]}`);
           }
         }
       );
     }
     if (solar3D) {
-      solar3D.setData(sorted, metric, getModelLogo);
+      solar3D.setData(sorted, metric, getModelLogo, {
+        track: state.track,
+        tacHand: multiBoardStates.tac.hand,
+        allTrackTops: {
+          sim: getTrackTopScore('sim', metric),
+          dex: getTrackTopScore('dex', metric),
+          tac: getTrackTopScore('tac', metric),
+          real: getTrackTopScore('real', 'score')
+        }
+      });
     }
   }
 
@@ -1221,7 +1243,8 @@
     renderHomeLeaderboardPreview();
 
     if ($('#lb-multi-root') || $('#lb-tbody')) {
-      const initHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      const qTrack = (new URLSearchParams(window.location.search).get('track') || '').toLowerCase();
+      const initHash = qTrack || (window.location.hash || '').replace(/^#/, '').toLowerCase();
       if (initHash && ['main', 'robodojo', 'sim', 'dex', 'tac', 'real'].includes(initHash)) {
         selectTrack(initHash, false);
       } else {
