@@ -1054,10 +1054,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transform: translateY(-50%);
   background: transparent;
   border: none;
-  padding: 2px 4px;
+  padding: 1px 4px;
   white-space: nowrap;
-  line-height: 1.25;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 2px 14px rgba(0, 0, 0, 0.98), 0 0 24px rgba(0, 0, 0, 0.98);
+  line-height: 1.15;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98), 0 2px 12px rgba(0, 0, 0, 0.98), 0 0 20px rgba(0, 0, 0, 0.98);
   cursor: pointer;
   pointer-events: auto;
   transition: opacity 0.18s ease, transform 0.16s ease;
@@ -1074,27 +1074,33 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   text-align: left;
 }
 
-.db-ridge-lbl .db-lbl-meta {
-  display: block;
-  font-family: var(--font-mono), Consolas, monospace;
-  font-size: clamp(8.5px, 0.72vw, 11px);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--col);
-}
-
-.db-ridge-lbl .db-lbl-name-row {
+.db-ridge-lbl .db-lbl-row {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 1px;
+  gap: 6px;
+}
+
+.db-ridge-lbl .db-lbl-rank {
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: clamp(9px, 0.72vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(214, 222, 238, 0.78);
 }
 
 .db-ridge-lbl .db-lbl-nm {
-  font-size: clamp(10px, 0.88vw, 13.5px);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: rgba(248, 248, 244, 0.94);
+  font-size: clamp(10.5px, 0.85vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(248, 248, 244, 0.95);
+}
+
+.db-ridge-lbl .db-lbl-val {
+  font-family: var(--font-mono), Consolas, monospace;
+  font-size: clamp(9.5px, 0.76vw, 11.5px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--col);
 }
 
 .db-ridge-lbl .db-lbl-logo {
@@ -1117,16 +1123,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: block;
 }
 
-.db-ridge-lbl.is-leader .db-lbl-meta {
+.db-ridge-lbl.is-leader .db-lbl-rank {
   color: #f8d882;
-  font-size: clamp(9px, 0.78vw, 12px);
 }
 
 .db-ridge-lbl.is-leader .db-lbl-nm {
   color: #fffdf6;
-  font-size: clamp(11px, 0.98vw, 15px);
+  font-size: clamp(11.5px, 0.94vw, 14.5px);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
+}
+
+.db-ridge-lbl.is-leader .db-lbl-val {
+  color: #fde49b;
+  font-weight: 700;
 }
 
 .db-ridge-lbl.is-leader .db-lbl-logo {
@@ -1140,8 +1150,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   z-index: 30;
 }
 
-.db-ridge-lbl:hover .db-lbl-meta,
-.db-ridge-lbl.is-hovered .db-lbl-meta {
+.db-ridge-lbl:hover .db-lbl-val,
+.db-ridge-lbl.is-hovered .db-lbl-val {
   color: #ffe299;
 }
 

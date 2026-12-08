@@ -215,11 +215,11 @@
       sd = (sd * 16807) % 2147483647;
       return (sd - 1) / 2147483646;
     };
-    for (let i = 0; i < 420; i++) {
-      // Area-uniform polar distribution so stars spread evenly across the entire sky (no top-left pole clumping)
-      const rad = Math.sqrt(120 * 120 + rnd() * (1860 * 1860 - 120 * 120));
+    for (let i = 0; i < 460; i++) {
+      // Area-uniform disc around centered summit pole (800, -180) so left, center & right sky have identical star density
+      const rad = Math.sqrt(80 * 80 + rnd() * (1460 * 1460 - 80 * 80));
       const ang = rnd() * Math.PI * 2;
-      const bright = i < 16;
+      const bright = i < 18;
       const size = bright ? 1.2 + rnd() * 0.45 : 0.45 + Math.pow(rnd(), 3.2) * 1.05;
       const baseA = bright ? 0.72 + rnd() * 0.22 : 0.24 + Math.pow(rnd(), 2.0) * 0.58;
       const fadeOut = 48 + baseA * 26;
@@ -284,8 +284,8 @@
       this.assetsReady = false;
 
       this.orbitStars = buildOrbitStars();
-      this.POLE_X = 280;
-      this.POLE_Y = -130;
+      this.POLE_X = 800;
+      this.POLE_Y = -180;
 
       // Setup main 16:9 HD canvas
       if (this.canvasEl) {
@@ -551,16 +551,17 @@
     }
 
     _buildLabelInnerHtml(it, isLeft) {
-      const unitShort = this._unitText();
+      const isPct = this.track === 'real' || this.metric === 'sr';
+      const valStr = `${it.val.toFixed(1)}${isPct ? '%' : ' PS'}`;
       const rk = String(it.rank).padStart(2, '0');
       const logoUrl = this.getLogoFn(it.row.id);
       const logoMarkup = logoUrl
         ? `<span class="db-lbl-logo"><img src="${logoUrl}" alt="" /></span>`
         : '';
-      const nameRow = isLeft
-        ? `<span class="db-lbl-name-row"><span class="db-lbl-nm">${it.row.model}</span>${logoMarkup}</span>`
-        : `<span class="db-lbl-name-row">${logoMarkup}<span class="db-lbl-nm">${it.row.model}</span></span>`;
-      return `<span class="db-lbl-meta">${rk} · ${it.val.toFixed(1)} ${unitShort}</span>${nameRow}`;
+      // Sleek single-line telemetry tag (half the height -> stays anchored at true score altitude!)
+      return isLeft
+        ? `<span class="db-lbl-row"><span class="db-lbl-val">${valStr}</span><span class="db-lbl-nm">${it.row.model}</span><span class="db-lbl-rank">#${rk}</span>${logoMarkup}</span>`
+        : `<span class="db-lbl-row">${logoMarkup}<span class="db-lbl-rank">#${rk}</span><span class="db-lbl-nm">${it.row.model}</span><span class="db-lbl-val">${valStr}</span></span>`;
     }
 
     _renderOverlayDom() {
@@ -616,9 +617,9 @@
         items.forEach((it, idx) => {
           const el = it._lblEl;
           const wPx = el && el.offsetWidth > 10 ? el.offsetWidth : estLabelW(it.row.model, it.rank === 1) / pxToX;
-          const hPx = el && el.offsetHeight > 10 ? el.offsetHeight : (it.rank === 1 ? 42 : 38);
-          it.lw = wPx * pxToX + 12;
-          it.lh = hPx * pxToY + 6;
+          const hPx = el && el.offsetHeight > 8 ? el.offsetHeight : (it.rank === 1 ? 22 : 20);
+          it.lw = wPx * pxToX + 10;
+          it.lh = hPx * pxToY + 5;
 
           // Smart side assignment using TRUE measured width so wide labels NEVER clip viewport edges
           if (this.track === 'real') {
@@ -644,15 +645,16 @@
           }
         });
 
-        // 2. Strict Global Rank-Monotonic + True-Height Non-Overlap Y Solver
-        const topLimit = 225;
-        const botLimit = 846;
+        // 2. True-Altitude-Anchored Strict Rank-Monotonic + True-Height Non-Overlap Y Solver
+        // Keep #1 strictly anchored near its REAL altitude (never floating up toward the summit!)
+        const topLimit = Math.max(225, Math.min(items[0].by - 22, 620));
+        const botLimit = 868;
         const ly = items.map(it => Math.max(topLimit, Math.min(botLimit, it.by)));
 
-        const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + 5;
+        const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + 4;
         const globGap = (a, b) => this.track === 'real'
           ? sameGap(a, b)
-          : Math.max(20, (items[a].lh + items[b].lh) * 0.26);
+          : Math.max(15, (items[a].lh + items[b].lh) * 0.34);
 
         for (let iter = 0; iter < 110; iter++) {
           for (let i = 0; i < n; i++) {
@@ -1337,10 +1339,10 @@
           const rot = tSec * 0.018 + (s / 100.0) * 0.24;
           if (this.mwImg) {
             sctx.save();
-            sctx.globalAlpha = mwVis * 0.88;
+            sctx.globalAlpha = mwVis * 0.80;
             sctx.translate(this.POLE_X, this.POLE_Y);
             sctx.rotate(rot);
-            sctx.drawImage(this.mwImg, -260, -480, 1920, 1920);
+            sctx.drawImage(this.mwImg, -1080, -680, 2160, 2160);
             sctx.restore();
           }
           sctx.save();
