@@ -129,6 +129,13 @@
       color: var(--text);
       margin: 24px 0 10px;
     }
+    .docs-section h4 {
+      scroll-margin-top: 96px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 20px 0 10px;
+    }
     .docs-section p,
     .docs-section li {
       font-size: 14.5px;
@@ -355,7 +362,7 @@
 
     <article class="docs-content">
       <div class="docs-hero">
-        <div class="docs-eyebrow">Official Documentation · v1.0.0 (Updated Dec 8, 2026)</div>
+        <div class="docs-eyebrow">Official Documentation · v1.0.0 (Updated Dec 9, 2026)</div>
         <h1>HumanoidDojo User Guide</h1>
         <p>
           Complete technical reference for installing the <code>humanoiddojo</code> CLI, downloading the demonstration
@@ -426,7 +433,7 @@
         <h3>System Requirements</h3>
         <ul>
           <li><strong>CLI &amp; Manifest Verification</strong>: Linux (Ubuntu 22.04/24.04), macOS, or Windows with Python 3.10+ and Git.</li>
-          <li><strong>Closed-Loop Simulation &amp; Rendering</strong>: Linux x86_64, NVIDIA RTX GPU (verified on single RTX 4090), NVIDIA Driver, Docker + NVIDIA Container Toolkit, and Isaac Sim 5.1.0.0.</li>
+          <li><strong>Closed-Loop Simulation &amp; Rendering</strong>: Linux x86_64, NVIDIA RTX GPU (verified on single RTX 4090), NVIDIA Driver, Docker + NVIDIA Container Toolkit, a separate host Python 3.11 environment, and Isaac Sim 5.1.0.0.</li>
         </ul>
 
         <h3>Install the Main CLI</h3>
@@ -441,6 +448,12 @@ python3 -m venv /path/to/workspace/cli-env
 # Verify environment and repository integrity
 /path/to/workspace/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" doctor
 /path/to/workspace/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" check</code></pre>
+        </div>
+
+        <div class="docs-callout">
+          <strong>Separate Python environments:</strong> This <code>cli-env</code> is only for the main CLI.
+          Isaac Sim rendering requires its own host <strong>Python 3.11</strong> environment; completing this section
+          does not create it. Follow <a href="#isaac-python-environment">Step 1 in Section 4</a> when preparing rendering.
         </div>
 
         <div class="docs-callout">
@@ -631,18 +644,64 @@ sha256sum -c SHA256SUMS</code></pre>
         </p>
 
         <h3>Step 1: Build Docker Images &amp; Isaac Sim Python Environment</h3>
+        <p>
+          Prepare the Docker images and a separate Python environment on the host for rendering.
+          The CLI environment from Section 2, the Python installations inside Docker images, and the host
+          Isaac Sim environment are independent. Building the images does not install Python 3.11 on the host.
+        </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>cd HumanoidDojo-Benchmark/portable/xr1_h01
 
 # Build isolated simulator &amp; policy containers
-docker build -f Dockerfile.sim -t humanoiddojo-xr1-h01-sim:741-v1 .
-docker build -f Dockerfile.policy -t humanoiddojo-xr1-h01-policy:741-v1 .
+docker build -f Dockerfile.sim -t humanoiddojo-xr1-h01-sim:741-v1 . &amp;&amp;
+docker build -f Dockerfile.policy -t humanoiddojo-xr1-h01-policy:741-v1 .</code></pre>
+        </div>
 
-# Create dedicated Python 3.11 environment for Isaac Sim 5.1 rendering
-python3.11 -m venv /path/to/isaac-env
-/path/to/isaac-env/bin/python -m pip install --upgrade pip
-/path/to/isaac-env/bin/python -m pip install 'isaacsim[all,extscache]==5.1.0.0' --extra-index-url https://pypi.nvidia.com
+        <h4 id="isaac-python-environment">Create the host Python 3.11 environment</h4>
+        <p>
+          Choose <strong>one</strong> of the two methods below. Replace <code>/path/to/isaac-env</code> with a new
+          absolute directory outside the repository (for example, <code>/home/your-user/isaac-env</code>),
+          and use that same path in all installation and launch commands.
+        </p>
+        <p>
+          <strong>Option A — Python 3.11 is already installed:</strong> Check that the first command prints
+          <code>Python 3.11.x</code>, then create a virtual environment. The <code>venv</code> command uses an
+          existing interpreter; it does not download or install Python 3.11 itself.
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>python3.11 --version &amp;&amp;
+python3.11 -m venv /path/to/isaac-env</code></pre>
+        </div>
+        <p>
+          <strong>Option B — Conda is installed:</strong> If <code>python3.11</code> is not found, Conda can install
+          Python 3.11 and create the environment in one step. Run this instead of Option A.
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>conda create --prefix /path/to/isaac-env python=3.11 pip -y</code></pre>
+        </div>
+        <div class="docs-callout">
+          <strong>If neither is installed:</strong> First install Python 3.11 for your operating system or
+          <a href="https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html" target="_blank" rel="noopener">install Conda</a>,
+          then use one method above. A successful Docker build or CLI installation does not satisfy this host requirement.
+          If a command fails, resolve that error before continuing; already-built Docker images do not need rebuilding.
+        </div>
+
+        <h4>Install Isaac Sim into the new environment</h4>
+        <p>
+          Continue only after environment creation succeeds and the version check below reports
+          <code>Python 3.11.x</code>. Activation is not required because these commands use the environment's
+          Python by its absolute path. The <code>&amp;&amp;</code> operators stop subsequent installation commands if a step fails.
+          See the <a href="https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_python.html" target="_blank" rel="noopener">Isaac Sim 5.1 Python installation guide</a>
+          for the upstream environment requirements.
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>/path/to/isaac-env/bin/python --version &amp;&amp;
+/path/to/isaac-env/bin/python -m pip install --upgrade pip &amp;&amp;
+/path/to/isaac-env/bin/python -m pip install 'isaacsim[all,extscache]==5.1.0.0' --extra-index-url https://pypi.nvidia.com &amp;&amp;
 /path/to/isaac-env/bin/python -m pip install mujoco==3.3.1 numpy==1.26.0 pillow==11.3.0</code></pre>
         </div>
 
@@ -671,14 +730,14 @@ python3 -I -B install.py \
 python3 -I -B run.py \
   --workspace /absolute/workspaces/xr1-h01 \
   --checkpoint /absolute/models/xr1-h01 \
-  --isaac-python /absolute/isaac-env/bin/python \
+  --isaac-python /path/to/isaac-env/bin/python \
   --preflight-only
 
 # Full closed-loop rollout (automatically stops policy &amp; renderer on completion)
 python3 -I -B run.py \
   --workspace /absolute/workspaces/xr1-h01 \
   --checkpoint /absolute/models/xr1-h01 \
-  --isaac-python /absolute/isaac-env/bin/python</code></pre>
+  --isaac-python /path/to/isaac-env/bin/python</code></pre>
         </div>
 
         <p>
@@ -743,6 +802,7 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
       <section class="docs-section" id="faq">
         <h2>7. Common Issues, Contributing &amp; Licensing</h2>
         <ul>
+          <li><strong><code>python3.11: command not found</code> or missing <code>isaac-env/bin/python</code></strong>: The host Python 3.11 interpreter or its environment has not been created. Follow the <a href="#isaac-python-environment">Python 3.11 environment setup in Section 4</a>; Conda is an alternative when the interpreter is missing. Complete environment creation before running pip. The CLI environment and Docker images are separate and successful Docker builds do not need repeating.</li>
           <li><strong>Extracted scene archive missing scripts</strong>: Scene archives under <code>scenes/v1.0/</code> are asset-only. Run <code>tools/assemble_scene_bundle.py</code> (or <code>portable/xr1_h01/install.py</code>) from your GitHub checkout to combine assets with runtime code.</li>
           <li><strong>Windows <code>Filename too long</code> during clone</strong>: Run <code>git config --global core.longpaths true</code> before cloning <code>HumanoidDojo-Benchmark</code>.</li>
           <li><strong>Output directory rejected by CLI</strong>: All CLI commands require an <strong>absolute path</strong> located <strong>outside</strong> the Git repository to keep repository integrity checks clean.</li>
