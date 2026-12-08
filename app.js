@@ -13,13 +13,14 @@
     heroPaused: false,
     domainFilter: 'ALL',
     track: 'sim',
-    rankBy: 'score',
-    sortKey: 'score',
+    rankBy: 'sr',
+    sortKey: 'sr',
     sortDir: 'desc',
     typeFilter: 'ALL',
     searchQuery: '',
     highlightedModelId: null,
-    dawnScore: 44.0,
+    lockedModel: null,
+    dawnScore: 30.8,
     dawnMode: 'mountain',
     lastBotReactAt: 0
   };
@@ -103,7 +104,7 @@
     if (!canvas || pageCosmos) return;
     const ctx = canvas.getContext('2d');
     let W = 0, H = 0, dpr = 1;
-    let curScore = 44.0, tgtScore = 44.0;
+    let curScore = 30.8, tgtScore = 30.8;
 
     // Deterministic seeded PRNG for 280 crisp stars across viewport
     let seed = 20261208;
@@ -805,9 +806,9 @@
 
   /* Multi-Board Renderer for /leaderboard/ (All 4 Tables Separate + Left Sticky TOC) */
   const multiBoardStates = {
-    sim:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
-    dex:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' },
-    tac:  { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '', hand: 'dex3' },
+    sim:  { rankBy: 'sr', sortKey: 'sr', sortDir: 'desc', typeFilter: 'ALL', search: '' },
+    dex:  { rankBy: 'sr', sortKey: 'sr', sortDir: 'desc', typeFilter: 'ALL', search: '' },
+    tac:  { rankBy: 'sr', sortKey: 'sr', sortDir: 'desc', typeFilter: 'ALL', search: '', hand: 'dex3' },
     real: { rankBy: 'score', sortKey: 'score', sortDir: 'desc', typeFilter: 'ALL', search: '' }
   };
 
@@ -864,10 +865,14 @@
     const cols = [
       { key: null, label: 'Rank' },
       { key: null, label: 'Model' },
-      { key: null, label: 'Type' },
-      { key: 'score', label: schema.scoreLabel }
+      { key: null, label: 'Type' }
     ];
-    if (!isReal) cols.push({ key: 'sr', label: schema.srLabel });
+    if (isReal) {
+      cols.push({ key: 'score', label: schema.scoreLabel });
+    } else {
+      cols.push({ key: 'sr', label: schema.srLabel });
+      cols.push({ key: 'score', label: schema.scoreLabel });
+    }
     ['c1', 'c2', 'c3', 'c4'].forEach(k => {
       if (schema[k]) cols.push({ key: k, label: schema[k], sub: isReal ? 'SR' : 'SR / PS' });
     });
@@ -879,13 +884,14 @@
     const tbodyHtml = filtered.length
       ? filtered.map((r, i) => {
           const extUrl = r.url || getModelUrl(r.id);
+          const isLocked = Boolean(state.lockedModel && state.lockedModel.id === r.id);
           return `
-          <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="${extUrl ? `Visit ${r.model} official website ↗` : r.model}">
+          <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}${isLocked ? ' is-locked' : ''}" title="Click row to lock ${r.model} luminance · click ↗ to visit website">
             <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
             <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
             <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-            <td class="${psClass}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
             ${!isReal ? `<td class="${srClass}">${r.sr.toFixed(1)}%</td>` : ''}
+            <td class="${psClass}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
             ${['c1', 'c2', 'c3', 'c4']
               .filter(k => schema[k])
               .map(k => {
@@ -922,8 +928,8 @@
             ${!isReal ? `
               <span style="font-size:11px;font-weight:700;color:var(--muted)">RANK BY</span>
               <div class="lb-seg">
-                <button class="${st.rankBy === 'score' ? 'active' : ''}" data-b-rankby="score" data-b-track="${t}" type="button">Score (PS)</button>
                 <button class="${st.rankBy === 'sr' ? 'active' : ''}" data-b-rankby="sr" data-b-track="${t}" type="button">SR (%)</button>
+                <button class="${st.rankBy === 'score' ? 'active' : ''}" data-b-rankby="score" data-b-track="${t}" type="button">Score (PS)</button>
               </div>` : `<span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);font-weight:600;">RANKED BY AVG SUCCESS RATE (%)</span>`}
             ${t === 'sim' ? `
               <span style="font-size:11px;font-weight:700;color:var(--muted);margin-left:6px;">TYPE</span>
@@ -1085,7 +1091,7 @@
   function renderHomeLeaderboardPreview() {
     const tbody = $('#home-lb-tbody');
     if (!tbody) return;
-    const rows = DATA.leaderboard.sim || [];
+    const rows = [...(DATA.leaderboard.sim || [])].sort((a, b) => (b.sr ?? 0) - (a.sr ?? 0));
     const medals = ['🥇', '🥈', '🥉'];
     tbody.innerHTML = rows
       .map((r, i) => {
@@ -1095,8 +1101,8 @@
           <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
           <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></td>
           <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-          <td class="score-cell">${r.score.toFixed(1)}</td>
-          <td class="metric-cell">${r.sr.toFixed(1)}%</td>
+          <td class="score-cell">${r.sr.toFixed(1)}%</td>
+          <td class="metric-cell">${r.score.toFixed(1)}</td>
           <td class="metric-cell">${fmtSceneCell(r.c1, r.c1sr)}</td>
           <td class="metric-cell">${fmtSceneCell(r.c2, r.c2sr)}</td>
           <td class="metric-cell">${fmtSceneCell(r.c3, r.c3sr)}</td>
@@ -1550,8 +1556,15 @@
         state.rankBy = btn.dataset.rankby;
         state.sortKey = state.rankBy;
         state.sortDir = 'desc';
+        state.lockedModel = null;
+        if (multiBoardStates[state.track] && state.track !== 'real') {
+          multiBoardStates[state.track].rankBy = state.rankBy;
+          multiBoardStates[state.track].sortKey = state.rankBy;
+          multiBoardStates[state.track].sortDir = 'desc';
+        }
         $$('[data-rankby]').forEach(x => x.classList.toggle('active', x === btn));
         renderLeaderboard();
+        updateLockResetPill();
       });
     });
 
@@ -1560,7 +1573,9 @@
         multiBoardStates.tac.hand = btn.dataset.frontierHand;
         multiBoardStates.tac.sortKey = multiBoardStates.tac.rankBy;
         multiBoardStates.tac.sortDir = 'desc';
+        state.lockedModel = null;
         renderLeaderboard();
+        updateLockResetPill();
       });
     });
 
