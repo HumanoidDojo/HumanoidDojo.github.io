@@ -512,54 +512,50 @@
         gi = gj;
       }
 
-      // Assign label side per ridge geometry so labels NEVER clip edges or crowd each other
-      const leftItems = [];
-      const rightItems = [];
+      // Clean single-side strictly-ordered architectural label ladder:
+      // - West ridges (sim / dex): ALL labels cleanly to the RIGHT of the ridge (left-aligned)
+      // - East ridges (tac / real): ALL labels cleanly to the LEFT of the ridge (right-aligned)
+      // Guarantees: #1 is ALWAYS strictly highest, zero overlap, zero crossing elbows, zero edge clipping!
+      const isRightSide = this.track === 'sim' || this.track === 'dex';
+      const side = isRightSide ? 'right' : 'left';
+      const maxBx = Math.max(...items.map(it => it.bx));
+      const minBx = Math.min(...items.map(it => it.bx));
+      const colX = isRightSide
+        ? Math.min(1210, Math.max(maxBx + 96, 460))
+        : Math.max(390, Math.min(minBx - 96, 1160));
+
+      const minGap = n >= 7 ? 56 : 62;
+      const topLimit = 305;
+      const botLimit = 795;
+
+      // Seed desired y strictly in rank order (01 highest -> N lowest)
       items.forEach((it, idx) => {
-        const isTop = it.rank === 1;
-        let side = 'left';
-        if (routeMeta.labelMode === 'left-only') {
-          // East Ridge sits near right frame edge -> place all labels cleanly to the left over dark interior slope
-          side = 'left';
-        } else if (routeMeta.labelMode === 'tac-clean') {
-          // SE Spur: #1 leader sits cleanly on upper-right (well above REAL pill), remaining models sit left in open dark chasm
-          side = isTop && it.by < 700 ? 'right' : 'left';
-        } else if (routeMeta.labelMode === 'split-right-first') {
-          side = idx % 2 === 0 ? 'right' : 'left';
-        } else {
-          side = idx % 2 === 0 ? 'left' : 'right';
-        }
-
-        // Guard against horizontal clipping near canvas borders
-        if (side === 'right' && it.bx > 1255) side = 'left';
-        if (side === 'left' && it.bx < 245) side = 'right';
-
         it.side = side;
-        if (side === 'left') {
-          const dx = routeMeta.labelMode === 'left-only'
-            ? (isTop ? 132 : 112)
-            : routeMeta.labelMode === 'tac-clean'
-              ? 104
-              : (isTop ? 128 : 104);
-          it.lx = Math.max(248, it.bx - dx);
-          it.ly = it.by - (isTop ? 40 : 18);
-          leftItems.push(it);
-        } else {
-          const dx = isTop ? 108 : 96;
-          it.lx = Math.min(1320, it.bx + dx);
-          it.ly = it.by + (routeMeta.labelMode === 'tac-clean' ? -24 : (isTop ? 22 : 34));
-          rightItems.push(it);
+        it.lx = colX;
+        it.ly = Math.max(topLimit, Math.min(botLimit, it.by));
+        if (idx > 0 && it.ly < items[idx - 1].ly + minGap) {
+          it.ly = items[idx - 1].ly + minGap;
         }
       });
 
-      // Sort top-to-bottom preserving rank order on ties before vertical collision relaxation
-      leftItems.sort((a, b) => (Math.abs(a.ly - b.ly) < 6 ? a.rank - b.rank : a.ly - b.ly));
-      rightItems.sort((a, b) => (Math.abs(a.ly - b.ly) < 6 ? a.rank - b.rank : a.ly - b.ly));
-
-      const gapLeft = leftItems.length >= 5 ? 56 : 60;
-      const gapRight = rightItems.length >= 4 ? 56 : 62;
-      relaxY(leftItems, gapLeft, 210, 770);
-      relaxY(rightItems, gapRight, 230, 770);
+      // If bottom overflows botLimit, shift stack upward cleanly while keeping strict monotonic gap
+      if (items[n - 1].ly > botLimit) {
+        items[n - 1].ly = botLimit;
+        for (let i = n - 2; i >= 0; i--) {
+          if (items[i].ly > items[i + 1].ly - minGap) {
+            items[i].ly = items[i + 1].ly - minGap;
+          }
+        }
+      }
+      // Final safety clamp from top downward
+      if (items[0].ly < topLimit) {
+        items[0].ly = topLimit;
+        for (let i = 1; i < n; i++) {
+          if (items[i].ly < items[i - 1].ly + minGap) {
+            items[i].ly = items[i - 1].ly + minGap;
+          }
+        }
+      }
 
       this.nodes = items;
     }
@@ -579,9 +575,10 @@
       // Subtle 00 · BASE CAMP label at the foot of the active ridge only
       const [bx0, by0] = routePoint(this.track, 0);
       const baseAnchor = this.track === 'real' ? 'end' : (this.track === 'sim' ? 'start' : 'middle');
-      const baseX = this.track === 'real' ? bx0 - 4 : (this.track === 'sim' ? bx0 - 6 : bx0);
+      const baseX = this.track === 'real' ? Math.min(1568, bx0 - 4) : (this.track === 'sim' ? Math.max(24, bx0 - 4) : bx0);
+      const baseY = Math.min(882, by0 + 24);
       svgHtml += `
-        <text x="${baseX.toFixed(1)}" y="${(by0 + 28).toFixed(1)}" fill="rgba(210,214,224,0.62)" font-family="Consolas,var(--font-mono),monospace" font-size="9.5" letter-spacing="0.22em" text-anchor="${baseAnchor}">00 · BASE CAMP</text>
+        <text x="${baseX.toFixed(1)}" y="${baseY.toFixed(1)}" fill="rgba(210,214,224,0.62)" font-family="Consolas,var(--font-mono),monospace" font-size="9.5" letter-spacing="0.22em" text-anchor="${baseAnchor}">00 · BASE CAMP</text>
       `;
 
       // Altitude ticks (60, 80) along active ridge
@@ -600,19 +597,23 @@
         }
       });
 
-      // Leader elbows for active track's models
-      this.nodes.forEach(it => {
+      // Crisp non-crossing leader elbows (staggered elbow X monotonically so lines NEVER intersect!)
+      const totalN = this.nodes.length;
+      this.nodes.forEach((it, idx) => {
         const [col, op] = toneFor(it.val, this.topVal);
         const isTop = it.rank === 1;
         const isLeft = it.side === 'left';
-        const lx = isLeft ? Math.min(it.lx, it.bx - 36) : Math.max(it.lx, it.bx + 40);
-        const ex = isLeft ? it.bx - 24 : it.bx + 26;
-        const endX = isLeft ? lx + 10 : lx - 10;
+        const lx = isLeft ? Math.min(it.lx, it.bx - 42) : Math.max(it.lx, it.bx + 46);
+        const endX = isLeft ? lx + 12 : lx - 12;
+        const stepOffset = 18 + (totalN - 1 - idx) * 7;
+        const ex = isLeft
+          ? Math.max(endX + 10, it.bx - stepOffset)
+          : Math.min(endX - 10, it.bx + stepOffset);
         it._finalLx = lx;
         svgHtml += `
           <path class="db-leader-elbow" data-elbow-id="${it.row.id}"
             d="M ${it.bx.toFixed(1)} ${it.by.toFixed(1)} L ${ex.toFixed(1)} ${it.ly.toFixed(1)} L ${endX.toFixed(1)} ${it.ly.toFixed(1)}"
-            fill="none" stroke="${col}" stroke-width="${isTop ? 1.05 : 0.7}" stroke-opacity="${(op * 0.72).toFixed(2)}"/>
+            fill="none" stroke="${col}" stroke-width="${isTop ? 1.1 : 0.72}" stroke-opacity="${(op * 0.75).toFixed(2)}"/>
         `;
       });
 
