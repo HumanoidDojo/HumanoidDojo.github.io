@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261206q" />
+  <link rel="stylesheet" href="../styles.css?v=20261208a" />
   <style>
     .docs-shell {
       max-width: 1220px;
@@ -351,8 +351,9 @@
       </ul>
       <div class="docs-sidebar-links">
         <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub Repository ↗</a>
-        <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HF Dataset v4 ↗</a>
+        <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HF Dataset ↗</a>
         <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HF Scenes v1.0 ↗</a>
+        <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/releases/download/v1.0.0/HumanoidDojo_Promo_English_V3_Final_1080p.mp4" target="_blank" rel="noopener">Promo Video (1080p) ↗</a>
         <a href="../evaluation/">56-Task Protocol →</a>
         <a href="../leaderboard/">Leaderboard →</a>
       </div>
@@ -360,12 +361,12 @@
 
     <article class="docs-content">
       <div class="docs-hero">
-        <div class="docs-eyebrow">Official Documentation · v1.0.0</div>
+        <div class="docs-eyebrow">Official Documentation · v1.0.0 (Updated Dec 8, 2026)</div>
         <h1>HumanoidDojo User Guide</h1>
         <p>
-          Complete technical reference for installing the <code>humanoiddojo</code> CLI, downloading Dataset v4 and
-          <code>v1.0</code> OpenUSD/MuJoCo scene bundles, reproducing the verified XR-1 H01/01 Isaac Sim PathTracing rollout,
-          and running isolated baseline training and inference.
+          Complete technical reference for installing the <code>humanoiddojo</code> CLI, downloading the demonstration
+          dataset and asset-only <code>scenes/v1.0/</code> OpenUSD/MuJoCo bundles, assembling Git-managed runtime code,
+          reproducing the verified XR-1 H01/01 Isaac Sim PathTracing rollout, and running isolated baseline training and inference.
         </p>
       </div>
 
@@ -377,6 +378,8 @@
           <strong>56 tasks</strong>, <strong>164 verifiable stages</strong>, and <strong>2,800 demonstrations</strong>
           across 6 real-world-inspired environments. Physics simulation runs on <strong>MuJoCo 3.3.1</strong> (500 Hz)
           with photorealistic rendering via <strong>NVIDIA Isaac Sim 5.1</strong> PathTracing.
+          Starting with <strong>v1.0</strong>, scene bundles separate <strong>HF-hosted asset-only archives</strong> from
+          <strong>Git-managed runtime code</strong> so algorithms and scoring fixes can be updated without re-downloading multi-gigabyte assets.
         </p>
         <div class="docs-table-wrap">
           <table class="docs-table">
@@ -389,24 +392,29 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Benchmark Code &amp; CLI</strong></td>
+                <td><strong>Benchmark Code, CLI &amp; Runtime</strong></td>
                 <td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">HumanoidDojo/HumanoidDojo-Benchmark</a></td>
                 <td>MIT (original code)</td>
               </tr>
               <tr>
-                <td><strong>Demonstration Dataset (v4)</strong></td>
+                <td><strong>Demonstration Dataset</strong></td>
                 <td><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo</a></td>
                 <td>Apache-2.0</td>
               </tr>
               <tr>
                 <td><strong>Scene Assets (<code>scenes/v1.0/</code>)</strong></td>
                 <td><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo-Scenes</a></td>
-                <td>Apache-2.0 (original assets)</td>
+                <td>Apache-2.0 (original assets) + third-party notices</td>
               </tr>
               <tr>
                 <td><strong>Whole-Body Controllers</strong></td>
                 <td><a href="https://huggingface.co/nvidia/GEAR-SONIC" target="_blank" rel="noopener">nvidia/GEAR-SONIC</a> (external)</td>
                 <td>NVIDIA Open Model License</td>
+              </tr>
+              <tr>
+                <td><strong>Official Promo Video (1080p)</strong></td>
+                <td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/releases/download/v1.0.0/HumanoidDojo_Promo_English_V3_Final_1080p.mp4" target="_blank" rel="noopener">v1.0.0 Release Video (MP4)</a></td>
+                <td>Academic / Project Media</td>
               </tr>
             </tbody>
           </table>
@@ -450,85 +458,165 @@ python3 -m venv /path/to/workspace/cli-env
       <!-- 3. Datasets & Scenes -->
       <section class="docs-section" id="assets">
         <h2>3. Datasets &amp; Scene Assets</h2>
+
+        <h3>3.1 Demonstration Dataset (<code>HumanoidLab/HumanoidDojo</code>)</h3>
         <p>
-          All scene archives are distributed weight-free under <code>scenes/v1.0/</code> on Hugging Face
-          (<a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo-Scenes</a>)
-          and verified against pinned sizes and SHA-256 checksums.
+          The <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo</a>
+          repository provides <strong>2,800 expert demonstrations</strong> (50 episodes per task) across 4 benchmark suites,
+          including RGB videos, proprioception, actions, and tactile maps (<code>TacMaps</code>):
+        </p>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Suite</th>
+                <th>Tasks</th>
+                <th>Stages</th>
+                <th>Demos</th>
+                <th>Robot &amp; Sensors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HumanoidDojo-Main</strong></td>
+                <td>40</td>
+                <td>129</td>
+                <td>2,000</td>
+                <td>Unitree G1 + Dex3-1 (Home, Office, Retail, Industry)</td>
+              </tr>
+              <tr>
+                <td><strong>HumanoidDojo-Dex</strong></td>
+                <td>4</td>
+                <td>12</td>
+                <td>200</td>
+                <td>Unitree G1 + 20-DoF Wuji Hand v1 (<code>Store_Right80</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>HumanoidDojo-Tac</strong></td>
+                <td>8</td>
+                <td>23</td>
+                <td>400</td>
+                <td>Unitree G1 + Dex3-1 (<code>3×11</code>) &amp; Wuji Hand (<code>24×32</code> TacMaps)</td>
+              </tr>
+              <tr>
+                <td><strong>HumanoidDojo-Real</strong></td>
+                <td>4</td>
+                <td>Binary SR</td>
+                <td>200</td>
+                <td>Physical Unitree G1 + ZED Mini stereo RGB + SONIC WBC</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>pip install -U huggingface_hub
+hf download HumanoidLab/HumanoidDojo \
+  --repo-type dataset \
+  --local-dir /path/to/workspace/humanoiddojo-dataset</code></pre>
+        </div>
+
+        <h3>3.2 Asset-Only Scene Archives (<code>scenes/v1.0/</code>)</h3>
+        <p>
+          All scene archives under <code>scenes/v1.0/</code> on
+          <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo-Scenes</a>
+          are <strong>asset-only and weight-free</strong> (geometry, OpenUSD, PBR textures, HDRIs, initial states, and notices).
+          Executable runtime code, tactile generation, scoring, and rendering scripts live in GitHub under
+          <code>runtime/scene-bundles/</code> and are combined at install time via <code>tools/assemble_scene_bundle.py</code>
+          (see <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/SCENE-ASSET-INSTALLATION.md" target="_blank" rel="noopener">SCENE-ASSET-INSTALLATION.md</a>).
         </p>
 
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
               <tr>
-                <th>Bundle (<code>scenes/v1.0/</code>)</th>
-                <th>Contents</th>
-                <th>Size</th>
+                <th>Archive (<code>scenes/v1.0/</code>)</th>
+                <th>Asset Contents</th>
+                <th>Files / Size</th>
                 <th>SHA-256 (prefix)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>full40-render-control-assets.tar.gz</code></td>
-                <td>4 core scenes (Home, Office, Factory, Retail), 40 tasks, OpenUSD + MuJoCo + fixed G1 URDF meshes</td>
-                <td>2,658.3 MB</td>
+                <td>4 core scenes (Home, Office, Factory, Retail), 40 tasks, OpenUSD + MuJoCo + 52 fixed G1 URDF meshes</td>
+                <td>5,363 · 2,658.3 MiB</td>
                 <td><code>c09f5cdeba4b974f</code></td>
               </tr>
               <tr>
                 <td><code>fivefinger-render-control-assets.tar.gz</code></td>
-                <td>Convenience store (<code>Store_Right80</code>) OpenUSD rendering + Wuji Hand tactile assets</td>
-                <td>532.3 MB</td>
+                <td>Convenience store (<code>Store_Right80</code>) OpenUSD rendering + Wuji Hand visual &amp; tactile assets</td>
+                <td>323 · 532.3 MiB</td>
                 <td><code>666164433341ebfc</code></td>
               </tr>
               <tr>
                 <td><code>fivefinger-cpu-assets.tar.gz</code></td>
-                <td>Convenience store CPU MuJoCo physics assets (4 tasks, 80 initial-state slots, updated S04 init)</td>
-                <td>954.2 MB</td>
+                <td>S01–S04 Wuji-hand MuJoCo physics assets &amp; 80 initial-state slots (with updated S04 fixed init)</td>
+                <td>847 · 954.2 MiB</td>
                 <td><code>8edafa3756115fa4</code></td>
               </tr>
               <tr>
                 <td><code>xr1-h01-741-v1-assets.tar.gz</code></td>
-                <td>Verified XR-1 H01/01 closed-loop reproduction scene assets</td>
-                <td>644.3 MB</td>
+                <td>Verified XR-1 H01/01 closed-loop reproduction scene, tokenizer assets, and reference data</td>
+                <td>419 · 644.3 MiB</td>
                 <td><code>e414d757f7e6a8ae</code></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Option A: Download via Hugging Face CLI</h3>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>pip install -U huggingface_hub
-
-# Download official v1.0 scene asset archives (4 bundles) + SHA256SUMS + manifests
-hf download HumanoidLab/HumanoidDojo-Scenes \
-  --repo-type dataset \
-  --include "scenes/v1.0/*" \
-  --local-dir /path/to/workspace/scenes
-
-# Verify SHA-256 integrity
-cd /path/to/workspace/scenes/scenes/v1.0
-sha256sum -c SHA256SUMS
-
-# Extract into your workspace (outside the code repository)
-mkdir -p /path/to/workspace/full40
-tar -xzf full40-render-control-assets.tar.gz -C /path/to/workspace/full40</code></pre>
+        <div class="docs-callout">
+          <strong>Important (Asset-Only Split):</strong> Simply running <code>tar -xzf</code> on a scene archive does
+          <strong>not</strong> install executable runtime scripts. Always assemble the downloaded HF archive with your
+          GitHub checkout using <code>tools/assemble_scene_bundle.py</code> (or <code>portable/xr1_h01/install.py</code> for H01).
         </div>
 
-        <h3>Option B: Download via <code>humanoiddojo</code> CLI</h3>
+        <h3>Download, Assemble &amp; Verify a Scene Runtime</h3>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>humanoiddojo --repo /path/to/HumanoidDojo-Benchmark data --help
-humanoiddojo --repo /path/to/HumanoidDojo-Benchmark scenes list
-humanoiddojo --repo /path/to/HumanoidDojo-Benchmark scenes download \
+          <pre><code>cd /path/to/HumanoidDojo-Benchmark
+
+# 1. Download a pinned v1.0 asset archive (omit --token-file once repo is public)
+python3 tools/scenes.py download \
   --bundle full40-render-control \
-  --output /path/to/workspace/scenes</code></pre>
+  --output /absolute/downloads/scenes
+
+# 2. Assemble HF assets + Git-managed runtime code into a fresh directory outside the repo
+python3 tools/assemble_scene_bundle.py \
+  --bundle full40-render-control \
+  --archive /absolute/downloads/scenes/full40-render-control-assets.tar.gz \
+  --output /absolute/workspaces/full40-render-control
+
+# 3. Verify every asset &amp; runtime file against pinned SHA-256 inventories
+python3 tools/prepare_scene_bundle.py verify \
+  --delivery /absolute/workspaces/full40-render-control</code></pre>
         </div>
 
         <p>
-          <strong>External Whole-Body Controllers:</strong> SONIC ONNX controllers are downloaded directly from NVIDIA's
-          official repository (<a href="https://huggingface.co/nvidia/GEAR-SONIC" target="_blank" rel="noopener">nvidia/GEAR-SONIC</a>,
-          commit <code>6733128a</code>): <code>model_encoder.onnx</code> and <code>model_decoder.onnx</code>.
+          Use the same 3 commands with <code>fivefinger-cpu</code> or <code>fivefinger-render-control</code>.
+          To download all raw archives directly from Hugging Face first, run:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>hf download HumanoidLab/HumanoidDojo-Scenes \
+  --repo-type dataset \
+  --include "scenes/v1.0/*" \
+  --local-dir /absolute/downloads/dojo-scenes
+
+cd /absolute/downloads/dojo-scenes/scenes/v1.0
+sha256sum -c SHA256SUMS</code></pre>
+        </div>
+
+        <p>
+          <strong>Updating Git-Managed Runtime Code:</strong> Contributors modifying scripts under
+          <code>runtime/scene-bundles/</code> can refresh Git manifests without re-uploading HF archives via
+          <code>python3 tools/resources/refresh_scene_code.py --write</code>.<br />
+          <strong>External Dependencies (Not Bundled):</strong> SONIC ONNX controllers
+          (<code>model_encoder.onnx</code>, <code>model_decoder.onnx</code>) are downloaded directly from NVIDIA
+          (<a href="https://huggingface.co/nvidia/GEAR-SONIC" target="_blank" rel="noopener">nvidia/GEAR-SONIC</a>,
+          commit <code>6733128a</code>); <code>nvoptix.bin</code> and online <code>apt</code>/<code>pip</code> packages
+          are obtained from official upstream sources per the bundled manifests.
         </p>
       </section>
 
@@ -557,36 +645,44 @@ python3.11 -m venv /path/to/isaac-env
 /path/to/isaac-env/bin/python -m pip install mujoco==3.3.1 numpy==1.26.0 pillow==11.3.0</code></pre>
         </div>
 
-        <h3>Step 2: Fetch &amp; Install Scene Bundle</h3>
+        <h3>Step 2: Fetch &amp; Assemble Scene Bundle</h3>
+        <p>
+          <code>install.py</code> verifies the asset-only <code>xr1-h01-741-v1-assets.tar.gz</code> archive, assembles
+          Git-managed runtime code and config templates automatically, and fetches official NVIDIA GEAR-SONIC ONNX controllers.
+        </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>python3 -I -B fetch.py --output /path/to/downloads/xr1-h01
+          <pre><code>python3 -I -B fetch.py --output /absolute/downloads/xr1-h01
 python3 -I -B install.py \
-  --archive /path/to/downloads/xr1-h01/xr1-h01-741-v1.tar.gz \
-  --workspace /path/to/workspaces/xr1-h01</code></pre>
+  --archive /absolute/downloads/xr1-h01/xr1-h01-741-v1-assets.tar.gz \
+  --workspace /absolute/workspaces/xr1-h01</code></pre>
         </div>
 
-        <h3>Step 3: Run Closed-Loop Evaluation</h3>
+        <h3>Step 3: Place Formal Checkpoint &amp; Run Closed-Loop Evaluation</h3>
+        <p>
+          Place the formal Apartment H01–H10 <code>checkpoint-40000</code> (<code>data_features.json</code> +
+          <code>pretrained_model/{config.json, model.safetensors}</code>) in <code>/absolute/models/xr1-h01</code>, then launch:
+        </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code># Optional preflight check (verifies scene, initial states, and renderer without loading policy)
 python3 -I -B run.py \
-  --workspace /path/to/workspaces/xr1-h01 \
-  --checkpoint /path/to/models/xr1-h01 \
-  --isaac-python /path/to/isaac-env/bin/python \
+  --workspace /absolute/workspaces/xr1-h01 \
+  --checkpoint /absolute/models/xr1-h01 \
+  --isaac-python /absolute/isaac-env/bin/python \
   --preflight-only
 
 # Full closed-loop rollout (automatically stops policy &amp; renderer on completion)
 python3 -I -B run.py \
-  --workspace /path/to/workspaces/xr1-h01 \
-  --checkpoint /path/to/models/xr1-h01 \
-  --isaac-python /path/to/isaac-env/bin/python</code></pre>
+  --workspace /absolute/workspaces/xr1-h01 \
+  --checkpoint /absolute/models/xr1-h01 \
+  --isaac-python /absolute/isaac-env/bin/python</code></pre>
         </div>
 
         <p>
           Outputs are written to the run directory recorded in <code>&lt;workspace&gt;/latest-run.json</code>, including
           <code>result.json</code>, <code>simulation/outcome.json</code>, 50 Hz trajectories
-          (<code>simulation/trajectory/states.npz</code>), and <code>first-isaac-observation.png</code>.
+          (<code>simulation/trajectory/states.npz</code> and <code>scene.mjb</code>), and <code>simulation/first-isaac-observation.png</code>.
         </p>
       </section>
 
@@ -631,23 +727,27 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
       <section class="docs-section" id="configuration">
         <h2>6. Configuration &amp; Tasks</h2>
         <p>
-          Core simulation and rendering parameters are frozen across benchmark runs to guarantee comparability:
+          Core simulation, initialization, visibility, rendering, and final outcome rules are frozen across benchmark runs
+          (synchronized in Dec 8, 2026 validation release) to guarantee comparability:
         </p>
         <ul>
-          <li><strong>Control &amp; Physics</strong>: 50 Hz policy control, 500 Hz MuJoCo physics, 2.0 s initial standing stabilization, 180 s scoring horizon.</li>
-          <li><strong>Visual Observations</strong>: 640×480 RGB camera, 50° downward pitch, 70° vertical FOV, Isaac Sim PathTracing 4 spp with OptiX denoiser (ISO 64, f/5, 1/50 s, auto-exposure &amp; DoF disabled).</li>
+          <li><strong>Control &amp; Physics</strong>: 50 Hz policy control, 500 Hz MuJoCo 3.3.1 physics (with replay clipping fix), 2.0 s initial standing stabilization, 180 s scoring horizon, and validated S04 fixed initial states.</li>
+          <li><strong>Visual Observations</strong>: 640×480 RGB camera, 50° downward pitch, 70° vertical FOV, verified NVIDIA Isaac Sim 5.1 PathTracing 4 spp with OptiX denoiser (ISO 64, f/5, 1/50 s, auto-exposure &amp; DoF disabled).</li>
           <li><strong>Task Catalog</strong>: Browse all 56 tasks, stage-wise scoring predicates, and real-world protocols on the interactive <a href="../evaluation/">Evaluation Protocol Page →</a>.</li>
         </ul>
       </section>
 
       <!-- 7. Common Issues & License -->
       <section class="docs-section" id="faq">
-        <h2>7. Common Issues &amp; Licensing</h2>
+        <h2>7. Common Issues, Contributing &amp; Licensing</h2>
         <ul>
+          <li><strong>Extracted scene archive missing scripts</strong>: Scene archives under <code>scenes/v1.0/</code> are asset-only. Run <code>tools/assemble_scene_bundle.py</code> (or <code>portable/xr1_h01/install.py</code>) from your GitHub checkout to combine assets with runtime code.</li>
           <li><strong>Windows <code>Filename too long</code> during clone</strong>: Run <code>git config --global core.longpaths true</code> before cloning <code>HumanoidDojo-Benchmark</code>.</li>
           <li><strong>Output directory rejected by CLI</strong>: All CLI commands require an <strong>absolute path</strong> located <strong>outside</strong> the Git repository to keep repository integrity checks clean.</li>
           <li><strong>Isaac Sim EULA prompt</strong>: The launcher automatically sets <code>OMNI_KIT_ACCEPT_EULA=YES</code>. Always pass the virtual environment Python binary path directly without resolving symlinks to system Python.</li>
-          <li><strong>Licensing Architecture</strong>: Original GitHub repository code is licensed under <strong>MIT</strong>; Hugging Face datasets and scene archives are licensed under <strong>Apache-2.0</strong>; bundled third-party models, simulators, and assets retain their respective original licenses (see <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/THIRD_PARTY.md" target="_blank" rel="noopener">THIRD_PARTY.md</a>).</li>
+          <li><strong>Contributing &amp; Issue Reports</strong>: Follow <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> and submit bug reports or leaderboard inquiries via <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues" target="_blank" rel="noopener">GitHub Issues</a>.</li>
+          <li><strong>Licensing Architecture</strong>: Original GitHub repository code is licensed under <strong>MIT</strong>; Hugging Face datasets and original scene assets are licensed under <strong>Apache-2.0</strong>; bundled third-party models, simulators, and assets retain their respective original licenses (see <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/THIRD_PARTY.md" target="_blank" rel="noopener">THIRD_PARTY.md</a> and <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.md</a>).</li>
+          <li><strong>Trademark &amp; Rights-Holder Notice</strong>: Any product branding or commercial identifiers appearing in simulated environments are included solely to reproduce realistic everyday settings for non-commercial scientific research in embodied AI, with no affiliation, sponsorship, or endorsement. Rights holders may contact <a href="mailto:19322672870@163.com">19322672870@163.com</a> for prompt attribution correction or removal.</li>
         </ul>
       </section>
     </article>
