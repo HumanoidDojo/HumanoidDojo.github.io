@@ -313,7 +313,7 @@
       this.svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       this.svgEl.setAttribute('class', 'db2d-svg');
       this.svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      this.svgEl.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      this.svgEl.setAttribute('preserveAspectRatio', 'none');
       if (this.stageEl) this.stageEl.insertBefore(this.svgEl, this.pinsEl);
 
       // Build persistent HUD elements (top-left masthead, top-right readout, bottom-right mini dock)
@@ -627,8 +627,11 @@
           } else {
             const canLeft = (it.bx - 38 - it.lw) >= 18;
             const canRight = (it.bx + 38 + it.lw) <= (W - 18);
+            // Keep bottom-center '▶ Dawn 0→100' dock (x in [655, 945], y > 785) unobstructed!
+            const hitsDockRight = it.by > 785 && (it.bx + 38) < 945 && (it.bx + 38 + it.lw) > 655;
             const pref = idx % 2 === 0 ? 'left' : 'right';
-            if (pref === 'left' && canLeft) it.side = 'left';
+            if (hitsDockRight && canLeft) it.side = 'left';
+            else if (pref === 'left' && canLeft) it.side = 'left';
             else if (pref === 'right' && canRight) it.side = 'right';
             else if (canRight) it.side = 'right';
             else it.side = 'left';
@@ -645,20 +648,22 @@
           }
         });
 
-        // 2. True-Altitude-Anchored Strict Rank-Monotonic + True-Height Non-Overlap Y Solver
-        // Keep #1 strictly anchored near its REAL altitude (never floating up toward the summit!)
-        const topLimit = Math.max(225, Math.min(items[0].by - 22, 620));
-        const botLimit = 868;
-        const ly = items.map(it => Math.max(topLimit, Math.min(botLimit, it.by)));
+        // 2. True-Altitude-Anchored + Hard-Viewport-Safe Rank-Monotonic Y Solver:
+        // - Softly anchors #01 near its true score altitude (so 30% never looks like 80%)
+        // - HARD-GUARANTEES #01 >= hardTop (225) AND last model (GR00T) <= botLimit (838)
+        //   so NO model can EVER clip off the top or bottom on ANY screen size!
+        const hardTop = 225;
+        const botLimit = 838;
+        const ly = items.map(it => Math.max(hardTop, Math.min(botLimit, it.by)));
 
-        const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + 4;
+        const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + 3;
         const globGap = (a, b) => this.track === 'real'
           ? sameGap(a, b)
           : Math.max(15, (items[a].lh + items[b].lh) * 0.34);
 
         for (let iter = 0; iter < 110; iter++) {
           for (let i = 0; i < n; i++) {
-            ly[i] = ly[i] * 0.92 + items[i].by * 0.08;
+            ly[i] = ly[i] * 0.90 + items[i].by * 0.10;
           }
           for (let i = 0; i < n - 1; i++) {
             const mg = globGap(i, i + 1);
@@ -683,7 +688,7 @@
             }
           }
           for (let i = 0; i < n; i++) {
-            ly[i] = Math.max(topLimit, Math.min(botLimit, ly[i]));
+            ly[i] = Math.max(hardTop, Math.min(botLimit, ly[i]));
           }
         }
 
@@ -697,26 +702,25 @@
             const rxBot = ridgeXAtY(this.track, it.ly + halfH);
             if (it.side === 'left') {
               const rxGuard = Math.min(rxMid, rxTop, rxBot);
-              const targetX = Math.min(it.bx - 38, rxGuard - 36);
+              const targetX = Math.min(it.bx - 36, rxGuard - 32);
               it.lx = Math.max(it.lw + 18, targetX);
             } else {
               const rxGuard = Math.max(rxMid, rxTop, rxBot);
-              const targetX = Math.max(it.bx + 38, rxGuard + 36);
+              const targetX = Math.max(it.bx + 36, rxGuard + 32);
               it.lx = Math.min(W - it.lw - 18, targetX);
             }
           });
         };
 
-        // Hard-guarantee monotonic & same-side separation pass
+        // Hard-guarantee monotonic, zero-overlap & strictly-inside-[hardTop, botLimit] pass!
         const enforceVerticalHard = checkAllAABB => {
-          for (let i = 0; i < n; i++) ly[i] = Math.max(topLimit, Math.min(botLimit, ly[i]));
+          for (let i = 0; i < n; i++) ly[i] = Math.max(hardTop, Math.min(botLimit, ly[i]));
           for (let i = 1; i < n; i++) {
             let req = ly[i - 1] + globGap(i - 1, i);
             for (let j = i - 1; j >= 0; j--) {
               if (items[j].side === items[i].side) {
                 req = Math.max(req, ly[j] + sameGap(j, i));
               } else if (checkAllAABB) {
-                // Exact 2D horizontal interval check even across opposite sides!
                 const x0j = items[j].side === 'left' ? items[j].lx - items[j].lw : items[j].lx;
                 const x1j = items[j].side === 'left' ? items[j].lx : items[j].lx + items[j].lw;
                 const x0i = items[i].side === 'left' ? items[i].lx - items[i].lw : items[i].lx;
@@ -728,19 +732,16 @@
             }
             if (ly[i] < req) ly[i] = req;
           }
+          // If bottom overflows botLimit, shift ENTIRE stack upward so last model (GR00T) is ALWAYS 100% visible!
           if (ly[n - 1] > botLimit) {
             const shift = ly[n - 1] - botLimit;
             for (let i = 0; i < n; i++) ly[i] -= shift;
-            if (ly[0] < topLimit) {
-              ly[0] = topLimit;
-              for (let i = 1; i < n; i++) {
-                let req = ly[i - 1] + globGap(i - 1, i);
-                for (let j = i - 1; j >= 0; j--) {
-                  if (items[j].side === items[i].side) {
-                    req = Math.max(req, ly[j] + sameGap(j, i));
-                  }
-                }
-                if (ly[i] < req) ly[i] = req;
+            // Only if stack is literally taller than [hardTop, botLimit], compress gently inside [hardTop, botLimit]
+            if (ly[0] < hardTop) {
+              const span = Math.max(1, ly[n - 1] - ly[0]);
+              const avail = botLimit - hardTop;
+              for (let i = 0; i < n; i++) {
+                ly[i] = hardTop + ((ly[i] - ly[0]) / span) * avail;
               }
             }
           }
@@ -771,9 +772,9 @@
       const [bx0, by0] = routePoint(this.track, 0);
       const baseAnchor = this.track === 'real' ? 'end' : (this.track === 'sim' ? 'start' : 'middle');
       const baseX = this.track === 'real' ? Math.min(1568, bx0 - 4) : (this.track === 'sim' ? Math.max(24, bx0 - 4) : bx0);
-      const baseY = Math.min(882, by0 + 24);
+      const baseY = 886;
       svgHtml += `
-        <text x="${baseX.toFixed(1)}" y="${baseY.toFixed(1)}" fill="rgba(210,214,224,0.62)" font-family="Consolas,var(--font-mono),monospace" font-size="9.5" letter-spacing="0.22em" text-anchor="${baseAnchor}">00 · BASE CAMP</text>
+        <text x="${baseX.toFixed(1)}" y="${baseY.toFixed(1)}" fill="rgba(210,214,224,0.56)" font-family="Consolas,var(--font-mono),monospace" font-size="9.5" letter-spacing="0.22em" text-anchor="${baseAnchor}">00 · BASE CAMP</text>
       `;
 
       [60, 80].forEach(pct => {

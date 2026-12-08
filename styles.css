@@ -894,8 +894,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .solar-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 320px;
+  aspect-ratio: 16 / 10;
+  min-height: 460px;
   border-radius: 14px;
   overflow: hidden;
   user-select: none;
@@ -3920,15 +3920,17 @@ section[id] {
    RoboDojo-Style Leaderboard Two-Column Layout (Left Sticky TOC + 4 Boards)
    ========================================================================== */
 .lb-wide-container {
-  max-width: 1320px;
+  max-width: 1660px;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .lb-page-layout {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: 156px minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
-  margin-top: 26px;
+  margin-top: 22px;
 }
 
 /* Compact, zero-horizontal-scroll multi-leaderboard table tuning */
