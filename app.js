@@ -1161,6 +1161,14 @@
       if (backBtn) backBtn.classList.toggle('visible', y > 420);
 
       if (!isHomePage) return;
+      const anchorLinks = navLinks.filter(a => {
+        const href = a.getAttribute('href');
+        return href && href.startsWith('#');
+      });
+      if (anchorLinks.length <= 1) {
+        anchorLinks.forEach(a => a.classList.add('active'));
+        return;
+      }
       let activeId = 'hero';
       const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
       if (atBottom) {
@@ -1171,11 +1179,9 @@
           if (el && el.offsetTop - 160 <= y) activeId = id;
         }
       }
-      navLinks.forEach(a => {
+      anchorLinks.forEach(a => {
         const href = a.getAttribute('href');
-        if (href && href.startsWith('#')) {
-          a.classList.toggle('active', href === `#${activeId}`);
-        }
+        a.classList.toggle('active', href === `#${activeId}`);
       });
     }, { passive: true });
 
