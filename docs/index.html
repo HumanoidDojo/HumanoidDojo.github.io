@@ -571,7 +571,12 @@ hf download HumanoidLab/HumanoidDojo \
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>cd /path/to/HumanoidDojo-Benchmark
 
-# 1. Download a pinned v1.0 asset archive (omit --token-file once repo is public)
+# Optional: inspect dataset and scene entries via the installed CLI
+humanoiddojo --repo "$(pwd)" data --help
+humanoiddojo --repo "$(pwd)" scenes list
+
+# 1. Download a pinned v1.0 asset archive
+#    (Add --token-file /absolute/private/hf-token if the HF repo is private)
 python3 tools/scenes.py download \
   --bundle full40-render-control \
   --output /absolute/downloads/scenes
@@ -588,7 +593,9 @@ python3 tools/prepare_scene_bundle.py verify \
         </div>
 
         <p>
-          Use the same 3 commands with <code>fivefinger-cpu</code> or <code>fivefinger-render-control</code>.
+          Use the same commands with <code>fivefinger-cpu</code> or <code>fivefinger-render-control</code>.
+          Assembled runtimes place launchers under <code>/absolute/workspaces/&lt;bundle&gt;/bundle</code>; to attach external
+          controller weights to a verified delivery, run <code>python3 tools/prepare_scene_bundle.py prepare</code>.
           To download all raw archives directly from Hugging Face first, run:
         </p>
         <div class="code-card">
@@ -646,7 +653,8 @@ python3.11 -m venv /path/to/isaac-env
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>python3 -I -B fetch.py --output /absolute/downloads/xr1-h01
+          <pre><code># Add --token-file /absolute/private/hf-token while the HF scene repo is private
+python3 -I -B fetch.py --output /absolute/downloads/xr1-h01
 python3 -I -B install.py \
   --archive /absolute/downloads/xr1-h01/xr1-h01-741-v1-assets.tar.gz \
   --workspace /absolute/workspaces/xr1-h01</code></pre>
@@ -725,9 +733,9 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
           (synchronized in Dec 8, 2026 validation release) to guarantee comparability:
         </p>
         <ul>
-          <li><strong>Control &amp; Physics</strong>: 50 Hz policy control, 500 Hz MuJoCo 3.3.1 physics (with replay clipping fix), 2.0 s initial standing stabilization, 180 s scoring horizon, and validated S04 fixed initial states.</li>
-          <li><strong>Visual Observations</strong>: 640×480 RGB camera, 50° downward pitch, 70° vertical FOV, verified NVIDIA Isaac Sim 5.1 PathTracing 4 spp with OptiX denoiser (ISO 64, f/5, 1/50 s, auto-exposure &amp; DoF disabled).</li>
-          <li><strong>Task Catalog</strong>: Browse all 56 tasks, stage-wise scoring predicates, and real-world protocols on the interactive <a href="../evaluation/">Evaluation Protocol Page →</a>.</li>
+          <li><strong>Control &amp; Physics</strong>: 50 Hz policy control, 500 Hz MuJoCo 3.3.1 physics (with replay clipping fix), 2.0 s initial standing stabilization, 180 s scoring horizon, five-finger first-frame warmup, validated S04 fixed initial states, and updated H03/O04 final scoring rules.</li>
+          <li><strong>Visual Observations &amp; Visibility</strong>: 640×480 RGB camera, 50° downward pitch, 70° vertical FOV, verified NVIDIA Isaac Sim 5.1 PathTracing 4 spp with OptiX denoiser (ISO 64, f/5, 1/50 s, auto-exposure &amp; DoF disabled), per-task visibility rules, and unchanged 741 visual assets for Office, Retail, and Factory (<a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/SCENE-VISUALS.md" target="_blank" rel="noopener">SCENE-VISUALS.md</a>).</li>
+          <li><strong>Task Catalog &amp; Release Notes</strong>: Browse all 56 tasks, stage-wise scoring predicates, and real-world protocols on the interactive <a href="../evaluation/">Evaluation Protocol Page →</a>, or inspect the detailed <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/LOCAL-CHANGES-20261208.md" target="_blank" rel="noopener">Dec 8 runtime &amp; scoring update notes</a> and aligned HF prompts in GitHub.</li>
         </ul>
       </section>
 
