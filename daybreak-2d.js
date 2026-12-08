@@ -237,13 +237,16 @@
       this.getLogoFn = () => '';
 
       this.hoveredId = null;
+      this.lockedId = null;
+      this.lockedVal = null;
+      this._lastNotifiedScore = -1;
       this.topVal = 44.0;
       this.targetScore = 44.0;
       this.displayScore = 44.0;
       this.previewPlaying = false;
       this.previewScore = 44.0;
       this.previewPause = 0;
-      this.trailStyle = 'a'; // 'a' refined gold thread | 'b' starlight beads | 'c' tapered ribbon
+      this.trailStyle = 'c'; // 3D tapered ribbon only
       this.skyMode = 'stars';
 
       this.fullImgs = {};
@@ -309,10 +312,6 @@
         </div>
         <div class="db-mini-dock" aria-label="Visualization controls">
           <button type="button" class="db-dock-btn" id="db-preview-btn" title="Animate dawn 0 → 100 along this ridge">▶ Dawn 0→100</button>
-          <span class="db-dock-sep"></span>
-          <button type="button" class="db-dock-btn active" data-db-trail="a" title="Molten-Gold Thread">Thread</button>
-          <button type="button" class="db-dock-btn" data-db-trail="b" title="Starlight Breadcrumbs">Beads</button>
-          <button type="button" class="db-dock-btn" data-db-trail="c" title="3D Tapered Ribbon">Ribbon</button>
         </div>
       `;
       this.stageEl.appendChild(hud);
@@ -334,19 +333,14 @@
             this.elPreviewBtn.classList.add('active');
             this.elPreviewBtn.textContent = '⏸ Live SOTA';
           } else {
-            this.targetScore = this.topVal;
+            const rest = this.getRestingScore();
+            this.targetScore = rest;
+            this._updateHudText(rest);
             this.elPreviewBtn.classList.remove('active');
             this.elPreviewBtn.textContent = '▶ Dawn 0→100';
           }
         });
       }
-
-      hud.querySelectorAll('[data-db-trail]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          this.trailStyle = btn.dataset.dbTrail;
-          hud.querySelectorAll('[data-db-trail]').forEach(b => b.classList.toggle('active', b === btn));
-        });
-      });
     }
 
     _loadAssets() {
@@ -408,6 +402,8 @@
       }
 
       this.hoveredId = null;
+      this.lockedId = null;
+      this.lockedVal = null;
       this.topVal = this.rows.length ? Math.max(0, Math.min(100, Number(this.rows[0][this.metric]) || 0)) : 0;
       this.allTrackTops[this.track] = this.topVal;
 
@@ -425,7 +421,42 @@
       if (this.assetsReady) {
         this.displayScore = this.targetScore;
         this._drawFrame(2.2, 0.016);
+      } else if (this.opts.onScoreFrame) {
+        this.opts.onScoreFrame(this.targetScore);
       }
+    }
+
+    getRestingScore() {
+      return typeof this.lockedVal === 'number' ? this.lockedVal : this.topVal;
+    }
+
+    setLockedModel(id) {
+      if (!id) {
+        this.lockedId = null;
+        this.lockedVal = null;
+      } else {
+        const hit = this.nodes.find(n => n.row.id === id);
+        if (hit) {
+          this.lockedId = hit.row.id;
+          this.lockedVal = hit.val;
+        } else {
+          this.lockedId = null;
+          this.lockedVal = null;
+        }
+      }
+      if (this.previewPlaying) {
+        this.previewPlaying = false;
+        if (this.elPreviewBtn) {
+          this.elPreviewBtn.classList.remove('active');
+          this.elPreviewBtn.textContent = '▶ Dawn 0→100';
+        }
+      }
+      const rest = this.getRestingScore();
+      if (!this.hoveredId) {
+        this.targetScore = rest;
+        this._updateHudText(rest);
+      }
+      this._setHoverState(this.hoveredId, false);
     }
 
     _computeNodes() {
@@ -640,12 +671,13 @@
       });
       el.addEventListener('mouseleave', () => {
         this._setHoverState(null, true);
+        const rest = this.getRestingScore();
         if (!this.previewPlaying) {
-          this.targetScore = this.topVal;
-          this._updateHudText(this.topVal);
+          this.targetScore = rest;
+          this._updateHudText(rest);
         }
         if (this.opts.onLeave) {
-          this.opts.onLeave(this.topVal);
+          this.opts.onLeave(rest);
         }
       });
       el.addEventListener('click', () => {
@@ -655,17 +687,18 @@
 
     _setHoverState(id, syncTable) {
       this.hoveredId = id || null;
+      const activeId = this.hoveredId || this.lockedId;
       if (this.pinsEl) {
         this.pinsEl.querySelectorAll('.db-ridge-lbl').forEach(el => {
           const mid = el.dataset.modelId;
-          el.classList.toggle('is-hovered', Boolean(id && mid === id));
-          el.classList.toggle('is-dimmed', Boolean(id && mid !== id));
+          el.classList.toggle('is-hovered', Boolean(activeId && mid === activeId));
+          el.classList.toggle('is-dimmed', Boolean(activeId && mid !== activeId));
         });
       }
       if (this.svgEl) {
         this.svgEl.querySelectorAll('.db-leader-elbow').forEach(path => {
           const mid = path.dataset.elbowId;
-          path.style.opacity = !id ? '' : mid === id ? '1' : '0.22';
+          path.style.opacity = !activeId ? '' : mid === activeId ? '1' : '0.24';
         });
       }
       if (syncTable) {
@@ -689,13 +722,16 @@
           return;
         }
       }
-      this.targetScore = this.topVal;
-      this._updateHudText(this.topVal);
-      if (this.opts.onLeave) this.opts.onLeave(this.topVal);
+      const rest = this.getRestingScore();
+      this.targetScore = rest;
+      this._updateHudText(rest);
+      if (this.opts.onLeave) this.opts.onLeave(rest);
     }
 
     resetView() {
       this.previewPlaying = false;
+      this.lockedId = null;
+      this.lockedVal = null;
       this.targetScore = this.topVal;
       this._setHoverState(null, true);
       if (this.elPreviewBtn) {
@@ -1103,6 +1139,10 @@
       }
 
       const s = Math.max(0, Math.min(100, this.displayScore));
+      if (this.opts.onScoreFrame && Math.abs(s - this._lastNotifiedScore) >= 0.12) {
+        this._lastNotifiedScore = s;
+        this.opts.onScoreFrame(s);
+      }
       const ctx = this.ctx;
 
       // 1. 5-stage strictly monotonic obsidian-gold plate crossfade
@@ -1185,9 +1225,10 @@
       const activeFrontier = this.previewPlaying ? s : this.topVal;
       this._drawActiveRoute(tSec, activeFrontier);
 
-      // 5. 3D horizontal radar rings + vertical golden light pillar on focus camp (#1 SOTA or hovered model)
-      const focusNode = this.hoveredId
-        ? this.nodes.find(n => n.row.id === this.hoveredId)
+      // 5. 3D horizontal radar rings + vertical golden light pillar on focus camp (hovered -> locked -> #1 SOTA)
+      const activeFocusId = this.hoveredId || this.lockedId;
+      const focusNode = activeFocusId
+        ? this.nodes.find(n => n.row.id === activeFocusId)
         : this.nodes[0];
 
       if (!this.previewPlaying && focusNode) {
@@ -1199,13 +1240,13 @@
       for (let i = 0; i < this.nodes.length; i++) {
         const m = this.nodes[i];
         const isTop = m.rank === 1;
-        const isHov = this.hoveredId === m.row.id;
-        const dimOther = Boolean(this.hoveredId && !isHov);
+        const isFocus = activeFocusId === m.row.id;
+        const dimOther = Boolean(activeFocusId && !isFocus);
         const tw = 0.56 + 0.29 * Math.sin(tSec * m.spd1 + m.ph1) + 0.15 * Math.sin(tSec * m.spd2 + m.ph2);
-        const pulse = tSec * (isTop || isHov ? 0.44 : 0.30) + i * 0.21;
-        const baseR = isHov ? 3.9 : isTop ? 3.4 : 2.15 + (m.val / Math.max(20, this.topVal)) * 0.85;
-        const inten = isHov ? 1.22 : dimOther ? 0.38 : isTop ? 1.10 : 0.92;
-        this._drawBeacon(m.bx, m.by, baseR, Math.max(0.25, tw), pulse, isTop || isHov, inten);
+        const pulse = tSec * (isTop || isFocus ? 0.44 : 0.30) + i * 0.21;
+        const baseR = isFocus ? 3.9 : isTop ? 3.4 : 2.15 + (m.val / Math.max(20, this.topVal)) * 0.85;
+        const inten = isFocus ? 1.22 : dimOther ? 0.38 : isTop ? 1.10 : 0.92;
+        this._drawBeacon(m.bx, m.by, baseR, Math.max(0.25, tw), pulse, isTop || isFocus, inten);
       }
 
       // 7. Live moving frontier beacon during 0 -> 100 Dawn preview

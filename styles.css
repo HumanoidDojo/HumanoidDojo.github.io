@@ -1944,13 +1944,18 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   position: absolute;
   z-index: 60;
   pointer-events: none;
-  min-width: 248px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.95);
-  color: #f8fafc;
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  min-width: 264px;
+  padding: 13px 16px;
+  border-radius: 13px;
+  background: linear-gradient(155deg, rgba(20, 16, 11, 0.96), rgba(31, 24, 15, 0.94));
+  color: #fff8eb;
+  border: 1px solid rgba(246, 206, 128, 0.56);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.68),
+    0 0 26px rgba(245, 192, 92, 0.18),
+    inset 0 1px 0 rgba(255, 240, 198, 0.30);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   font-size: 12px;
   white-space: nowrap;
   opacity: 0;
@@ -1960,6 +1965,71 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .mountain-tooltip.visible { opacity: 1; }
 .mountain-tooltip.flip-below { transform: translate(-50%, 26px); }
+.mountain-tooltip .mt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+.mountain-tooltip .mt-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff8ea;
+  letter-spacing: 0.01em;
+}
+.mountain-tooltip .mt-rank {
+  color: #f6ce7a;
+  font-family: var(--font-mono);
+  margin-right: 3px;
+}
+.mountain-tooltip .mt-type {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fde6a8;
+  background: rgba(246, 206, 128, 0.16);
+  border: 1px solid rgba(246, 206, 128, 0.42);
+}
+.mountain-tooltip .mt-kpi {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #f6ce7a;
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid rgba(246, 206, 128, 0.22);
+}
+.mountain-tooltip .mt-kpi strong {
+  color: #fff3d1;
+  font-weight: 700;
+}
+.mountain-tooltip .mt-dot { color: rgba(246, 206, 128, 0.55); }
+.mountain-tooltip .mt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #f8fafc;
+}
+.mountain-tooltip .mt-k {
+  font-style: normal;
+  color: rgba(246, 214, 152, 0.78);
+}
+.mountain-tooltip .mt-hint {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(246, 206, 128, 0.14);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(253, 230, 168, 0.72);
+  letter-spacing: 0.03em;
+}
 
 .findings-grid {
   display: grid;
@@ -4294,4 +4364,256 @@ section[id] {
 
 @media (max-width: 960px) {
   .rubric-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Whole-Page Score-Driven Daybreak Luminance + Background Starfield
+   (Scoped strictly to /leaderboard/ via body.lb-daybreak-page)
+   ========================================================================== */
+#lb-cosmos-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+body.lb-daybreak-page {
+  background: #070d1c;
+  transition: color 0.45s ease;
+}
+
+body.lb-daybreak-page > header,
+body.lb-daybreak-page > main,
+body.lb-daybreak-page > footer {
+  position: relative;
+  z-index: 2;
+}
+
+body.lb-daybreak-page .subpage-hero-section,
+body.lb-daybreak-page main {
+  background: transparent !important;
+}
+
+/* Auto-swap Dark / Light Brand Logo by Page Theme */
+body.lb-daybreak-page .logo-for-light { display: none; }
+body.lb-daybreak-page .logo-for-dark  { display: block; }
+body.lb-daybreak-page[data-lb-theme="day"] .logo-for-light { display: block; }
+body.lb-daybreak-page[data-lb-theme="day"] .logo-for-dark  { display: none; }
+
+/* Lock-Reset Pill (Black-Gold) */
+.dawn-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fde6a8;
+  background: linear-gradient(135deg, rgba(28, 22, 12, 0.92), rgba(48, 36, 16, 0.88));
+  border: 1px solid rgba(246, 206, 128, 0.58);
+  box-shadow: 0 0 16px rgba(245, 192, 92, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.dawn-lock-pill:hover {
+  border-color: rgba(255, 228, 160, 0.9);
+  background: linear-gradient(135deg, rgba(44, 34, 16, 0.96), rgba(66, 48, 20, 0.92));
+  transform: translateY(-1px);
+}
+.dawn-lock-pill[hidden] { display: none !important; }
+
+/* Night / Pre-Dawn Starry Obsidian Theme (0 -> 63.9 pts: 20%, 23%, 34.8%, 44.0%, 45.6%) */
+body.lb-daybreak-page[data-lb-theme="night"] {
+  --text: #f1f5f9;
+  --muted: #cbd5e1;
+  --soft: #94a3b8;
+  --line: rgba(148, 175, 220, 0.20);
+  --line-soft: rgba(148, 175, 220, 0.13);
+  --surface: rgba(10, 17, 32, 0.72);
+  --surface-2: rgba(14, 24, 44, 0.66);
+  --accent: #f6ce7a;
+  --accent-soft: rgba(246, 206, 128, 0.13);
+  color: #f1f5f9;
+}
+
+body.lb-daybreak-page[data-lb-theme="night"] .nav-bar {
+  background: rgba(8, 14, 28, 0.56);
+  border-bottom: 1px solid rgba(148, 175, 220, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .site-header.scrolled .nav-bar {
+  background: rgba(10, 16, 32, 0.82);
+  border: 1px solid rgba(246, 206, 128, 0.24);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .nav-link { color: rgba(226, 232, 240, 0.78); }
+body.lb-daybreak-page[data-lb-theme="night"] .nav-link:hover,
+body.lb-daybreak-page[data-lb-theme="night"] .nav-link.active { color: #fff8ea; }
+body.lb-daybreak-page[data-lb-theme="night"] .nav-link.active::after {
+  background: linear-gradient(90deg, #f6ce7a, #fde6a8);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .mobile-drawer {
+  background: rgba(9, 15, 30, 0.95);
+  border-bottom: 1px solid rgba(148, 175, 220, 0.18);
+}
+
+body.lb-daybreak-page[data-lb-theme="night"] .eyebrow { color: #f6ce7a; }
+body.lb-daybreak-page[data-lb-theme="night"] .paper-main-title,
+body.lb-daybreak-page[data-lb-theme="night"] .section-title,
+body.lb-daybreak-page[data-lb-theme="night"] .lb-board-title { color: #f8fafc; }
+body.lb-daybreak-page[data-lb-theme="night"] .section-subtitle,
+body.lb-daybreak-page[data-lb-theme="night"] .lb-board-sub { color: #cbd5e1; }
+body.lb-daybreak-page[data-lb-theme="night"] .section-subtitle strong { color: #fff8ea; }
+
+body.lb-daybreak-page[data-lb-theme="night"] .lb-toc-nav {
+  border-left-color: rgba(148, 175, 220, 0.22);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-toc-link { color: rgba(203, 213, 225, 0.78); }
+body.lb-daybreak-page[data-lb-theme="night"] .lb-toc-link:hover { color: #ffffff; }
+body.lb-daybreak-page[data-lb-theme="night"] .lb-toc-link.active {
+  color: #f6ce7a;
+  border-left-color: #f6ce7a;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-toc-link.active .toc-num,
+body.lb-daybreak-page[data-lb-theme="night"] .lb-toc-link.active small {
+  color: #fde6a8;
+}
+
+body.lb-daybreak-page[data-lb-theme="night"] .mountain-card,
+body.lb-daybreak-page[data-lb-theme="night"] .leaderboard-card,
+body.lb-daybreak-page[data-lb-theme="night"] .lb-board-card {
+  background: rgba(10, 17, 32, 0.70);
+  border: 1px solid rgba(164, 190, 232, 0.18);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .mountain-meta {
+  border-bottom-color: rgba(148, 175, 220, 0.15);
+  color: #cbd5e1;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .ink-lum-pill {
+  background: rgba(246, 206, 128, 0.12);
+  color: #fde6a8;
+  border: 1px solid rgba(246, 206, 128, 0.28);
+}
+
+body.lb-daybreak-page[data-lb-theme="night"] .track-tab,
+body.lb-daybreak-page[data-lb-theme="night"] .outline-cta {
+  background: rgba(12, 21, 39, 0.72);
+  color: #e2e8f0;
+  border-color: rgba(164, 190, 232, 0.22);
+  backdrop-filter: blur(12px);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .track-tab:hover,
+body.lb-daybreak-page[data-lb-theme="night"] .outline-cta:hover {
+  border-color: rgba(246, 206, 128, 0.55);
+  color: #fff8ea;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .track-tab.active {
+  background: rgba(246, 206, 128, 0.16);
+  color: #fde6a8;
+  border-color: rgba(246, 206, 128, 0.62);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .primary-cta {
+  background: linear-gradient(135deg, #d99b38, #f3c46b);
+  color: #0f172a;
+  font-weight: 700;
+  border: none;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-seg {
+  background: rgba(10, 17, 32, 0.78);
+  border-color: rgba(164, 190, 232, 0.2);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-seg button { color: #cbd5e1; }
+body.lb-daybreak-page[data-lb-theme="night"] .lb-seg button.active {
+  background: rgba(246, 206, 128, 0.18);
+  color: #fde6a8;
+  box-shadow: inset 0 0 0 1px rgba(246, 206, 128, 0.42);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-board-badge {
+  background: rgba(246, 206, 128, 0.13);
+  color: #fde6a8;
+  border: 1px solid rgba(246, 206, 128, 0.28);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-search,
+body.lb-daybreak-page[data-lb-theme="night"] .lb-select {
+  background: rgba(8, 14, 28, 0.76);
+  color: #f1f5f9;
+  border-color: rgba(164, 190, 232, 0.22);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-search::placeholder { color: #94a3b8; }
+
+body.lb-daybreak-page[data-lb-theme="night"] .lb-table th {
+  color: #94a3b8;
+  border-bottom-color: rgba(164, 190, 232, 0.18);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-table td {
+  border-bottom-color: rgba(164, 190, 232, 0.10);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-table tbody tr:hover,
+body.lb-daybreak-page[data-lb-theme="night"] .lb-table tbody tr.row-stage-hover {
+  background: rgba(246, 206, 128, 0.10);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .lb-table tbody tr.is-locked {
+  background: rgba(246, 206, 128, 0.16);
+  box-shadow: inset 3px 0 0 #f6ce7a;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .model-cell { color: #f8fafc; }
+body.lb-daybreak-page[data-lb-theme="night"] .score-cell { color: #f6ce7a; }
+body.lb-daybreak-page[data-lb-theme="night"] .metric-cell { color: #dbe7f8; }
+body.lb-daybreak-page[data-lb-theme="night"] .metric-cell .sr-val { color: #94a3b8; }
+body.lb-daybreak-page[data-lb-theme="night"] .metric-cell .ps-val { color: #f6ce7a; }
+body.lb-daybreak-page[data-lb-theme="night"] .table-model-logo {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 1.5px;
+  border-radius: 5px;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .type-VLA {
+  background: rgba(96, 165, 250, 0.18);
+  color: #93c5fd;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .type-WAM {
+  background: rgba(45, 212, 191, 0.18);
+  color: #5eead4;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .type-Agent {
+  background: rgba(246, 206, 128, 0.20);
+  color: #fde6a8;
+}
+body.lb-daybreak-page[data-lb-theme="night"] .spec-tile {
+  background: rgba(12, 21, 39, 0.65);
+  border-color: rgba(164, 190, 232, 0.16);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .spec-tile-val { color: #fff8ea; }
+body.lb-daybreak-page[data-lb-theme="night"] .spec-tile-sub { color: #cbd5e1; }
+body.lb-daybreak-page[data-lb-theme="night"] .site-footer {
+  background: rgba(6, 11, 22, 0.72);
+  border-top-color: rgba(148, 175, 220, 0.16);
+  backdrop-filter: blur(14px);
+}
+body.lb-daybreak-page[data-lb-theme="night"] .site-footer h4 { color: #f8fafc; }
+body.lb-daybreak-page[data-lb-theme="night"] .site-footer a,
+body.lb-daybreak-page[data-lb-theme="night"] .site-footer p,
+body.lb-daybreak-page[data-lb-theme="night"] .footer-bottom { color: #94a3b8; }
+
+/* Smooth Daybreak transition when score >= 64 (e.g. during Dawn 0->100 preview!) */
+body.lb-daybreak-page[data-lb-theme="day"] .mountain-card,
+body.lb-daybreak-page[data-lb-theme="day"] .leaderboard-card,
+body.lb-daybreak-page[data-lb-theme="day"] .lb-board-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+}
+body.lb-daybreak-page[data-lb-theme="day"] .nav-bar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+}
+body.lb-daybreak-page[data-lb-theme="day"] .site-footer {
+  background: rgba(255, 255, 255, 0.85);
 }

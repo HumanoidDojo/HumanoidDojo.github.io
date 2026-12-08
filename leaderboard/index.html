@@ -9,15 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261208e" />
+  <link rel="stylesheet" href="../styles.css?v=20261208f" />
 </head>
-<body>
+<body class="lb-daybreak-page" data-lb-theme="night">
+  <canvas id="lb-cosmos-canvas" aria-hidden="true"></canvas>
 
   <!-- Shared RoboDojo Navbar -->
   <header class="site-header" id="site-header">
     <nav class="nav-bar" aria-label="Site">
       <a class="brand-logo" href="../" aria-label="HumanoidDojo Home">
-        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+        <video class="brand-logo-video logo-for-dark" autoplay loop muted playsinline poster="../assets/logo-dark.png">
+          <source src="../assets/HumanoidDojo-dark.webm" type="video/webm" />
+          <img src="../assets/logo-dark.png" alt="HumanoidDojo" class="brand-logo-video" />
+        </video>
+        <video class="brand-logo-video logo-for-light" autoplay loop muted playsinline poster="../assets/logo-light.png">
           <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
           <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
         </video>
@@ -104,8 +109,8 @@
 
               <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
                 <div class="mountain-meta">
-                  <span><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% unconquered to 100% Daybreak</span></span>
-                  <span style="font-family:var(--font-mono);font-size:11px;color:var(--soft);">4 Ascent Ridges (Main · Dex · Tac · Real) → 100% First Light</span>
+                  <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong id="mountain-count" style="color:var(--text);">7 models</strong> <span id="dawn-stage-badge" class="ink-lum-pill">56.0% unconquered to 100% Daybreak</span> <button id="dawn-lock-reset" class="dawn-lock-pill" type="button" hidden></button></span>
+                  <span style="font-family:var(--font-mono);font-size:11px;color:var(--soft);">Click any model to lock page luminance · ↗ opens official site</span>
                 </div>
 
                 <div class="solar-stage solar-3d-stage" id="view-mountain">
@@ -169,7 +174,10 @@
       <div class="footer-grid">
         <div>
           <a class="brand-logo" href="../" aria-label="HumanoidDojo">
-            <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+            <video class="brand-logo-video logo-for-dark" autoplay loop muted playsinline poster="../assets/logo-dark.png">
+              <source src="../assets/HumanoidDojo-dark.webm" type="video/webm" />
+            </video>
+            <video class="brand-logo-video logo-for-light" autoplay loop muted playsinline poster="../assets/logo-light.png">
               <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
             </video>
           </a>
@@ -226,10 +234,10 @@
   <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 4 leaderboards ✨"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261208b"></script>
-  <script src="../data.js?v=20261208b"></script>
-  <script src="../daybreak-2d.js?v=20261208b"></script>
-  <script src="../app.js?v=20261208b"></script>
-  <script src="../scroll-fx.js?v=20261208b"></script>
+  <script src="../dojo-bot.js?v=20261208f"></script>
+  <script src="../data.js?v=20261208f"></script>
+  <script src="../daybreak-2d.js?v=20261208f"></script>
+  <script src="../app.js?v=20261208f"></script>
+  <script src="../scroll-fx.js?v=20261208f"></script>
 </body>
 </html>

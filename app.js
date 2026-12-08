@@ -49,11 +49,202 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Darkness-to-Dawn (破晓) Sky Luminance Engine (0% Midnight -> 100% Dawn)
+     1. Whole-Page Darkness-to-Dawn (破晓) Sky + Background Starfield Engine
+        Drives the ENTIRE /leaderboard/ page luminance & starry backdrop
+        directly from active SOTA score (e.g. 44.0) or click-locked model (e.g. 23.0).
      ------------------------------------------------------------------------ */
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function lerpRgb(c1, c2, t) {
-    return `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
+  function lerpRgbArr(c1, c2, t) {
+    return [
+      Math.round(lerp(c1[0], c2[0], t)),
+      Math.round(lerp(c1[1], c2[1], t)),
+      Math.round(lerp(c1[2], c2[2], t))
+    ];
+  }
+  function rgbStr(arr, alpha) {
+    return alpha === undefined
+      ? `rgb(${arr[0]}, ${arr[1]}, ${arr[2]})`
+      : `rgba(${arr[0]}, ${arr[1]}, ${arr[2]}, ${alpha})`;
+  }
+
+  // 5-keyframe full-page atmospheric sky (0 midnight -> 23 deep night -> 44 pre-dawn -> 72 twilight -> 100 daylight)
+  const PAGE_SKY_KEYS = [
+    { s: 0,   top: [2, 4, 10],      mid: [5, 9, 20],      bot: [9, 15, 30],     glow: [242, 180, 92, 0.00] },
+    { s: 23,  top: [5, 10, 23],     mid: [11, 20, 42],    bot: [20, 32, 60],    glow: [242, 180, 92, 0.04] },
+    { s: 44,  top: [12, 22, 44],    mid: [22, 37, 68],    bot: [44, 56, 82],    glow: [245, 190, 105, 0.14] },
+    { s: 72,  top: [44, 72, 122],   mid: [104, 124, 162], bot: [212, 174, 134], glow: [255, 214, 146, 0.24] },
+    { s: 100, top: [228, 239, 255], mid: [244, 248, 254], bot: [255, 255, 255], glow: [255, 244, 224, 0.00] }
+  ];
+
+  function sampleSkyKey(score) {
+    const s = Math.max(0, Math.min(100, score));
+    let k0 = PAGE_SKY_KEYS[0], k1 = PAGE_SKY_KEYS[PAGE_SKY_KEYS.length - 1];
+    for (let i = 0; i < PAGE_SKY_KEYS.length - 1; i++) {
+      if (s >= PAGE_SKY_KEYS[i].s && s <= PAGE_SKY_KEYS[i + 1].s) {
+        k0 = PAGE_SKY_KEYS[i];
+        k1 = PAGE_SKY_KEYS[i + 1];
+        break;
+      }
+    }
+    const f = k1.s === k0.s ? 0 : (s - k0.s) / (k1.s - k0.s);
+    return {
+      top: lerpRgbArr(k0.top, k1.top, f),
+      mid: lerpRgbArr(k0.mid, k1.mid, f),
+      bot: lerpRgbArr(k0.bot, k1.bot, f),
+      glowA: lerp(k0.glow[3], k1.glow[3], f),
+      glowRgb: lerpRgbArr(k0.glow, k1.glow, f)
+    };
+  }
+
+  let pageCosmos = null;
+
+  function initPageCosmos() {
+    const canvas = $('#lb-cosmos-canvas');
+    if (!canvas || pageCosmos) return;
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, dpr = 1;
+    let curScore = 44.0, tgtScore = 44.0;
+
+    // Deterministic seeded PRNG for 280 crisp stars across viewport
+    let seed = 20261208;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const palette = [
+      '255, 244, 224', // champagne gold
+      '230, 240, 255', // crisp ice-white
+      '196, 220, 255', // sapphire blue
+      '255, 226, 176'  // warm dawn gold
+    ];
+    const stars = Array.from({ length: 280 }, () => ({
+      x: rand(),
+      y: rand(),
+      r: 0.55 + Math.pow(rand(), 2.2) * 1.65,
+      baseA: 0.22 + rand() * 0.72,
+      spd: 0.7 + rand() * 2.1,
+      ph: rand() * Math.PI * 2,
+      col: palette[Math.floor(rand() * palette.length)],
+      fadeOut: 32 + rand() * 52, // dimmer stars vanish earlier as dawn breaks
+      twinkleCross: rand() > 0.91
+    }));
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      canvas.style.width = `${W}px`;
+      canvas.style.height = `${H}px`;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let lastTs = performance.now();
+    let lastTheme = '';
+
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      const diff = tgtScore - curScore;
+      if (Math.abs(diff) < 0.04) curScore = tgtScore;
+      else curScore += diff * Math.min(1, dt * 6.5);
+
+      const s = Math.max(0, Math.min(100, curScore));
+      const sky = sampleSkyKey(s);
+
+      // Adaptive page chrome theme (night obsidian glass < 64, daylight glass >= 64)
+      const nextTheme = s >= 64 ? 'day' : 'night';
+      if (nextTheme !== lastTheme) {
+        lastTheme = nextTheme;
+        document.body.dataset.lbTheme = nextTheme;
+      }
+      document.documentElement.style.setProperty('--lb-dawn-s', s.toFixed(1));
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 1. Full-viewport atmospheric gradient
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, rgbStr(sky.top));
+      g.addColorStop(0.56, rgbStr(sky.mid));
+      g.addColorStop(1, rgbStr(sky.bot));
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Subtle Milky Way diagonal nebula band (fades out as dawn rises)
+      const mwVis = s <= 0 ? 1.0 : s >= 70 ? 0.0 : Math.pow(1 - s / 70, 1.25);
+      if (mwVis > 0.01) {
+        ctx.save();
+        ctx.translate(W * 0.52, H * 0.34);
+        ctx.rotate(-0.34);
+        const neb = ctx.createRadialGradient(0, 0, 10, 0, 0, Math.max(W, H) * 0.58);
+        neb.addColorStop(0, `rgba(116, 152, 224, ${(0.11 * mwVis).toFixed(4)})`);
+        neb.addColorStop(0.38, `rgba(186, 162, 128, ${(0.055 * mwVis).toFixed(4)})`);
+        neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.scale(1.6, 0.42);
+        ctx.fillStyle = neb;
+        ctx.fillRect(-W, -H, W * 2, H * 2);
+        ctx.restore();
+      }
+
+      // 3. Warm golden pre-dawn horizon aura at 25–85 pts
+      if (sky.glowA > 0.004) {
+        const hg = ctx.createRadialGradient(W * 0.55, H * 0.96, 20, W * 0.55, H * 0.96, Math.max(W, H) * 0.72);
+        hg.addColorStop(0, rgbStr(sky.glowRgb, sky.glowA.toFixed(3)));
+        hg.addColorStop(0.5, rgbStr(sky.glowRgb, (sky.glowA * 0.35).toFixed(3)));
+        hg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = hg;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // 4. Twinkling starfield across the entire Leaderboard backdrop
+      if (mwVis > 0.01) {
+        const tSec = now * 0.001;
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          const vis = Math.max(0, Math.min(1, (st.fadeOut - s) / 24));
+          if (vis <= 0.01) continue;
+          // Gentle slow celestial drift
+          const sx = ((st.x + tSec * 0.00055) % 1) * W;
+          const sy = st.y * H;
+          // Slightly dimmer stars near the lit lower horizon at mid-scores
+          const yAtten = 1 - Math.max(0, (st.y - 0.55) / 0.45) * (s / 80) * 0.7;
+          const tw = 0.62 + 0.38 * Math.sin(tSec * st.spd + st.ph);
+          const a = Math.max(0, Math.min(1, st.baseA * vis * tw * yAtten * Math.min(1, mwVis * 1.15)));
+          if (a < 0.015) continue;
+
+          ctx.fillStyle = `rgba(${st.col}, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (st.twinkleCross && a > 0.35) {
+            const len = st.r * 3.8;
+            ctx.strokeStyle = `rgba(${st.col}, ${(a * 0.45).toFixed(3)})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(sx - len, sy);
+            ctx.lineTo(sx + len, sy);
+            ctx.moveTo(sx, sy - len);
+            ctx.lineTo(sx, sy + len);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+    pageCosmos = {
+      setTarget(val) { tgtScore = Math.max(0, Math.min(100, Number(val) || 0)); },
+      snap(val) {
+        const v = Math.max(0, Math.min(100, Number(val) || 0));
+        curScore = v;
+        tgtScore = v;
+      }
+    };
   }
 
   function applyDawnLuminance(rawScore) {
@@ -63,14 +254,67 @@
     const bg = $('#solar-bg-img');
     const badge = $('#dawn-stage-badge');
 
+    if (pageCosmos) pageCosmos.setTarget(s);
     if (bg) {
       const bright = lerp(0.92, 1.14, t).toFixed(2);
       bg.style.filter = `brightness(${bright})`;
     }
     if (badge) {
       const gap = (100 - s).toFixed(1);
-      badge.textContent = `Leading ${s.toFixed(1)}% · ${gap}% still unconquered to 100% Daybreak`;
+      const prefix = state.lockedModel ? `Viewing ${state.lockedModel.model} ${s.toFixed(1)}` : `Leading ${s.toFixed(1)}%`;
+      badge.textContent = `${prefix} · ${gap}% still unconquered to 100% Daybreak`;
     }
+  }
+
+  function updateLockResetPill() {
+    const pill = $('#dawn-lock-reset');
+    if (!pill) return;
+    if (state.lockedModel) {
+      const m = state.track === 'real' ? 'score' : state.rankBy;
+      const val = Number(state.lockedModel[m] ?? state.lockedModel.score ?? 0);
+      const top = getTrackTopScore(state.track, m);
+      pill.textContent = `● Locked ${state.lockedModel.model} (${val.toFixed(1)}) · Reset to ${top.toFixed(1)} ×`;
+      pill.hidden = false;
+    } else {
+      pill.hidden = true;
+    }
+    $$('tr[data-row-id]').forEach(tr => {
+      tr.classList.toggle('is-locked', Boolean(state.lockedModel && tr.dataset.rowId === state.lockedModel.id));
+    });
+  }
+
+  function toggleLockedModel(row, track) {
+    if (!row) return;
+    // If clicking a row on a different board, switch Frontier to that track first
+    if (track && track !== state.track) {
+      state.lockedModel = null;
+      selectTrack(track, false);
+    }
+    if (state.lockedModel && state.lockedModel.id === row.id) {
+      clearLockedModel();
+      return;
+    }
+    state.lockedModel = row;
+    state.highlightedModelId = row.id;
+    const m = state.track === 'real' ? 'score' : state.rankBy;
+    const val = Number(row[m] ?? row.score ?? 0);
+    if (solar3D && typeof solar3D.setLockedModel === 'function') {
+      solar3D.setLockedModel(row.id);
+    }
+    applyDawnLuminance(val);
+    updateLockResetPill();
+  }
+
+  function clearLockedModel() {
+    state.lockedModel = null;
+    state.highlightedModelId = null;
+    const m = state.track === 'real' ? 'score' : state.rankBy;
+    const top = getTrackTopScore(state.track, m);
+    if (solar3D && typeof solar3D.setLockedModel === 'function') {
+      solar3D.setLockedModel(null);
+    }
+    applyDawnLuminance(top);
+    updateLockResetPill();
   }
 
   /* ------------------------------------------------------------------------
@@ -348,16 +592,19 @@
       schema.c8 ? [schema.c8, pair(row.c8, row.c8sr)] : null
     ].filter(x => x && x[1] !== null);
     tip.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-        <strong>#${rank} ${row.model}</strong>
-        <span class="type-badge type-${row.type}">${row.type}</span>
+      <div class="mt-head">
+        <strong class="mt-title"><span class="mt-rank">#${rank}</span> ${row.model}</strong>
+        <span class="mt-type type-${row.type}">${row.type}</span>
       </div>
-      <div style="font-family:var(--font-mono);font-size:11.5px;color:#93c5fd;margin-bottom:6px;">
-        ${schema.srLabel}: ${row.sr.toFixed(1)}% · ${schema.scoreLabel}: ${row.score.toFixed(1)}
+      <div class="mt-kpi">
+        <span>${schema.srLabel}: <strong>${row.sr.toFixed(1)}%</strong></span>
+        <span class="mt-dot">·</span>
+        <span>${schema.scoreLabel}: <strong>${row.score.toFixed(1)}</strong></span>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-family:var(--font-mono);font-size:11px;color:#cbd5e1;">
-        ${items.map(([k, v]) => `<span>${k}: ${v}</span>`).join('')}
-      </div>`;
+      <div class="mt-grid">
+        ${items.map(([k, v]) => `<span><em class="mt-k">${k}:</em> ${v}</span>`).join('')}
+      </div>
+      <div class="mt-hint">Click to lock ${Number(row[state.track === 'real' ? 'score' : state.rankBy] ?? row.score).toFixed(1)} luminance</div>`;
     tip.classList.add('visible');
   }
 
@@ -456,16 +703,18 @@
             showMountainTooltip(row, rank, xPct, yPct);
             applyDawnLuminance(row[state.track === 'real' ? 'score' : state.rankBy]);
           },
-          onLeave: top => {
+          onLeave: restScore => {
             hideMountainTooltip();
-            applyDawnLuminance(top);
+            applyDawnLuminance(restScore);
+          },
+          onScoreFrame: liveScore => {
+            if (pageCosmos) pageCosmos.setTarget(liveScore);
           },
           onClick: row => {
-            state.highlightedModelId = row.id;
-            if ($('#lb-tbody')) renderTable(getFilteredRows());
-            openModelHomepage(row);
+            toggleLockedModel(row, state.track);
           },
           onSelectTrack: trackKey => {
+            state.lockedModel = null;
             selectTrack(trackKey, true);
             reactBot('curious', `Switched to ${DATA.trackSchemas[state.track].title.split(' (')[0]}`);
           }
@@ -797,8 +1046,9 @@
       tr.addEventListener('click', e => {
         if (e.target.closest('a.model-ext-link')) return;
         const t = tr.dataset.rowTrack;
-        const row = (DATA.leaderboard[t] || []).find(x => x.id === tr.dataset.rowId);
-        if (row) openModelHomepage(row);
+        const pool = t === 'tac' ? getTacRowsForHand(multiBoardStates.tac.hand) : (DATA.leaderboard[t] || []);
+        const row = pool.find(x => x.id === tr.dataset.rowId);
+        if (row) toggleLockedModel(row, t);
       });
     });
   }
@@ -1216,6 +1466,7 @@
     const resolved = mapHash[track] || (valid.includes(track) ? track : 'sim');
     state.track = resolved;
     state.highlightedModelId = null;
+    state.lockedModel = null;
     state.sortKey = state.rankBy;
     state.sortDir = 'desc';
     state.typeFilter = 'ALL';
@@ -1231,6 +1482,7 @@
       window.history.replaceState(null, '', `#${hashName}`);
     }
     renderLeaderboard();
+    updateLockResetPill();
   }
 
   /* ------------------------------------------------------------------------
@@ -1243,6 +1495,9 @@
     renderHomeLeaderboardPreview();
 
     if ($('#lb-multi-root') || $('#lb-tbody')) {
+      initPageCosmos();
+      const lockReset = $('#dawn-lock-reset');
+      if (lockReset) lockReset.addEventListener('click', clearLockedModel);
       const qTrack = (new URLSearchParams(window.location.search).get('track') || '').toLowerCase();
       const initHash = qTrack || (window.location.hash || '').replace(/^#/, '').toLowerCase();
       if (initHash && ['main', 'robodojo', 'sim', 'dex', 'tac', 'real'].includes(initHash)) {
@@ -1250,6 +1505,7 @@
       } else {
         renderLeaderboard();
       }
+      if (pageCosmos) pageCosmos.snap(state.dawnScore);
       setupLeaderboardTocSpy();
       window.addEventListener('hashchange', () => {
         const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
@@ -1327,6 +1583,7 @@
       if (e.key === 'Escape') {
         if ($('#task-modal')) closeTaskModal();
         if ($('#rollout-modal')) closeRolloutModal();
+        if (state.lockedModel) clearLockedModel();
       }
     });
 
