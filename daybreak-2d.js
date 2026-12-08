@@ -37,18 +37,19 @@
       labelMode: 'split',
       tickSide: 'left',
       pts: [
-        [0.0000,68.0,838.0],[0.0394,96.0,814.0],[0.0804,125.0,789.0],[0.1207,154.0,765.0],
-        [0.1604,183.3,742.2],[0.1762,197.5,738.2],[0.1931,211.8,731.4],[0.2107,226.0,723.1],
-        [0.2287,240.2,714.0],[0.2472,254.4,704.2],[0.2659,268.6,694.0],[0.2844,282.8,684.1],
-        [0.3024,297.1,675.3],[0.3191,311.3,668.8],[0.3349,325.5,664.6],[0.3506,339.7,660.8],
-        [0.3671,353.9,654.9],[0.3848,368.1,646.4],[0.4033,382.3,636.5],[0.4218,396.6,626.7],
-        [0.4400,410.8,617.4],[0.4579,425.0,608.5],[0.4754,439.2,600.5],[0.4922,453.4,593.7],
-        [0.5087,467.6,587.6],[0.5260,481.9,580.2],[0.5444,496.1,570.4],[0.5636,510.3,559.4],
-        [0.5824,524.5,549.0],[0.6006,538.7,539.7],[0.6191,552.9,529.9],[0.6389,567.1,517.9],
-        [0.6607,581.4,503.5],[0.6839,595.6,487.1],[0.7083,609.8,469.2],[0.7328,624.0,451.2],
-        [0.7555,638.2,435.4],[0.7754,652.4,423.4],[0.7923,666.6,416.6],[0.8098,680.9,408.6],
-        [0.8321,695.1,393.4],[0.8545,709.3,378.0],[0.8776,723.5,361.7],[0.8985,737.7,348.3],
-        [0.9260,751.9,326.8],[0.9517,766.2,307.5],[0.9743,780.4,291.9],[1.0000,794.6,272.5]
+        [0.0000,32.0,772.0],[0.0196,48.1,763.4],[0.0392,64.1,754.7],[0.0588,79.4,744.8],
+        [0.0784,95.1,735.5],[0.0980,111.5,727.6],[0.1176,127.7,719.2],[0.1373,144.4,711.8],
+        [0.1569,161.1,704.6],[0.1765,176.9,695.4],[0.1961,192.5,685.9],[0.2157,208.4,677.0],
+        [0.2353,224.5,668.5],[0.2549,240.2,659.1],[0.2745,255.3,649.0],[0.2941,270.4,638.7],
+        [0.3137,285.5,628.5],[0.3333,301.2,619.2],[0.3529,318.5,613.8],[0.3725,336.7,612.7],
+        [0.3922,354.2,607.9],[0.4118,369.7,598.3],[0.4314,384.7,587.9],[0.4510,400.5,578.9],
+        [0.4706,416.6,570.4],[0.4902,432.4,561.2],[0.5098,449.1,553.9],[0.5294,466.9,550.0],
+        [0.5490,483.9,543.7],[0.5686,498.9,533.3],[0.5882,513.1,521.8],[0.6078,529.0,513.0],
+        [0.6275,546.1,506.7],[0.6471,561.7,497.2],[0.6667,575.2,485.0],[0.6863,588.2,472.3],
+        [0.7059,601.0,459.2],[0.7255,612.8,445.3],[0.7451,624.0,430.9],[0.7647,636.1,417.3],
+        [0.7843,651.0,406.9],[0.8039,668.4,401.4],[0.8235,684.4,393.0],[0.8431,698.0,380.9],
+        [0.8627,710.7,367.7],[0.8824,723.2,354.4],[0.9020,735.3,340.8],[0.9216,746.9,326.7],
+        [0.9412,758.1,312.3],[0.9608,769.9,298.5],[0.9804,784.3,287.4],[1.0000,794.6,272.5]
       ]
     },
     dex: {
@@ -60,18 +61,19 @@
       labelMode: 'split',
       tickSide: 'left',
       pts: [
-        [0.0000,392.0,858.0],[0.0260,408.0,846.0],[0.0510,423.0,834.0],[0.0760,438.0,822.0],
-        [0.0975,451.3,812.1],[0.1190,464.6,802.4],[0.1404,477.8,792.5],[0.1620,491.0,782.5],
-        [0.1835,504.1,772.4],[0.2049,516.9,762.0],[0.2265,529.5,751.2],[0.2479,541.7,740.2],
-        [0.2695,553.8,728.8],[0.2909,565.7,717.4],[0.3125,577.5,705.8],[0.3340,589.3,694.2],
-        [0.3553,601.0,682.7],[0.3769,612.9,671.1],[0.3984,624.8,659.7],[0.4199,636.8,648.3],
-        [0.4413,648.7,636.9],[0.4628,660.6,625.4],[0.4844,672.4,613.8],[0.5059,684.1,602.1],
-        [0.5273,695.6,590.3],[0.5488,707.1,578.4],[0.5703,718.6,566.6],[0.5918,730.1,554.7],
-        [0.6133,741.4,542.6],[0.6348,752.5,530.4],[0.6563,763.2,517.8],[0.6778,773.4,504.8],
-        [0.6993,782.7,491.1],[0.7208,790.9,476.8],[0.7423,797.9,461.8],[0.7637,803.8,446.4],
-        [0.7852,809.0,430.7],[0.8067,812.9,414.7],[0.8282,815.4,398.3],[0.8497,817.0,381.9],
-        [0.8711,818.8,365.5],[0.8927,821.1,349.1],[0.9141,821.2,332.6],[0.9355,817.0,316.7],
-        [0.9570,810.1,301.7],[0.9785,802.4,287.1],[1.0000,794.6,272.5]
+        [0.0000,365.0,864.0],[0.0196,377.3,854.3],[0.0392,389.6,844.7],[0.0588,401.9,834.9],
+        [0.0784,414.1,825.1],[0.0980,426.2,815.2],[0.1176,438.2,805.1],[0.1373,450.1,794.9],
+        [0.1569,462.0,784.7],[0.1765,474.0,774.7],[0.1961,486.1,764.7],[0.2157,498.3,754.9],
+        [0.2353,510.4,745.0],[0.2549,522.6,735.1],[0.2745,534.7,725.3],[0.2941,546.9,715.4],
+        [0.3137,559.1,705.5],[0.3333,571.2,695.6],[0.3529,583.2,685.6],[0.3725,595.2,675.5],
+        [0.3922,607.0,665.3],[0.4118,619.0,655.2],[0.4314,631.4,645.5],[0.4510,644.5,637.0],
+        [0.4706,657.8,628.7],[0.4902,669.8,618.7],[0.5098,680.7,607.5],[0.5294,691.5,596.2],
+        [0.5490,703.1,585.7],[0.5686,715.6,576.2],[0.5882,728.0,566.7],[0.6078,739.7,556.3],
+        [0.6275,750.5,544.9],[0.6471,760.7,533.0],[0.6667,770.2,520.6],[0.6863,778.6,507.4],
+        [0.7059,785.6,493.4],[0.7255,792.4,479.2],[0.7451,799.6,465.3],[0.7647,806.4,451.2],
+        [0.7843,811.7,436.5],[0.8039,815.4,421.3],[0.8235,818.1,405.9],[0.8431,820.3,390.4],
+        [0.8627,821.9,374.8],[0.8824,822.9,359.2],[0.9020,823.5,343.5],[0.9216,822.7,327.9],
+        [0.9412,818.4,312.9],[0.9608,811.5,298.8],[0.9804,803.5,285.4],[1.0000,794.6,272.5]
       ]
     },
     tac: {
@@ -83,18 +85,19 @@
       labelMode: 'split-right-first',
       tickSide: 'right',
       pts: [
-        [0.0000,1268.0,856.0],[0.0292,1249.0,843.0],[0.0585,1230.0,830.0],[0.0881,1210.0,818.0],
-        [0.1092,1195.9,809.1],[0.1305,1181.7,800.2],[0.1517,1167.6,791.3],[0.1730,1153.4,782.4],
-        [0.1941,1139.3,773.5],[0.2154,1125.2,764.5],[0.2366,1111.2,755.4],[0.2578,1097.2,746.3],
-        [0.2790,1083.2,737.2],[0.3002,1069.2,728.1],[0.3214,1055.2,718.9],[0.3425,1041.4,709.6],
-        [0.3638,1027.8,699.9],[0.3850,1014.4,689.9],[0.4062,1001.3,679.5],[0.4274,988.3,669.0],
-        [0.4486,975.5,658.3],[0.4698,963.0,647.2],[0.4910,951.1,635.5],[0.5123,939.8,623.1],
-        [0.5335,929.5,610.0],[0.5546,920.3,596.1],[0.5759,912.0,581.6],[0.5971,904.4,566.7],
-        [0.6183,897.3,551.6],[0.6395,890.5,536.3],[0.6607,883.8,521.0],[0.6819,877.6,505.5],
-        [0.7031,871.9,489.8],[0.7244,866.7,473.9],[0.7456,861.9,457.9],[0.7668,857.4,441.8],
-        [0.7879,853.6,425.6],[0.8091,850.4,409.2],[0.8304,847.4,392.7],[0.8516,844.3,376.3],
-        [0.8727,840.5,360.1],[0.8940,836.4,343.9],[0.9152,831.3,328.0],[0.9364,824.3,312.8],
-        [0.9576,815.1,298.9],[0.9788,805.0,285.6],[1.0000,794.6,272.5]
+        [0.0000,1328.0,854.0],[0.0196,1313.9,845.9],[0.0392,1299.8,837.8],[0.0588,1285.7,829.7],
+        [0.0784,1271.5,821.7],[0.0980,1257.3,813.8],[0.1176,1243.1,805.9],[0.1373,1228.8,798.1],
+        [0.1569,1214.5,790.3],[0.1765,1200.2,782.6],[0.1961,1185.8,775.0],[0.2157,1171.4,767.4],
+        [0.2353,1157.1,759.7],[0.2549,1142.8,751.8],[0.2745,1128.6,743.9],[0.2941,1114.4,735.9],
+        [0.3137,1100.4,727.8],[0.3333,1086.4,719.4],[0.3529,1072.5,710.9],[0.3725,1058.7,702.3],
+        [0.3922,1045.1,693.5],[0.4118,1031.6,684.3],[0.4314,1018.2,675.0],[0.4510,1005.0,665.5],
+        [0.4706,992.1,655.7],[0.4902,979.5,645.3],[0.5098,967.5,634.4],[0.5294,955.9,623.0],
+        [0.5490,944.9,611.0],[0.5686,934.4,598.5],[0.5882,924.6,585.6],[0.6078,915.5,572.1],
+        [0.6275,907.0,558.3],[0.6471,899.0,544.1],[0.6667,891.6,529.5],[0.6863,885.0,514.7],
+        [0.7059,878.8,499.7],[0.7255,872.9,484.5],[0.7451,867.6,469.1],[0.7647,862.8,453.6],
+        [0.7843,858.2,438.0],[0.8039,853.7,422.3],[0.8235,849.7,406.6],[0.8431,845.8,390.8],
+        [0.8627,841.7,375.0],[0.8824,837.7,359.2],[0.9020,833.2,343.6],[0.9216,827.6,328.3],
+        [0.9412,821.0,313.5],[0.9608,813.2,299.2],[0.9804,804.1,285.7],[1.0000,794.6,272.5]
       ]
     },
     real: {
@@ -106,18 +109,19 @@
       labelMode: 'left-only',
       tickSide: 'right',
       pts: [
-        [0.0000,1556.0,824.0],[0.0382,1536.0,792.0],[0.0778,1515.0,759.0],[0.1174,1494.0,726.0],
-        [0.1576,1472.0,693.0],[0.1774,1456.9,680.5],[0.1971,1440.3,670.4],[0.2167,1421.2,667.2],
-        [0.2365,1401.7,666.9],[0.2560,1383.3,661.1],[0.2758,1366.2,651.7],[0.2956,1350.5,640.0],
-        [0.3154,1335.3,627.7],[0.3352,1320.4,615.0],[0.3551,1306.2,601.5],[0.3746,1290.7,590.0],
-        [0.3943,1274.3,579.5],[0.4133,1255.8,576.6],[0.4327,1236.7,574.5],[0.4519,1217.8,574.5],
-        [0.4715,1198.6,576.9],[0.4908,1179.6,574.7],[0.5102,1161.1,570.0],[0.5297,1147.3,556.5],
-        [0.5495,1134.7,541.6],[0.5693,1121.1,527.5],[0.5890,1104.4,517.5],[0.6088,1089.5,504.9],
-        [0.6284,1075.3,491.7],[0.6479,1058.0,483.2],[0.6678,1042.7,471.0],[0.6875,1026.7,459.8],
-        [0.7072,1013.4,445.6],[0.7270,1002.3,429.6],[0.7443,985.5,426.1],[0.7640,966.2,423.7],
-        [0.7838,948.1,416.4],[0.8028,932.5,406.0],[0.8235,920.8,389.2],[0.8432,908.5,374.1],
-        [0.8627,896.6,359.0],[0.8829,884.2,343.4],[0.9018,868.0,334.0],[0.9213,852.3,323.0],
-        [0.9401,836.0,314.0],[0.9596,821.8,301.0],[0.9806,809.9,284.0],[1.0000,794.6,272.5]
+        [0.0000,1562.0,725.1],[0.0196,1546.0,716.8],[0.0392,1529.0,710.9],[0.0588,1511.7,706.0],
+        [0.0784,1495.8,697.7],[0.0980,1480.9,687.4],[0.1176,1466.3,676.9],[0.1373,1451.4,666.7],
+        [0.1569,1435.1,659.2],[0.1765,1417.4,656.0],[0.1961,1399.5,654.2],[0.2157,1382.3,649.1],
+        [0.2353,1366.3,640.8],[0.2549,1351.3,630.8],[0.2745,1337.0,619.8],[0.2941,1323.3,608.1],
+        [0.3137,1309.8,596.3],[0.3333,1295.7,585.1],[0.3529,1280.4,575.6],[0.3725,1263.3,569.9],
+        [0.3922,1245.5,567.5],[0.4118,1227.5,566.8],[0.4314,1209.5,567.8],[0.4510,1191.5,568.7],
+        [0.4706,1173.8,565.7],[0.4902,1157.9,557.5],[0.5098,1144.3,545.7],[0.5294,1131.6,533.0],
+        [0.5490,1118.1,521.1],[0.5686,1103.7,510.2],[0.5882,1089.3,499.3],[0.6078,1074.9,488.6],
+        [0.6275,1059.9,478.5],[0.6471,1045.0,468.4],[0.6667,1030.9,457.2],[0.6863,1017.9,444.8],
+        [0.7059,1004.7,432.5],[0.7255,989.3,423.4],[0.7451,971.7,419.6],[0.7647,954.4,414.7],
+        [0.7843,939.2,405.2],[0.8039,926.3,392.6],[0.8235,914.8,378.8],[0.8431,903.5,364.7],
+        [0.8627,891.7,351.1],[0.8824,878.3,339.0],[0.9020,863.4,329.0],[0.9216,848.1,319.5],
+        [0.9412,833.7,308.7],[0.9608,820.0,297.0],[0.9804,805.4,286.5],[1.0000,794.6,272.5]
       ]
     }
   };
@@ -151,6 +155,26 @@
     }
     const last = route[route.length - 1];
     return [last[1], last[2]];
+  }
+
+  function ridgeXAtY(trackKey, yTarget) {
+    const pts = (ROUTES[trackKey] || ROUTES.sim).pts;
+    if (yTarget >= pts[0][2]) return pts[0][1];
+    if (yTarget <= pts[pts.length - 1][2]) return pts[pts.length - 1][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const y0 = pts[i][2];
+      const y1 = pts[i + 1][2];
+      if ((y0 >= yTarget && yTarget >= y1) || (y1 >= yTarget && yTarget >= y0)) {
+        const f = Math.abs(y1 - y0) > 1e-4 ? (yTarget - y0) / (y1 - y0) : 0;
+        return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f;
+      }
+    }
+    return pts[0][1];
+  }
+
+  function estLabelW(model, isLeader) {
+    const charW = isLeader ? 11.6 : 9.6;
+    return Math.max(126, String(model || '').length * charW + 44);
   }
 
   function routeTangent(trackKey, t) {
@@ -191,12 +215,13 @@
       sd = (sd * 16807) % 2147483647;
       return (sd - 1) / 2147483646;
     };
-    for (let i = 0; i < 460; i++) {
-      const rad = 90 + rnd() * 1720;
+    for (let i = 0; i < 420; i++) {
+      // Area-uniform polar distribution so stars spread evenly across the entire sky (no top-left pole clumping)
+      const rad = Math.sqrt(120 * 120 + rnd() * (1860 * 1860 - 120 * 120));
       const ang = rnd() * Math.PI * 2;
-      const bright = i < 14;
+      const bright = i < 16;
       const size = bright ? 1.2 + rnd() * 0.45 : 0.45 + Math.pow(rnd(), 3.2) * 1.05;
-      const baseA = bright ? 0.72 + rnd() * 0.22 : 0.22 + Math.pow(rnd(), 2.0) * 0.6;
+      const baseA = bright ? 0.72 + rnd() * 0.22 : 0.24 + Math.pow(rnd(), 2.0) * 0.58;
       const fadeOut = 48 + baseA * 26;
       const spd = 0.9 + rnd() * 2.1;
       const ph = rnd() * Math.PI * 2;
@@ -485,7 +510,7 @@
         };
       });
 
-      // Group ties (within 0.45 score pts) to spread headlamps gracefully as a rope-team bivouac
+      // Group ties (within 0.45 score pts) to spread headlamps gracefully along the ridge (rank 1 highest)
       let gi = 0;
       while (gi < items.length) {
         let gj = gi + 1;
@@ -499,11 +524,9 @@
             const [tx, ty] = routeTangent(this.track, tBase);
             // Order rank 1 highest (smallest y), rank 2 middle, rank 3 lowest along ridge
             const upSign = ty < 0 ? -1 : 1;
-            const along = offsetIdx * upSign * 11.5;
-            const nx = -ty;
-            const ny = tx;
-            items[k].bx = rx + tx * along + nx * (offsetIdx * 3.5);
-            items[k].by = ry + ty * along + ny * (offsetIdx * 3.5);
+            const along = -offsetIdx * upSign * 13.0;
+            items[k].bx = rx + tx * along;
+            items[k].by = ry + ty * along;
           } else {
             items[k].bx = rx;
             items[k].by = ry;
@@ -512,50 +535,110 @@
         gi = gj;
       }
 
-      // Clean single-side strictly-ordered architectural label ladder:
-      // - West ridges (sim / dex): ALL labels cleanly to the RIGHT of the ridge (left-aligned)
-      // - East ridges (tac / real): ALL labels cleanly to the LEFT of the ridge (right-aligned)
-      // Guarantees: #1 is ALWAYS strictly highest, zero overlap, zero crossing elbows, zero edge clipping!
-      const isRightSide = this.track === 'sim' || this.track === 'dex';
-      const side = isRightSide ? 'right' : 'left';
-      const maxBx = Math.max(...items.map(it => it.bx));
-      const minBx = Math.min(...items.map(it => it.bx));
-      const colX = isRightSide
-        ? Math.min(1210, Math.max(maxBx + 96, 460))
-        : Math.max(390, Math.min(minBx - 96, 1160));
-
-      const minGap = n >= 7 ? 56 : 62;
-      const topLimit = 305;
-      const botLimit = 795;
-
-      // Seed desired y strictly in rank order (01 highest -> N lowest)
+      // Smart Width-Aware Alternating Split + Strict Global Rank-Monotonic Y Solver:
+      // - Guarantees: #1 strictly highest -> #N strictly lowest, zero overlap, zero edge clipping,
+      //   full-height ridge clearance, short natural leaders hugging the mountain slope!
+      // - For 'real' (outer East Rim): left-only diagonal waterfall; for sim/dex/tac: alternating L/R
+      //   (checked against label pixel width so wide names never clip the viewport edges).
       items.forEach((it, idx) => {
-        it.side = side;
-        it.lx = colX;
-        it.ly = Math.max(topLimit, Math.min(botLimit, it.by));
-        if (idx > 0 && it.ly < items[idx - 1].ly + minGap) {
-          it.ly = items[idx - 1].ly + minGap;
+        const lw = estLabelW(it.row.model, it.rank === 1);
+        it.lw = lw;
+        if (this.track === 'real') {
+          it.side = 'left';
+        } else {
+          const canLeft = (it.bx - 44 - lw) >= 22;
+          const canRight = (it.bx + 44 + lw) <= (W - 22);
+          const pref = idx % 2 === 0 ? 'left' : 'right';
+          if (pref === 'left' && canLeft) it.side = 'left';
+          else if (pref === 'right' && canRight) it.side = 'right';
+          else if (canRight) it.side = 'right';
+          else it.side = 'left';
         }
       });
 
-      // If bottom overflows botLimit, shift stack upward cleanly while keeping strict monotonic gap
-      if (items[n - 1].ly > botLimit) {
-        items[n - 1].ly = botLimit;
-        for (let i = n - 2; i >= 0; i--) {
-          if (items[i].ly > items[i + 1].ly - minGap) {
-            items[i].ly = items[i + 1].ly - minGap;
+      const minSame = this.track === 'real' ? 48 : 50;
+      const minGlob = this.track === 'real' ? 48 : 24;
+      const topLimit = 300;
+      const botLimit = 824;
+
+      const ly = items.map(it => Math.max(topLimit, Math.min(botLimit, it.by)));
+      for (let iter = 0; iter < 120; iter++) {
+        for (let i = 0; i < n; i++) {
+          ly[i] = ly[i] * 0.92 + items[i].by * 0.08;
+        }
+        // Strict global rank order (#1 strictly above #2, #2 above #3, ...)
+        for (let i = 0; i < n - 1; i++) {
+          if (ly[i + 1] - ly[i] < minGlob) {
+            const mid = 0.5 * (ly[i] + ly[i + 1]);
+            ly[i] = mid - 0.5 * minGlob;
+            ly[i + 1] = mid + 0.5 * minGlob;
+          }
+        }
+        // Same-side non-overlap clearance
+        for (const sideName of ['left', 'right']) {
+          const idxs = [];
+          for (let i = 0; i < n; i++) if (items[i].side === sideName) idxs.push(i);
+          for (let j = 0; j < idxs.length - 1; j++) {
+            const a = idxs[j];
+            const b = idxs[j + 1];
+            if (ly[b] - ly[a] < minSame) {
+              const mid = 0.5 * (ly[a] + ly[b]);
+              ly[a] = mid - 0.5 * minSame;
+              ly[b] = mid + 0.5 * minSame;
+            }
+          }
+        }
+        for (let i = 0; i < n; i++) {
+          ly[i] = Math.max(topLimit, Math.min(botLimit, ly[i]));
+        }
+      }
+
+      // Final exact hard-guarantee pass (zero constraint violations!)
+      for (let i = 0; i < n; i++) ly[i] = Math.max(topLimit, Math.min(botLimit, ly[i]));
+      for (let i = 1; i < n; i++) {
+        let req = ly[i - 1] + minGlob;
+        for (let j = i - 1; j >= 0; j--) {
+          if (items[j].side === items[i].side) {
+            req = Math.max(req, ly[j] + minSame);
+            break;
+          }
+        }
+        if (ly[i] < req) ly[i] = req;
+      }
+      if (ly[n - 1] > botLimit) {
+        const shift = ly[n - 1] - botLimit;
+        for (let i = 0; i < n; i++) ly[i] -= shift;
+        if (ly[0] < topLimit) {
+          ly[0] = topLimit;
+          for (let i = 1; i < n; i++) {
+            let req = ly[i - 1] + minGlob;
+            for (let j = i - 1; j >= 0; j--) {
+              if (items[j].side === items[i].side) {
+                req = Math.max(req, ly[j] + minSame);
+                break;
+              }
+            }
+            if (ly[i] < req) ly[i] = req;
           }
         }
       }
-      // Final safety clamp from top downward
-      if (items[0].ly < topLimit) {
-        items[0].ly = topLimit;
-        for (let i = 1; i < n; i++) {
-          if (items[i].ly < items[i - 1].ly + minGap) {
-            items[i].ly = items[i - 1].ly + minGap;
-          }
+
+      // Slope-hugging X with full-label-height ridge clearance & viewport clamp
+      items.forEach((it, i) => {
+        it.ly = ly[i];
+        const rxMid = ridgeXAtY(this.track, it.ly);
+        const rxTop = ridgeXAtY(this.track, it.ly - 18);
+        const rxBot = ridgeXAtY(this.track, it.ly + 14);
+        if (it.side === 'left') {
+          const rxGuard = Math.min(rxMid, rxTop, rxBot);
+          const targetX = Math.min(it.bx - 44, rxGuard - 42);
+          it.lx = Math.max(it.lw + 22, targetX);
+        } else {
+          const rxGuard = Math.max(rxMid, rxTop, rxBot);
+          const targetX = Math.max(it.bx + 44, rxGuard + 42);
+          it.lx = Math.min(W - it.lw - 22, targetX);
         }
-      }
+      });
 
       this.nodes = items;
     }
@@ -597,23 +680,24 @@
         }
       });
 
-      // Crisp non-crossing leader elbows (staggered elbow X monotonically so lines NEVER intersect!)
-      const totalN = this.nodes.length;
-      this.nodes.forEach((it, idx) => {
+      // Crisp short chamfered leader elbows hugging each beacon cleanly (zero spaghetti, zero crossings!)
+      this.nodes.forEach(it => {
         const [col, op] = toneFor(it.val, this.topVal);
         const isTop = it.rank === 1;
         const isLeft = it.side === 'left';
-        const lx = isLeft ? Math.min(it.lx, it.bx - 42) : Math.max(it.lx, it.bx + 46);
-        const endX = isLeft ? lx + 12 : lx - 12;
-        const stepOffset = 18 + (totalN - 1 - idx) * 7;
+        const lx = it.lx;
+        const endX = isLeft ? lx + 11 : lx - 11;
+        const dy = Math.abs(it.ly - it.by);
+        const dx = Math.abs(endX - it.bx);
+        const chamfer = Math.min(dx * 0.55, Math.max(12, dy * 0.65));
         const ex = isLeft
-          ? Math.max(endX + 10, it.bx - stepOffset)
-          : Math.min(endX - 10, it.bx + stepOffset);
+          ? Math.max(endX + 4, it.bx - chamfer)
+          : Math.min(endX - 4, it.bx + chamfer);
         it._finalLx = lx;
         svgHtml += `
           <path class="db-leader-elbow" data-elbow-id="${it.row.id}"
             d="M ${it.bx.toFixed(1)} ${it.by.toFixed(1)} L ${ex.toFixed(1)} ${it.ly.toFixed(1)} L ${endX.toFixed(1)} ${it.ly.toFixed(1)}"
-            fill="none" stroke="${col}" stroke-width="${isTop ? 1.1 : 0.72}" stroke-opacity="${(op * 0.75).toFixed(2)}"/>
+            fill="none" stroke="${col}" stroke-width="${isTop ? 1.15 : 0.78}" stroke-opacity="${(op * 0.78).toFixed(2)}"/>
         `;
       });
 

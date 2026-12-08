@@ -68,13 +68,13 @@
       : `rgba(${arr[0]}, ${arr[1]}, ${arr[2]}, ${alpha})`;
   }
 
-  // 5-keyframe full-page atmospheric sky (0 midnight -> 23 deep night -> 44 pre-dawn -> 72 twilight -> 100 daylight)
+  // 5-keyframe full-page atmospheric sky (0 midnight -> 23 deep night -> 44 pre-dawn -> 72 twilight -> 100 golden twilight dawn; NEVER pure white!)
   const PAGE_SKY_KEYS = [
-    { s: 0,   top: [2, 4, 10],      mid: [5, 9, 20],      bot: [9, 15, 30],     glow: [242, 180, 92, 0.00] },
-    { s: 23,  top: [5, 10, 23],     mid: [11, 20, 42],    bot: [20, 32, 60],    glow: [242, 180, 92, 0.04] },
-    { s: 44,  top: [12, 22, 44],    mid: [22, 37, 68],    bot: [44, 56, 82],    glow: [245, 190, 105, 0.14] },
-    { s: 72,  top: [44, 72, 122],   mid: [104, 124, 162], bot: [212, 174, 134], glow: [255, 214, 146, 0.24] },
-    { s: 100, top: [228, 239, 255], mid: [244, 248, 254], bot: [255, 255, 255], glow: [255, 244, 224, 0.00] }
+    { s: 0,   top: [2, 4, 10],     mid: [5, 9, 20],     bot: [9, 15, 30],     glow: [242, 180, 92, 0.00] },
+    { s: 23,  top: [5, 10, 23],    mid: [11, 20, 42],   bot: [20, 32, 60],    glow: [242, 180, 92, 0.05] },
+    { s: 44,  top: [11, 20, 42],   mid: [20, 35, 66],   bot: [40, 52, 78],    glow: [245, 190, 105, 0.14] },
+    { s: 72,  top: [16, 30, 58],   mid: [32, 50, 86],   bot: [72, 66, 86],    glow: [255, 206, 130, 0.25] },
+    { s: 100, top: [20, 38, 72],   mid: [42, 62, 100],  bot: [106, 84, 82],   glow: [255, 210, 132, 0.36] }
   ];
 
   function sampleSkyKey(score) {
@@ -155,11 +155,10 @@
       const s = Math.max(0, Math.min(100, curScore));
       const sky = sampleSkyKey(s);
 
-      // Adaptive page chrome theme (night obsidian glass < 64, daylight glass >= 64)
-      const nextTheme = s >= 64 ? 'day' : 'night';
-      if (nextTheme !== lastTheme) {
-        lastTheme = nextTheme;
-        document.body.dataset.lbTheme = nextTheme;
+      // Always preserve deep obsidian starry-glass page chrome (never flash to harsh pure white!)
+      if (lastTheme !== 'night') {
+        lastTheme = 'night';
+        document.body.dataset.lbTheme = 'night';
       }
       document.documentElement.style.setProperty('--lb-dawn-s', s.toFixed(1));
 
@@ -574,10 +573,13 @@
   function showMountainTooltip(row, rank, xPct, yPct) {
     const tip = $('#mountain-tooltip');
     const schema = getActiveSchema(state.track);
-    const clampedX = Math.max(18, Math.min(82, xPct));
-    tip.style.left = `${clampedX}%`;
-    tip.style.top = `${yPct}%`;
-    tip.classList.toggle('flip-below', yPct < 36);
+    // Dock tooltip cleanly in the opposite open sky quadrant below the top HUD header,
+    // so it NEVER covers the title, summit, or neighboring models above/below the cursor!
+    const dockRight = state.track === 'sim' || state.track === 'dex';
+    tip.style.left = '';
+    tip.style.top = '';
+    tip.classList.remove('flip-below', 'dock-sky-left', 'dock-sky-right');
+    tip.classList.add(dockRight ? 'dock-sky-right' : 'dock-sky-left');
     const pair = (ps, sr) => {
       if (ps === null || ps === undefined) return null;
       return typeof sr === 'number' ? `${sr.toFixed(1)} / ${ps.toFixed(1)}` : `${ps.toFixed(1)}%`;
