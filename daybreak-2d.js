@@ -558,10 +558,10 @@
       const logoMarkup = logoUrl
         ? `<span class="db-lbl-logo"><img src="${logoUrl}" alt="" /></span>`
         : '';
-      // Sleek single-line telemetry tag (half the height -> stays anchored at true score altitude!)
+      // Sleek single-line telemetry tag: Rank on one side of logo, Model Name + Score on the other side
       return isLeft
-        ? `<span class="db-lbl-row"><span class="db-lbl-val">${valStr}</span><span class="db-lbl-nm">${it.row.model}</span><span class="db-lbl-rank">#${rk}</span>${logoMarkup}</span>`
-        : `<span class="db-lbl-row">${logoMarkup}<span class="db-lbl-rank">#${rk}</span><span class="db-lbl-nm">${it.row.model}</span><span class="db-lbl-val">${valStr}</span></span>`;
+        ? `<span class="db-lbl-row"><span class="db-lbl-nm">${it.row.model}</span><span class="db-lbl-val">${valStr}</span>${logoMarkup}<span class="db-lbl-rank">#${rk}</span></span>`
+        : `<span class="db-lbl-row"><span class="db-lbl-rank">#${rk}</span>${logoMarkup}<span class="db-lbl-nm">${it.row.model}</span><span class="db-lbl-val">${valStr}</span></span>`;
     }
 
     _renderOverlayDom() {
