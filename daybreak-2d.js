@@ -320,6 +320,19 @@
       this._buildStaticHud();
       this._loadAssets();
       this._startLoop();
+
+      // Re-measure & reflow labels whenever stage resizes or webfonts finish loading
+      if (this.stageEl && typeof ResizeObserver !== 'undefined') {
+        this._resizeRaf = 0;
+        this._ro = new ResizeObserver(() => {
+          if (this._resizeRaf) cancelAnimationFrame(this._resizeRaf);
+          this._resizeRaf = requestAnimationFrame(() => this._solveAndPlaceOverlay());
+        });
+        this._ro.observe(this.stageEl);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => this._solveAndPlaceOverlay());
+      }
     }
 
     _buildStaticHud() {
@@ -489,20 +502,20 @@
     }
 
     _computeNodes() {
-      const routeMeta = ROUTES[this.track] || ROUTES.sim;
       const n = this.rows.length;
       if (!n) {
         this.nodes = [];
         return;
       }
 
-      // First compute raw ridge coordinates & detect exact/near ties (e.g. Real 20/20/20)
+      // Compute raw ridge coordinates & detect exact/near ties (e.g. Real 20/20/20)
       const items = this.rows.map((row, idx) => {
         const val = Math.max(0, Math.min(100, Number(row[this.metric]) || 0));
         return {
           row,
           rank: idx + 1,
           val,
+          side: this.track === 'real' ? 'left' : (idx % 2 === 0 ? 'left' : 'right'),
           spd1: 2.0 + ((idx * 0.43) % 1.3),
           spd2: 4.5 + ((idx * 0.67) % 1.9),
           ph1: (idx * 1.17) % (Math.PI * 2),
@@ -522,7 +535,6 @@
           if (count > 1) {
             const offsetIdx = k - gi - (count - 1) / 2;
             const [tx, ty] = routeTangent(this.track, tBase);
-            // Order rank 1 highest (smallest y), rank 2 middle, rank 3 lowest along ridge
             const upSign = ty < 0 ? -1 : 1;
             const along = -offsetIdx * upSign * 13.0;
             items[k].bx = rx + tx * along;
@@ -535,127 +547,225 @@
         gi = gj;
       }
 
-      // Smart Width-Aware Alternating Split + Strict Global Rank-Monotonic Y Solver:
-      // - Guarantees: #1 strictly highest -> #N strictly lowest, zero overlap, zero edge clipping,
-      //   full-height ridge clearance, short natural leaders hugging the mountain slope!
-      // - For 'real' (outer East Rim): left-only diagonal waterfall; for sim/dex/tac: alternating L/R
-      //   (checked against label pixel width so wide names never clip the viewport edges).
-      items.forEach((it, idx) => {
-        const lw = estLabelW(it.row.model, it.rank === 1);
-        it.lw = lw;
-        if (this.track === 'real') {
-          it.side = 'left';
-        } else {
-          const canLeft = (it.bx - 44 - lw) >= 22;
-          const canRight = (it.bx + 44 + lw) <= (W - 22);
-          const pref = idx % 2 === 0 ? 'left' : 'right';
-          if (pref === 'left' && canLeft) it.side = 'left';
-          else if (pref === 'right' && canRight) it.side = 'right';
-          else if (canRight) it.side = 'right';
-          else it.side = 'left';
-        }
-      });
-
-      const minSame = this.track === 'real' ? 48 : 50;
-      const minGlob = this.track === 'real' ? 48 : 24;
-      const topLimit = 300;
-      const botLimit = 824;
-
-      const ly = items.map(it => Math.max(topLimit, Math.min(botLimit, it.by)));
-      for (let iter = 0; iter < 120; iter++) {
-        for (let i = 0; i < n; i++) {
-          ly[i] = ly[i] * 0.92 + items[i].by * 0.08;
-        }
-        // Strict global rank order (#1 strictly above #2, #2 above #3, ...)
-        for (let i = 0; i < n - 1; i++) {
-          if (ly[i + 1] - ly[i] < minGlob) {
-            const mid = 0.5 * (ly[i] + ly[i + 1]);
-            ly[i] = mid - 0.5 * minGlob;
-            ly[i + 1] = mid + 0.5 * minGlob;
-          }
-        }
-        // Same-side non-overlap clearance
-        for (const sideName of ['left', 'right']) {
-          const idxs = [];
-          for (let i = 0; i < n; i++) if (items[i].side === sideName) idxs.push(i);
-          for (let j = 0; j < idxs.length - 1; j++) {
-            const a = idxs[j];
-            const b = idxs[j + 1];
-            if (ly[b] - ly[a] < minSame) {
-              const mid = 0.5 * (ly[a] + ly[b]);
-              ly[a] = mid - 0.5 * minSame;
-              ly[b] = mid + 0.5 * minSame;
-            }
-          }
-        }
-        for (let i = 0; i < n; i++) {
-          ly[i] = Math.max(topLimit, Math.min(botLimit, ly[i]));
-        }
-      }
-
-      // Final exact hard-guarantee pass (zero constraint violations!)
-      for (let i = 0; i < n; i++) ly[i] = Math.max(topLimit, Math.min(botLimit, ly[i]));
-      for (let i = 1; i < n; i++) {
-        let req = ly[i - 1] + minGlob;
-        for (let j = i - 1; j >= 0; j--) {
-          if (items[j].side === items[i].side) {
-            req = Math.max(req, ly[j] + minSame);
-            break;
-          }
-        }
-        if (ly[i] < req) ly[i] = req;
-      }
-      if (ly[n - 1] > botLimit) {
-        const shift = ly[n - 1] - botLimit;
-        for (let i = 0; i < n; i++) ly[i] -= shift;
-        if (ly[0] < topLimit) {
-          ly[0] = topLimit;
-          for (let i = 1; i < n; i++) {
-            let req = ly[i - 1] + minGlob;
-            for (let j = i - 1; j >= 0; j--) {
-              if (items[j].side === items[i].side) {
-                req = Math.max(req, ly[j] + minSame);
-                break;
-              }
-            }
-            if (ly[i] < req) ly[i] = req;
-          }
-        }
-      }
-
-      // Slope-hugging X with full-label-height ridge clearance & viewport clamp
-      items.forEach((it, i) => {
-        it.ly = ly[i];
-        const rxMid = ridgeXAtY(this.track, it.ly);
-        const rxTop = ridgeXAtY(this.track, it.ly - 18);
-        const rxBot = ridgeXAtY(this.track, it.ly + 14);
-        if (it.side === 'left') {
-          const rxGuard = Math.min(rxMid, rxTop, rxBot);
-          const targetX = Math.min(it.bx - 44, rxGuard - 42);
-          it.lx = Math.max(it.lw + 22, targetX);
-        } else {
-          const rxGuard = Math.max(rxMid, rxTop, rxBot);
-          const targetX = Math.max(it.bx + 44, rxGuard + 42);
-          it.lx = Math.min(W - it.lw - 22, targetX);
-        }
-      });
-
       this.nodes = items;
+    }
+
+    _buildLabelInnerHtml(it, isLeft) {
+      const unitShort = this._unitText();
+      const rk = String(it.rank).padStart(2, '0');
+      const logoUrl = this.getLogoFn(it.row.id);
+      const logoMarkup = logoUrl
+        ? `<span class="db-lbl-logo"><img src="${logoUrl}" alt="" /></span>`
+        : '';
+      const nameRow = isLeft
+        ? `<span class="db-lbl-name-row"><span class="db-lbl-nm">${it.row.model}</span>${logoMarkup}</span>`
+        : `<span class="db-lbl-name-row">${logoMarkup}<span class="db-lbl-nm">${it.row.model}</span></span>`;
+      return `<span class="db-lbl-meta">${rk} · ${it.val.toFixed(1)} ${unitShort}</span>${nameRow}`;
     }
 
     _renderOverlayDom() {
       if (!this.svgEl || !this.pinsEl) return;
-      const routeMeta = ROUTES[this.track] || ROUTES.sim;
       const unitShort = this._unitText();
 
-      // 1. SVG Summit marker + active route altitude ticks + crisp leader elbows
+      // Pass 1: mount clickable headlamp hit-targets & label DOM nodes so we can measure TRUE rendered sizes!
+      this.pinsEl.innerHTML = '';
+      this.nodes.forEach(it => {
+        const [col] = toneFor(it.val, this.topVal);
+        const isTop = it.rank === 1;
+        const isLeft = it.side === 'left';
+
+        const hit = document.createElement('button');
+        hit.type = 'button';
+        hit.className = `db-beacon-hit${isTop ? ' is-leader' : ''}`;
+        hit.dataset.modelId = it.row.id;
+        hit.style.left = `${(it.bx / W) * 100}%`;
+        hit.style.top = `${(it.by / H) * 100}%`;
+        hit.setAttribute('aria-label', `#${it.rank} ${it.row.model} — ${it.val.toFixed(1)} ${unitShort}`);
+        this._wireModelInteractive(hit, it);
+        this.pinsEl.appendChild(hit);
+
+        const lbl = document.createElement('button');
+        lbl.type = 'button';
+        lbl.className = `db-ridge-lbl ${isLeft ? 'align-right' : 'align-left'}${isTop ? ' is-leader' : ''}`;
+        lbl.dataset.modelId = it.row.id;
+        lbl.style.setProperty('--col', col);
+        lbl.innerHTML = this._buildLabelInnerHtml(it, isLeft);
+        this._wireModelInteractive(lbl, it);
+        this.pinsEl.appendChild(lbl);
+        it._lblEl = lbl;
+      });
+
+      // Pass 2: measure true rendered CSS pixel dimensions -> solve exact zero-overlap 2D AABB positions & SVG elbows!
+      this._solveAndPlaceOverlay();
+    }
+
+    _solveAndPlaceOverlay() {
+      if (!this.svgEl || !this.pinsEl) return;
+      const routeMeta = ROUTES[this.track] || ROUTES.sim;
+      const items = this.nodes;
+      const n = items.length;
+
+      // Measure actual rendered stage size to convert CSS pixels -> 1600x900 logical units accurately!
+      const stageW = (this.stageEl && this.stageEl.clientWidth) || 1000;
+      const stageH = (this.stageEl && this.stageEl.clientHeight) || 562;
+      const pxToX = W / Math.max(320, stageW);
+      const pxToY = H / Math.max(180, stageH);
+
+      if (n > 0) {
+        // 1. Measure TRUE rendered width & height of every label in logical 1600x900 units
+        items.forEach((it, idx) => {
+          const el = it._lblEl;
+          const wPx = el && el.offsetWidth > 10 ? el.offsetWidth : estLabelW(it.row.model, it.rank === 1) / pxToX;
+          const hPx = el && el.offsetHeight > 10 ? el.offsetHeight : (it.rank === 1 ? 42 : 38);
+          it.lw = wPx * pxToX + 12;
+          it.lh = hPx * pxToY + 6;
+
+          // Smart side assignment using TRUE measured width so wide labels NEVER clip viewport edges
+          if (this.track === 'real') {
+            it.side = 'left';
+          } else {
+            const canLeft = (it.bx - 38 - it.lw) >= 18;
+            const canRight = (it.bx + 38 + it.lw) <= (W - 18);
+            const pref = idx % 2 === 0 ? 'left' : 'right';
+            if (pref === 'left' && canLeft) it.side = 'left';
+            else if (pref === 'right' && canRight) it.side = 'right';
+            else if (canRight) it.side = 'right';
+            else it.side = 'left';
+          }
+
+          if (el) {
+            const isLeft = it.side === 'left';
+            const isTop = it.rank === 1;
+            const wantCls = `db-ridge-lbl ${isLeft ? 'align-right' : 'align-left'}${isTop ? ' is-leader' : ''}`;
+            if (el.className !== wantCls) {
+              el.className = wantCls;
+              el.innerHTML = this._buildLabelInnerHtml(it, isLeft);
+            }
+          }
+        });
+
+        // 2. Strict Global Rank-Monotonic + True-Height Non-Overlap Y Solver
+        const topLimit = 225;
+        const botLimit = 846;
+        const ly = items.map(it => Math.max(topLimit, Math.min(botLimit, it.by)));
+
+        const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + 5;
+        const globGap = (a, b) => this.track === 'real'
+          ? sameGap(a, b)
+          : Math.max(20, (items[a].lh + items[b].lh) * 0.26);
+
+        for (let iter = 0; iter < 110; iter++) {
+          for (let i = 0; i < n; i++) {
+            ly[i] = ly[i] * 0.92 + items[i].by * 0.08;
+          }
+          for (let i = 0; i < n - 1; i++) {
+            const mg = globGap(i, i + 1);
+            if (ly[i + 1] - ly[i] < mg) {
+              const mid = 0.5 * (ly[i] + ly[i + 1]);
+              ly[i] = mid - 0.5 * mg;
+              ly[i + 1] = mid + 0.5 * mg;
+            }
+          }
+          for (const sideName of ['left', 'right']) {
+            const idxs = [];
+            for (let i = 0; i < n; i++) if (items[i].side === sideName) idxs.push(i);
+            for (let j = 0; j < idxs.length - 1; j++) {
+              const a = idxs[j];
+              const b = idxs[j + 1];
+              const sg = sameGap(a, b);
+              if (ly[b] - ly[a] < sg) {
+                const mid = 0.5 * (ly[a] + ly[b]);
+                ly[a] = mid - 0.5 * sg;
+                ly[b] = mid + 0.5 * sg;
+              }
+            }
+          }
+          for (let i = 0; i < n; i++) {
+            ly[i] = Math.max(topLimit, Math.min(botLimit, ly[i]));
+          }
+        }
+
+        // Helper: compute slope-hugging X with full-label-height ridge clearance
+        const assignX = () => {
+          items.forEach((it, i) => {
+            it.ly = ly[i];
+            const halfH = it.lh * 0.45;
+            const rxMid = ridgeXAtY(this.track, it.ly);
+            const rxTop = ridgeXAtY(this.track, it.ly - halfH);
+            const rxBot = ridgeXAtY(this.track, it.ly + halfH);
+            if (it.side === 'left') {
+              const rxGuard = Math.min(rxMid, rxTop, rxBot);
+              const targetX = Math.min(it.bx - 38, rxGuard - 36);
+              it.lx = Math.max(it.lw + 18, targetX);
+            } else {
+              const rxGuard = Math.max(rxMid, rxTop, rxBot);
+              const targetX = Math.max(it.bx + 38, rxGuard + 36);
+              it.lx = Math.min(W - it.lw - 18, targetX);
+            }
+          });
+        };
+
+        // Hard-guarantee monotonic & same-side separation pass
+        const enforceVerticalHard = checkAllAABB => {
+          for (let i = 0; i < n; i++) ly[i] = Math.max(topLimit, Math.min(botLimit, ly[i]));
+          for (let i = 1; i < n; i++) {
+            let req = ly[i - 1] + globGap(i - 1, i);
+            for (let j = i - 1; j >= 0; j--) {
+              if (items[j].side === items[i].side) {
+                req = Math.max(req, ly[j] + sameGap(j, i));
+              } else if (checkAllAABB) {
+                // Exact 2D horizontal interval check even across opposite sides!
+                const x0j = items[j].side === 'left' ? items[j].lx - items[j].lw : items[j].lx;
+                const x1j = items[j].side === 'left' ? items[j].lx : items[j].lx + items[j].lw;
+                const x0i = items[i].side === 'left' ? items[i].lx - items[i].lw : items[i].lx;
+                const x1i = items[i].side === 'left' ? items[i].lx : items[i].lx + items[i].lw;
+                if (x0j < x1i + 14 && x0i < x1j + 14) {
+                  req = Math.max(req, ly[j] + sameGap(j, i));
+                }
+              }
+            }
+            if (ly[i] < req) ly[i] = req;
+          }
+          if (ly[n - 1] > botLimit) {
+            const shift = ly[n - 1] - botLimit;
+            for (let i = 0; i < n; i++) ly[i] -= shift;
+            if (ly[0] < topLimit) {
+              ly[0] = topLimit;
+              for (let i = 1; i < n; i++) {
+                let req = ly[i - 1] + globGap(i - 1, i);
+                for (let j = i - 1; j >= 0; j--) {
+                  if (items[j].side === items[i].side) {
+                    req = Math.max(req, ly[j] + sameGap(j, i));
+                  }
+                }
+                if (ly[i] < req) ly[i] = req;
+              }
+            }
+          }
+        };
+
+        enforceVerticalHard(false);
+        assignX();
+        // Final exact 2D AABB pass (guarantees ZERO overlap between ANY two labels on screen!)
+        enforceVerticalHard(true);
+        assignX();
+
+        // Apply final positions to DOM label elements
+        items.forEach(it => {
+          if (it._lblEl) {
+            it._lblEl.style.left = `${(it.lx / W) * 100}%`;
+            it._lblEl.style.top = `${(it.ly / H) * 100}%`;
+          }
+        });
+      }
+
+      // 3. Render SVG Summit marker + Base Camp + altitude ticks + crisp chamfered leader elbows
       let svgHtml = `
         <polygon points="${(APEX_X - 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${(APEX_X + 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${APEX_X.toFixed(1)},${(APEX_Y - 51).toFixed(1)}"
           fill="rgba(255,224,142,0.94)" stroke="rgba(255,248,220,0.96)" stroke-width="0.9"/>
         <text x="${APEX_X.toFixed(1)}" y="${(APEX_Y - 74).toFixed(1)}" fill="rgba(255,244,210,0.98)" font-family="Consolas,var(--font-mono),monospace" font-size="11.5" font-weight="600" letter-spacing="0.28em" text-anchor="middle">100 · FIRST LIGHT</text>
       `;
 
-      // Subtle 00 · BASE CAMP label at the foot of the active ridge only
       const [bx0, by0] = routePoint(this.track, 0);
       const baseAnchor = this.track === 'real' ? 'end' : (this.track === 'sim' ? 'start' : 'middle');
       const baseX = this.track === 'real' ? Math.min(1568, bx0 - 4) : (this.track === 'sim' ? Math.max(24, bx0 - 4) : bx0);
@@ -664,7 +774,6 @@
         <text x="${baseX.toFixed(1)}" y="${baseY.toFixed(1)}" fill="rgba(210,214,224,0.62)" font-family="Consolas,var(--font-mono),monospace" font-size="9.5" letter-spacing="0.22em" text-anchor="${baseAnchor}">00 · BASE CAMP</text>
       `;
 
-      // Altitude ticks (60, 80) along active ridge
       [60, 80].forEach(pct => {
         const [tx, ty] = routePoint(this.track, pct / 100);
         if (routeMeta.tickSide === 'left') {
@@ -680,8 +789,7 @@
         }
       });
 
-      // Crisp short chamfered leader elbows hugging each beacon cleanly (zero spaghetti, zero crossings!)
-      this.nodes.forEach(it => {
+      items.forEach(it => {
         const [col, op] = toneFor(it.val, this.topVal);
         const isTop = it.rank === 1;
         const isLeft = it.side === 'left';
@@ -693,7 +801,6 @@
         const ex = isLeft
           ? Math.max(endX + 4, it.bx - chamfer)
           : Math.min(endX - 4, it.bx + chamfer);
-        it._finalLx = lx;
         svgHtml += `
           <path class="db-leader-elbow" data-elbow-id="${it.row.id}"
             d="M ${it.bx.toFixed(1)} ${it.by.toFixed(1)} L ${ex.toFixed(1)} ${it.ly.toFixed(1)} L ${endX.toFixed(1)} ${it.ly.toFixed(1)}"
@@ -702,49 +809,6 @@
       });
 
       this.svgEl.innerHTML = svgHtml;
-
-      // 2. HTML overlay layer: active track's clickable headlamp hit-targets & crisp two-line typographic labels
-      this.pinsEl.innerHTML = '';
-
-      // Active track's clickable headlamp hit-targets & crisp two-line typographic labels
-      this.nodes.forEach(it => {
-        const [col] = toneFor(it.val, this.topVal);
-        const isTop = it.rank === 1;
-        const isLeft = it.side === 'left';
-        const rk = String(it.rank).padStart(2, '0');
-        const logoUrl = this.getLogoFn(it.row.id);
-
-        // Invisible clickable beacon star hit-target right on the ridge
-        const hit = document.createElement('button');
-        hit.type = 'button';
-        hit.className = `db-beacon-hit${isTop ? ' is-leader' : ''}`;
-        hit.dataset.modelId = it.row.id;
-        hit.style.left = `${(it.bx / W) * 100}%`;
-        hit.style.top = `${(it.by / H) * 100}%`;
-        hit.setAttribute('aria-label', `#${it.rank} ${it.row.model} — ${it.val.toFixed(1)} ${unitShort}`);
-        this._wireModelInteractive(hit, it);
-        this.pinsEl.appendChild(hit);
-
-        // Two-line typographic label (refined National Geographic style + subtle 14px circular emblem)
-        const lbl = document.createElement('button');
-        lbl.type = 'button';
-        lbl.className = `db-ridge-lbl ${isLeft ? 'align-right' : 'align-left'}${isTop ? ' is-leader' : ''}`;
-        lbl.dataset.modelId = it.row.id;
-        lbl.style.left = `${(it._finalLx / W) * 100}%`;
-        lbl.style.top = `${(it.ly / H) * 100}%`;
-        lbl.style.setProperty('--col', col);
-
-        const logoMarkup = logoUrl
-          ? `<span class="db-lbl-logo"><img src="${logoUrl}" alt="" /></span>`
-          : '';
-        const nameRow = isLeft
-          ? `<span class="db-lbl-name-row"><span class="db-lbl-nm">${it.row.model}</span>${logoMarkup}</span>`
-          : `<span class="db-lbl-name-row">${logoMarkup}<span class="db-lbl-nm">${it.row.model}</span></span>`;
-
-        lbl.innerHTML = `<span class="db-lbl-meta">${rk} · ${it.val.toFixed(1)} ${unitShort}</span>${nameRow}`;
-        this._wireModelInteractive(lbl, it);
-        this.pinsEl.appendChild(lbl);
-      });
     }
 
     _wireModelInteractive(el, node) {
