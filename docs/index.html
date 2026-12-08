@@ -466,22 +466,28 @@ python3 -m venv /path/to/workspace/cli-env
             </thead>
             <tbody>
               <tr>
-                <td><code>full40-render-control.tar.gz</code></td>
+                <td><code>full40-render-control-assets.tar.gz</code></td>
                 <td>4 core scenes (Home, Office, Factory, Retail), 40 tasks, OpenUSD + MuJoCo + fixed G1 URDF meshes</td>
-                <td>2,796.8 MB</td>
-                <td><code>24288d2f79b8a10f</code></td>
+                <td>2,658.3 MB</td>
+                <td><code>c09f5cdeba4b974f</code></td>
               </tr>
               <tr>
-                <td><code>fivefinger-render-control.tar.gz</code></td>
-                <td>Convenience store (<code>Store_Right80</code>) OpenUSD rendering + Wuji Hand tactile control</td>
-                <td>533.5 MB</td>
-                <td><code>6d9398d7be835e4e</code></td>
+                <td><code>fivefinger-render-control-assets.tar.gz</code></td>
+                <td>Convenience store (<code>Store_Right80</code>) OpenUSD rendering + Wuji Hand tactile assets</td>
+                <td>532.3 MB</td>
+                <td><code>666164433341ebfc</code></td>
               </tr>
               <tr>
-                <td><code>fivefinger-cpu.tar.gz</code></td>
-                <td>Convenience store CPU MuJoCo physics bundle (4 tasks, 80 initial-state slots)</td>
-                <td>961.1 MB</td>
-                <td><code>9ae8f03da3caeeea</code></td>
+                <td><code>fivefinger-cpu-assets.tar.gz</code></td>
+                <td>Convenience store CPU MuJoCo physics assets (4 tasks, 80 initial-state slots, updated S04 init)</td>
+                <td>954.2 MB</td>
+                <td><code>8edafa3756115fa4</code></td>
+              </tr>
+              <tr>
+                <td><code>xr1-h01-741-v1-assets.tar.gz</code></td>
+                <td>Verified XR-1 H01/01 closed-loop reproduction scene assets</td>
+                <td>644.3 MB</td>
+                <td><code>e414d757f7e6a8ae</code></td>
               </tr>
             </tbody>
           </table>
@@ -492,7 +498,7 @@ python3 -m venv /path/to/workspace/cli-env
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>pip install -U huggingface_hub
 
-# Download official v1.0 scene bundles + SHA256SUMS + manifests
+# Download official v1.0 scene asset archives (4 bundles) + SHA256SUMS + manifests
 hf download HumanoidLab/HumanoidDojo-Scenes \
   --repo-type dataset \
   --include "scenes/v1.0/*" \
@@ -504,7 +510,7 @@ sha256sum -c SHA256SUMS
 
 # Extract into your workspace (outside the code repository)
 mkdir -p /path/to/workspace/full40
-tar -xzf full40-render-control.tar.gz -C /path/to/workspace/full40</code></pre>
+tar -xzf full40-render-control-assets.tar.gz -C /path/to/workspace/full40</code></pre>
         </div>
 
         <h3>Option B: Download via <code>humanoiddojo</code> CLI</h3>
