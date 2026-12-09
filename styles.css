@@ -4891,3 +4891,44 @@ body.lb-daybreak-page .back-to-top {
   border: 1px solid rgba(246, 206, 128, 0.42);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
 }
+
+/* Clean aligned Leaderboard footer (Logo left, Benchmark + Tracks right) */
+.lb-footer-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 36px 56px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(148, 175, 220, 0.14);
+}
+.lb-footer-brand .brand-logo-video {
+  height: 44px;
+  transform: none;
+}
+.lb-footer-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 88px;
+}
+.lb-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lb-footer-col h4 {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.02em;
+}
+.lb-footer-col a {
+  font-size: 13.5px;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.lb-footer-col a:hover {
+  color: #f6ce7a;
+}
