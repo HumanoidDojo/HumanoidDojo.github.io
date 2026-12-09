@@ -50,7 +50,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Whole-Page Darkness-to-Dawn (破晓) Sky + Background Starfield Engine
+     1. Whole-Page Darkness-to-Dawn (Daybreak) Sky + Background Starfield Engine
         Drives the ENTIRE /leaderboard/ page luminance & starry backdrop
         directly from active SOTA score (e.g. 44.0) or click-locked model (e.g. 23.0).
      ------------------------------------------------------------------------ */

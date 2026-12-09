@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    - 5-stage strictly monotonic 16:9 obsidian-gold mountain plates
      (0 pure black -> 22 deep indigo -> 44 first light -> 72 twilight -> 100 dawn)
-   - Screen-masked rotating fractal Milky Way + 460 orbiting stars (星河天明)
+   - Screen-masked rotating fractal Milky Way + 460 orbiting stars (Galactic Dawn)
    - 4 distinct geological rock-hugging ascent ridges sharing 100 · FIRST LIGHT:
        * sim  (Main): West Arête          (outer-left sunlit skyline ridge)
        * dex  (Dex):  SW Central Buttress (inner-left golden spine)
@@ -1419,7 +1419,7 @@
         ctx.globalAlpha = 1.0;
       }
 
-      // 2. Screen-masked rotating fractal Milky Way + 460 orbiting stars (星河天明)
+      // 2. Screen-masked rotating fractal Milky Way + 460 orbiting stars (Galactic Dawn)
       if (this.skyMode === 'stars' && this.skyMaskImg) {
         const mwVis = s <= 0 ? 1.0 : s >= 68 ? 0.0 : Math.pow(1.0 - s / 68.0, 1.35);
         if (mwVis > 0.008) {
