@@ -401,9 +401,13 @@
               <p>
                 Although HumanoidDojo open-sources its MuJoCo <code>3.3.1</code> physics scenes, NVIDIA Isaac Sim <code>5.1</code> rendering pipeline, and deterministic stage-scoring engine (<code>extensions/scoring/score.py</code>), official leaderboard publication requires a standardized verification protocol to guarantee fairness, scientific reproducibility, and community supervision.
               </p>
-              <p>
-                Public community submissions are open across all three reproducible simulation suites—<strong>HumanoidDojo-Main</strong> (40 tasks, 129 stages), <strong>HumanoidDojo-Dex</strong> (4 Store tasks, 12 stages with the 20-DoF Wuji Hand v1), and <strong>HumanoidDojo-Tac</strong> (8 tactile tasks, 23 stages with contact-depth TacMaps). <strong>HumanoidDojo-Real</strong> (physical Unitree G1) is maintained as an internal hardware reference benchmark and does not accept external remote submissions.
-              </p>
+              <p>Scope across the four HumanoidDojo benchmark suites:</p>
+              <ul class="protocol-list">
+                <li><strong>HumanoidDojo-Main (Open for Submission):</strong> 40 tasks and 129 stages across Apartment, Office, Retail, and Industry.</li>
+                <li><strong>HumanoidDojo-Dex (Open for Submission):</strong> 4 Store tasks and 12 stages with the 20-DoF five-finger Wuji Hand v1.</li>
+                <li><strong>HumanoidDojo-Tac (Open for Submission):</strong> 8 contact-rich tasks and 23 stages with simulated contact-depth TacMaps.</li>
+                <li><strong>HumanoidDojo-Real (Internal Reference Only):</strong> 4 physical Unitree G1 workflows maintained on standardized lab hardware (not open to external remote submissions).</li>
+              </ul>
 
               <div class="protocol-status-grid">
                 <div class="protocol-status-card">

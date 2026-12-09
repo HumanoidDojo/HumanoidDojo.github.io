@@ -144,7 +144,25 @@
 
         <div class="paper-prose">
           <p>Despite significant advances in humanoid locomotion and manipulation, existing benchmarks primarily evaluate isolated skills or their sequential compositions, overlooking the demands of <strong>whole-body coordination over long horizons</strong>. Hand dexterity and tactile perception, both central to human manipulation, also remain underrepresented.</p>
-          <p>To address this gap, we introduce <strong>HumanoidDojo</strong>, comprising <strong>56 tasks</strong> across four evaluation settings, <strong>164 verifiable simulation stages</strong>, and <strong>2,800 whole-body teleoperation demonstrations</strong> (50 episodes/task): <strong>HumanoidDojo-Main</strong> (40 tasks, 129 stages across Apartment, Office, Retail, and Industry), <strong>HumanoidDojo-Dex</strong> (4 Store tasks, 12 stages with a 20-DoF Wuji Hand v1), <strong>HumanoidDojo-Tac</strong> (8 tactile tasks, 23 stages with contact-depth TacMaps), and <strong>HumanoidDojo-Real</strong> (4 real-world Unitree G1 tasks).</p>
+          <p>To address this gap, we introduce <strong>HumanoidDojo</strong>, comprising <strong>56 tasks</strong>, <strong>164 verifiable simulation stages</strong>, and <strong>2,800 whole-body teleoperation demonstrations</strong> (50 episodes/task) across four evaluation suites:</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 6px;">
+            <a href="docs/#benchmark-main" style="display:block;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;"><strong style="color:var(--text);font-size:14.5px;">HumanoidDojo-Main</strong><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:600;">40 Tasks &middot; 129 Stages</span></div>
+              <div style="font-size:13px;line-height:1.5;color:var(--muted);">Whole-body loco-manipulation across Apartment, Office, Retail, and Industry.</div>
+            </a>
+            <a href="docs/#benchmark-dex" style="display:block;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;"><strong style="color:var(--text);font-size:14.5px;">HumanoidDojo-Dex</strong><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:600;">4 Tasks &middot; 12 Stages</span></div>
+              <div style="font-size:13px;line-height:1.5;color:var(--muted);">High-DoF convenience store manipulation with the 20-DoF Wuji Hand v1.</div>
+            </a>
+            <a href="docs/#benchmark-tac" style="display:block;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;"><strong style="color:var(--text);font-size:14.5px;">HumanoidDojo-Tac</strong><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:600;">8 Tasks &middot; 23 Stages</span></div>
+              <div style="font-size:13px;line-height:1.5;color:var(--muted);">Contact-rich manipulation with simulated 3&times;11 and 24&times;32 TacMaps.</div>
+            </a>
+            <a href="docs/#benchmark-real" style="display:block;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;"><strong style="color:var(--text);font-size:14.5px;">HumanoidDojo-Real</strong><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:600;">4 Tasks &middot; Unitree G1</span></div>
+              <div style="font-size:13px;line-height:1.5;color:var(--muted);">Physical Unitree G1 deployment with ZED Mini RGB and SONIC WBC.</div>
+            </a>
+          </div>
         </div>
 
         <div class="overview-figure">
