@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261208e" />
+  <link rel="stylesheet" href="../styles.css?v=20261209b" />
   <style>
     .docs-shell {
       max-width: 1440px;
@@ -215,20 +215,107 @@
       font-size: 12.5px;
       padding: 4px 8px;
     }
-    /* Right Sidebar: On this page */
+    .docs-shell.is-home {
+      grid-template-columns: 268px minmax(0, 1fr);
+    }
+    .docs-shell.is-home .docs-otp,
+    .docs-shell.is-home .docs-mobile-otp {
+      display: none !important;
+    }
+    /* Wiki Home metadata & affiliations */
+    .wiki-home-sub {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: -4px 0 18px;
+    }
+    .wiki-affil-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-2);
+      padding: 12px 16px;
+      margin: 0 0 16px;
+    }
+    .wiki-affil-box summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .wiki-authors {
+      margin-top: 10px;
+      font-size: 13.25px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .wiki-affils {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12.25px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .wiki-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+      margin: 0 0 22px;
+      font-size: 13.25px;
+    }
+    .wiki-meta-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .wiki-meta-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--soft);
+      flex-shrink: 0;
+      min-width: 88px;
+    }
+    .wiki-meta-v {
+      color: var(--muted);
+      min-width: 0;
+    }
+    .wiki-meta-v a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .wiki-meta-v a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 720px) {
+      .wiki-meta-grid { grid-template-columns: 1fr; }
+    }
+    /* Right Sidebar: On this page (exact 14px left alignment + single-line headings) */
     .docs-otp {
       position: sticky;
       top: 88px;
       max-height: calc(100vh - 104px);
       overflow-y: auto;
-      padding-left: 16px;
+      padding: 0;
       border-left: 1px solid var(--line-soft);
     }
     .docs-otp-title {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
+      line-height: 1.4;
       color: var(--text);
-      margin: 0 0 10px;
+      margin: 0 0 8px 0;
+      padding: 0 8px 0 14px;
     }
     .docs-otp-list {
       list-style: none;
@@ -236,25 +323,41 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
+    }
+    .docs-otp-list li {
+      margin: 0;
+      padding: 0;
     }
     .docs-otp-list a {
       display: block;
+      margin: 0 0 0 -1px;
+      border-left: 2px solid transparent;
+      padding: 4px 8px 4px 13px;
       font-size: 12.5px;
-      line-height: 1.45;
+      line-height: 1.4;
       color: var(--muted);
       text-decoration: none;
-      padding: 3px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.14s ease, border-color 0.14s ease;
     }
-    .docs-otp-list a:hover,
+    .docs-otp-list a:hover {
+      color: var(--text);
+    }
     .docs-otp-list a.active {
       color: var(--accent);
+      border-left-color: var(--accent);
       font-weight: 600;
     }
     .docs-otp-list a.otp-h3 {
-      padding-left: 12px;
+      padding-left: 23px;
       font-size: 12px;
       color: var(--soft);
+    }
+    .docs-otp-list a.otp-h3.active {
+      color: var(--accent);
     }
     /* Mobile On-This-Page bar */
     .docs-mobile-otp {
@@ -729,7 +832,8 @@
       }
     }
     @media (max-width: 860px) {
-      .docs-shell {
+      .docs-shell,
+      .docs-shell.is-home {
         grid-template-columns: 1fr;
         gap: 18px;
         padding-top: 18px;
@@ -789,7 +893,7 @@
   <main class="docs-shell">
     <!-- ==================== LEFT SIDEBAR ==================== -->
     <aside class="docs-sidebar" aria-label="Documentation navigation" id="docs-toc">
-      <div class="docs-ver-badge">Scenes &amp; Data v1.0 · CLI 0.1.0rc7</div>
+      <div class="docs-ver-badge">HumanoidDojo v1.0</div>
       <div class="docs-search-wrap">
         <span class="docs-search-icon" aria-hidden="true">🔍</span>
         <input class="docs-search-input" id="docs-search-input" type="search" placeholder="Search docs..." autocomplete="off" aria-label="Search documentation" />
@@ -802,7 +906,7 @@
           <span>Home</span><span class="docs-nav-chevron">▾</span>
         </button>
         <ul class="docs-nav-list">
-          <li><a href="../#hero" class="docs-external-nav">HumanoidDojo</a></li>
+          <li><a href="#home" data-page="home" class="active">HumanoidDojo</a></li>
         </ul>
       </div>
 
@@ -811,7 +915,7 @@
           <span>Usage</span><span class="docs-nav-chevron">▾</span>
         </button>
         <ul class="docs-nav-list">
-          <li><a href="#overview" data-page="overview" class="active">Overview</a></li>
+          <li><a href="#overview" data-page="overview">Overview</a></li>
           <li><a href="#install-download" data-page="install-download">Install &amp; Download</a></li>
           <li><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></li>
           <li><a href="#configurations" data-page="configurations">Configurations</a></li>
@@ -881,123 +985,122 @@
       <!-- =================================================================
            PAGE 1: OVERVIEW
            ================================================================= -->
-      <article class="docs-page active" id="page-overview" data-page-id="overview" data-title="Overview" data-group="Usage">
-        <div class="docs-breadcrumb">Usage · Overview</div>
-        <h1>Overview</h1>
-        <p class="docs-lead">
-          <strong>HumanoidDojo</strong> is a unified humanoid loco-manipulation benchmark spanning
-          <strong>4 evaluation suites</strong> (<strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, and
-          <strong>Real</strong>), <strong>56 tasks</strong>, <strong>164 verifiable stages</strong>, and
-          <strong>2,800 expert demonstrations</strong> across 6 real-world-inspired environments.
+            <!-- ==================== 0. HOME: HUMANOIDDOJO ==================== -->
+      <article class="docs-page active" id="page-home" data-page-id="home" data-title="HumanoidDojo" data-group="Home">
+        <div class="docs-breadcrumb">Home · Benchmark Wiki</div>
+        <h1>HumanoidDojo</h1>
+        <p class="wiki-home-sub">
+          HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks
+        </p>
+
+        <details class="wiki-affil-box">
+          <summary>Authors &amp; 15 Partner Affiliations</summary>
+          <div class="wiki-authors">
+            Erxin Guo<sup>1,2,*,§</sup>, Jiaxu Kang<sup>1,3,*,§</sup>, Yucheng Huang<sup>1,*,§</sup>,
+            Jiangbo Pei<sup>1,*,§,‡</sup>, Feifan Wen<sup>1,§</sup>, Senrong Chen<sup>4,§</sup>,
+            Maosheng Sun<sup>1,§</sup>, Yujie Wei<sup>1,§</sup>, Zerong Guan<sup>1</sup>,
+            Kaiyang Li<sup>1</sup>, Xuhua Song<sup>1</sup>, Wenxun Zheng<sup>1</sup>,
+            Shangchen Zhou<sup>5</sup>, Guiping Cao<sup>2</sup>, Weili Guan<sup>1,3</sup>,
+            Ruiheng Zhang<sup>6</sup>, Xiu Su<sup>7</sup>, Xiaoxiao Long<sup>8</sup>,
+            Qiang Zhang<sup>9</sup>, Sicheng Zhao<sup>4</sup>, Xiaobo Xia<sup>9</sup>,
+            Jufeng Yang<sup>10</sup>, Bo Zhao<sup>11</sup>, Tongliang Liu<sup>12</sup>,
+            Liang Lin<sup>13</sup>, Cewu Lu<sup>11</sup>, Yihong Gong<sup>14</sup>,
+            Tianmiao Wang<sup>15</sup>, Shuo Yang<sup>1,†</sup>
+            <div style="font-size:11.5px;color:var(--soft);margin-top:4px;">* Equal contribution · § Core contributors · ‡ Project lead · † Corresponding author</div>
+          </div>
+          <div class="wiki-affils">
+            <sup>1</sup>Harbin Institute of Technology, Shenzhen &nbsp;·&nbsp;
+            <sup>2</sup>PengCheng Laboratory &nbsp;·&nbsp;
+            <sup>3</sup>Shenzhen Loop Area Institute &nbsp;·&nbsp;
+            <sup>4</sup>Tsinghua University &nbsp;·&nbsp;
+            <sup>5</sup>Imperial College London &nbsp;·&nbsp;
+            <sup>6</sup>Beijing Institute of Technology &nbsp;·&nbsp;
+            <sup>7</sup>Central South University &nbsp;·&nbsp;
+            <sup>8</sup>Nanjing University &nbsp;·&nbsp;
+            <sup>9</sup>USTC &nbsp;·&nbsp;
+            <sup>10</sup>Nankai University &nbsp;·&nbsp;
+            <sup>11</sup>Shanghai Jiao Tong University &nbsp;·&nbsp;
+            <sup>12</sup>The University of Sydney &nbsp;·&nbsp;
+            <sup>13</sup>Sun Yat-sen University &nbsp;·&nbsp;
+            <sup>14</sup>Xi’an Jiaotong University &nbsp;·&nbsp;
+            <sup>15</sup>Beihang University
+          </div>
+        </details>
+
+        <div class="wiki-meta-grid">
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Published</span><span class="wiki-meta-v">Dec 4, 2026</span></div>
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Report</span><span class="wiki-meta-v"><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">arXiv:2612.11989 ↗</a></span></div>
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Repository</span><span class="wiki-meta-v"><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">HumanoidDojo/HumanoidDojo-Benchmark ↗</a></span></div>
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Datasets</span><span class="wiki-meta-v"><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Demonstrations ↗</a> · <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">Scenes v1.0 ↗</a></span></div>
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Leaderboard</span><span class="wiki-meta-v"><a href="../leaderboard/">View official leaderboard →</a></span></div>
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Contact</span><span class="wiki-meta-v"><a href="mailto:xsuo0919@gmail.com">xsuo0919@gmail.com</a></span></div>
+        </div>
+
+        <p>
+          Despite significant advances in humanoid locomotion and manipulation, existing benchmarks primarily evaluate isolated skills or sequential compositions, overlooking <strong>whole-body coordination over long horizons</strong>, multi-finger hand dexterity, and contact-rich tactile perception.
         </p>
 
         <figure class="docs-figure">
-          <img src="../assets/overview-figure1.jpg" alt="HumanoidDojo benchmark overview across 6 environments and 4 suites" />
-          <figcaption>HumanoidDojo dual-engine architecture (MuJoCo 3.3.1 physics + NVIDIA Isaac Sim 5.1 RTX rendering) across 4 benchmark suites.</figcaption>
+          <img src="../assets/overview-figure1.jpg" alt="Overview of HumanoidDojo" />
+          <figcaption>Overview of HumanoidDojo — 56 Tasks · 164 Verifiable Stages · 2,800 Demonstrations · 6 Environments.</figcaption>
         </figure>
 
-        <h2 id="overview-architecture">Three-Layer Architecture Split</h2>
         <p>
-          To keep code updates lightweight and strictly respect third-party model and CAD licenses, HumanoidDojo
-          separates its stack into three strictly isolated layers:
+          <strong>HumanoidDojo</strong> introduces <strong>56 tasks</strong> across four evaluation suites, <strong>164 verifiable simulation stages</strong>, and <strong>2,800 whole-body teleoperation demonstrations</strong> (50 episodes/task): <strong><a href="#benchmark-main" data-page="benchmark-main">HumanoidDojo-Main</a></strong> (40 tasks across Apartment, Office, Retail, and Industry), <strong><a href="#benchmark-dex" data-page="benchmark-dex">HumanoidDojo-Dex</a></strong> (4 Store tasks with a 20-DoF Wuji Hand v1), <strong><a href="#benchmark-tac" data-page="benchmark-tac">HumanoidDojo-Tac</a></strong> (8 contact-depth TacMap tasks), and <strong><a href="#benchmark-real" data-page="benchmark-real">HumanoidDojo-Real</a></strong> (4 physical Unitree G1 tasks).
         </p>
-        <ol>
-          <li><strong>GitHub Benchmark Repository (Read-Only Checkout)</strong>: Hosts the zero-dependency <code>humanoiddojo</code> CLI, runtime simulation/tactile/scoring scripts (<code>runtime/scene-bundles/</code>), policy method archives (<code>policies/</code>, <code>portable/</code>), and SHA-256 resource manifests (<code>resources/catalog.json</code>). No outputs are ever written inside the checkout.</li>
-          <li><strong>External Assembled Workspace (HF Assets + Controllers)</strong>: Combines asset-only <code>scenes/v1.0/</code> OpenUSD/MuJoCo tarballs from Hugging Face with Git-managed runtime code and official upstream whole-body controllers (<code>GEAR-SONIC</code>, <code>GR00T-WBC</code>, <code>SIMPLE</code>) in an external workspace directory.</li>
-          <li><strong>Isolated Execution Workers</strong>: Closed-loop evaluation runs air-gapped Docker containers (<code>--network none --read-only</code>) for MuJoCo physics and policy inference alongside a dedicated host Python 3.11 Isaac Sim 5.1 RTX camera server connected via local Unix domain sockets.</li>
-        </ol>
+        <p>
+          Built on synchronized <strong>MuJoCo 3.3.1</strong> physics and <strong>NVIDIA Isaac Sim 5.1</strong> RTX rendering, HumanoidDojo pairs binary Success Rate (<code>SR</code>) with stage-weighted Progress Score (<code>PS</code>) across 7 benchmarked policies (<strong>Xiaomi-Robotics-1</strong>, <strong>Fast-WAM</strong>, <strong>π0.5</strong>, <strong>XR-1</strong>, <strong>Ψ0</strong>, <strong>GR00T N1.7</strong>, and agentic <strong>GPT-6-Astra</strong>).
+        </p>
 
-        <h2 id="overview-path">Recommended Onboarding Path</h2>
-        <ol>
-          <li><strong><a href="#install-download" data-page="install-download">Install &amp; Download</a></strong>: Verify host GPU/RAM/disk requirements, install the CLI and host Isaac Sim 5.1 environment, download the LeRobot v2.1 demonstration dataset, and assemble <code>scenes/v1.0/</code> bundles.</li>
-          <li><strong><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></strong>: Fetch official upstream VLA/WAM base weights or implement a custom policy server over <code>/exchange/policy.sock</code> or <code>g1-policy-v1</code> ZMQ.</li>
-          <li><strong><a href="#configurations" data-page="configurations">Configurations</a></strong>: Review frozen physics/camera/tactile contracts (<code>state46</code>/<code>action78</code>, <code>state72</code>/<code>action104</code>, <code>command36</code>) and Public ↔ Runtime Task ID mappings.</li>
-          <li><strong><a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a></strong> (or <strong><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra Codex</a></strong>): Run zero-weight preflight checks, execute single-episode or full-suite 20-episode rollouts, and score/render offline MP4s.</li>
-          <li><strong><a href="#submission" data-page="submission">HumanoidDojo Submission</a></strong>: Validate your JSON metrics and faststart H.264 clips with <code>eval_data/validate.py</code> and apply for official Leaderboard listing.</li>
-        </ol>
-
-        <h2 id="overview-suites">Four Benchmark Suites</h2>
-        <div class="docs-cards-grid">
-          <a class="docs-mini-card-link" href="#benchmark-main" data-page="benchmark-main">
-            <div class="docs-mini-card">
-              <div class="docs-mini-card-k">Suite 01 · Simulation</div>
-              <div class="docs-mini-card-v">HumanoidDojo-Main</div>
-              <div class="docs-mini-card-s">40 tasks · 129 stages · 2,000 demos across Apartment, Office, Retail, and Industry (Unitree G1 + Dex3-1).</div>
-            </div>
-          </a>
-          <a class="docs-mini-card-link" href="#benchmark-dex" data-page="benchmark-dex">
-            <div class="docs-mini-card">
-              <div class="docs-mini-card-k">Suite 02 · Simulation</div>
-              <div class="docs-mini-card-v">HumanoidDojo-Dex</div>
-              <div class="docs-mini-card-s">4 tasks · 12 stages · 200 demos with 20-DoF Wuji Hand v1 in Convenience Store (<code>Store_Right80</code>).</div>
-            </div>
-          </a>
-          <a class="docs-mini-card-link" href="#benchmark-tac" data-page="benchmark-tac">
-            <div class="docs-mini-card">
-              <div class="docs-mini-card-k">Suite 03 · Simulation</div>
-              <div class="docs-mini-card-v">HumanoidDojo-Tac</div>
-              <div class="docs-mini-card-s">8 tasks · 23 stages · 400 demos evaluating <code>3×11</code> Dex3-1 &amp; <code>24×32</code> Wuji contact-depth TacMaps.</div>
-            </div>
-          </a>
-          <a class="docs-mini-card-link" href="#benchmark-real" data-page="benchmark-real">
-            <div class="docs-mini-card">
-              <div class="docs-mini-card-k">Suite 04 · Real Robot</div>
-              <div class="docs-mini-card-v">HumanoidDojo-Real</div>
-              <div class="docs-mini-card-s">4 physical Unitree G1 tasks · 200 teleop demos with ZED Mini stereo RGB + SONIC WBC.</div>
-            </div>
-          </a>
+        <h2 id="home-cite">Citation</h2>
+        <div class="code-card">
+          <div class="code-card-head"><span>bibtex</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>@article{guo2026humanoiddojo,
+  title   = {HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks},
+  author  = {Guo, Erxin and Kang, Jiaxu and Huang, Yucheng and Pei, Jiangbo and Wen, Feifan and Chen, Senrong and Sun, Maosheng and Wei, Yujie and Guan, Zerong and Li, Kaiyang and Song, Xuhua and Zheng, Wenxun and Zhou, Shangchen and Cao, Guiping and Guan, Weili and Zhang, Ruiheng and Su, Xiu and Long, Xiaoxiao and Zhang, Qiang and Zhao, Sicheng and Xia, Xiaobo and Yang, Jufeng and Zhao, Bo and Liu, Tongliang and Lin, Liang and Lu, Cewu and Gong, Yihong and Wang, Tianmiao and Yang, Shuo},
+  journal = {arXiv preprint arXiv:2612.11989},
+  year    = {2026},
+  url     = {https://humanoiddojo.github.io/}
+}</code></pre>
         </div>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-        <h2 id="overview-routing">Documentation Guide</h2>
+      <!-- ==================== 1. USAGE: OVERVIEW ==================== -->
+      <article class="docs-page" id="page-overview" data-page-id="overview" data-title="Overview" data-group="Usage">
+        <div class="docs-breadcrumb">Usage · Overview</div>
+        <h1>Usage</h1>
+        <p class="docs-lead">
+          Use this section as the practical path from a fresh checkout to a running HumanoidDojo evaluation.
+          HumanoidDojo separates simulator assets, frozen initial-state slots, and deterministic scoring from isolated policy containers and upstream model checkpoints.
+        </p>
+
+        <h2 id="overview-path">Recommended Path</h2>
+        <ol>
+          <li>Start with <strong><a href="#install-download" data-page="install-download">Install &amp; Download</a></strong> to set up the CLI, host Isaac Sim 5.1 environment, demonstration dataset, and assembled <code>scenes/v1.0/</code> workspace.</li>
+          <li>Read <strong><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></strong> to fetch upstream base weights or connect a custom policy server over Unix sockets or ZeroMQ.</li>
+          <li>Use <strong><a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a></strong> (or <strong><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a></strong> for agentic models) to run preflight checks, closed-loop rollouts, offline stage scoring, and MP4 replay.</li>
+          <li>Check <strong><a href="#configurations" data-page="configurations">Configurations</a></strong> for physics rates, camera poses, observation/action tensors, and Public ↔ Runtime task IDs.</li>
+        </ol>
+
+        <h2 id="overview-eval">Leaderboard Evaluation</h2>
+        <p>
+          To submit your policy for official verification on the HumanoidDojo Leaderboard across <strong>Main</strong>, <strong>Dex</strong>, or <strong>Tac</strong>, validate your package under <strong><a href="#submission" data-page="submission">HumanoidDojo Submission</a></strong>, review the <a href="../leaderboard/protocol/">Integrity Protocol</a>, and complete the <a href="../evaluation/#apply-eval">Evaluation Application</a>.
+        </p>
+
+        <h2 id="overview-pages">Pages</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
               <tr><th>Page</th><th>Use It For</th></tr>
             </thead>
             <tbody>
-              <tr><td><a href="#install-download" data-page="install-download">Install &amp; Download</a></td><td>Hardware/VRAM/disk planning, CLI &amp; Isaac Sim 5.1 setup, LeRobot v2.1 dataset schema, and <code>scenes/v1.0/</code> assembly.</td></tr>
-              <tr><td><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></td><td>Upstream base model URLs, custom policy socket/ZMQ adapters, Dex3-1 joint orderings, and isolated training/conversion pipelines.</td></tr>
-              <tr><td><a href="#configurations" data-page="configurations">Configurations</a></td><td>Suite-by-suite physics/camera/PathTracing/RaytracedLighting tables, tensor contracts, and Public ↔ Runtime Task ID mappings.</td></tr>
-              <tr><td><a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a></td><td>CLI smoke checks, turnkey XR-1 H01/01 rollout, full-suite <code>full40</code> / <code>fivefinger</code> collection, offline <code>score.py</code>, and EGL replay.</td></tr>
-              <tr><td><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a></td><td>Agentic evaluation with RoboExperience, 2-demo experience banks, explicit IK, <code>command36</code>, and decoupled GR00T WBC.</td></tr>
-              <tr><td><a href="#submission" data-page="submission">HumanoidDojo Submission</a></td><td>Leaderboard JSON schemas, <code>&lt;= 1.5 MB</code> faststart H.264 clip rules, <code>eval_data/validate.py</code>, and anti-cheating governance.</td></tr>
-              <tr><td><a href="#issues-overview" data-page="issues-overview">Common Issues</a></td><td>Step-by-step troubleshooting runbooks for shader warmup timeouts, Docker RAM/GPU caps, path rules, and EGL replay.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="overview-resources">Official Repositories &amp; Resources</h2>
-        <div class="docs-table-wrap">
-          <table class="docs-table">
-            <thead>
-              <tr><th>Resource</th><th>Location</th><th>License / Scope</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Benchmark Code, CLI &amp; Runtime</strong></td>
-                <td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">HumanoidDojo/HumanoidDojo-Benchmark</a></td>
-                <td>MIT (original code)</td>
-              </tr>
-              <tr>
-                <td><strong>Research Paper</strong></td>
-                <td><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">arXiv:2612.11989</a></td>
-                <td>Technical report &amp; benchmark protocol</td>
-              </tr>
-              <tr>
-                <td><strong>Demonstration Dataset</strong></td>
-                <td><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo</a></td>
-                <td>Apache-2.0 (2,800 LeRobot v2.1 demos · 20.25 GB)</td>
-              </tr>
-              <tr>
-                <td><strong>Scene Assets (<code>scenes/v1.0/</code>)</strong></td>
-                <td><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo-Scenes</a></td>
-                <td>Apache-2.0 (original assets) + third-party notices</td>
-              </tr>
-              <tr>
-                <td><strong>Whole-Body Controllers</strong></td>
-                <td><a href="https://huggingface.co/nvidia/GEAR-SONIC" target="_blank" rel="noopener">nvidia/GEAR-SONIC</a> &amp; <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T-WBC</a></td>
-                <td>External upstream (fetched via <code>fetch_scene_dependencies.py</code>)</td>
-              </tr>
+              <tr><td><a href="#install-download" data-page="install-download">Install &amp; Download</a></td><td>Hardware requirements, CLI &amp; Isaac Sim 5.1 setup, LeRobot v2.1 dataset schema, and <code>scenes/v1.0/</code> assembly.</td></tr>
+              <tr><td><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></td><td>Upstream base model URLs, socket/ZMQ policy adapters, Dex3-1 joint orderings, and training recipes.</td></tr>
+              <tr><td><a href="#configurations" data-page="configurations">Configurations</a></td><td>Physics/camera/renderer settings, observation/action/TacMap shapes, task ID mappings, and workspace layout.</td></tr>
+              <tr><td><a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a></td><td>Zero-GPU preflight, single-task &amp; 20-slot closed-loop runs, deterministic <code>score.py</code>, and MP4 replay.</td></tr>
+              <tr><td><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a></td><td>Agentic LLM evaluation via <code>RoboExperience</code>, explicit IK, <code>command36</code>, and decoupled GR00T WBC.</td></tr>
+              <tr><td><a href="#submission" data-page="submission">HumanoidDojo Submission</a></td><td>Submission directory schema, faststart H.264 MP4 rules, and local <code>eval_data/validate.py</code> checks.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1015,7 +1118,7 @@
           5.1.0.0 environment, download the LeRobot v2.1 dataset, and assemble <code>scenes/v1.0/</code> bundles.
         </p>
 
-        <h2 id="install-reqs">Hardware, Software &amp; Disk Requirements</h2>
+        <h2 id="install-reqs">System Requirements</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1040,7 +1143,7 @@ sudo apt-get update &amp;&amp; sudo apt-get install -y libvulkan1 vulkan-tools l
 vulkaninfo | head -n 25 &amp;&amp; ffmpeg -version | head -n 1</code></pre>
         </div>
 
-        <h2 id="install-cli">1. Install the Main CLI</h2>
+        <h2 id="install-cli">1. Install CLI</h2>
         <p>
           All CLI commands enforce three repository-hygiene invariants: <code>--repo</code> must be an <strong>absolute
           path</strong> (relative <code>--repo .</code> is rejected), every <code>--output</code> or
@@ -1067,11 +1170,11 @@ python3 -m venv /absolute/workspaces/cli-env
             <li><strong>Enabled Diagnostics &amp; Inventory (5)</strong>: <code>doctor</code>, <code>check</code>, <code>tasks</code>, <code>models</code>, <code>dependencies</code>.</li>
             <li><strong>Enabled Dataset &amp; Scene Acquisition (2)</strong>: <code>data download|verify</code> (<code>--bundle h01-episode0|full</code>), <code>scenes list|download|verify</code>.</li>
             <li><strong>Enabled Isolated Training &amp; Open-Loop Reload (8)</strong>: <code>conversion-deps</code>, <code>convert</code>, <code>training-source</code>, <code>training-deps</code>, <code>training-wheelhouse</code>, <code>training-preflight</code>, <code>train &lt;MODEL&gt;</code>, <code>infer &lt;MODEL&gt;</code> (open-loop checkpoint reload &amp; sample prediction).</li>
-            <li><strong>Intentionally Disabled Top-Level Wrappers in <code>0.1.0rc7</code> (7)</strong>: <code>eval</code>, <code>score</code>, <code>score-suite</code>, <code>scene-verify</code>, <code>scene-prepare</code>, <code>scene-dependencies</code>, <code>accept-cpu</code> exit with code <code>2</code> (<code>unavailable_in_methods_candidate</code>) and point to the standalone offline-verified tools (<code>tools/prepare_scene_bundle.py</code>, <code>portable/xr1_h01/run.py</code>, <code>extensions/scoring/score.py</code>).</li>
+            <li><strong>Disabled Top-Level Wrappers (7)</strong>: <code>eval</code>, <code>score</code>, <code>score-suite</code>, <code>scene-verify</code>, <code>scene-prepare</code>, <code>scene-dependencies</code>, <code>accept-cpu</code> exit with code <code>2</code> (<code>unavailable_in_methods_candidate</code>) and point to the standalone offline-verified tools (<code>tools/prepare_scene_bundle.py</code>, <code>portable/xr1_h01/run.py</code>, <code>extensions/scoring/score.py</code>).</li>
           </ul>
         </details>
 
-        <h2 id="isaac-python-environment">2. Host Python 3.11 + Isaac Sim 5.1.0.0 Environment</h2>
+        <h2 id="isaac-python-environment">2. Isaac Sim 5.1</h2>
         <p>
           Keep <code>cli-env</code>, Docker image Pythons, and the host Isaac Sim environment strictly separate.
           Isaac Sim 5.1.0.0 wheels (146 wheels, ~7.96 GB verified in <code>resources/isaac-material-files.json</code>)
@@ -1091,7 +1194,7 @@ python3.11 --version &amp;&amp; python3.11 -m venv /absolute/isaac-env
 /absolute/isaac-env/bin/python -m pip install mujoco==3.3.1 numpy==1.26.0 pillow==11.3.0</code></pre>
         </div>
 
-        <h2 id="download-dataset">3. Download Demonstration Dataset (<code>HumanoidLab/HumanoidDojo</code>)</h2>
+        <h2 id="download-dataset">3. Download Dataset</h2>
         <p>
           <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo</a>
           provides <strong>2,800 expert demonstrations</strong> (50 episodes/task, 10,618 files, <strong>20.25 GB</strong>,
@@ -1161,7 +1264,7 @@ print("Frames:", len(table), "State dim:", len(table["observation.state"][0].as_
           </div>
         </details>
 
-        <h2 id="download-scenes">4. Download, Assemble &amp; Prepare Scene Assets (<code>scenes/v1.0/</code>)</h2>
+        <h2 id="download-scenes">4. Assemble Scenes</h2>
         <p>
           Archives on <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo-Scenes</a>
           are <strong>asset-only and weight-free</strong>. After assembling HF assets with Git runtime code via
@@ -1242,7 +1345,7 @@ python3 -I -B tools/prepare_scene_bundle.py prepare   --delivery /absolute/works
           then fine-tune on <code>HumanoidLab/HumanoidDojo</code>.
         </div>
 
-        <h2 id="policy-catalog">Baseline Catalog &amp; Hyperparameter Matrix</h2>
+        <h2 id="policy-catalog">Baseline Models</h2>
         <p>
           Standard learned baselines are fine-tuned for <strong>40,000 steps</strong> (seed <code>292285</code>, 8 GPUs)
           using fixed <strong>GEAR-SONIC</strong> WBC:
@@ -1323,7 +1426,7 @@ python3 -I -B tools/prepare_scene_bundle.py prepare   --delivery /absolute/works
           </table>
         </div>
 
-        <h2 id="policy-custom">Custom Policy Integration Contracts</h2>
+        <h2 id="policy-custom">Policy Adapters</h2>
         <p>
           External teams can connect any custom VLA, WAM, or IL checkpoint (in any Python/C++/CUDA environment) using
           either the zero-dependency <strong>Binary Unix Socket Protocol</strong> or the <strong>Python Plugin + ZMQ
@@ -1398,7 +1501,7 @@ if __name__ == "__main__":
           <code>close()</code>, plus optional <code>predict_rtc</code> for real-time chunking.
         </p>
 
-        <h2 id="policy-joints">Critical Dex3-1 Hand Joint Ordering Rules</h2>
+        <h2 id="policy-joints">Dex3-1 Joint Order</h2>
         <div class="docs-callout docs-callout-warn">
           <strong>Three Distinct Dex3-1 Finger Orderings — Do Not Mix Up:</strong>
           <ul style="margin:6px 0 0;">
@@ -1408,7 +1511,7 @@ if __name__ == "__main__":
           </ul>
         </div>
 
-        <h2 id="policy-training">Isolated Conversion, Training &amp; Open-Loop Reload</h2>
+        <h2 id="policy-training">Training &amp; Reload</h2>
         <p>
           Note that <code>humanoiddojo infer &lt;MODEL&gt;</code> performs <strong>offline open-loop checkpoint reload
           and 2–3 sample predictions</strong> inside a <code>--network none</code> container to verify weight integrity
@@ -1446,7 +1549,7 @@ python3 -I -B portable/pi05/run.py --help</code></pre>
           rules, and Public ↔ Runtime Task ID mappings.
         </p>
 
-        <h2 id="cfg-suites">Suite-by-Suite Simulation &amp; Rendering Matrix</h2>
+        <h2 id="cfg-suites">Simulation Parameters</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1458,12 +1561,12 @@ python3 -I -B portable/pi05/run.py --help</code></pre>
               <tr><td><strong>Episode Horizon</strong></td><td><code>2.0 s</code> settle + <code>180 s</code> ceiling (<code>9,000</code> ticks)</td><td><code>2.0 s</code> settle + <code>180 s</code> ceiling</td><td><code>30 Hz</code> policy &amp; demo stream</td></tr>
               <tr><td><strong>Ego Camera Pose</strong></td><td><code>guobench_ego</code> on <code>g1_torso_link</code> <code>[0.06, 0, 0.42] m</code>:<br /><code>50°</code> pitch, <code>70°</code> vFOV (<strong><code>35°</code> pitch on Retail <code>R01–R10</code></strong>; <code>78°</code> vFOV / <code>45°</code> pitch on <code>I01–I03, I07–I09</code>)</td><td><code>640×480</code> RGB, <code>78°</code> vFOV, <code>45°</code> downward head vector (<code>[1, 0, -1]</code>)</td><td>Head-mounted <strong>Stereolabs ZED Mini</strong> stereo RGB @ <code>30 Hz</code></td></tr>
               <tr><td><strong>Isaac Sim 5.1 Mode</strong></td><td><strong><code>PathTracing</code></strong>: <code>4 spp</code>, OptiX denoiser, AgX, ISO 64, <code>f/5.0</code>, <code>1/50 s</code>, <strong>16 warmup frames</strong> (<code>dt=0</code>)</td><td><strong><code>RaytracedLighting</code></strong>: ACES, ISO 1200, <code>f/2.8</code>, <code>1/60 s</code>, <code>-0.65 EV</code>, <code>worldEps=0</code>, <strong>32 warmup frames</strong> (<code>dt=0</code>)</td><td>Real optical capture</td></tr>
-              <tr><td><strong>Frozen Init Slots</strong></td><td><code>800</code> slots (<code>20/task</code>, seed <code>20261201</code>)</td><td><code>80</code> slots (<code>20/task</code>; <code>S04</code> base pinned at <code>x=-1.16, y=0.85</code>)</td><td>50 teleop demos / 5 eval trials per task</td></tr>
+              <tr><td><strong>Frozen Init Slots</strong></td><td><code>800</code> slots (<code>20/task</code>, seed <code>20261201</code>)</td><td><code>80</code> slots (<code>20/task</code>)</td><td>50 teleop demos / 5 eval trials per task</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="cfg-embodiments">Embodiment, Observation, Tactile &amp; Action Contracts</h2>
+        <h2 id="cfg-embodiments">Embodiment &amp; Tensors</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1495,10 +1598,9 @@ python3 -I -B portable/pi05/run.py --help</code></pre>
           </table>
         </div>
 
-        <h2 id="cfg-crosswalk">Public Task ID ↔ Internal Runtime ID Crosswalk</h2>
+        <h2 id="cfg-crosswalk">Task ID Mapping</h2>
         <p>
-          Public benchmark IDs follow canonical ordering (<code>user-reordered-20261128-v2</code> in
-          <code>task-numbering.json</code>). Low-level scripts such as <code>mujoco_replay.py --task-id</code> and
+          Public benchmark IDs follow canonical ordering. Low-level scripts such as <code>mujoco_replay.py --task-id</code> and
           <code>scene-visuals.json</code> index by <strong>internal runtime ID</strong>:
         </p>
         <div class="docs-table-wrap">
@@ -1516,13 +1618,7 @@ python3 -I -B portable/pi05/run.py --help</code></pre>
           </table>
         </div>
 
-        <h2 id="cfg-visibility">Per-Task Visual Visibility &amp; Dec 8 Outcome Rules</h2>
-        <ul>
-          <li><strong>Visual-Only Mesh Hiding (<code>simulation_visibility.py</code> → <code>live-visibility.json</code>)</strong>: The 24 wrist-camera CAD geoms (<code>hb_d405_*</code>) are hidden globally so ego views remain unobstructed; public <code>H06</code> (runtime <code>H05</code>) hides 3 right-desk decorative books; public <code>H10</code> (runtime <code>H09</code>) hides the left nightstand lamp. Collision, mass, friction, and tactile contacts are untouched.</li>
-          <li><strong>Outcome Ruleset (<code>humanoiddojo-outcome-only-40-v1-h03-o04-stable-table-20261208</code>)</strong>: Binary outcome (<code>SR</code>) is evaluated directly from physical goal state without gating on intermediate stage observer flags; <code>H03</code> and <code>O04</code> accept indirect co-support by existing tabletop objects within a <code>2 mm</code> height tolerance plus <code>&gt;= 1.0 s</code> post-release stability.</li>
-        </ul>
-
-        <h2 id="cfg-layout">Repository &amp; Workspace Layout</h2>
+        <h2 id="cfg-layout">Directory Layout</h2>
         <div class="code-card">
           <div class="code-card-head"><span>text</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>HumanoidDojo-Benchmark/                   # Read-only Git checkout (never write outputs here)
@@ -1569,14 +1665,7 @@ python3 -I -B extensions/scoring/score.py --suite full40|fivefinger --input &lt;
           with RoboExperience and Codex, see <a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a>.
         </p>
 
-        <div class="docs-callout">
-          <strong>External Weights Policy:</strong> Fine-tuned policy checkpoints (including the archived reference
-          <code>checkpoint-40000</code>) are not distributed in Docker or Hugging Face. Validate your installation with
-          <strong>Stage 1 &amp; Stage 2 Preflight</strong> below (zero policy weights needed), then pass your own
-          checkpoint with <code>--allow-custom-checkpoint</code>.
-        </div>
-
-        <h2 id="qe-stage1">1. Lightweight CLI &amp; Repository Checks (Zero GPU)</h2>
+        <h2 id="qe-stage1">1. CLI Smoke Check</h2>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>cd /absolute/HumanoidDojo-Benchmark
@@ -1586,7 +1675,7 @@ python3 -I -B extensions/scoring/score.py --suite full40|fivefinger --input &lt;
 /absolute/workspaces/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" scenes list</code></pre>
         </div>
 
-        <h2 id="qe-smoke">2. Turnkey H01/01 Preflight &amp; Single-Episode Closed-Loop Eval</h2>
+        <h2 id="qe-smoke">2. Single-Task Eval</h2>
         <p>
           Build the two isolated containers and install the <code>xr1-h01-741-v1</code> workspace (note:
           <code>fetch.py</code> automatically downloads and verifies NVIDIA <code>GEAR-SONIC</code>
@@ -1647,7 +1736,7 @@ python3 -I -B install.py   --archive /absolute/downloads/xr1-h01/xr1-h01-741-v1-
           </table>
         </div>
 
-        <h2 id="qe-fullsuite">3. Full-Suite Scene Bundle Validation &amp; 20-Episode Collection</h2>
+        <h2 id="qe-fullsuite">3. Full-Suite Eval</h2>
         <p>
           After preparing <code>full40-runtime</code> or <code>fivefinger-runtime</code> via
           <a href="#install-download" data-page="install-download" data-anchor="download-scenes">Install &amp; Download Step 4</a>,
@@ -1677,7 +1766,7 @@ python3 -I -B run.py --mode isaac   --scenes /absolute/workspaces/full40-scenes 
 /absolute/isaac-env/bin/python -I -B   /absolute/workspaces/fivefinger-render-runtime/bundle/python/training_render_server.py   --runtime-root /absolute/workspaces/xr1-h01/runtime/xr1-741/active   --scene-root /absolute/workspaces/fivefinger-cpu-delivery/bundle   --socket /absolute/ipc/render.sock   --output /absolute/workspaces/fivefinger-render-log --gpu 0</code></pre>
         </div>
 
-        <h2 id="qe-scoring">4. Offline Stage-Wise Scoring &amp; Run Artifacts</h2>
+        <h2 id="qe-scoring">4. Stage Scoring</h2>
         <p>
           Compute deterministic stage completion flags and weighted Progress Scores (<code>PS</code>) offline with
           <code>extensions/scoring/score.py</code>:
@@ -1708,7 +1797,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           </table>
         </div>
 
-        <h2 id="qe-replay">5. MuJoCo Offline Video Replay</h2>
+        <h2 id="qe-replay">5. Video Replay</h2>
         <p>
           Render a silent (<code>-an</code>) 20 fps side-by-side (<code>1280×480</code>) H.264 MP4 from any saved
           trajectory without re-running policy inference (requires exact <code>mujoco==3.3.1</code>, hardware NVIDIA
@@ -1736,7 +1825,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T WBC</a>.
         </p>
 
-        <h2 id="gpt-overview">Deployment Architecture</h2>
+        <h2 id="gpt-overview">Architecture</h2>
         <p>
           Our GPT-6-Astra deployment builds on
           <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">RoboExperience</a>
@@ -1750,7 +1839,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           <li><strong>Strict Evaluation Integrity</strong>: <strong>No model weights are updated</strong>, and <strong>no human action intervention</strong> is introduced during evaluation.</li>
         </ul>
 
-        <h2 id="gpt-command36">36-Dimensional Control Interface (<code>command36</code>)</h2>
+        <h2 id="gpt-command36">Control Interface</h2>
         <p>
           The model explicitly invokes an <strong>inverse kinematics (IK)</strong> tool to assist arm joint target
           generation and submits the following zero-based 36-dimensional control vector:
@@ -1818,7 +1907,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           policy generates the executed waist and leg joint targets.
         </div>
 
-        <h2 id="gpt-protocol">Execution Contract &amp; Rollout Budget</h2>
+        <h2 id="gpt-protocol">Execution Budget</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1835,7 +1924,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           </table>
         </div>
 
-        <h2 id="gpt-codex-tutorial">Codex / Agentic Calling Tutorial</h2>
+        <h2 id="gpt-codex-tutorial">Codex Setup</h2>
         <h3>Step 1: Prepare RoboExperience &amp; Assembled <code>full40</code> Runtime (with GR00T WBC)</h3>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
@@ -1949,14 +2038,10 @@ wait</code></pre>
           <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues/new?template=policy_submission.yml" target="_blank" rel="noopener">Policy Submission Issue</a>.
         </div>
 
-        <h2 id="sub-governance">Integrity &amp; Anti-Cheating Governance</h2>
-        <ul>
-          <li><strong>Strict Sensory Boundary</strong>: Policies may read only <code>640×480</code> ego RGB (<code>guobench_ego</code>), allowed robot joint/IMU proprioception (<code>state46</code>/<code>state43</code>/<code>state72</code>), canonical task prompt, deterministic seed, and (on <code>Tac</code> only) contact-depth <code>TacMaps</code>. Reading privileged MuJoCo object poses/velocities or scene internals disqualifies the entry.</li>
-          <li><strong>Controller &amp; Slot Parity</strong>: Evaluate all <strong>20 frozen initial-state slots per task</strong> with unmodified <strong>GEAR-SONIC</strong> WBC (or explicit IK + <code>command36</code> + decoupled <strong>GR00T WBC</strong> for agents with paused physics, <code>&lt;= 250</code> calls, <code>&lt;= 180 s</code>, <code>&lt;= 2</code> demos/task, zero weight updates, and zero human intervention). Do not tune prompts or select checkpoints iteratively against evaluation rollout outcomes.</li>
-          <li><strong>Self-Hosted Checkpoints</strong>: HumanoidDojo never mirrors third-party weights; host your checkpoint under your own Hugging Face / organization storage and provide byte sizes + SHA-256 digests for maintainer verification.</li>
-        </ul>
+        <h2 id="sub-governance">Protocol &amp; Rules</h2>
+        <p>All submissions must comply with the official <a href="../leaderboard/protocol/">Evaluation Integrity and Anti-Gaming Protocols</a> (20 frozen slots/task under seed <code>20261201</code>, strict ego-RGB/proprioception/TacMap sensory boundaries, zero rollout-feedback tuning, and 3-day open-source artifact verification).</p>
 
-        <h2 id="sub-schemas">Leaderboard Package Layout &amp; JSON Schemas</h2>
+        <h2 id="sub-schemas">Package &amp; JSON</h2>
         <p>
           All leaderboard data is machine-validated by <code>eval_data/validate.py</code>. Scores (<code>sr</code>,
           <code>ps</code>, <code>stage_rates</code>) must lie in <code>[0.0, 100.0]</code> rounded to at most
@@ -1988,7 +2073,7 @@ wait</code></pre>
 }</code></pre>
         </div>
 
-        <h2 id="sub-mp4">Representative Rollout MP4 Rules &amp; Local Validation</h2>
+        <h2 id="sub-mp4">Video &amp; Validation</h2>
         <ul>
           <li><strong>Deterministic Clip Selection (No Cherry-Picking)</strong>: Select the episode whose Progress Score is <strong>nearest to the unrounded task mean PS</strong> (tie-breaking by shortest duration, then lowest episode index).</li>
           <li><strong>Strict FFprobe Constraints</strong>: File size <strong><code>&lt;= 1,500,000</code> bytes (1.5 MB)</strong>, web-streaming atom order (<code>moov</code> before <code>mdat</code> via <code>-movflags +faststart</code>), <strong>single video stream only</strong> (strip audio with <code>-an</code>), codec <code>h264</code>, pixel format <code>yuv420p</code>, width <code>640</code> (even height, e.g. <code>640×480</code>), frame rate <code>20 fps</code>.</li>
@@ -2053,7 +2138,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         <p class="docs-lead">Structured runbooks (<em>Symptoms → Cause → Fix</em>) for host setup, asset assembly, and dataset acquisition.</p>
 
         <div class="runbook-card">
-          <h3 id="ii-glibc">1. <code>pip install isaacsim==5.1.0.0</code> fails with “No matching distribution” or <code>python3.11: not found</code></h3>
+          <h3 id="ii-glibc" data-toc="1. Isaac Sim & GLIBC">1. <code>pip install isaacsim==5.1.0.0</code> fails with “No matching distribution” or <code>python3.11: not found</code></h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: NVIDIA Isaac Sim 5.1 wheels require Linux <code>x86_64</code>, <strong>Python 3.11</strong>, and <strong><code>GLIBC &gt;= 2.35</code></strong> (Ubuntu 22.04 / 24.04). Running inside Python 3.10/3.12 or Ubuntu 20.04 fails wheel resolution.</li>
             <li><strong>Fix</strong>: Check <code>ldd --version</code> (<code>&gt;= 2.35</code>), create a dedicated Python 3.11 environment via <code>conda create --prefix /absolute/isaac-env python=3.11 pip -y</code>, and pass <code>--extra-index-url https://pypi.nvidia.com</code>.</li>
@@ -2061,7 +2146,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ii-shader">2. First Isaac Sim rollout hangs or hits <code>TimeoutError('Worker startup')</code> at 600 s</h3>
+          <h3 id="ii-shader" data-toc="2. Shader Cache">2. First Isaac Sim rollout hangs or hits <code>TimeoutError('Worker startup')</code> at 600 s</h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: Every newly installed <code>--workspace</code> isolates its own empty shader cache under <code>&lt;workspace&gt;/runtime/xr1-741/active/cache/isaac*</code> (ignoring <code>~/.cache/ov</code>). First launch compiles OptiX/MDL shaders + runs 16 PathTracing (or 32 RaytracedLighting) warmup frames against a <code>600 s</code> startup deadline.</li>
             <li><strong>Fix</strong>: Do not kill high-CPU compilation early; monitor <code>&lt;run&gt;/renderer.log</code> and <code>&lt;run&gt;/renderer/kit.log</code>. If <code>600 s</code> expires mid-compile on a slower CPU, simply re-run <code>run.py</code> against the <strong>same <code>--workspace</code></strong> — compiled shaders are cached and subsequent startups finish rapidly.</li>
@@ -2069,7 +2154,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ii-assets">3. Extracted <code>scenes/v1.0/</code> archive missing scripts, or <code>prepare</code> fails with missing flags</h3>
+          <h3 id="ii-assets" data-toc="3. Scene Assembly">3. Extracted <code>scenes/v1.0/</code> archive missing scripts, or <code>prepare</code> fails with missing flags</h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: <code>scenes/v1.0/</code> tarballs are asset-only, and <code>prepare_scene_bundle.py</code> is strictly offline (requiring pre-fetched <code>--dependencies</code> and a new <code>--output</code> directory).</li>
             <li><strong>Fix</strong>: Run <code>tools/assemble_scene_bundle.py</code> first, then run <code>python3 -I -B tools/fetch_scene_dependencies.py --bundle &lt;bundle&gt; --output /abs/deps</code> (requires <code>dpkg-deb</code> on Ubuntu/Debian for <code>full40</code>), then <code>prepare_scene_bundle.py prepare --delivery ... --dependencies /abs/deps --output /abs/runtime</code>.</li>
@@ -2077,7 +2162,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ii-path">4. <code>FileExistsError</code>, <code>Symlink input is not supported</code>, or comma path rejection</h3>
+          <h3 id="ii-path" data-toc="4. Workspace Paths">4. <code>FileExistsError</code>, <code>Symlink input is not supported</code>, or comma path rejection</h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: Scene assemblers and portable runners reject pre-created target directories (<code>mkdir -p</code> beforehand fails!), reject any symlink component in input/parent paths (common on HPC <code>/scratch</code> or <code>/home</code> links), reject commas in Docker mount paths, and reject relative <code>--repo .</code>.</li>
             <li><strong>Fix</strong>: Pass canonical real paths (<code>realpath /your/dir</code>) to a <strong>non-existing</strong> target leaf directory outside the Git checkout with no commas in path names.</li>
@@ -2085,7 +2170,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ii-space">5. <code>"Humanoid-Main "</code> trailing space, GitHub ZIP missing LFS files, or Windows path errors</h3>
+          <h3 id="ii-space" data-toc="5. Dataset & LFS">5. <code>"Humanoid-Main "</code> trailing space, GitHub ZIP missing LFS files, or Windows path errors</h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: Upstream HF Dataset v1.0 has a root folder literally named <code>"Humanoid-Main "</code> (with a trailing space); GitHub's web “Download ZIP” omits Git LFS payloads; Windows defaults to a 260-char path limit.</li>
             <li><strong>Fix</strong>: Use <code>tools/dataset.py download</code> (which reversibly escapes the folder to <code>Humanoid-Main%20</code> on disk) or quote paths carefully; always clone via <code>git clone</code>; on Windows run <code>git config --global core.longpaths true</code>.</li>
@@ -2093,14 +2178,14 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ii-hf">6. Hugging Face private auth or <code>hf download</code> stuck at 0%</h3>
+          <h3 id="ii-hf" data-toc="6. HF Downloads">6. Hugging Face private auth or <code>hf download</code> stuck at 0%</h3>
           <ul class="runbook-meta">
             <li><strong>Fix</strong>: Pass a read-only token file via <code>--token-file /absolute/private/hf-token</code> while repositories are private, and export <code>HF_HUB_DISABLE_XET=1</code> if Xet chunked transfers stall on your network.</li>
           </ul>
         </div>
 
         <div class="runbook-card">
-          <h3 id="ii-eula">7. Isaac Sim EULA prompt or wrong Python interpreter selected</h3>
+          <h3 id="ii-eula" data-toc="7. EULA & Python">7. Isaac Sim EULA prompt or wrong Python interpreter selected</h3>
           <ul class="runbook-meta">
             <li><strong>Fix</strong>: Benchmark launchers set <code>OMNI_KIT_ACCEPT_EULA=YES</code> automatically. Always pass <code>/absolute/isaac-env/bin/python</code> as-is — resolving its symlink points to system Python without Isaac packages!</li>
           </ul>
@@ -2117,7 +2202,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         <p class="docs-lead">Operational runbooks for Docker memory/GPU guards, socket recovery, offline EGL replay, and scoring.</p>
 
         <div class="runbook-card">
-          <h3 id="ei-ckpt">1. <code>Checkpoint file mismatch</code> in <code>portable/xr1_h01/run.py</code></h3>
+          <h3 id="ei-ckpt" data-toc="1. Custom Checkpoints">1. <code>Checkpoint file mismatch</code> in <code>portable/xr1_h01/run.py</code></h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: Default reference mode checks the exact SHA-256 of the undistributed <code>checkpoint-40000</code>.</li>
             <li><strong>Fix</strong>: Add <code>--allow-custom-checkpoint</code> when evaluating your own fine-tuned XR-1 checkpoint, or pass <code>--preflight-only</code> to verify physics without weights.</li>
@@ -2125,7 +2210,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ei-oom">2. Container killed (`SIGKILL` / exit `137`) or GPU VRAM OOM during rollout/training</h3>
+          <h3 id="ei-oom" data-toc="2. Memory & VRAM">2. Container killed (`SIGKILL` / exit `137`) or GPU VRAM OOM during rollout/training</h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: <code>xr1_h01/run.py</code> allocates up to <code>--memory 48g</code> (policy, CUDA batch padded to 8) + <code>16g</code> (sim) alongside host Isaac Sim PathTracing on GPU 0 (requiring <code>&gt;= 64 GB</code> host RAM and <code>&gt;= 24 GB</code> RTX VRAM). Portable 8-GPU training scripts request <code>128g–480g</code> host RAM.</li>
             <li><strong>Fix</strong>: Close competing GPU/desktop processes on 24 GB cards (or raise WSL2/host swap &amp; memory limits to <code>&gt;= 64 GB</code>).</li>
@@ -2133,7 +2218,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ei-idle">3. Portable runner aborts with <code>RuntimeError: Selected GPU occupied or unavailable</code></h3>
+          <h3 id="ei-idle" data-toc="3. GPU Lock Check">3. Portable runner aborts with <code>RuntimeError: Selected GPU occupied or unavailable</code></h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: Training/reload launchers (<code>portable/{xr1,pi05,native}/run.py</code>, <code>psi0/infer.py</code>) run a strict pre-check aborting if any target GPU has <strong><code>&gt; 1024 MiB</code> used VRAM</strong>, <strong><code>&gt; 10%</code> utilization</strong>, or any active compute PID in <code>nvidia-smi</code>.</li>
             <li><strong>Fix</strong>: Inspect <code>nvidia-smi</code> and stop leftover containers, Jupyter kernels, or Xorg sessions occupying target GPUs before launching.</li>
@@ -2141,7 +2226,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ei-sandbox">4. <code>PermissionError</code> in <code>--read-only</code> container, <code>Use python -I -B</code>, or <code>Immutable image identity required</code></h3>
+          <h3 id="ei-sandbox" data-toc="4. Read-Only Runtime">4. <code>PermissionError</code> in <code>--read-only</code> container, <code>Use python -I -B</code>, or <code>Immutable image identity required</code></h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: Containers run with <code>--network none --read-only --user UID:GID</code>. Installing a workspace under <code>sudo</code> / another UID or root-squashed NFS blocks writes to <code>runs/</code>. Portable runners also enforce <code>python3 -I -B</code> and immutable <code>sha256:&lt;64-hex&gt;</code> image digests.</li>
             <li><strong>Fix</strong>: Install and run workspaces under the same non-root local filesystem UID/GID, always invoke <code>python3 -I -B</code>, and pass <code>docker image inspect --format '{{.Id}}' &lt;tag&gt;</code> where immutable image IDs are required.</li>
@@ -2149,7 +2234,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ei-driver">5. <code>--driver-bundle</code> version mismatch or fails during EGL video replay</h3>
+          <h3 id="ei-driver" data-toc="5. Driver & EGL">5. <code>--driver-bundle</code> version mismatch or fails during EGL video replay</h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: <code>--driver-bundle</code> requires a sealed <code>humanoiddojo-driver-bundle-v1</code> directory matching the exact active kernel driver in <code>nvidia-smi</code>, and exposes CUDA compute only (no OpenGL/EGL graphics libraries).</li>
             <li><strong>Fix</strong>: Install <strong>NVIDIA Container Toolkit</strong> with <code>-e NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics</code> for Dockerized EGL video replay.</li>
@@ -2157,7 +2242,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ei-sock">6. <code>OSError: [Errno 98] Address already in use</code> on <code>training_render_server.py</code> restart</h3>
+          <h3 id="ei-sock" data-toc="6. Render Socket">6. <code>OSError: [Errno 98] Address already in use</code> on <code>training_render_server.py</code> restart</h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: Unlike per-run timestamped <code>exchange/figure.sock</code> paths, the persistent five-finger render server binds a user-specified <code>--socket /abs/ipc/render.sock</code> and does not unlink stale socket files after an unclean kill.</li>
             <li><strong>Fix</strong>: Stop orphaned workers (<code>docker ps -a --filter name=dojo-h01</code>) and run <code>rm -f /abs/ipc/render.sock</code> before restarting.</li>
@@ -2165,7 +2250,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ei-replay">7. Offline <code>mujoco_replay.py</code> dumps binary garbage to terminal, rejects MuJoCo version, or hides wrong props</h3>
+          <h3 id="ei-replay" data-toc="7. MuJoCo Replay">7. Offline <code>mujoco_replay.py</code> dumps binary garbage to terminal, rejects MuJoCo version, or hides wrong props</h3>
           <ul class="runbook-meta">
             <li><strong>Cause</strong>: (1) Omitting <code>--video</code> streams raw <code>1280×480×3</code> <code>rgb24</code> binary frames directly to <code>stdout</code>; (2) replay enforces exact <code>mujoco==3.3.1</code>, <code>--fps &lt;= 50</code>, hardware NVIDIA EGL (rejecting Mesa/llvmpipe), and a non-existing <code>--output</code> folder; (3) <code>--task-id</code> expects the <strong>internal runtime ID</strong> (e.g. <code>H05</code> for public <code>H06</code>; see <a href="#configurations" data-page="configurations" data-anchor="cfg-crosswalk">ID Crosswalk</a>).</li>
             <li><strong>Fix</strong>: Always pass <code>--video</code> (produces silent <code>-an</code> 20 fps H.264 MP4), point <code>__EGL_VENDOR_LIBRARY_FILENAMES</code> to NVIDIA's EGL JSON on multi-vendor hosts, and pass internal runtime task IDs when overriding <code>--task-id</code>.</li>
@@ -2173,7 +2258,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
 
         <div class="runbook-card">
-          <h3 id="ei-benign">8. Benign headless <code>kit.log</code> warnings, <code>low_contrast_frames</code>, and reading episode success</h3>
+          <h3 id="ei-benign" data-toc="8. Headless Logs">8. Benign headless <code>kit.log</code> warnings, <code>low_contrast_frames</code>, and reading episode success</h3>
           <ul class="runbook-meta">
             <li><strong>Note</strong>: Headless Omniverse UI property/GTK warnings in <code>kit.log</code> and occasional <code>low_contrast_frames</code> counts in <code>renderer/stats.json</code> during close object occlusion are non-fatal. Always check <code>result.json</code> (<code>result.status == "SUCCESS"</code>) rather than process exit code <code>0</code> alone.</li>
           </ul>
@@ -2193,7 +2278,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           definitions) over <strong>880 frozen initial-state slots</strong>.
         </p>
 
-        <h2 id="tp-tiers">Loco-Manipulation Complexity Tiers</h2>
+        <h2 id="tp-tiers">Complexity Tiers</h2>
         <div class="docs-cards-grid">
           <div class="docs-mini-card">
             <div class="docs-mini-card-k">BLM · Basic</div>
@@ -2212,7 +2297,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           </div>
         </div>
 
-        <h2 id="tp-slots">Frozen 880-Slot Spatial Randomization Protocol</h2>
+        <h2 id="tp-slots">Initial-State Slots</h2>
         <p>
           Each simulation task is evaluated over <strong>20 pre-sampled, SHA-256-sealed initial-state slots</strong>
           (<code>initial-01..20.npz</code> in Main, <code>case-00..19.json</code> in Dex — collision-checked and
@@ -2233,7 +2318,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           </table>
         </div>
 
-        <h2 id="tp-metrics">Scoring Metrics, Thresholds &amp; 5-State Outcome Machine</h2>
+        <h2 id="tp-metrics">Scoring Metrics</h2>
         <ul>
           <li><strong>Binary Success Rate (SR) &amp; Hold Thresholds</strong>: Observer samples at <code>20 Hz</code>. Grasp confirmation requires <code>&gt;= 0.15 s</code> hold (<code>contact_force &gt;= 0.05 N</code>). Terminal success requires <strong><code>&gt;= 1.0 s</code></strong> stable hold (linear speed <code>&lt;= 0.08 m/s</code>, angular speed <code>&lt;= 0.25 rad/s</code>, upright cosine <code>&gt;= 0.92</code>; <code>&gt;= 0.5 s</code> on <code>O03</code>/<code>S03</code>; instant latched event on optical scan <code>R01</code>, whiteboard wipe <code>O09</code>, and cavity drops <code>S01/S02/S04</code>).</li>
           <li><strong>Stage-Weighted Progress Score (PS, 0–100)</strong>: Stage <em>i</em> carries difficulty <em>dᵢ</em> and criticality <em>kᵢ</em>, yielding weight <code>wᵢ = dᵢkᵢ / Σ dⱼkⱼ</code> and <code>PS = 100 · Σ wᵢ cᵢ</code>. Recoverable slips are not penalized, whereas physical falls (pelvis <code>&lt; 0.35 m</code> or tilt cosine <code>&lt; 0.65</code>), floor drops (<code>&lt; -0.15 m</code>), or forbidden neighbor topples trigger an irreversible safety stop.</li>
@@ -2261,7 +2346,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           <figcaption>Long-horizon whole-body loco-manipulation in HumanoidDojo-Main (Collect parts → Carry bin → Load cart → Push cart), rendered with Isaac Sim 5.1 PathTracing.</figcaption>
         </figure>
 
-        <h2 id="tasks-apartment">Apartment (H01–H10 · 33 Stages)</h2>
+        <h2 id="tasks-apartment">Apartment (H01–H10)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Preview</th><th>Code</th><th>Tier</th><th>Stages</th><th>Task, Canonical Prompt &amp; Stage Rubric</th></tr></thead>
@@ -2280,7 +2365,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           </table>
         </div>
 
-        <h2 id="tasks-office">Office (O01–O10 · 28 Stages)</h2>
+        <h2 id="tasks-office">Office (O01–O10)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Preview</th><th>Code</th><th>Tier</th><th>Stages</th><th>Task, Canonical Prompt &amp; Stage Rubric</th></tr></thead>
@@ -2299,7 +2384,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           </table>
         </div>
 
-        <h2 id="tasks-retail">Retail (R01–R10 · 34 Stages · 35° Ego Pitch)</h2>
+        <h2 id="tasks-retail">Retail (R01–R10)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Preview</th><th>Code</th><th>Tier</th><th>Stages</th><th>Task, Canonical Prompt &amp; Stage Rubric</th></tr></thead>
@@ -2318,7 +2403,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           </table>
         </div>
 
-        <h2 id="tasks-industry">Industry (I01–I10 · 34 Stages)</h2>
+        <h2 id="tasks-industry">Industry (I01–I10)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Preview</th><th>Code</th><th>Tier</th><th>Stages</th><th>Task, Canonical Prompt &amp; Stage Rubric</th></tr></thead>
@@ -2326,7 +2411,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
               <tr><td><img class="task-thumb" src="../assets/tasks/i01.jpg" alt="I01" loading="lazy" /></td><td><code>I01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td><strong>Transfer a hubbed sprocket to the receiving bin on the adjacent cart.</strong><div class="task-prompt-line"><span class="prompt-tag">Prompt</span> “Pick one flat-lying hubbed sprocket from the shallow parts tray on the left side of the workbench. Place it fully inside the receiving bin on the adjacent cart, release it, and let it remain stably supported for one second.”</div><details class="task-rubric-details"><summary>View 3 verifiable stages (100 pts)</summary><ul class="task-stage-list"><li><strong>S1</strong> (<code>d=1, k=2</code> → <strong>28.6 pts</strong>): Extract one hubbed sprocket from its parts bin.</li><li><strong>S2</strong> (<code>d=1, k=2</code> → <strong>28.6 pts</strong>): Move the selected sprocket to the cart’s receiving bin.</li><li><strong>S3</strong> (<code>d=1, k=3</code> → <strong>42.9 pts</strong>): Release it inside the bin and verify stability for at least 1 s.</li></ul></details></td></tr>
               <tr><td><img class="task-thumb" src="../assets/tasks/i02.jpg" alt="I02" loading="lazy" /></td><td><code>I02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td><strong>Transfer a pneumatic manifold to the receiving bin on the adjacent cart.</strong><div class="task-prompt-line"><span class="prompt-tag">Prompt</span> “Pick up one multi-hole pneumatic manifold from source bin 5, transfer it into the receiving bin on the nearby cart, and release it once it is fully inside and stably supported.”</div><details class="task-rubric-details"><summary>View 3 verifiable stages (100 pts)</summary><ul class="task-stage-list"><li><strong>S1</strong> (<code>d=1, k=2</code> → <strong>28.6 pts</strong>): Extract one multi-port pneumatic manifold from its parts bin.</li><li><strong>S2</strong> (<code>d=1, k=2</code> → <strong>28.6 pts</strong>): Move the selected manifold to the cart’s receiving bin.</li><li><strong>S3</strong> (<code>d=1, k=3</code> → <strong>42.9 pts</strong>): Release it inside the bin and verify stability for at least 1 s.</li></ul></details></td></tr>
               <tr><td><img class="task-thumb" src="../assets/tasks/i03.jpg" alt="I03" loading="lazy" /></td><td><code>I03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td><strong>Transfer a bridge bracket to the receiving bin on the adjacent cart.</strong><div class="task-prompt-line"><span class="prompt-tag">Prompt</span> “Pick up one bridge-shaped mounting bracket from source bin 6, transfer it into the receiving bin on the nearby cart, and release it once it is fully inside and stably supported.”</div><details class="task-rubric-details"><summary>View 3 verifiable stages (100 pts)</summary><ul class="task-stage-list"><li><strong>S1</strong> (<code>d=1, k=2</code> → <strong>28.6 pts</strong>): Extract one bridge bracket from its parts bin.</li><li><strong>S2</strong> (<code>d=1, k=2</code> → <strong>28.6 pts</strong>): Move the selected bracket to the cart’s receiving bin.</li><li><strong>S3</strong> (<code>d=1, k=3</code> → <strong>42.9 pts</strong>): Release it inside the bin and verify stability for at least 1 s.</li></ul></details></td></tr>
-              <tr><td><img class="task-thumb" src="../assets/tasks/i04.jpg" alt="I04" loading="lazy" /></td><td><code>I04</code><div class="rt-id-note">runtime: <code>I06</code></div></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td><strong>Open the door and enter the warehouse.</strong><div class="task-prompt-line"><span class="prompt-tag">Prompt</span> “Open the door and enter the warehouse”</div><details class="task-rubric-details"><summary>View 3 verifiable stages (100 pts)</summary><ul class="task-stage-list"><li><strong>S1</strong> (<code>d=2, k=2</code> → <strong>25.0 pts</strong>): Grasp the handle and open the door far enough to pass through.</li><li><strong>S2</strong> (<code>d=3, k=3</code> → <strong>56.2 pts</strong>): Move through the doorway under control.</li><li><strong>S3</strong> (<code>d=1, k=3</code> → <strong>18.8 pts</strong>): Bring the whole body into the warehouse and stabilize.</li></ul></details></td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i04.jpg" alt="I04" loading="lazy" /></td><td><code>I04</code><div class="rt-id-note">runtime: <code>I06</code></div></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td><strong>Open the door and enter the warehouse.</strong><details class="task-rubric-details"><summary>View 3 verifiable stages (100 pts)</summary><ul class="task-stage-list"><li><strong>S1</strong> (<code>d=2, k=2</code> → <strong>25.0 pts</strong>): Grasp the handle and open the door far enough to pass through.</li><li><strong>S2</strong> (<code>d=3, k=3</code> → <strong>56.2 pts</strong>): Move through the doorway under control.</li><li><strong>S3</strong> (<code>d=1, k=3</code> → <strong>18.8 pts</strong>): Bring the whole body into the warehouse and stabilize.</li></ul></details></td></tr>
               <tr><td><img class="task-thumb" src="../assets/tasks/i05.jpg" alt="I05" loading="lazy" /></td><td><code>I05</code><div class="rt-id-note">runtime: <code>I04</code></div></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td><strong>Carry a cardboard box from the shelf to the conveyor.</strong><div class="task-prompt-line"><span class="prompt-tag">Prompt</span> “Use both arms to carry the cardboard box from the shelf without using the handles. Place it on the conveyor belt and release it once it is stably supported.”</div><details class="task-rubric-details"><summary>View 3 verifiable stages (100 pts)</summary><ul class="task-stage-list"><li><strong>S1</strong> (<code>d=2, k=3</code> → <strong>37.5 pts</strong>): Lift the box off the shelf with both arms without using handles.</li><li><strong>S2</strong> (<code>d=2, k=2</code> → <strong>25.0 pts</strong>): Carry it to the conveyor.</li><li><strong>S3</strong> (<code>d=2, k=3</code> → <strong>37.5 pts</strong>): Release it on the belt and verify support.</li></ul></details></td></tr>
               <tr><td><img class="task-thumb" src="../assets/tasks/i06.jpg" alt="I06" loading="lazy" /></td><td><code>I06</code><div class="rt-id-note">runtime: <code>I05</code></div></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td><strong>Move a medium cardboard box from the right side of the conveyor to a reserved shelf slot.</strong><div class="task-prompt-line"><span class="prompt-tag">Prompt</span> “Use both arms to lift the medium cardboard box from the right side of the conveyor belt without using the handles. Place it in the reserved slot on the second shelf of the right-hand rack and release it once it is stably supported.”</div><details class="task-rubric-details"><summary>View 4 verifiable stages (100 pts)</summary><ul class="task-stage-list"><li><strong>S1</strong> (<code>d=2, k=3</code> → <strong>24.0 pts</strong>): Lift the box from the conveyor with both arms without using handles.</li><li><strong>S2</strong> (<code>d=2, k=2</code> → <strong>16.0 pts</strong>): Carry it to the shelving unit on the right.</li><li><strong>S3</strong> (<code>d=3, k=3</code> → <strong>36.0 pts</strong>): Align it with the reserved slot on the second tier and insert it.</li><li><strong>S4</strong> (<code>d=2, k=3</code> → <strong>24.0 pts</strong>): Release it and verify support by the shelf.</li></ul></details></td></tr>
               <tr><td><img class="task-thumb" src="../assets/tasks/i07.jpg" alt="I07" loading="lazy" /></td><td><code>I07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td><strong>Move a medium cardboard box from the upper pallet stack to the shelf.</strong><div class="task-prompt-line"><span class="prompt-tag">Prompt</span> “Use both arms to lift the medium cardboard box from the pallet stack, carry it to the shelf, and place it on the shelf without using the box handles.”</div><details class="task-rubric-details"><summary>View 3 verifiable stages (100 pts)</summary><ul class="task-stage-list"><li><strong>S1</strong> (<code>d=3, k=3</code> → <strong>40.9 pts</strong>): Lift the designated box with both arms without using handles or toppling neighboring boxes.</li><li><strong>S2</strong> (<code>d=2, k=2</code> → <strong>18.2 pts</strong>): Carry the box to the shelf.</li><li><strong>S3</strong> (<code>d=3, k=3</code> → <strong>40.9 pts</strong>): Place and release it stably.</li></ul></details></td></tr>
@@ -2357,7 +2442,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           <figcaption>Unitree G1 equipped with 20-DoF Wuji Hand v1 performing dexterous five-finger manipulation in Store_Right80.</figcaption>
         </figure>
 
-        <h2 id="dex-tasks">Task Inventory, Canonical Prompts &amp; Stage Rubrics (S01–S04)</h2>
+        <h2 id="dex-tasks">Store Tasks (S01–S04)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Code</th><th>Tier</th><th>Stages</th><th>Task, Canonical Prompt &amp; Stage Rubric</th></tr></thead>
@@ -2391,7 +2476,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           <figcaption>Simulated tactile feedback across Dex3-1 (3×11 taxels) and 20-DoF Wuji Hand v1 (24×32 contact-depth TacMaps) with stage-wise evaluation.</figcaption>
         </figure>
 
-        <h2 id="tac-tasks">Task Inventory &amp; Stage Rubrics (8 Contact-Rich Tasks)</h2>
+        <h2 id="tac-tasks">Tactile Tasks</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Code</th><th>Tactile Sensor Contract</th><th>Stages</th><th>Task, Canonical Prompt &amp; Stage Rubric</th></tr></thead>
@@ -2428,7 +2513,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           <figcaption>Physical Unitree G1 executing real-world loco-manipulation with ZED Mini stereo RGB and onboard GEAR-SONIC whole-body control.</figcaption>
         </figure>
 
-        <h2 id="real-hardware">Physical Hardware &amp; Teleoperation Stack</h2>
+        <h2 id="real-hardware">Hardware Setup</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Subsystem</th><th>Specification</th></tr></thead>
@@ -2440,7 +2525,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           </table>
         </div>
 
-        <h2 id="real-tasks">Real-World Tasks &amp; Dataset Paths</h2>
+        <h2 id="real-tasks">Real-World Tasks</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead><tr><th>Task</th><th>Category</th><th>HF Dataset Folder (<code>Humanoid-Real/maching/</code>)</th><th>Description</th></tr></thead>
@@ -2472,7 +2557,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           and rights-holder policies.
         </p>
 
-        <h2 id="comm-links">Community &amp; Support Channels</h2>
+        <h2 id="comm-links">Support Channels</h2>
         <div class="docs-cards-grid">
           <a class="docs-mini-card-link" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues/new?template=bug_report.yml" target="_blank" rel="noopener">
             <div class="docs-mini-card">
@@ -2504,11 +2589,9 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           </a>
         </div>
 
-        <h2 id="comm-changelog">Release Notes &amp; Changelog</h2>
+        <h2 id="comm-changelog">Release Notes</h2>
         <ul>
-          <li><strong>2026-12-09 · Documentation, Open-Weights Compliance &amp; Agentic Protocol Release</strong>: Published paper <a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">arXiv:2612.11989</a>, added <code>--allow-custom-checkpoint</code> and checkpoint-free <code>--preflight-only</code> to <code>portable/xr1_h01/run.py</code>, documented GPT-6-Astra (<code>RoboExperience</code> + <code>command36</code> + GR00T WBC), and published machine-validated submission schemas.</li>
-          <li><strong>2026-12-08 · Runtime Visibility, S04 Initialization &amp; H03/O04 Outcome Patch</strong>: Pinned <code>S04</code> robot base pose across all 20 slots (re-assemble <code>fivefinger-cpu</code> to update existing workspaces), added 32-frame <code>dt=0</code> RaytracedLighting warmup on Wuji render switches, hid 24 <code>hb_d405_*</code> wrist-camera geoms globally + task-scoped <code>H06</code>/<code>H10</code> props, restored canonical <code>H07</code> coffee-table prompt, and updated <code>H03</code>/<code>O04</code> terminal scoring to accept indirect tabletop object co-support.</li>
-          <li><strong>2026-12-07 · v1.0 HF Asset / Git Runtime Split</strong>: Separated weight-free static OpenUSD/MuJoCo archives under <code>scenes/v1.0/</code> on Hugging Face from Git-managed runtime code (<code>tools/assemble_scene_bundle.py</code>) and externalized controller downloads (<code>tools/fetch_scene_dependencies.py</code>).</li>
+          <li><strong>v1.0 · Initial Public Release (Dec 2026)</strong>: Released the unified HumanoidDojo benchmark (<a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">arXiv:2612.11989</a>) across <strong>Main</strong> (40 tasks), <strong>Dex</strong> (20-DoF Wuji Hand), <strong>Tac</strong> (contact-depth TacMaps), and <strong>Real</strong> (Unitree G1), with 2,800 LeRobot v2.1 demonstrations, <code>scenes/v1.0/</code> assets, Docker evaluation runners, and the <code>GPT-6-Astra</code> agentic evaluation harness.</li>
         </ul>
 
         <h2 id="comm-cite">Citation</h2>
@@ -2523,7 +2606,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
 }</code></pre>
         </div>
 
-        <h2 id="compliance">Licensing &amp; Rights-Holder Notice</h2>
+        <h2 id="compliance">License &amp; Notices</h2>
         <ul>
           <li><strong>Licensing Architecture</strong>: Original GitHub repository code is licensed under <strong>MIT</strong>; Hugging Face demonstration datasets and original scene assets are licensed under <strong>Apache-2.0</strong>; third-party simulators, libraries, and CAD/PBR assets retain their respective original licenses (<a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/THIRD_PARTY.md" target="_blank" rel="noopener">THIRD_PARTY.md</a> and <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.md</a>).</li>
           <li><strong>External Weights Policy</strong>: HumanoidDojo does not redistribute third-party pre-trained or fine-tuned policy checkpoints, NVIDIA controller weights, or proprietary driver binaries.</li>
@@ -2657,13 +2740,18 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
       return h.textContent.replace(/#$/, '').trim();
     }
 
+    const docsShell = document.querySelector('.docs-shell');
+
+    function getOtpLabel(h) {
+      return (h.dataset.toc || cleanHeadingText(h)).trim();
+    }
+
     function renderOnThisPage(pageEl) {
-      const headings = Array.from(pageEl.querySelectorAll('h2[id], h3[id]'));
-      const itemsHtml = headings.length
-        ? headings.map((h, i) =>
-            `<li><a href="#${h.id}" class="${h.tagName === 'H3' ? 'otp-h3' : ''} ${i === 0 ? 'active' : ''}" data-otp-id="${h.id}">${cleanHeadingText(h)}</a></li>`
-          ).join('')
-        : '<li><a href="#top" class="active">Overview</a></li>';
+      const headings = Array.from(pageEl.querySelectorAll('h2[id], h3[id][data-toc]'));
+      const topItem = '<li><a href="#' + pageEl.dataset.pageId + '" class="active" data-otp-id="_top">Overview</a></li>';
+      const itemsHtml = topItem + headings.map(h =>
+        `<li><a href="#${h.id}" class="${h.tagName === 'H3' ? 'otp-h3' : ''}" data-otp-id="${h.id}">${getOtpLabel(h)}</a></li>`
+      ).join('');
       if (otpList) otpList.innerHTML = itemsHtml;
       if (mobileOtpList) mobileOtpList.innerHTML = itemsHtml;
 
@@ -2671,10 +2759,15 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         a.addEventListener('click', e => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
-          const target = document.getElementById(a.dataset.otpId);
-          if (target) {
-            history.pushState(null, '', '#' + a.dataset.otpId);
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (a.dataset.otpId === '_top') {
+            history.pushState(null, '', '#' + pageEl.dataset.pageId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const target = document.getElementById(a.dataset.otpId);
+            if (target) {
+              history.pushState(null, '', '#' + a.dataset.otpId);
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }
           if (mobileOtp) mobileOtp.removeAttribute('open');
           if (otpList) otpList.querySelectorAll('a').forEach(x => x.classList.toggle('active', x.dataset.otpId === a.dataset.otpId));
@@ -2683,8 +2776,9 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
     }
 
     function showPage(pageId, anchorId, pushHash) {
-      const targetPage = pageById[pageId] || pageById['overview'];
+      const targetPage = pageById[pageId] || pageById['home'];
       pages.forEach(p => p.classList.toggle('active', p === targetPage.el));
+      if (docsShell) docsShell.classList.toggle('is-home', targetPage.id === 'home');
 
       sidebarLinks.forEach(link => {
         const match = anchorId
@@ -2724,7 +2818,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
 
     function resolveHash() {
       const raw = decodeURIComponent(window.location.hash.slice(1));
-      if (!raw) { showPage('overview', null, false); return; }
+      if (!raw) { showPage('home', null, false); return; }
       if (pageById[raw]) { showPage(raw, null, false); return; }
       if (legacyAliases[raw]) { showPage(legacyAliases[raw].page, legacyAliases[raw].anchor, false); return; }
       const el = document.getElementById(raw);
@@ -2732,7 +2826,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         const owner = el.closest('.docs-page');
         if (owner) { showPage(owner.dataset.pageId, raw, false); return; }
       }
-      showPage('overview', null, false);
+      showPage('home', null, false);
     }
 
     // Delegate internal doc links while preserving Ctrl/Cmd/middle-click new-tab behavior
@@ -2751,11 +2845,10 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
     window.addEventListener('scroll', () => {
       const activePage = document.querySelector('.docs-page.active');
       if (!activePage || !otpList) return;
-      const headings = Array.from(activePage.querySelectorAll('h2[id], h3[id]'));
-      if (!headings.length) return;
-      let cur = headings[0].id;
+      const headings = Array.from(activePage.querySelectorAll('h2[id], h3[id][data-toc]'));
+      let cur = '_top';
       for (const h of headings) {
-        if (h.getBoundingClientRect().top <= 125) cur = h.id;
+        if (h.getBoundingClientRect().top <= 132) cur = h.id;
       }
       otpList.querySelectorAll('a[data-otp-id]').forEach(a => {
         a.classList.toggle('active', a.dataset.otpId === cur);
