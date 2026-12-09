@@ -7938,6 +7938,37 @@
       "faststart": true,
       "full_timeline": true,
       "score_time_offset_s": 2.0
+    },
+    {
+      "track": "sim",
+      "model": "smoke-demo-vla",
+      "task": "H01",
+      "source_config": "SmokeDemo_PR_Check",
+      "source_task": "H01",
+      "episode": "04",
+      "ps": 100.0,
+      "success": true,
+      "video": "eval_data/rollouts/smoke-demo-vla/H01.mp4",
+      "relative_path": "rollouts/smoke-demo-vla/H01.mp4",
+      "source_sha256": "d075092df2da133e94c1bbf87bb9aa97b55c98d9af7236f09cb8c2040210d2f1",
+      "source_kind": "trajectory_replay",
+      "source_trajectory_manifest_sha256": "536508ac350a8f3b31e3a3a7919283d1263508be41aed8c953b0311b93e1e7a9",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "width": 640,
+      "height": 480,
+      "fps": "20/1",
+      "duration_s": 11.6,
+      "bytes": 381851,
+      "sha256": "cc74c7ea0cbda41f7d4833f3984a9af57b7278632119796ce2e331beb4f1ac8f",
+      "crf": 28,
+      "source_duration_s": 11.552,
+      "encoder": "libx264",
+      "preset": "medium",
+      "audio": false,
+      "faststart": true,
+      "full_timeline": true,
+      "score_time_offset_s": 2.0
     }
   ]
 }

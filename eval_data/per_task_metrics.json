@@ -2707,6 +2707,19 @@
           ],
           "video": "eval_data/rollouts/xr1/R10.mp4"
         }
+      },
+      "smoke-demo-vla": {
+        "H01": {
+          "sr": 95.0,
+          "ps": 95.0,
+          "episodes": 20,
+          "stage_rates": [
+            95.0,
+            95.0,
+            95.0
+          ],
+          "video": "eval_data/rollouts/smoke-demo-vla/H01.mp4"
+        }
       }
     },
     "dex": {},

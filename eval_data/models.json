@@ -110,6 +110,15 @@
         "tac": 4,
         "real": 0
       }
+    },
+    "smoke-demo-vla": {
+      "name": "SmokeDemo-VLA (PR Check)",
+      "available_tasks": {
+        "sim": 1,
+        "dex": 0,
+        "tac": 0,
+        "real": 0
+      }
     }
   }
 }
