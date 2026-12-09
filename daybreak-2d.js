@@ -645,13 +645,19 @@
         return;
       }
 
-      // Compute raw ridge coordinates & standard competition tie ranking (e.g. Real 20/20/20 -> #01/#01/#01, #04, #05)
+      // Compute raw ridge coordinates & exact tie ranking (SR first, PS tie-breaker when SR ties; Real has SR only -> #01/#01/#01)
+      const secKey = this.track === 'real' ? null : (this.metric === 'sr' ? 'score' : 'sr');
       let prevTieVal = null;
+      let prevTieSec = null;
       let prevTieRank = 1;
       const items = this.rows.map((row, idx) => {
         const val = Math.max(0, Math.min(100, Number(row[this.metric]) || 0));
-        const rank = (prevTieVal !== null && Math.abs(val - prevTieVal) < 1e-6) ? prevTieRank : (idx + 1);
+        const secVal = secKey ? Number(row[secKey] ?? 0) : 0;
+        const samePrimary = prevTieVal !== null && Math.abs(val - prevTieVal) < 1e-6;
+        const sameSecondary = !secKey || (prevTieSec !== null && Math.abs(secVal - prevTieSec) < 1e-6);
+        const rank = (samePrimary && sameSecondary) ? prevTieRank : (idx + 1);
         prevTieVal = val;
+        prevTieSec = secVal;
         prevTieRank = rank;
         return {
           row,
@@ -1496,26 +1502,7 @@
       ctx.arc(cx, cy, poolR, 0, Math.PI * 2);
       ctx.fill();
 
-      // 2. Keep the iconic glowing star beacon + breathing pillar + subtle dynamic 3D rings,
-      //    enhanced with ridge-aligned motion wake, anamorphic glint & shedding golden stardust trail!
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angle);
-      const wakeLen = (28 + 30 * speedFactor) * SX;
-      const wakeG = ctx.createLinearGradient(0, 0, -wakeLen, 0);
-      wakeG.addColorStop(0.0, `rgba(255,232,162,${(0.52 * pulse).toFixed(3)})`);
-      wakeG.addColorStop(0.45, `rgba(255,172,62,${(0.22 * pulse).toFixed(3)})`);
-      wakeG.addColorStop(1.0, 'rgba(255,140,42,0)');
-      ctx.fillStyle = wakeG;
-      ctx.beginPath();
-      ctx.moveTo(4 * SX, 0);
-      ctx.quadraticCurveTo(-4 * SX, -5.5 * SY, -wakeLen, 0);
-      ctx.quadraticCurveTo(-4 * SX, 5.5 * SY, 4 * SX, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-
-      // 3. Subtle IMAX horizontal optical streak breathing with ascent speed
+      // 2. Subtle IMAX horizontal optical streak breathing with ascent speed
       const flareW = (44 + 34 * speedFactor * pulse) * SX;
       const flareG = ctx.createLinearGradient(cx - flareW, cy, cx + flareW, cy);
       flareG.addColorStop(0.0, 'rgba(255,220,140,0)');

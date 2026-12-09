@@ -802,6 +802,41 @@
     }));
   }
 
+  function getSecondaryMetric(primaryKey, isReal) {
+    if (isReal) return null;
+    if (primaryKey === 'sr') return 'score';
+    if (primaryKey === 'score') return 'sr';
+    if (typeof primaryKey === 'string' && /^c\d+$/.test(primaryKey)) return primaryKey + 'sr';
+    return 'score';
+  }
+
+  function compareRowsDesc(a, b, primaryKey, isReal) {
+    const pa = Number(a[primaryKey] ?? -1);
+    const pb = Number(b[primaryKey] ?? -1);
+    if (Math.abs(pb - pa) > 1e-6) return pb - pa;
+    const secKey = getSecondaryMetric(primaryKey, isReal);
+    if (secKey) {
+      const sa = Number(a[secKey] ?? -1);
+      const sb = Number(b[secKey] ?? -1);
+      if (Math.abs(sb - sa) > 1e-6) return sb - sa;
+    }
+    return 0;
+  }
+
+  function buildTrueRankMap(rows, primaryKey, isReal) {
+    const map = new Map();
+    const ordered = [...rows].sort((a, b) => compareRowsDesc(a, b, primaryKey, isReal));
+    let prevRow = null;
+    let prevRank = 1;
+    ordered.forEach((row, idx) => {
+      const rk = (prevRow && compareRowsDesc(prevRow, row, primaryKey, isReal) === 0) ? prevRank : (idx + 1);
+      prevRow = row;
+      prevRank = rk;
+      map.set(row.id, rk);
+    });
+    return map;
+  }
+
   function renderLeaderboard() {
     const multiRoot = $('#lb-multi-root');
     if (multiRoot) {
@@ -818,8 +853,9 @@
         ? getTacRowsForHand(multiBoardStates.tac.hand)
         : (DATA.leaderboard[state.track] || []);
       if ($('#mountain-count')) $('#mountain-count').textContent = `${rawRows.length} models`;
-      const metric = state.track === 'real' ? 'score' : state.rankBy;
-      const sorted = [...rawRows].sort((a, b) => b[metric] - a[metric]);
+      const isRealTrack = state.track === 'real';
+      const metric = isRealTrack ? 'score' : state.rankBy;
+      const sorted = [...rawRows].sort((a, b) => compareRowsDesc(a, b, metric, isRealTrack));
       const topScore = sorted.length ? sorted[0][metric] : 0;
       applyDawnLuminance(topScore);
       if ($('#solar-3d-canvas')) renderAllDawnViews(sorted, rawRows, metric, topScore);
@@ -831,8 +867,9 @@
     const rows = getFilteredRows();
     if ($('#mountain-count')) $('#mountain-count').textContent = `${rows.length} models`;
 
-    const metric = state.rankBy;
-    const sorted = [...rows].sort((a, b) => b[metric] - a[metric]);
+    const isRealSingle = state.track === 'real';
+    const metric = isRealSingle ? 'score' : state.rankBy;
+    const sorted = [...rows].sort((a, b) => compareRowsDesc(a, b, metric, isRealSingle));
     const topScore = sorted.length ? sorted[0][metric] : 0;
     applyDawnLuminance(topScore);
     if ($('#solar-3d-canvas')) renderAllDawnViews(sorted, rows, metric, topScore);
@@ -884,18 +921,7 @@
     const suf = isReal ? ' (SR)' : ' (SR/PS)';
     const allRows = isTac ? getTacRowsForHand(hand) : (DATA.leaderboard[t] || []);
     const rankMetric = isReal ? 'score' : (st.sortKey || st.rankBy);
-    const trueRankMap = new Map();
-    let prevRankVal = null;
-    let prevRankNum = 1;
-    [...allRows]
-      .sort((a, b) => (b[rankMetric] ?? -1) - (a[rankMetric] ?? -1))
-      .forEach((row, idx) => {
-        const v = Number(row[rankMetric] ?? -1);
-        const rk = (prevRankVal !== null && Math.abs(v - prevRankVal) < 1e-6) ? prevRankNum : (idx + 1);
-        prevRankVal = v;
-        prevRankNum = rk;
-        trueRankMap.set(row.id, rk);
-      });
+    const trueRankMap = buildTrueRankMap(allRows, rankMetric, isReal);
 
     const filtered = allRows.filter(r => {
       if (st.typeFilter !== 'ALL' && r.type !== st.typeFilter) return false;
@@ -905,9 +931,8 @@
       }
       return true;
     }).sort((a, b) => {
-      const av = a[st.sortKey] ?? -1;
-      const bv = b[st.sortKey] ?? -1;
-      return st.sortDir === 'desc' ? bv - av : av - bv;
+      const cmp = compareRowsDesc(a, b, rankMetric, isReal);
+      return st.sortDir === 'desc' ? cmp : -cmp;
     });
 
     const cols = [
@@ -1435,18 +1460,7 @@
     const medals = ['🥇', '🥈', '🥉'];
     const fullTrackRows = DATA.leaderboard[state.track] || rows;
     const singleRankKey = isReal ? 'score' : (state.sortKey || 'score');
-    const singleRankMap = new Map();
-    let sPrevVal = null;
-    let sPrevRank = 1;
-    [...fullTrackRows]
-      .sort((a, b) => (b[singleRankKey] ?? -1) - (a[singleRankKey] ?? -1))
-      .forEach((row, idx) => {
-        const v = Number(row[singleRankKey] ?? -1);
-        const rk = (sPrevVal !== null && Math.abs(v - sPrevVal) < 1e-6) ? sPrevRank : (idx + 1);
-        sPrevVal = v;
-        sPrevRank = rk;
-        singleRankMap.set(row.id, rk);
-      });
+    const singleRankMap = buildTrueRankMap(fullTrackRows, singleRankKey, isReal);
 
     $('#lb-tbody').innerHTML = rows.length
       ? rows
