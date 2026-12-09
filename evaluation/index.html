@@ -166,151 +166,48 @@
 
 
 
-          <form class="eval-apply-card" id="eval-apply-form">
-
-            <div style="margin-bottom:16px;">
-
-              <div class="eyebrow" style="margin-bottom:4px;">HUMANOIDDOJO EVAL APPLICATION</div>
-
-              <h2 style="margin:0 0 4px;font-size:21px;color:var(--text);">Apply for Official Evaluation</h2>
-
-              <p style="margin:0;font-size:13.5px;color:var(--muted);">Tell us your team, target evaluation track, and policy details—submitting generates a pre-filled official evaluation request on GitHub and copies a ready-to-share summary.</p>
-
+          <div class="eval-apply-card" id="eval-apply-portal">
+            <div style="margin-bottom:18px;">
+              <div class="eyebrow" style="margin-bottom:4px;">HUMANOIDDOJO EVAL SUBMISSION · TWO-STEP WORKFLOW</div>
+              <h2 style="margin:0 0 6px;font-size:21px;color:var(--text);">Apply for Official Evaluation</h2>
+              <p style="margin:0;font-size:13.75px;line-height:1.65;color:var(--muted);max-width:76ch;">
+                Official leaderboard verification combines <strong>private team registration</strong> with a <strong>machine-validated GitHub Pull Request</strong>—protecting your contact details and double-blind manuscripts while ensuring reproducible community verification.
+              </p>
             </div>
 
-
-
-            <div class="eval-field" style="margin-bottom:14px;">
-
-              <label>Simulation Track * <span style="font-weight:400;color:var(--soft);">(choose one or more)</span></label>
-
-              <div class="eval-seg-group" id="eval-track-group" role="group" aria-label="Simulation evaluation tracks">
-
-                <button class="eval-seg-opt active" data-eval-mode="HumanoidDojo-Main" type="button">
-
-                  <strong>Main</strong>
-
-                  <span>40 Tasks · 129 Stages</span>
-
-                </button>
-
-                <button class="eval-seg-opt" data-eval-mode="HumanoidDojo-Dex" type="button">
-
-                  <strong>Dex</strong>
-
-                  <span>4 Tasks · 12 Stages</span>
-
-                </button>
-
-                <button class="eval-seg-opt" data-eval-mode="HumanoidDojo-Tac" type="button">
-
-                  <strong>Tac</strong>
-
-                  <span>8 Tasks · 23 Stages</span>
-
-                </button>
-
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+              <div style="padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;">STEP 01 · PRIVATE REGISTRATION</div>
+                  <h3 style="margin:0 0 8px;font-size:17px;color:var(--text);">1. Fill Private Application Form</h3>
+                  <p style="margin:0;font-size:13.25px;line-height:1.65;color:var(--muted);">
+                    Register your team, organization, policy name, target suites (<strong>Main</strong>, <strong>Dex</strong>, or <strong>Tac</strong>), and preferred contact channel (WeChat / Feishu / Discord / Email). Responses are visible only to the committee—no login required.
+                  </p>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <a class="primary-cta" href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">1. Fill Application Form ↗</a>
+                </div>
               </div>
 
+              <div style="padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;">STEP 02 · VALIDATED GITHUB PR</div>
+                  <h3 style="margin:0 0 8px;font-size:17px;color:var(--text);">2. Open a GitHub Pull Request</h3>
+                  <p style="margin:0;font-size:13.25px;line-height:1.65;color:var(--muted);">
+                    Validate your metrics JSONs and rollout MP4s locally with <code>python3 eval_data/validate.py --require-ffprobe</code>, then open a Pull Request (automatically checked by GitHub Actions CI) linking your policy adapter and checkpoint <code>SHA256SUMS</code>.
+                  </p>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <a class="outline-cta" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener" style="background:#fff;font-weight:600;">2. Open Leaderboard PR ↗</a>
+                  <a class="outline-cta" href="../docs/#submission" style="background:#fff;">Submission Guide →</a>
+                </div>
+              </div>
             </div>
 
-
-
-            <div class="eval-form-grid">
-
-              <div class="eval-field">
-
-                <label for="ea-team">Team name *</label>
-
-                <input id="ea-team" type="text" required placeholder="e.g. HumanoidLab" />
-
-              </div>
-
-              <div class="eval-field">
-
-                <label for="ea-org">Organization *</label>
-
-                <input id="ea-org" type="text" required placeholder="e.g. University / Research Lab" />
-
-              </div>
-
-              <div class="eval-field">
-
-                <label for="ea-policy">Policy name *</label>
-
-                <input id="ea-policy" type="text" required placeholder="e.g. my_policy_v1" />
-
-              </div>
-
-              <div class="eval-field">
-
-                <label for="ea-email">Email / Contact *</label>
-
-                <input id="ea-email" type="email" required placeholder="name@institution.edu" />
-
-              </div>
-
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:12.75px;line-height:1.6;color:var(--muted);">
+              <strong>Double-Blind &amp; Closed-Source API Submissions:</strong> Complete <strong>Step 1</strong> first—our maintainers will coordinate private trajectory re-scoring (<code>extensions/scoring/score.py</code>) and adapter verification directly via your preferred contact channel.
             </div>
-
-
-
-            <div class="eval-field" style="margin-top:14px;">
-
-              <label>Submission type * <span style="font-weight:400;color:var(--soft);">(choose one or more)</span></label>
-
-              <div class="eval-seg-group cols-4" id="eval-type-group">
-
-                <button class="eval-seg-opt" data-eval-ptype="Agent" type="button"><strong>Agent</strong></button>
-
-                <button class="eval-seg-opt active" data-eval-ptype="VLA" type="button"><strong>VLA</strong></button>
-
-                <button class="eval-seg-opt" data-eval-ptype="WAM" type="button"><strong>WAM</strong></button>
-
-                <button class="eval-seg-opt" data-eval-ptype="IL" type="button"><strong>IL</strong></button>
-
-              </div>
-
-            </div>
-
-
-
-            <div class="eval-form-grid" style="margin-top:14px;">
-
-              <div class="eval-field">
-
-                <label for="ea-repo">Code / Checkpoint / Paper URL</label>
-
-                <input id="ea-repo" type="url" placeholder="https://github.com/..." />
-
-              </div>
-
-              <div class="eval-field">
-
-                <label for="ea-channel">Preferred Contact (WeChat / Feishu / Discord)</label>
-
-                <input id="ea-channel" type="text" placeholder="Optional handle for direct coordination" />
-
-              </div>
-
-            </div>
-
-
-
-            <div class="eval-attest-row">
-
-              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;">
-
-                <input id="ea-agree" type="checkbox" required style="width:16px;height:16px;accent-color:var(--accent);" />
-
-                <span>I confirm our policy follows the <a href="#protocol" style="color:var(--accent);text-decoration:underline;">HumanoidDojo Evaluation Protocol</a> (20 ep/task, no privileged ground-truth cheating).</span>
-
-              </label>
-
-              <button class="primary-cta" type="submit">Submit application →</button>
-
-            </div>
-
-          </form>
+          </div>
 
         </div>
 

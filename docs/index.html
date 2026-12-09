@@ -2663,12 +2663,9 @@ wait</code></pre>
         </p>
 
         <div class="docs-callout docs-callout-tip">
-          <strong>Required Order — Verification Package First, Application Second:</strong>
-          Prepare and self-validate your metrics JSONs, representative faststart H.264 MP4s, and self-hosted checkpoint
-          <code>SHA256SUMS</code> first, review the official
-          <a href="../leaderboard/protocol/">Evaluation Integrity and Anti-Gaming Protocols</a>, and then submit via the
-          <a href="../evaluation/#apply-eval">Evaluation Application Portal</a> or open a
-          <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues/new?template=policy_submission.yml" target="_blank" rel="noopener">Policy Submission Issue</a>.
+          <strong>Two-Step Official Submission Workflow:</strong>
+          <strong>Step 1 (Private Registration):</strong> Submit the <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Official Evaluation Application Form ↗</a> (no login required; visible only to the committee) so we can coordinate verification privately via your preferred channel.
+          <strong>Step 2 (Validated GitHub PR):</strong> Self-validate your metrics JSONs and faststart H.264 MP4s with <code>python3 eval_data/validate.py --require-ffprobe</code>, review the <a href="../leaderboard/protocol/">Integrity Protocol</a>, and open a Pull Request on <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener">HumanoidDojo.github.io ↗</a> (verified automatically by GitHub Actions CI) linking your policy adapter and self-hosted checkpoint / trajectory <code>SHA256SUMS</code>.
         </div>
 
         <h2 id="sub-governance">Protocol &amp; Rules</h2>
