@@ -259,11 +259,7 @@
       const bright = lerp(0.92, 1.14, t).toFixed(2);
       bg.style.filter = `brightness(${bright})`;
     }
-    if (badge) {
-      const gap = (100 - s).toFixed(1);
-      const prefix = state.lockedModel ? `Viewing ${state.lockedModel.model} ${s.toFixed(1)}` : `Leading ${s.toFixed(1)}%`;
-      badge.textContent = `${prefix} · ${gap}% still unconquered to 100% Daybreak`;
-    }
+
   }
 
   function updateLockResetPill() {
@@ -273,7 +269,7 @@
       const m = state.track === 'real' ? 'score' : state.rankBy;
       const val = Number(state.lockedModel[m] ?? state.lockedModel.score ?? 0);
       const top = getTrackTopScore(state.track, m);
-      pill.textContent = `● Locked ${state.lockedModel.model} (${val.toFixed(1)}) · Reset to ${top.toFixed(1)} ×`;
+      pill.textContent = `${state.lockedModel.model} ×`;
       pill.hidden = false;
     } else {
       pill.hidden = true;
@@ -626,8 +622,7 @@
       </div>
       <div class="mt-grid">
         ${items.map(([k, v]) => `<span><em class="mt-k">${k}:</em> ${v}</span>`).join('')}
-      </div>
-      <div class="mt-hint">Click to lock ${Number(row[state.track === 'real' ? 'score' : state.rankBy] ?? row.score).toFixed(1)} luminance</div>`;
+      </div>`;
     tip.classList.add('visible');
   }
 
@@ -906,7 +901,7 @@
           const extUrl = r.url || getModelUrl(r.id);
           const isLocked = Boolean(state.lockedModel && state.lockedModel.id === r.id);
           return `
-          <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}${isLocked ? ' is-locked' : ''}" title="Click row to lock ${r.model} luminance · click ↗ to visit website">
+          <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}${isLocked ? ' is-locked' : ''}">
             <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
             <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
             <td><span class="type-badge type-${r.type}">${r.type}</span></td>
