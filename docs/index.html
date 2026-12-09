@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — HumanoidDojo</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Official HumanoidDojo Documentation: overview, install & download, Policy Hub, configurations, quick evaluation, GPT-6-Astra Codex & RoboExperience guide, submission, troubleshooting, and all 4 benchmarks (Main, Dex, Tac, Real)." />
+  <meta name="description" content="Official HumanoidDojo Documentation: overview, install & download, Policy Hub, configurations, quick evaluation, GPT-6-Astra RoboExperience deployment notes, submission, troubleshooting, and all 4 benchmarks (Main, Dex, Tac, Real)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -674,7 +674,7 @@
           <li><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></li>
           <li><a href="#configurations" data-page="configurations">Configurations</a></li>
           <li><a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a></li>
-          <li><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a></li>
+          <li><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra</a></li>
           <li><a href="#submission" data-page="submission">HumanoidDojo Submission</a></li>
         </ul>
       </div>
@@ -1042,7 +1042,7 @@ python3 tools/prepare_scene_bundle.py prepare   --delivery /absolute/workspaces/
                 <td><strong>GPT-6-Astra (Agent)</strong></td>
                 <td>RoboExperience</td>
                 <td><a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">zhanxch/RoboExperience</a> + IK + GR00T WBC</td>
-                <td><a href="#gpt-evaluation" data-page="gpt-evaluation">See Codex Guide →</a></td>
+                <td><a href="#gpt-evaluation" data-page="gpt-evaluation">See GPT Deployment Notes →</a></td>
               </tr>
             </tbody>
           </table>
@@ -1158,8 +1158,8 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
         <p>
           Before running evaluation, finish <a href="#install-download" data-page="install-download">Install &amp; Download</a>
           and review the frozen parameters in <a href="#configurations" data-page="configurations">Configurations</a>.
-          For agentic LLM evaluation using Codex / RoboExperience, see
-          <a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a>.
+          For agentic LLM evaluation using RoboExperience, see
+          <a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra</a>.
         </p>
 
 
@@ -1289,38 +1289,53 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
       </article>
 
       <!-- PAGE 6: GPT-6-ASTRA (CODEX & ROBOEXPERIENCE EVALUATION GUIDE) -->
-      <article class="docs-page" id="page-gpt-evaluation" data-page-id="gpt-evaluation" data-title="GPT-6-Astra (Codex)" data-group="Usage">
+      <article class="docs-page" id="page-gpt-evaluation" data-page-id="gpt-evaluation" data-title="GPT-6-Astra" data-group="Usage">
         <div class="docs-breadcrumb">Usage · Agentic Policy Evaluation</div>
-        <h1>GPT-6-Astra Evaluation (Codex &amp; RoboExperience)</h1>
+        <h1>GPT-6-Astra Evaluation with RoboExperience</h1>
         <p class="docs-lead">
-          Guide for deploying and evaluating <strong>GPT-6-Astra</strong> (or compatible OpenAI Codex / reasoning
-          agents) on <strong>HumanoidDojo-Main</strong> using
+          Implementation notes for the GPT-6-Astra <strong>high</strong> deployment on HumanoidDojo, using
           <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">RoboExperience</a>,
-          explicit inverse kinematics (IK), a 36-dimensional control interface (<code>command36</code>), and decoupled
+          IK-assisted arm targets, the 36-dimensional <code>command36</code> interface, and decoupled
           <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T WBC</a>.
         </p>
+        <div class="docs-callout docs-callout-warn">
+          <strong>Implementation scope:</strong> This section describes the evaluated HumanoidDojo-specific adapter
+          (<code>continuation-storage-v2</code>), not a turnkey feature of the upstream RoboExperience repository.
+          The upstream clone alone does not contain <code>src/roborag/benchmark_eval/</code> or the evaluation
+          entry points below. Reproduction requires the matching adapter, its dependencies, and frozen scene,
+          controller, scoring, camera, and experience snapshots. File paths below are relative to that adapter root.
+        </div>
 
         <h2 id="gpt-overview">Deployment Architecture</h2>
-        <p>
-          Our GPT-6-Astra deployment builds on
-          <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">RoboExperience</a>
-          (<code>refactor/v3-generalization</code>), reusing its structured experience representation, on-demand retrieval,
-          plan recording, and tool-based execution loop.
-        </p>
         <ul>
-          <li><strong>Shared Simulation Pipeline</strong>: Uses the identical <code>HumanoidDojo-Main</code> integration pipeline as learned policies — <strong>MuJoCo 3.3.1</strong> for physics simulation and <strong>NVIDIA Isaac Sim 5.1</strong> for RTX PathTracing visual observations.</li>
-          <li><strong>High-Reasoning Multimodal Decisions</strong>: Runs with <strong>high reasoning effort</strong>, making step-by-step decisions from ego RGB observations, robot proprioception, and structured execution feedback.</li>
-          <li><strong>2-Demo Experience Bank &amp; Online Distillation</strong>: Each task's experience bank is initialized from <strong>two expert demonstrations</strong>, from which GPT distills phase observations and operation outcomes into conditional lessons for on-demand retrieval during execution. After each valid rollout, its experience and generated lessons are appended to the task-specific bank before the next rollout begins.</li>
-          <li><strong>Strict Evaluation Integrity</strong>: <strong>No model weights are updated</strong>, and <strong>no human action intervention</strong> is introduced during evaluation.</li>
+          <li><strong>Scene integration:</strong> The adapter shares HumanoidDojo-Main's dual-engine architecture:
+            MuJoCo physics states are synchronized to Isaac Sim for camera observations. The evaluated GPT configuration
+            uses <strong>RTX real-time rendering at 640 × 360</strong> (<code>viewport_rgbd_realtime_v2</code>),
+            not the 640 × 480, 4-spp PathTracing configuration documented for the learned-policy pipeline.</li>
+          <li><strong>Model decisions:</strong> GPT-6-Astra runs with <strong>high reasoning effort</strong> through
+            a Responses-compatible HTTP endpoint. Decisions use current RGB observations, robot proprioception,
+            execution feedback, and on-demand experience retrieval. RGB-D measurement and nominal kinematics tools
+            assist model-selected targets; private object truth and scoring evidence are reserved for logging.</li>
+          <li><strong>Control:</strong> GPT submits upper-body joint targets and base commands. Under GR00T WBC,
+            upper- and lower-body control are decoupled; the controller generates waist and leg targets for tracking
+            and balance. The implementation selects <strong>SONIC for runtime task H09</strong>; other tasks use
+            GR00T. Preserve the snapshot's runtime-to-display task mapping rather than inferring it from a task number.</li>
+          <li><strong>Experience:</strong> Each task starts with <strong>two expert demonstrations</strong> represented
+            as phases, before/after observations, feedback, and conditional lessons. Valid autonomous successes,
+            failures, and budget-exhausted rollouts update that task's bank between episodes in the online protocol.
+            The bank is fixed within an episode.</li>
+          <li><strong>Evaluation integrity:</strong> No model weights are trained or updated. Evaluation actions are
+            generated by the model, with no human action intervention or expert-action replay.</li>
         </ul>
 
         <h2 id="gpt-command36">36-Dimensional Control Interface (<code>command36</code>)</h2>
         <p>
-          The model explicitly invokes an <strong>inverse kinematics (IK)</strong> tool to assist arm joint target
-          generation and submits the following zero-based 36-dimensional control vector:
+          GPT selects palm targets and uses bounded nominal <strong>inverse kinematics (IK)</strong> to obtain candidate
+          arm joint targets. It then explicitly submits the following zero-based 36-dimensional control vector;
+          IK itself never executes a motion:
         </p>
         <div class="code-card">
-          <div class="code-card-head"><span>python · Zero-based 36-DoF control command specification</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <div class="code-card-head"><span>python · Zero-based 36-dimensional control command specification</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>command36 = [
     # 0–6: Left-hand joint targets, rad
     left_hand_thumb_0_joint,
@@ -1383,145 +1398,118 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
         </div>
 
         <h2 id="gpt-protocol">Execution Contract &amp; Rollout Budget</h2>
-        <div class="docs-table-wrap">
-          <table class="docs-table">
-            <thead>
-              <tr><th>Setting</th><th>Specification</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Control Frequency</strong></td><td><code>50 Hz</code> executed in short action segments, followed by feedback-based replanning.</td></tr>
-              <tr><td><strong>Physics Stepping</strong></td><td>Paused during model inference so reasoning latency does not corrupt physical stability.</td></tr>
-              <tr><td><strong>Initial State</strong></td><td>Default initial state in a fresh environment for every rollout.</td></tr>
-              <tr><td><strong>Rollout Limits</strong></td><td>Maximum <strong>250 model calls</strong> and <strong>180 seconds</strong> of simulated execution per rollout.</td></tr>
-              <tr><td><strong>Experience Update</strong></td><td>Task-specific bank initialized from 2 expert demos; valid rollout experience &amp; lessons appended sequentially before the next rollout.</td></tr>
-              <tr><td><strong>Parallel Evaluation</strong></td><td>Independent workers run tasks in parallel, retaining model requests, token usage, action audit logs, scores, and trajectories for rendering.</td></tr>
-            </tbody>
-          </table>
+        <div class="docs-table-wrap"><table class="docs-table">
+          <thead><tr><th>Setting</th><th>Evaluated adapter behavior</th></tr></thead>
+          <tbody>
+            <tr><td>Control</td><td>50 Hz; 1–100 control steps per tool execution (at most 2 seconds), then feedback-based replanning. Control steps are distinct from MuJoCo physics substeps.</td></tr>
+            <tr><td>Inference</td><td>Physics pauses during model calls and retry backoff. Simulation time and monotonic elapsed time are logged separately.</td></tr>
+            <tr><td>Initial state</td><td>Fresh default physical state, seed 0, no additional randomization; initial-state hashes check repeat consistency. Renderer reuse must restore the episode's initial visual state.</td></tr>
+            <tr><td>Budget</td><td>250 model request attempts, including retry attempts; 180 seconds of simulated execution (9,000 control steps). No rollout wall-clock cap; individual requests have a configured timeout.</td></tr>
+            <tr><td>Action validation</td><td>Require a recorded plan and current observation ID; validate full commands and limits before execution. Invalid commands are rejected without advancing physics.</td></tr>
+            <tr><td>Experience updates</td><td>Seal and validate the recording, generate lessons, and verify the committed memory version before starting the next episode. Infrastructure errors and interrupted runs are retained separately.</td></tr>
+            <tr><td>Reproducibility</td><td>Retain task mappings, actual prompts, source/snapshot hashes, per-round memory versions, API usage, scores, and trajectories. Task-specific prompt additions and controller exceptions must remain explicit.</td></tr>
+          </tbody>
+        </table></div>
+        <p>These are the GPT adapter's recorded settings. Sharing the scene-integration architecture does not imply
+          identical cameras, initial-state slots, rollout counts, or scoring versions across all policy experiments.
+          Use the actual run manifests and ledger for denominators; do not infer 20 completed trials per task from
+          the general submission protocol.</p>
+
+        <h2 id="gpt-codex-tutorial">Implementation Entry Points &amp; Configuration</h2>
+        <p>The evaluated runner is a Python HTTP/tool loop, not a Codex CLI session. Its model and reasoning effort
+          are set in <code>src/roborag/benchmark_eval/model_loop.py</code>. Changing a Codex configuration file does
+          not configure this runner.</p>
+<div class="code-card">
+          <div class="code-card-head"><span>bash · Adapter credential configuration (replace paths and endpoint)</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># Point to the matching installed adapter, not an upstream-only clone.
+export ROBOEXPERIENCE_ADAPTER=&quot;/absolute/path/to/matching-adapter&quot;
+# Use your authorized Responses-compatible endpoint and an existing private key file.
+export EXPERIMENT_BASE_URL=&quot;https://your-authorized-endpoint.example/v1&quot;
+export ROBORSI_KEY_FILE=&quot;/absolute/private/api-key.txt&quot;
+# EXPERIMENT_API_KEY is also supported; it takes precedence over the key file.
+# OPENAI_API_KEY alone is not read by this adapter.</code></pre>
         </div>
-
-        <h2 id="gpt-codex-tutorial">Codex / Agentic Calling Tutorial</h2>
-        <p>
-          Follow these steps to wire OpenAI Codex (or an OpenAI Responses API reasoning agent) into RoboExperience and
-          the assembled <code>full40-render-control</code> HumanoidDojo-Main environment.
-        </p>
-
-        <h3>Step 1: Prepare RoboExperience &amp; HumanoidDojo-Main Scene</h3>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># 1. Clone RoboExperience on the v3-generalization branch
-git clone -b refactor/v3-generalization https://github.com/zhanxch/RoboExperience.git /absolute/workspaces/RoboExperience
-cd /absolute/workspaces/RoboExperience
-
-# 2. Ensure full40-render-control + GR00T-WholeBodyControl ONNX policies are assembled
-#    (Run from HumanoidDojo-Benchmark; fetches GR00T-WholeBodyControl-Balance/Walk.onnx automatically)
-python3 /path/to/HumanoidDojo-Benchmark/tools/prepare_scene_bundle.py prepare   --delivery /absolute/workspaces/full40-render-control</code></pre>
+        <div class="docs-table-wrap"><table class="docs-table">
+          <thead><tr><th>Adapter file</th><th>Responsibility</th></tr></thead><tbody>
+            <tr><td><code>scripts/benchmark_online.py</code></td><td>Single-episode and experience-learning entry points.</td></tr>
+            <tr><td><code>src/roborag/benchmark_eval/model_loop.py</code></td><td>Responses requests, tool results, context compression, retry accounting, and token logging.</td></tr>
+            <tr><td><code>src/roborag/benchmark_eval/tools.py</code></td><td>Observation, retrieval, planning, nominal IK, and validated action tools.</td></tr>
+            <tr><td><code>src/roborag/benchmark_eval/expert_stages.py</code></td><td>Historical observation extraction, phase segmentation, and API-generated lessons.</td></tr>
+            <tr><td><code>src/roborag/benchmark_eval/expert_online.py</code></td><td>Two-expert initialization, infrastructure preflight, and autonomous online trials.</td></tr>
+            <tr><td><code>src/roborag/benchmark_eval/online_pipeline.py</code></td><td>Recording validation and transactional experience updates between episodes.</td></tr>
+            <tr><td><code>resource_recovery.py</code></td><td>Resource-aware two-worker continuation queue and recovery for the retained batch.</td></tr>
+          </tbody>
+        </table></div>
+        <p>The following is the actual single-episode CLI shape. It assumes a fully prepared installation and a
+          task snapshot already bound to the intended experience bank. It does not construct a dataset, initialize
+          the queue, or automatically perform the subsequent learning transaction.</p>
+<div class="code-card">
+          <div class="code-card-head"><span>bash · Single episode in an already prepared adapter installation</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>cd &quot;$ROBOEXPERIENCE_ADAPTER&quot;
+python3 scripts/benchmark_online.py single \
+  --snapshot /absolute/path/to/prepared-task-snapshot \
+  --task H02 \
+  --output /absolute/path/to/new-batch/episodes/H02/round-01
+# The output directory must be new. Use the prepared adapter&#x27;s Python environment.
+# Budget and camera settings come from the frozen adapter/snapshot, not CLI flags here.</code></pre>
         </div>
+        <h2 id="gpt-experience">Two-Demonstration Experience Construction</h2>
+        <p>Bind each complete demonstration to its task, source trajectory, images, provenance, and validation label.
+          GPT first describes chronological evidence, then organizes it into 2–8 contiguous phases and generates
+          1–3 conditional lessons per phase from the before/after images. Lessons record when a recommendation
+          applies, what to check next, and supporting source frames; observations and causal hypotheses remain
+          distinct. The adapter stores these records in the structured experience graph and retrieval packets.
+          A visual completion label is not a claim of success under a newer native scorer.</p>
+        <p>Initialize each task with exactly two expert episodes. The preparation step performs an infrastructure
+          preflight, not a supervised demonstration or an autonomous experience-construction rollout. During
+          evaluation, retrieve and read historical evidence on demand, then plan new actions from current observations.
+          The expert trajectory is reference evidence, not an executable replay.</p>
 
-        <h3>Step 2: Configure Codex CLI / OpenAI Reasoning Credentials</h3>
-        <p>
-          Install OpenAI Codex CLI (or the Python <code>openai</code> SDK) and pin high reasoning effort:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># Install Codex CLI (Node.js 22+) or OpenAI Python SDK
-npm install -g @openai/codex
-# or: pip install -U openai
+        <h2 id="gpt-tools">Actual Tool-Based Execution</h2>
+        <p><code>solve_palm_target</code> performs bounded nominal IK for a model-selected palm position in the torso
+          frame, with a held or explicitly supplied orientation (or explicitly requested free orientation).
+          It changes only the selected arm's candidate targets and does not execute them.
+          <strong>It provides no scene collision check, collision-free guarantee, or grasp-stability guarantee.</strong></p>
+<div class="code-card">
+          <div class="code-card-head"><span>python · Actual tool signatures (interface reference, not a standalone runner)</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>solve_palm_target(
+    side, position_torso, quaternion_wxyz=None,
+    max_joint_change=0.5, orientation=&quot;hold&quot;,
+)
+# Returns a candidate command36 when the nominal IK checks permit it.
 
-# Export API credentials (never commit keys into Git)
-export OPENAI_API_KEY="sk-..."
-export HUMANOIDDOJO_SCENE_DIR="/absolute/workspaces/full40-render-control/bundle"
-export ROBOEXPERIENCE_DIR="/absolute/workspaces/RoboExperience"</code></pre>
+execute_target(command, steps, intent, observation_id)
+# Interpolates from the last accepted command to the model&#x27;s command36
+# over 1..100 control ticks; the binary turning flag changes immediately.
+
+execute_chunk(actions, intent, observation_id)
+# Executes 1..100 explicit command36 rows at 50 Hz after validation.</code></pre>
         </div>
-        <div class="code-card">
-          <div class="code-card-head"><span>toml · ~/.codex/config.toml (high reasoning effort)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>model = "gpt-6-astra"          # Or your target OpenAI reasoning/Codex model ID
-model_reasoning_effort = "high"
-approval_policy = "never"      # Non-interactive automated benchmark workers</code></pre>
-        </div>
+        <p>The full tool set also includes <code>observe</code>, <code>retrieve_evidence</code>,
+          <code>read_action_reference</code>, <code>record_plan</code>, <code>measure_pixels</code>, and
+          <code>nominal_kinematics</code>. Tool schemas are read from the server at runtime. Calls and tool outputs
+          remain in the conversation, with current observations distinguished from historical images;
+          <code>parallel_tool_calls=False</code>. Retryable API failures consume the same model-call budget.
+          An uncertain or partially executed action is not blindly retried.</p>
 
-        <h3>Step 3: Initialize the 2-Demo Experience Bank</h3>
-        <p>
-          Select two expert demonstrations per task from <code>HumanoidLab/HumanoidDojo</code> and distill their phase
-          observations and operation outcomes into conditional lessons inside your task experience bank before launching
-          rollout 1:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · Example non-interactive Codex distillation call</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>codex exec   --config model_reasoning_effort=high   --sandbox read-only   "Distill the two expert demonstrations under /absolute/workspace/humanoiddojo-dataset/H01/ into RoboExperience conditional lessons (phase observations, grasp/navigation preconditions, and failure recovery rules) and write JSON to /absolute/workspaces/exp_bank/H01_init.json."</code></pre>
-        </div>
-
-        <h3>Step 4: Tool-Based Execution Loop Adapter (IK + <code>command36</code> + GR00T WBC)</h3>
-        <p>
-          Expose two deterministic tools to the reasoning model — <code>solve_arm_ik</code> (computes collision-checked
-          7-DoF arm targets from SE(3) end-effector poses) and <code>execute_command36</code> (steps MuJoCo + Isaac Sim
-          at 50 Hz with decoupled GR00T WBC while pausing physics during model calls):
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>python · Reference adapter loop (pauses physics during inference)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>import json
-from pathlib import Path
-from openai import OpenAI
-
-MAX_MODEL_CALLS = 250
-MAX_SIM_SECONDS = 180.0
-CONTROL_HZ = 50
-
-client = OpenAI()
-
-def run_task_rollout(env, exp_bank, task_id: str, out_dir: Path):
-    """Run one fresh HumanoidDojo-Main episode with paused-physics tool loop."""
-    obs = env.reset_default(task_id)   # Fresh environment, default initial state
-    sim_time = 0.0
-    calls = 0
-    audit_log, token_log = [], []
-
-    lessons = exp_bank.retrieve(task_id=task_id, observation=obs)
-
-    while calls &lt; MAX_MODEL_CALLS and sim_time &lt; MAX_SIM_SECONDS and not env.done:
-        # Physics is PAUSED while waiting for GPT-6-Astra reasoning
-        response = client.responses.create(
-            model="gpt-6-astra",
-            reasoning={"effort": "high"},
-            input=build_multimodal_prompt(obs, lessons, sim_time, calls),
-            tools=[SOLVE_ARM_IK_TOOL, EXECUTE_COMMAND36_TOOL],
-        )
-        calls += 1
-        token_log.append(response.usage.model_dump())
-
-        for tool_call in extract_tool_calls(response):
-            if tool_call.name == "solve_arm_ik":
-                ik_q = env.solve_arm_ik(**tool_call.arguments)
-                feed_tool_result(tool_call.id, ik_q)
-            elif tool_call.name == "execute_command36":
-                cmd36 = tool_call.arguments["command36"]   # Len 36, exact asymmetric hand order
-                duration_s = tool_call.arguments["duration_s"]
-                assert len(cmd36) == 36
-                # Executes at 50 Hz with decoupled GR00T WBC for waist/legs
-                obs, feedback, dt = env.step_segment_groot_wbc(cmd36, duration_s, hz=CONTROL_HZ)
-                sim_time += dt
-                audit_log.append({"call": calls, "sim_s": sim_time, "cmd36": cmd36, "feedback": feedback})
-
-    outcome = env.finalize_score()     # Stage-wise PS + strict SR
-    save_worker_artifacts(out_dir, outcome, audit_log, token_log, env.trajectory)
-    if outcome["valid"]:
-        exp_bank.append_rollout_and_distill(task_id, audit_log, outcome)
-    return outcome</code></pre>
-        </div>
-
-        <h3>Step 5: Parallel Workers &amp; Audit Artifacts</h3>
-        <p>
-          Launch independent task workers across available GPUs/processes (one isolated environment &amp; output
-          directory per worker) so each task updates its own experience bank sequentially across rollouts without
-          cross-worker contention:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · Parallel worker launch pattern</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># Run independent workers per task in parallel; retain requests, tokens, audit logs, scores &amp; trajectories
-for TASK in H01 H02 O01 R01 I01; do
-  python3 run_gpt_worker.py     --task "$TASK"     --scene-dir "$HUMANOIDDOJO_SCENE_DIR"     --exp-bank "/absolute/workspaces/exp_bank/${TASK}.json"     --output "/absolute/workspaces/gpt_runs/${TASK}"     --max-calls 250     --max-sim-s 180 &amp;
-done
-wait</code></pre>
-        </div>
+        <h2 id="gpt-workers">Worker Scheduling, Scoring &amp; Audit Artifacts</h2>
+        <p>Use the prepared queue coordinator rather than launching one unbounded background process per task.
+          The retained continuation configuration uses two concurrent task workers, atomic database claims, resource
+          admission checks, and isolated episode outputs and task memories. Completed tasks release capacity for the
+          next queued task; an API or lessons recovery must not duplicate already executed physical actions.</p>
+        <p>Each valid episode must finish recording and pass validation before lessons are generated and the next
+          memory version is committed. The next episode uses that committed version. The online protocol enables
+          updates from successful as well as failed and budget-exhausted episodes; errors and interruptions remain
+          separate from physical failures.</p>
+        <p>Online termination and success use the native scorer's lifecycle, including its finish interface.
+          The archived December 3 stage-completion scores were computed separately by
+          <code>process_score_20261203.py</code> from sealed phase verdicts using the supplied native aggregation rules.
+          This is <strong>offline reaggregation, not a replay through newer observers</strong>. Keep the online verdict,
+          scoring version, task mapping, and offline process score distinguishable in reports.</p>
+        <p>Retain model requests/responses and token usage, plans and experience citations, action acceptance/rejection
+          and execution receipts, simulation and monotonic timestamps, native scores and termination reasons,
+          initial/final states, and robot/object trajectories with rendering resources. Automatic video generation
+          is disabled in the continuation configuration; retained states support later offline rendering.</p>
         <div class="docs-pager" data-pager></div>
       </article>
 
