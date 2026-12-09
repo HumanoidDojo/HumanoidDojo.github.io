@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    - 5-stage strictly monotonic 16:9 obsidian-gold mountain plates
      (0 pure black -> 22 deep indigo -> 44 first light -> 72 twilight -> 100 dawn)
-   - Screen-masked rotating fractal Milky Way + 460 orbiting stars (Galactic Dawn)
+   - Screen-masked rotating fractal Milky Way + 460 orbiting stars (星河天明)
    - 4 distinct geological rock-hugging ascent ridges sharing 100 · FIRST LIGHT:
        * sim  (Main): West Arête          (outer-left sunlit skyline ridge)
        * dex  (Dex):  SW Central Buttress (inner-left golden spine)
@@ -133,12 +133,42 @@
     return base + rel;
   }
 
-  function loadImg(src) {
+  function loadImg(src, retries = 3) {
     return new Promise((res, rej) => {
-      const im = new Image();
-      im.onload = () => res(im);
-      im.onerror = rej;
-      im.src = src;
+      let attempt = 0;
+      const tryOnce = () => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => res(im);
+        im.onerror = () => {
+          attempt += 1;
+          if (attempt <= retries) {
+            const sep = src.includes('?') ? '&' : '?';
+            const delay = attempt * 450;
+            setTimeout(() => tryOnceWith(`${src}${sep}r=${attempt}`), delay);
+          } else {
+            rej(new Error(`Failed to load ${src}`));
+          }
+        };
+        im.src = src;
+      };
+      const tryOnceWith = url => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => res(im);
+        im.onerror = () => {
+          attempt += 1;
+          if (attempt <= retries) {
+            const sep = src.includes('?') ? '&' : '?';
+            const delay = attempt * 500;
+            setTimeout(() => tryOnceWith(`${src}${sep}r=${attempt}`), delay);
+          } else {
+            rej(new Error(`Failed to load ${url}`));
+          }
+        };
+        im.src = url;
+      };
+      tryOnce();
     });
   }
 
@@ -439,29 +469,71 @@
     }
 
     _loadAssets() {
-      const ver = '20261208b';
-      const loaders = [
-        ...KEY_SCORES.map(s =>
-          loadImg(assetUrl(`assets/daybreak/full_s${String(s).padStart(3, '0')}.jpg?v=${ver}`))
-            .then(im => { this.fullImgs[s] = im; })
-            .catch(() => {})
-        ),
-        loadImg(assetUrl(`assets/daybreak/sky_mask.png?v=${ver}`))
-          .then(im => { this.skyMaskImg = im; })
-          .catch(() => {}),
-        loadImg(assetUrl(`assets/daybreak/milky_way_fractal_1600.png?v=${ver}`))
-          .then(im => { this.mwImg = im; })
+      const ver = '20261209q';
+      const isCompact = (window.innerWidth || 1200) <= 820;
+      const platePrefix = isCompact ? 'm_s' : 'full_s';
+      const mwFile = isCompact ? 'm_milky_way.jpg' : 'milky_way_fractal_1600.png';
+
+      const loadPlate = s =>
+        loadImg(assetUrl(`assets/daybreak/${platePrefix}${String(s).padStart(3, '0')}.jpg?v=${ver}`), 3)
+          .then(im => {
+            this.fullImgs[s] = im;
+            this.assetsReady = true;
+            this._drawFrame(this._nowSec(), 0.016);
+          })
+          .catch(() => {});
+
+      // Priority 1: active resting bracket (22 & 44) + tiny 19KB sky mask for instant first paint
+      const prio = [
+        loadPlate(22),
+        loadPlate(44),
+        loadImg(assetUrl(`assets/daybreak/sky_mask.png?v=${ver}`), 3)
+          .then(im => {
+            this.skyMaskImg = im;
+            this._drawFrame(this._nowSec(), 0.016);
+          })
           .catch(() => {})
       ];
-      Promise.all(loaders).then(() => {
-        this.assetsReady = true;
-        if (new URLSearchParams(window.location.search).get('summit') === '1') {
-          this._enterSummit();
-        } else {
-          this.displayScore = this.targetScore;
-        }
-        this._drawFrame(this._nowSec(), 0.016);
+
+      // Priority 2: remaining dawn plates & Milky Way
+      const restScores = [0, 72, 100];
+      Promise.all(prio).then(() => {
+        const restLoaders = [
+          ...restScores.map(loadPlate),
+          loadImg(assetUrl(`assets/daybreak/${mwFile}?v=${ver}`), 3)
+            .then(im => {
+              this.mwImg = im;
+              this._drawFrame(this._nowSec(), 0.016);
+            })
+            .catch(() => {})
+        ];
+        Promise.all(restLoaders).then(() => {
+          this.assetsReady = true;
+          if (new URLSearchParams(window.location.search).get('summit') === '1') {
+            this._enterSummit();
+          } else {
+            this.displayScore = this.targetScore;
+          }
+          this._drawFrame(this._nowSec(), 0.016);
+        });
       });
+    }
+
+    _nearestLoadedPlate(targetScore) {
+      let best = null;
+      let bestDist = Infinity;
+      for (let i = 0; i < KEY_SCORES.length; i++) {
+        const ks = KEY_SCORES[i];
+        const im = this.fullImgs[ks];
+        if (im) {
+          const d = Math.abs(ks - targetScore);
+          if (d < bestDist) {
+            bestDist = d;
+            best = im;
+          }
+        }
+      }
+      return best;
     }
 
     _unitText() {
@@ -1407,19 +1479,25 @@
 
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1.0;
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, CW, CH);
-
-      if (this.fullImgs[s0]) {
-        ctx.drawImage(this.fullImgs[s0], 0, 0, CW, CH);
+      const img0 = this.fullImgs[s0] || this._nearestLoadedPlate(s);
+      const img1 = this.fullImgs[s1] || null;
+      if (img0) {
+        ctx.drawImage(img0, 0, 0, CW, CH);
+        if (img1 && img1 !== img0 && frac > 0.002 && k1 !== k0) {
+          ctx.globalAlpha = frac;
+          ctx.drawImage(img1, 0, 0, CW, CH);
+          ctx.globalAlpha = 1.0;
+        }
+      } else {
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, CH);
+        bgGrad.addColorStop(0, '#040915');
+        bgGrad.addColorStop(0.55, '#0b162c');
+        bgGrad.addColorStop(1, '#070b14');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, CW, CH);
       }
-      if (this.fullImgs[s1] && frac > 0.002 && k1 !== k0) {
-        ctx.globalAlpha = frac;
-        ctx.drawImage(this.fullImgs[s1], 0, 0, CW, CH);
-        ctx.globalAlpha = 1.0;
-      }
 
-      // 2. Screen-masked rotating fractal Milky Way + 460 orbiting stars (Galactic Dawn)
+      // 2. Screen-masked rotating fractal Milky Way + 460 orbiting stars (星河天明)
       if (this.skyMode === 'stars' && this.skyMaskImg) {
         const mwVis = s <= 0 ? 1.0 : s >= 68 ? 0.0 : Math.pow(1.0 - s / 68.0, 1.35);
         if (mwVis > 0.008) {
