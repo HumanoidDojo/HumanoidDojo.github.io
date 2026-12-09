@@ -309,6 +309,8 @@
       this.previewPause = 0;
       this.climbSparks = [];
       this.summitFlash = 0;
+      this.summitShake = 0;
+      this._lastHapticScore = -10;
       this.trailStyle = 'c'; // 3D tapered ribbon only
       this.skyMode = 'stars';
 
@@ -428,6 +430,9 @@
       this.previewPause = 0;
       this.climbSparks = [];
       this.summitFlash = 0;
+      this.summitShake = 0;
+      this._lastHapticScore = 0;
+      try { if (navigator.vibrate) navigator.vibrate(14); } catch {}
       if (this.elSlogan) this.elSlogan.classList.remove('visible');
       if (this.elDockSep) this.elDockSep.hidden = true;
       if (this.elLiveBtn) this.elLiveBtn.hidden = true;
@@ -446,6 +451,8 @@
       this.displayScore = 100;
       if (wasPlaying) {
         this.summitFlash = 1.0;
+        this.summitShake = 1.0;
+        try { if (navigator.vibrate) navigator.vibrate([22, 40, 50]); } catch {}
         // Burst of celebratory golden dawn embers rising from the summit peak
         for (let i = 0; i < 24; i++) {
           const ang = -Math.PI * (0.12 + Math.random() * 0.76);
@@ -1453,32 +1460,53 @@
       const [tx, ty] = routeTangent(this.track, frac);
       const angle = Math.atan2(ty * SY, tx * SX);
       const steep = Math.max(0, Math.min(1, -ty));
+      const summitTension = frac > 0.72 ? (frac - 0.72) / 0.28 : 0;
       const speedFactor = typeof this._ascentSpeedNorm === 'number'
         ? this._ascentSpeedNorm
         : (0.45 + 0.55 * Math.sin(frac * Math.PI));
-      const pulse = 0.84 + 0.16 * Math.sin(tSec * 7.5);
+
+      // Tactile multi-frequency organic micro-vibration (subtle hum on flats, intense effort shudder on steep rock & summit push!)
+      const vibAmp = 0.85 + 2.35 * Math.pow(steep, 1.1) + 1.55 * summitTension;
+      const nx = -ty;
+      const ny = tx;
+      const nWave =
+        Math.sin(tSec * 33.0) * 0.50 +
+        Math.sin(tSec * 57.3 + 1.1) * 0.32 +
+        Math.sin(tSec * 91.7 + 2.4) * 0.18;
+      const tWave =
+        Math.sin(tSec * 26.4 + 0.7) * 0.60 +
+        Math.sin(tSec * 64.1 + 2.9) * 0.40;
+      const jx = lx + nx * nWave * vibAmp + tx * tWave * vibAmp * 0.45;
+      const jy = ly + ny * nWave * vibAmp + ty * tWave * vibAmp * 0.45;
+
+      // Subtle high-frequency energy flicker paired with vibration
+      const pulse = 0.78 + 0.14 * Math.sin(tSec * 8.2) + 0.08 * Math.sin(tSec * 37.5);
+
+      // Gentle rhythmic mobile haptic taps on steeper climb segments (graceful no-op on desktop/iOS)
+      if (s - this._lastHapticScore >= (steep > 0.55 ? 8 : 14)) {
+        this._lastHapticScore = s;
+        try { if (navigator.vibrate) navigator.vibrate(steep > 0.55 ? 12 : 7); } catch {}
+      }
 
       // Spawn organic golden stardust embers shedding backward & upward (denser effort sparks on steeper faces!)
-      const spawnCount = Math.max(1, Math.round(dt * (48 + 34 * speedFactor + 36 * steep)));
-      for (let i = 0; i < spawnCount && this.climbSparks.length < 72; i++) {
-        const spread = (Math.random() - 0.5) * 0.95;
-        const backSpeed = 16 + Math.random() * 44 * speedFactor;
-        const nx = -ty;
-        const ny = tx;
+      const spawnCount = Math.max(1, Math.round(dt * (42 + 28 * speedFactor + 48 * steep + 26 * summitTension)));
+      for (let i = 0; i < spawnCount && this.climbSparks.length < 84; i++) {
+        const spread = (Math.random() - 0.5) * (0.95 + 0.45 * steep);
+        const backSpeed = 14 + Math.random() * (34 * speedFactor + 20 * steep);
         this.climbSparks.push({
-          x: lx - tx * (Math.random() * 6) + (Math.random() - 0.5) * 3.5,
-          y: ly - ty * (Math.random() * 6) + (Math.random() - 0.5) * 3.5,
-          vx: -tx * backSpeed + nx * spread * 24 + (Math.random() - 0.5) * 14,
-          vy: -ty * backSpeed + ny * spread * 18 - (14 + Math.random() * 22),
+          x: jx - tx * (Math.random() * 5) + (Math.random() - 0.5) * 3.5,
+          y: jy - ty * (Math.random() * 5) + (Math.random() - 0.5) * 3.5,
+          vx: -tx * backSpeed + nx * spread * 28 + (Math.random() - 0.5) * 18,
+          vy: -ty * backSpeed + ny * spread * 20 - (14 + Math.random() * 24),
           life: 0,
-          maxLife: 0.45 + Math.random() * 0.72,
-          size: 0.75 + Math.random() * 1.75,
+          maxLife: 0.52 + Math.random() * 0.85,
+          size: 0.75 + Math.random() * 1.85,
           ph: Math.random() * Math.PI * 2
         });
       }
 
-      const cx = lx * SX;
-      const cy = ly * SY;
+      const cx = jx * SX;
+      const cy = jy * SY;
 
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
@@ -1531,11 +1559,12 @@
 
       ctx.restore();
 
-      // Iconic star beacon + dynamic breathing rings & vertical pillar
-      const ltw = 0.72 + 0.28 * Math.sin(tSec * 4.6);
-      this._draw3DHorizontalRings(lx, ly, 42 + 12 * speedFactor, tSec + 0.35, 0.78 + 0.22 * pulse);
-      this._drawVerticalPillar(lx, ly, 56 + 16 * speedFactor, 2.2, 0.80 + 0.20 * pulse);
-      this._drawBeacon(lx, ly, 3.3 + 0.6 * speedFactor, ltw, tSec * 0.65, true, 1.12);
+      // Iconic star beacon + vibrating dynamic rings & vertical pillar
+      const ltw = 0.68 + 0.24 * Math.sin(tSec * 5.2) + 0.08 * Math.sin(tSec * 39.0);
+      const ringTremor = 1.0 + nWave * (0.04 + 0.05 * steep);
+      this._draw3DHorizontalRings(jx, jy, (40 + 12 * speedFactor + 6 * steep) * ringTremor, tSec + 0.35, 0.78 + 0.22 * pulse);
+      this._drawVerticalPillar(jx, jy, 54 + 16 * speedFactor + 10 * summitTension, 2.2, 0.80 + 0.20 * pulse);
+      this._drawBeacon(jx, jy, 3.25 + 0.65 * speedFactor + 0.35 * steep, ltw, tSec * 0.65, true, 1.12);
     }
 
     _updateAndDrawSparks(tSec, dt) {
@@ -1632,15 +1661,16 @@
         if (this.previewState === 'playing') {
           const curFrac = Math.max(0, Math.min(1, this.previewScore / 100));
           const [, ty] = routeTangent(this.track, curFrac);
-          // Physical alpine slope speed: steep cliffs climb slower (~7.5 pts/s), gentler benches surge (~24 pts/s)
+          // Slower, dramatic alpine slope physics (~11-13s total):
+          // gentle benches glide ~11-13 pts/s, steep rock & summit push slow down to ~3.2-4.8 pts/s
           const steep = Math.max(0, Math.min(1, -ty));
-          const launch = 0.58 + 0.42 * Math.min(1, this.previewScore / 10);
-          const summitGrip = this.previewScore > 86
-            ? 1.0 - 0.34 * ((this.previewScore - 86) / 14)
+          const launch = 0.55 + 0.45 * Math.min(1, this.previewScore / 10);
+          const summitGrip = this.previewScore > 82
+            ? 1.0 - 0.42 * ((this.previewScore - 82) / 18)
             : 1.0;
-          const rawRate = (25.5 - 17.5 * Math.pow(steep, 1.15)) * launch * summitGrip;
-          const rate = Math.max(5.8, Math.min(26.0, rawRate));
-          this._ascentSpeedNorm = Math.max(0.15, Math.min(1.0, (rate - 5.8) / 20.2));
+          const rawRate = (13.6 - 9.6 * Math.pow(steep, 1.15)) * launch * summitGrip;
+          const rate = Math.max(2.9, Math.min(13.8, rawRate));
+          this._ascentSpeedNorm = Math.max(0.12, Math.min(1.0, (rate - 2.9) / 10.9));
           this.previewScore = Math.min(100, this.previewScore + rate * dt);
           if (this.previewScore >= 100) {
             this._enterSummit();
@@ -1677,6 +1707,18 @@
         this.ctx = this.displayCtx;
       }
       const ctx = this.ctx;
+
+      // Subtle damped micro-shake on summit ignition (0.35s) for tactile impact
+      let didShake = false;
+      if (this.summitShake > 0.008) {
+        this.summitShake = Math.max(0, this.summitShake - dt * 2.6);
+        const amp = this.summitShake * this.summitShake * 4.5 * SX;
+        const shX = Math.sin(tSec * 72.0) * amp;
+        const shY = Math.cos(tSec * 86.0) * amp * 0.85;
+        ctx.save();
+        ctx.translate(shX, shY);
+        didShake = true;
+      }
 
       // 1. 5-stage strictly monotonic obsidian-gold plate crossfade
       let k0 = 0;
@@ -1856,6 +1898,10 @@
         this._draw3DHorizontalRings(APEX_X, APEX_Y, 44, tSec, ((s - 92) / 8.0) * 0.95);
       }
       this._drawBeacon(APEX_X, APEX_Y, nearSummit ? 3.8 : 2.35, stw, tSec * 0.35 + 0.5, true, nearSummit ? 1.15 : 0.82);
+
+      if (didShake) {
+        ctx.restore();
+      }
 
       // Blit undistorted cropped mobile camera region to visible canvas
       if (cam.isMobileCrop && this.sceneCanvas) {
