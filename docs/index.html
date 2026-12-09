@@ -1381,7 +1381,7 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
           plan recording, and tool-based execution loop.
         </p>
         <ul>
-          <li><strong>Shared Simulation Pipeline</strong>: Uses the identical <code>HumanoidDojo-Main</code> integration pipeline as learned policies — <strong>MuJoCo 3.3.1</strong> for physics simulation and <strong>NVIDIA Isaac Sim 5.1</strong> for RTX PathTracing visual observations.</li>
+          <li><strong>Shared Simulation Pipeline</strong>: Uses the identical <code>HumanoidDojo-Main</code> integration pipeline as learned policies — <strong>MuJoCo 3.3.1</strong> for physics simulation and <strong>NVIDIA Isaac Sim 5.1</strong> for RTX real-time visual observations.</li>
           <li><strong>High-Reasoning Multimodal Decisions</strong>: Runs with <strong>high reasoning effort</strong>, making step-by-step decisions from ego RGB observations, robot proprioception, and structured execution feedback.</li>
           <li><strong>2-Demo Experience Bank &amp; Online Distillation</strong>: Each task's experience bank is initialized from <strong>two expert demonstrations</strong>, from which GPT distills phase observations and operation outcomes into conditional lessons for on-demand retrieval during execution. After each valid rollout, its experience and generated lessons are appended to the task-specific bank before the next rollout begins.</li>
           <li><strong>Strict Evaluation Integrity</strong>: <strong>No model weights are updated</strong>, and <strong>no human action intervention</strong> is introduced during evaluation.</li>
@@ -1472,129 +1472,6 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
           </table>
         </div>
 
-        <h2 id="gpt-codex-tutorial">Codex / Agentic Calling Tutorial</h2>
-        <p>
-          Follow these steps to wire OpenAI Codex (or an OpenAI Responses API reasoning agent) into RoboExperience and
-          the assembled <code>full40-render-control</code> HumanoidDojo-Main environment.
-        </p>
-
-        <h3 id="gpt-step1">Step 1: Prepare RoboExperience &amp; HumanoidDojo-Main Scene</h3>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># 1. Clone RoboExperience on the v3-generalization branch
-git clone -b refactor/v3-generalization https://github.com/zhanxch/RoboExperience.git /absolute/workspaces/RoboExperience
-cd /absolute/workspaces/RoboExperience
-
-# 2. Ensure full40-render-control + GR00T-WholeBodyControl ONNX policies are assembled
-#    (Run from HumanoidDojo-Benchmark; fetches GR00T-WholeBodyControl-Balance/Walk.onnx automatically)
-python3 /path/to/HumanoidDojo-Benchmark/tools/prepare_scene_bundle.py prepare   --delivery /absolute/workspaces/full40-render-control</code></pre>
-        </div>
-
-        <h3 id="gpt-step2">Step 2: Configure Codex CLI / OpenAI Reasoning Credentials</h3>
-        <p>
-          Install OpenAI Codex CLI (or the Python <code>openai</code> SDK) and pin high reasoning effort:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># Install Codex CLI (Node.js 22+) or OpenAI Python SDK
-npm install -g @openai/codex
-# or: pip install -U openai
-
-# Export API credentials (never commit keys into Git)
-export OPENAI_API_KEY="sk-..."
-export HUMANOIDDOJO_SCENE_DIR="/absolute/workspaces/full40-render-control/bundle"
-export ROBOEXPERIENCE_DIR="/absolute/workspaces/RoboExperience"</code></pre>
-        </div>
-        <div class="code-card">
-          <div class="code-card-head"><span>toml · ~/.codex/config.toml (high reasoning effort)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>model = "gpt-6-astra"          # Or your target OpenAI reasoning/Codex model ID
-model_reasoning_effort = "high"
-approval_policy = "never"      # Non-interactive automated benchmark workers</code></pre>
-        </div>
-
-        <h3 id="gpt-step3">Step 3: Initialize the 2-Demo Experience Bank</h3>
-        <p>
-          Select two expert demonstrations per task from <code>HumanoidLab/HumanoidDojo</code> and distill their phase
-          observations and operation outcomes into conditional lessons inside your task experience bank before launching
-          rollout 1:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · Example non-interactive Codex distillation call</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>codex exec   --config model_reasoning_effort=high   --sandbox read-only   "Distill the two expert demonstrations under /absolute/workspace/humanoiddojo-dataset/H01/ into RoboExperience conditional lessons (phase observations, grasp/navigation preconditions, and failure recovery rules) and write JSON to /absolute/workspaces/exp_bank/H01_init.json."</code></pre>
-        </div>
-
-        <h3 id="gpt-step4">Step 4: Tool-Based Execution Loop Adapter (IK + <code>command36</code> + GR00T WBC)</h3>
-        <p>
-          Expose two deterministic tools to the reasoning model — <code>solve_arm_ik</code> (computes collision-checked
-          7-DoF arm targets from SE(3) end-effector poses) and <code>execute_command36</code> (steps MuJoCo + Isaac Sim
-          at 50 Hz with decoupled GR00T WBC while pausing physics during model calls):
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>python · Reference adapter loop (pauses physics during inference)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>import json
-from pathlib import Path
-from openai import OpenAI
-
-MAX_MODEL_CALLS = 250
-MAX_SIM_SECONDS = 180.0
-CONTROL_HZ = 50
-
-client = OpenAI()
-
-def run_task_rollout(env, exp_bank, task_id: str, out_dir: Path):
-    """Run one fresh HumanoidDojo-Main episode with paused-physics tool loop."""
-    obs = env.reset_default(task_id)   # Fresh environment, default initial state
-    sim_time = 0.0
-    calls = 0
-    audit_log, token_log = [], []
-
-    lessons = exp_bank.retrieve(task_id=task_id, observation=obs)
-
-    while calls &lt; MAX_MODEL_CALLS and sim_time &lt; MAX_SIM_SECONDS and not env.done:
-        # Physics is PAUSED while waiting for GPT-6-Astra reasoning
-        response = client.responses.create(
-            model="gpt-6-astra",
-            reasoning={"effort": "high"},
-            input=build_multimodal_prompt(obs, lessons, sim_time, calls),
-            tools=[SOLVE_ARM_IK_TOOL, EXECUTE_COMMAND36_TOOL],
-        )
-        calls += 1
-        token_log.append(response.usage.model_dump())
-
-        for tool_call in extract_tool_calls(response):
-            if tool_call.name == "solve_arm_ik":
-                ik_q = env.solve_arm_ik(**tool_call.arguments)
-                feed_tool_result(tool_call.id, ik_q)
-            elif tool_call.name == "execute_command36":
-                cmd36 = tool_call.arguments["command36"]   # Len 36, exact asymmetric hand order
-                duration_s = tool_call.arguments["duration_s"]
-                assert len(cmd36) == 36
-                # Executes at 50 Hz with decoupled GR00T WBC for waist/legs
-                obs, feedback, dt = env.step_segment_groot_wbc(cmd36, duration_s, hz=CONTROL_HZ)
-                sim_time += dt
-                audit_log.append({"call": calls, "sim_s": sim_time, "cmd36": cmd36, "feedback": feedback})
-
-    outcome = env.finalize_score()     # Stage-wise PS + strict SR
-    save_worker_artifacts(out_dir, outcome, audit_log, token_log, env.trajectory)
-    if outcome["valid"]:
-        exp_bank.append_rollout_and_distill(task_id, audit_log, outcome)
-    return outcome</code></pre>
-        </div>
-
-        <h3 id="gpt-step5">Step 5: Parallel Workers &amp; Audit Artifacts</h3>
-        <p>
-          Launch independent task workers across available GPUs/processes (one isolated environment &amp; output
-          directory per worker) so each task updates its own experience bank sequentially across rollouts without
-          cross-worker contention:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · Parallel worker launch pattern</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># Run independent workers per task in parallel; retain requests, tokens, audit logs, scores &amp; trajectories
-for TASK in H01 H02 O01 R01 I01; do
-  python3 run_gpt_worker.py     --task "$TASK"     --scene-dir "$HUMANOIDDOJO_SCENE_DIR"     --exp-bank "/absolute/workspaces/exp_bank/${TASK}.json"     --output "/absolute/workspaces/gpt_runs/${TASK}"     --max-calls 250     --max-sim-s 180 &amp;
-done
-wait</code></pre>
-        </div>
         <div class="docs-pager" data-pager></div>
       </article>
 
