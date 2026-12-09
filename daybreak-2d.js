@@ -347,11 +347,11 @@
       hud.className = 'db-hud-layer';
       hud.innerHTML = `
         <div class="db-masthead">
-          <div class="db-mh-title" id="db-mh-title">MAIN</div>
-          <div class="db-mh-sub" id="db-mh-sub">69.2% TO FIRST LIGHT</div>
+          <div class="db-mh-title" id="db-mh-title">HUMANOID DOJO · MAIN</div>
+          <div class="db-mh-sub" id="db-mh-sub">FOUR ASCENT ROUTES · ONE 100% SUMMIT</div>
         </div>
         <div class="db-mini-dock" aria-label="Visualization controls">
-          <button type="button" class="db-dock-btn" id="db-preview-btn">▶ Dawn 0→100</button>
+          <button type="button" class="db-dock-btn" id="db-preview-btn" title="Animate dawn 0 → 100 along this ridge">▶ Dawn 0→100</button>
         </div>
       `;
       this.stageEl.appendChild(hud);
@@ -424,12 +424,12 @@
       const routeMeta = ROUTES[this.track] || ROUTES.sim;
       const handTag = this.track === 'tac' ? (this.tacHand === 'wuji' ? ' · WUJI HAND' : ' · DEX3-1') : '';
       if (this.elEyebrow) this.elEyebrow.textContent = `BEFORE DAYBREAK · ${routeMeta.ridgeName}${handTag}`;
-      if (this.elTitle) this.elTitle.textContent = routeMeta.short;
+      if (this.elTitle) this.elTitle.textContent = routeMeta.suiteName.replace('HumanoidDojo-', 'HUMANOID DOJO · ').toUpperCase();
       if (this.elSub) {
         const rem = Math.max(0, 100 - val).toFixed(1);
         this.elSub.textContent = val >= 99.5
-          ? '100.0% SUMMIT REACHED'
-          : `${rem}% TO FIRST LIGHT`;
+          ? 'DAYBREAK REACHED · 100.0% SUMMIT'
+          : `NOT YET DAYLIGHT · ${rem}% TO FIRST LIGHT`;
       }
       if (this.elScoreNum) this.elScoreNum.textContent = Number(val).toFixed(1);
       if (this.elScoreUnit) this.elScoreUnit.textContent = this._unitText();
@@ -658,8 +658,12 @@
           } else {
             const canLeft = (it.bx - pad - it.lw) >= vxMin;
             const canRight = (it.bx + pad + it.lw) <= vxMax;
+            // Keep bottom-center '▶ Dawn 0→100' dock unobstructed!
+            const dockMid = vx + vw * 0.5;
+            const hitsDockRight = it.by > 785 && (it.bx + pad) < (dockMid + 145) && (it.bx + pad + it.lw) > (dockMid - 145);
             const pref = idx % 2 === 0 ? 'left' : 'right';
-            if (pref === 'left' && canLeft) it.side = 'left';
+            if (hitsDockRight && canLeft) it.side = 'left';
+            else if (pref === 'left' && canLeft) it.side = 'left';
             else if (pref === 'right' && canRight) it.side = 'right';
             else if (canRight) it.side = 'right';
             else it.side = 'left';
@@ -681,7 +685,7 @@
         // - HARD-GUARANTEES #01 >= hardTop (225) AND last model (GR00T) <= botLimit (838)
         //   so NO model can EVER clip off the top or bottom on ANY screen size!
         const hardTop = isMobileCrop ? 255 : 225;
-        const botLimit = isMobileCrop ? 842 : 852;
+        const botLimit = isMobileCrop ? 768 : 838;
         const ly = items.map(it => Math.max(hardTop, Math.min(botLimit, it.by)));
 
         const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + (isMobileCrop ? 2 : 3);

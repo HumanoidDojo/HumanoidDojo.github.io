@@ -523,33 +523,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .meta-link {
   color: var(--accent);
   font-weight: 500;
-  margin-right: 14px;
+  margin-right: 18px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  vertical-align: middle;
 }
 
-.meta-link:last-child {
-  margin-right: 0;
-}
-
-.meta-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.meta-icon {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  display: inline-block;
-}
-
-.meta-icon--hf {
-  width: 16px;
-  height: 15px;
-}
+.meta-link:hover { text-decoration: underline; }
 
 .governance-box {
   margin-top: 22px;
@@ -1023,22 +1003,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 .db-mini-dock {
   position: absolute;
-  top: 4%;
-  right: 3.6%;
-  left: auto;
-  bottom: auto;
-  transform: none;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 8px;
   border-radius: 9999px;
-  background: rgba(10, 12, 20, 0.78);
+  background: rgba(10, 12, 20, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(246, 208, 132, 0.56);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.62), 0 0 22px rgba(245, 192, 92, 0.20);
+  border: 1px solid rgba(246, 208, 132, 0.55);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72), 0 0 22px rgba(245, 192, 92, 0.18);
 }
 
 #frontier-tac-hand[hidden] {
@@ -4915,13 +4893,13 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
     left: 3.5%;
   }
   .db-mh-title {
-    font-size: 16px;
-    letter-spacing: 0.22em;
+    font-size: 13px;
+    letter-spacing: 0.16em;
   }
   .db-mh-eyebrow,
   .db-mh-sub {
     font-size: 8px;
-    letter-spacing: 0.10em;
+    letter-spacing: 0.14em;
   }
   .db-status-top {
     top: 3.2%;
@@ -4932,15 +4910,6 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
   }
   .db-phase-txt {
     display: none;
-  }
-  .db-mini-dock {
-    top: 3.2%;
-    right: 3.2%;
-    padding: 3px 5px;
-  }
-  .db-dock-btn {
-    font-size: 10.5px;
-    padding: 5px 11px;
   }
   .db-ridge-lbl .db-lbl-rank { font-size: 9px; }
   .db-ridge-lbl .db-lbl-nm { font-size: 10.5px; }

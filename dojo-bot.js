@@ -20,17 +20,10 @@
   ];
 
   const DEFAULT_MESSAGES = [
-    'Hi! I am DojoBot 👋',
-    'Click me to switch expressions ✨',
-    'My eyes follow your cursor 👀',
-    'Explore embodied humanoid AI 🤖',
-  ];
-
-  const TROPHY_MESSAGES = [
-    'Champion Leaderboard! 🏆',
-    'Click to celebrate! ✨',
-    '56 Tasks · 4 Suites · Open Eval 🚀',
-    'Aim for 100% Daybreak! 🌟',
+    'Hi! 我是 HumanoidDojo 👋',
+    '点我可以切换不同表情哦 ✨',
+    '鼠标移动，我的眼睛会跟着你 👀',
+    '一起探索具身智能吧 🤖',
   ];
 
   let instanceCounter = 0;
@@ -75,7 +68,6 @@
         'track-mouse',
         'bubble',
         'floating',
-        'trophy',
       ];
     }
 
@@ -89,10 +81,7 @@
       this._interactive = true;
       this._trackMouse = true;
       this._showBubble = true;
-      this._messages = DEFAULT_MESSAGES;
-      this._isTrophy = false;
-      this._trophyBoost = 0;
-      this._confetti = [];
+      this._messages = [...DEFAULT_MESSAGES];
       this._msgIndex = 0;
 
       this._rafId = null;
@@ -141,7 +130,7 @@
       if (oldVal === newVal) return;
       this._syncAttributes();
       if (this.shadowRoot && this.shadowRoot.firstChild) {
-        if (name === 'size' || name === 'floating' || name === 'trophy') {
+        if (name === 'size' || name === 'floating') {
           this._render();
           this._bindEvents();
         } else if (name === 'expression') {
@@ -155,13 +144,6 @@
       const expr = this.getAttribute('expression');
       if (expr && EXPRESSIONS.includes(expr)) {
         this._expression = expr;
-      }
-      this._isTrophy = this.hasAttribute('trophy') && this.getAttribute('trophy') !== 'false';
-      if (this._isTrophy && !this.getAttribute('expression')) {
-        this._expression = 'happy';
-      }
-      if (this._isTrophy && this._messages === DEFAULT_MESSAGES) {
-        this._messages = [...TROPHY_MESSAGES];
       }
       this._interactive = this.getAttribute('interactive') !== 'false';
       this._trackMouse = this.getAttribute('track-mouse') !== 'false';
@@ -179,7 +161,7 @@
       }
       if (durationMs > 0) {
         this._autoRevertTimeout = setTimeout(() => {
-          this._expression = this._isTrophy ? 'happy' : 'idle';
+          this._expression = 'idle';
           this._applyExpressionDOM();
         }, durationMs);
       }
@@ -188,38 +170,6 @@
     hop(strength = 1) {
       this._bounceVel = -11.5 * strength;
       this._squashVel = 2.8 * strength;
-    }
-
-    _spawnConfetti() {
-      const colors = ['#FBBF24', '#FDE68A', '#42E0A6', '#38BDF8', '#F59E0B', '#A78BFA'];
-      const layer = this.shadowRoot && this.shadowRoot.querySelector('.db-confetti-layer');
-      if (!layer) return;
-      for (let i = 0; i < 14; i++) {
-        const ang = (-Math.PI * 0.92) + (i / 13) * (Math.PI * 0.95) + (Math.random() - 0.5) * 0.25;
-        const spd = 68 + Math.random() * 68;
-        const el = document.createElementNS('http://www.w3.org/2000/svg', i % 2 === 0 ? 'rect' : 'circle');
-        const col = colors[i % colors.length];
-        el.setAttribute('fill', col);
-        if (i % 2 === 0) {
-          el.setAttribute('width', '5.5');
-          el.setAttribute('height', '3.5');
-          el.setAttribute('rx', '1.2');
-        } else {
-          el.setAttribute('r', '2.6');
-        }
-        layer.appendChild(el);
-        this._confetti.push({
-          el,
-          x: 184,
-          y: 62,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 22,
-          rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 520,
-          life: 0,
-          maxLife: 0.75 + Math.random() * 0.35,
-        });
-      }
     }
 
     say(text, durationMs = 3200) {
@@ -280,16 +230,10 @@
 
       stage.addEventListener('click', () => {
         if (!this._interactive) return;
-        const clickReactions = this._isTrophy
-          ? ['excited', 'happy', 'excited', 'surprised']
-          : ['happy', 'excited', 'curious', 'surprised'];
+        const clickReactions = ['happy', 'excited', 'curious', 'surprised'];
         const next = clickReactions[this._msgIndex % clickReactions.length];
-        this.setExpression(next, this._isTrophy ? 2800 : 2400);
-        this.hop(this._isTrophy ? 1.25 : 1.1);
-        if (this._isTrophy) {
-          this._trophyBoost = 1.0;
-          this._spawnConfetti();
-        }
+        this.setExpression(next, 2400);
+        this.hop(1.1);
         if (this._showBubble) {
           this.say(this._messages[this._msgIndex % this._messages.length], 2800);
         }
@@ -433,20 +377,12 @@
           .db-think-dot {
             animation: thinkingSweep 1.3s ease-in-out infinite;
           }
-          @keyframes trophySheen {
-            0%, 34% { transform: translateX(-52px) skewX(-20deg); opacity: 0; }
-            50% { opacity: 0.95; }
-            72%, 100% { transform: translateX(62px) skewX(-20deg); opacity: 0; }
-          }
-          .db-trophy-sheen {
-            animation: trophySheen 3.0s ease-in-out infinite;
-          }
         </style>
 
         <div class="db-wrap">
           <div class="db-bubble" role="status" aria-live="polite"></div>
           <div class="db-stage">
-            <svg viewBox="${this._isTrophy ? '0 0 256 224' : '0 0 220 220'}" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="${uid}-dojo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#42E0A6" />
@@ -475,30 +411,6 @@
                     <feMergeNode in="SourceGraphic" />
                   </feMerge>
                 </filter>
-
-                <linearGradient id="${uid}-trophy-gold" x1="12%" y1="0%" x2="88%" y2="100%">
-                  <stop offset="0%" stop-color="#FFF7C2" />
-                  <stop offset="32%" stop-color="#FCD34D" />
-                  <stop offset="68%" stop-color="#F59E0B" />
-                  <stop offset="100%" stop-color="#B45309" />
-                </linearGradient>
-                <linearGradient id="${uid}-trophy-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#F59E0B" />
-                  <stop offset="100%" stop-color="#92400E" />
-                </linearGradient>
-                <linearGradient id="${uid}-trophy-sheen" x1="0%" y1="0%" x2="100%" y2="25%">
-                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85" />
-                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-                </linearGradient>
-                <radialGradient id="${uid}-trophy-halo" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.65" />
-                  <stop offset="62%" stop-color="#F59E0B" stop-opacity="0.18" />
-                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
-                </radialGradient>
-                <clipPath id="${uid}-cup-clip">
-                  <path d="M 164 38 H 210 V 58 C 210 75 199 87 187 89 C 175 87 164 75 164 58 Z" />
-                </clipPath>
               </defs>
 
               ${this.hasAttribute('no-shadow') ? '' : `<ellipse
@@ -589,40 +501,10 @@
                   </g>
 
                   <g class="db-sparkle">
-                    <path class="sp1" d="M ${this._isTrophy ? 228 : 180} ${this._isTrophy ? 24 : 38} l 2.2 7.8 l 7.8 2.2 l -7.8 2.2 l -2.2 7.8 l -2.2 -7.8 l -7.8 -2.2 l 7.8 -2.2 Z" fill="${this._isTrophy ? '#FBBF24' : `url(#${uid}-dojo-grad)`}" />
-                    <path class="sp2" d="M 36 52 L 37.6 57.4 L 43 59 L 37.6 60.6 L 36 66 L 34.4 60.6 L 29 59 L 34.4 57.4 Z" fill="#42E0A6" />
+                    <path class="sp1" d="M 180 38 L 182.2 45.8 L 190 48 L 182.2 50.2 L 180 58 L 177.8 50.2 L 170 48 L 177.8 45.8 Z" fill="url(#${uid}-dojo-grad)" />
+                    <path class="sp2" d="M 40 50 L 41.6 55.4 L 47 57 L 41.6 58.6 L 40 64 L 38.4 58.6 L 33 57 L 38.4 55.4 Z" fill="#42E0A6" />
                   </g>
                 </g>
-
-                ${this._isTrophy ? `
-                <!-- Left cheering magnetic paw -->
-                <g class="db-paw-left">
-                  <ellipse cx="44" cy="96" rx="10" ry="8" transform="rotate(-24 44 96)" fill="url(#${uid}-soft-ink)" />
-                  <ellipse cx="42" cy="93.5" rx="3.8" ry="1.8" transform="rotate(-24 42 93.5)" fill="#FFFFFF" opacity="0.24" />
-                </g>
-
-                <!-- Hoisted Golden Championship Trophy + Right Magnetic Paw -->
-                <g class="db-trophy-group">
-                  <circle class="db-trophy-halo" cx="187" cy="66" r="44" fill="url(#${uid}-trophy-halo)" />
-                  <path d="M 165 45 C 151 45 150 67 166 71" fill="none" stroke="url(#${uid}-trophy-dark)" stroke-width="5" stroke-linecap="round" />
-                  <path d="M 209 45 C 223 45 224 67 208 71" fill="none" stroke="url(#${uid}-trophy-dark)" stroke-width="5" stroke-linecap="round" />
-                  <rect x="182.5" y="87" width="9" height="16" rx="3" fill="url(#${uid}-trophy-dark)" />
-                  <ellipse cx="187" cy="89" rx="9.5" ry="3.2" fill="#FDE68A" />
-                  <path d="M 173 103 H 201 L 204 109 H 170 Z" fill="url(#${uid}-trophy-gold)" />
-                  <rect x="167" y="108" width="40" height="10.5" rx="3.2" fill="#151922" stroke="#FDE68A" stroke-opacity="0.35" stroke-width="0.8" />
-                  <rect x="176.5" y="111.5" width="21" height="3.6" rx="1.5" fill="url(#${uid}-trophy-gold)" />
-                  <path d="M 164 38 H 210 V 58 C 210 75 199 87 187 89 C 175 87 164 75 164 58 Z" fill="url(#${uid}-trophy-gold)" />
-                  <path d="M 170 43 V 57 C 170 69 175.5 77.5 182 82.5" fill="none" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round" opacity="0.8" />
-                  <rect x="161.5" y="34.5" width="51" height="5.8" rx="2.9" fill="#FEF08A" stroke="#F59E0B" stroke-width="0.9" />
-                  <path d="M 187 48.5 L 189.7 55.2 L 197 55.8 L 191.4 60.5 L 193.1 67.6 L 187 63.8 L 180.9 67.6 L 182.6 60.5 L 177 55.8 L 184.3 55.2 Z" fill="#FFFBEB" />
-                  <g clip-path="url(#${uid}-cup-clip)">
-                    <rect class="db-trophy-sheen" x="160" y="32" width="19" height="62" fill="url(#${uid}-trophy-sheen)" />
-                  </g>
-                  <ellipse cx="163" cy="109" rx="10.5" ry="8.2" transform="rotate(-16 163 109)" fill="url(#${uid}-soft-ink)" />
-                  <ellipse cx="161" cy="106.5" rx="4" ry="1.9" transform="rotate(-16 161 106.5)" fill="#FFFFFF" opacity="0.26" />
-                </g>
-                <g class="db-confetti-layer"></g>
-                ` : ''}
               </g>
             </svg>
           </div>
@@ -646,8 +528,6 @@
       this._elEyeR = sr.querySelector('.db-eye-r');
       this._elZzz = sr.querySelector('.db-zzz');
       this._elSparkle = sr.querySelector('.db-sparkle');
-      this._elTrophyGroup = sr.querySelector('.db-trophy-group');
-      this._elPawLeft = sr.querySelector('.db-paw-left');
     }
 
     _applyExpressionDOM() {
@@ -663,7 +543,7 @@
       if (this._elSparkle) {
         this._elSparkle.classList.toggle(
           'active',
-          this._isTrophy || this._expression === 'excited' || this._expression === 'happy'
+          this._expression === 'excited' || this._expression === 'happy'
         );
       }
     }
@@ -780,48 +660,6 @@
         this._elEyeL.setAttribute('y', eyeY.toFixed(2));
         this._elEyeR.setAttribute('height', eyeH.toFixed(2));
         this._elEyeR.setAttribute('y', eyeY.toFixed(2));
-      }
-
-      if (this._isTrophy && this._elTrophyGroup) {
-        this._trophyBoost = Math.max(0, this._trophyBoost - dt * 1.9);
-        const hoverLift = this._isHovered ? -5.5 : 0;
-        const boostLift = -Math.sin(this._trophyBoost * Math.PI) * 12;
-        const ty = Math.sin(this._time * 2.35 - 0.5) * 4.2 + hoverLift + boostLift;
-        const trot = Math.sin(this._time * 2.35 - 0.2) * 3.2 + (this._isHovered ? 4.0 : 0);
-        this._elTrophyGroup.setAttribute(
-          'transform',
-          `translate(${(this._lookX * 2.6).toFixed(2)}, ${ty.toFixed(2)}) rotate(${trot.toFixed(2)} 187 78)`
-        );
-        if (this._elPawLeft) {
-          const py = Math.sin(this._time * 2.35 + 0.4) * 3.2 + hoverLift * 0.6;
-          this._elPawLeft.setAttribute('transform', `translate(0, ${py.toFixed(2)})`);
-        }
-      }
-
-      if (this._confetti.length) {
-        for (let i = this._confetti.length - 1; i >= 0; i--) {
-          const p = this._confetti[i];
-          p.life += dt;
-          if (p.life >= p.maxLife) {
-            p.el.remove();
-            this._confetti.splice(i, 1);
-            continue;
-          }
-          p.vy += 210 * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.rot += p.vrot * dt;
-          const op = Math.max(0, 1 - Math.pow(p.life / p.maxLife, 1.6));
-          if (p.el.tagName === 'circle') {
-            p.el.setAttribute('cx', p.x.toFixed(1));
-            p.el.setAttribute('cy', p.y.toFixed(1));
-          } else {
-            p.el.setAttribute('x', p.x.toFixed(1));
-            p.el.setAttribute('y', p.y.toFixed(1));
-            p.el.setAttribute('transform', `rotate(${p.rot.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
-          }
-          p.el.setAttribute('opacity', op.toFixed(2));
-        }
       }
     }
   }
