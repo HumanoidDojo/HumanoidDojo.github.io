@@ -581,16 +581,25 @@
     return base;
   }
 
-  function showMountainTooltip(row, rank, xPct, yPct) {
+  function showMountainTooltip(row, rank, xPct, yPct, dockInfo) {
     const tip = $('#mountain-tooltip');
     const schema = getActiveSchema(state.track);
-    // Dock tooltip cleanly in the opposite open sky quadrant below the top HUD header,
-    // so it NEVER covers the title, summit, or neighboring models above/below the cursor!
-    const dockRight = state.track === 'sim' || state.track === 'dex';
-    tip.style.left = '';
-    tip.style.top = '';
-    tip.classList.remove('flip-below', 'dock-sky-left', 'dock-sky-right');
-    tip.classList.add(dockRight ? 'dock-sky-right' : 'dock-sky-left');
+    // Position tooltip side-by-side right next to the hovered label on the same eye-line,
+    // avoiding BOTH vertical blocking of other models AND far opposite-corner eye travel!
+    const dockRight = dockInfo ? dockInfo.side === 'right' : (state.track === 'sim' || state.track === 'dex');
+    const edgePct = dockInfo ? dockInfo.edgePct : 44;
+    const topPct = dockInfo ? dockInfo.yPct : Math.max(26, Math.min(76, yPct));
+    tip.classList.remove('flip-below', 'dock-sky-left', 'dock-sky-right', 'dock-beside-left', 'dock-beside-right');
+    tip.style.top = `${topPct.toFixed(1)}%`;
+    if (dockRight) {
+      tip.style.left = `${edgePct.toFixed(1)}%`;
+      tip.style.right = 'auto';
+      tip.classList.add('dock-beside-right');
+    } else {
+      tip.style.right = `${edgePct.toFixed(1)}%`;
+      tip.style.left = 'auto';
+      tip.classList.add('dock-beside-left');
+    }
     const pair = (ps, sr) => {
       if (ps === null || ps === undefined) return null;
       return typeof sr === 'number' ? `${sr.toFixed(1)} / ${ps.toFixed(1)}` : `${ps.toFixed(1)}%`;
@@ -713,13 +722,11 @@
         $('#solar-3d-canvas'),
         $('#mountain-pins'),
         {
-          onHover: (row, rank, xPct, yPct) => {
-            showMountainTooltip(row, rank, xPct, yPct);
-            applyDawnLuminance(row[state.track === 'real' ? 'score' : state.rankBy]);
+          onHover: (row, rank, xPct, yPct, dockInfo) => {
+            showMountainTooltip(row, rank, xPct, yPct, dockInfo);
           },
-          onLeave: restScore => {
+          onLeave: () => {
             hideMountainTooltip();
-            applyDawnLuminance(restScore);
           },
           onScoreFrame: liveScore => {
             if (pageCosmos) pageCosmos.setTarget(liveScore);

@@ -347,13 +347,8 @@
       hud.className = 'db-hud-layer';
       hud.innerHTML = `
         <div class="db-masthead">
-          <div class="db-mh-eyebrow" id="db-mh-eyebrow">BEFORE DAYBREAK · WEST ARÊTE</div>
-          <div class="db-mh-title" id="db-mh-title">HUMANOIDDOJO-MAIN</div>
+          <div class="db-mh-title" id="db-mh-title">HUMANOID DOJO · MAIN</div>
           <div class="db-mh-sub" id="db-mh-sub">FOUR ASCENT ROUTES · ONE 100% SUMMIT</div>
-        </div>
-        <div class="db-status-top">
-          <div class="db-score-big"><span id="db-score-num">30.8</span><span class="db-unit" id="db-score-unit">% SR</span></div>
-          <div class="db-phase-txt" id="db-phase-txt">First Light · Summit Kissed by Dawn</div>
         </div>
         <div class="db-mini-dock" aria-label="Visualization controls">
           <button type="button" class="db-dock-btn" id="db-preview-btn" title="Animate dawn 0 → 100 along this ridge">▶ Dawn 0→100</button>
@@ -361,12 +356,12 @@
       `;
       this.stageEl.appendChild(hud);
 
-      this.elEyebrow = hud.querySelector('#db-mh-eyebrow');
+      this.elEyebrow = null;
       this.elTitle = hud.querySelector('#db-mh-title');
       this.elSub = hud.querySelector('#db-mh-sub');
-      this.elScoreNum = hud.querySelector('#db-score-num');
-      this.elScoreUnit = hud.querySelector('#db-score-unit');
-      this.elPhaseTxt = hud.querySelector('#db-phase-txt');
+      this.elScoreNum = null;
+      this.elScoreUnit = null;
+      this.elPhaseTxt = null;
       this.elPreviewBtn = hud.querySelector('#db-preview-btn');
 
       if (this.elPreviewBtn) {
@@ -502,10 +497,8 @@
         }
       }
       const rest = this.getRestingScore();
-      if (!this.hoveredId) {
-        this.targetScore = rest;
-        this._updateHudText(rest);
-      }
+      this.targetScore = rest;
+      this._updateHudText(rest);
       this._setHoverState(this.hoveredId, false);
     }
 
@@ -523,6 +516,7 @@
           row,
           rank: idx + 1,
           val,
+          hlAlpha: idx === 0 ? 1.0 : 0.0,
           side: this.track === 'real' ? 'left' : (idx % 2 === 0 ? 'left' : 'right'),
           spd1: 2.0 + ((idx * 0.43) % 1.3),
           spd2: 4.5 + ((idx * 0.67) % 1.9),
@@ -803,20 +797,12 @@
         });
       }
 
-      // 3. Render SVG Summit marker + Base Camp + altitude ticks + crisp chamfered leader elbows
+      // 3. Render SVG Summit marker + altitude ticks + crisp chamfered leader elbows
       const summitLabelX = Math.max(vx + 96, Math.min(vx + vw - 96, APEX_X));
       let svgHtml = `
         <polygon points="${(APEX_X - 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${(APEX_X + 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${APEX_X.toFixed(1)},${(APEX_Y - 51).toFixed(1)}"
           fill="rgba(255,224,142,0.94)" stroke="rgba(255,248,220,0.96)" stroke-width="0.9"/>
         <text x="${summitLabelX.toFixed(1)}" y="${(APEX_Y - 74).toFixed(1)}" fill="rgba(255,244,210,0.98)" font-family="Consolas,var(--font-mono),monospace" font-size="11.5" font-weight="600" letter-spacing="0.28em" text-anchor="middle">100 · FIRST LIGHT</text>
-      `;
-
-      const [bx0, by0] = routePoint(this.track, 0);
-      const baseAnchor = this.track === 'real' ? 'end' : (this.track === 'sim' ? 'start' : 'middle');
-      const baseX = this.track === 'real' ? Math.min(1568, bx0 - 4) : (this.track === 'sim' ? Math.max(24, bx0 - 4) : bx0);
-      const baseY = 886;
-      svgHtml += `
-        <text x="${baseX.toFixed(1)}" y="${baseY.toFixed(1)}" fill="rgba(210,214,224,0.56)" font-family="Consolas,var(--font-mono),monospace" font-size="9.5" letter-spacing="0.22em" text-anchor="${baseAnchor}">00 · BASE CAMP</text>
       `;
 
       [60, 80].forEach(pct => {
@@ -856,26 +842,43 @@
       this.svgEl.innerHTML = svgHtml;
     }
 
+    _tooltipDock(node) {
+      const cam = this._getCamera();
+      const { vx, vw } = cam;
+      const isWest = this.track === 'sim' || this.track === 'dex';
+      const yPct = Math.max(24, Math.min(76, ((node.ly || node.by) / H) * 100));
+      if (isWest) {
+        let maxRight = 0;
+        this.nodes.forEach(it => {
+          const rx = it.side === 'right' ? (it.lx + (it.lw || 180)) : it.lx;
+          const pct = ((rx - vx) / vw) * 100;
+          if (pct > maxRight) maxRight = pct;
+        });
+        return { side: 'right', edgePct: Math.max(30, Math.min(54, maxRight + 2.4)), yPct };
+      }
+      let minLeft = 100;
+      this.nodes.forEach(it => {
+        const lx = it.side === 'left' ? (it.lx - (it.lw || 180)) : it.lx;
+        const pct = ((lx - vx) / vw) * 100;
+        if (pct < minLeft) minLeft = pct;
+      });
+      const leftEdge = Math.max(46, Math.min(70, minLeft - 2.4));
+      return { side: 'left', edgePct: Math.max(30, 100 - leftEdge), yPct };
+    }
+
     _wireModelInteractive(el, node) {
       el.addEventListener('mouseenter', () => {
+        // Hover ONLY highlights the hovered model's icon/label + opens adjacent tooltip;
+        // 3D radar highlight & mountain luminance stay rock-steady on currently selected model until clicked!
         this._setHoverState(node.row.id, true);
-        if (!this.previewPlaying) {
-          this.targetScore = node.val;
-          this._updateHudText(node.val);
-        }
         if (this.opts.onHover) {
-          this.opts.onHover(node.row, node.rank, (node.bx / W) * 100, (node.by / H) * 100);
+          this.opts.onHover(node.row, node.rank, (node.bx / W) * 100, (node.by / H) * 100, this._tooltipDock(node));
         }
       });
       el.addEventListener('mouseleave', () => {
         this._setHoverState(null, true);
-        const rest = this.getRestingScore();
-        if (!this.previewPlaying) {
-          this.targetScore = rest;
-          this._updateHudText(rest);
-        }
         if (this.opts.onLeave) {
-          this.opts.onLeave(rest);
+          this.opts.onLeave(this.getRestingScore());
         }
       });
       el.addEventListener('click', () => {
@@ -885,18 +888,22 @@
 
     _setHoverState(id, syncTable) {
       this.hoveredId = id || null;
-      const activeId = this.hoveredId || this.lockedId;
+      const selectedId = this.lockedId || (this.nodes[0] && this.nodes[0].row.id) || null;
       if (this.pinsEl) {
         this.pinsEl.querySelectorAll('.db-ridge-lbl').forEach(el => {
           const mid = el.dataset.modelId;
-          el.classList.toggle('is-hovered', Boolean(activeId && mid === activeId));
-          el.classList.toggle('is-dimmed', Boolean(activeId && mid !== activeId));
+          const isHov = Boolean(this.hoveredId && mid === this.hoveredId);
+          const isSel = Boolean(selectedId && mid === selectedId);
+          el.classList.toggle('is-hovered', isHov);
+          el.classList.toggle('is-selected', isSel);
+          el.classList.toggle('is-dimmed', false);
         });
       }
       if (this.svgEl) {
         this.svgEl.querySelectorAll('.db-leader-elbow').forEach(path => {
           const mid = path.dataset.elbowId;
-          path.style.opacity = !activeId ? '' : mid === activeId ? '1' : '0.24';
+          const bright = (this.hoveredId && mid === this.hoveredId) || (selectedId && mid === selectedId);
+          path.style.opacity = bright ? '1' : '';
         });
       }
       if (syncTable) {
@@ -911,19 +918,12 @@
       if (this.previewPlaying) return;
       if (id) {
         const hit = this.nodes.find(n => n.row.id === id);
-        if (hit) {
-          this.targetScore = hit.val;
-          this._updateHudText(hit.val);
-          if (this.opts.onHover) {
-            this.opts.onHover(hit.row, hit.rank, (hit.bx / W) * 100, (hit.by / H) * 100);
-          }
+        if (hit && this.opts.onHover) {
+          this.opts.onHover(hit.row, hit.rank, (hit.bx / W) * 100, (hit.by / H) * 100, this._tooltipDock(hit));
           return;
         }
       }
-      const rest = this.getRestingScore();
-      this.targetScore = rest;
-      this._updateHudText(rest);
-      if (this.opts.onLeave) this.opts.onLeave(rest);
+      if (this.opts.onLeave) this.opts.onLeave(this.getRestingScore());
     }
 
     resetView() {
@@ -1438,28 +1438,34 @@
       const activeFrontier = this.previewPlaying ? s : this.topVal;
       this._drawActiveRoute(tSec, activeFrontier);
 
-      // 5. 3D horizontal radar rings + vertical golden light pillar on focus camp (hovered -> locked -> #1 SOTA)
-      const activeFocusId = this.hoveredId || this.lockedId;
-      const focusNode = activeFocusId
-        ? this.nodes.find(n => n.row.id === activeFocusId)
-        : this.nodes[0];
-
-      if (!this.previewPlaying && focusNode) {
-        this._draw3DHorizontalRings(focusNode.bx, focusNode.by, 52, tSec, 0.88);
-        this._drawVerticalPillar(focusNode.bx, focusNode.by, 56, 2.2, 0.82);
+      // 5. Smooth crossfading 3D radar rings & vertical golden light pillar:
+      //    Stays steady on currently selected model (#1 default or clicked model),
+      //    smoothly fading out the old selection and blooming in the newly clicked model!
+      const selectedId = this.lockedId || (this.nodes[0] && this.nodes[0].row.id) || null;
+      for (let i = 0; i < this.nodes.length; i++) {
+        const m = this.nodes[i];
+        const wantHl = (!this.previewPlaying && selectedId && m.row.id === selectedId) ? 1.0 : 0.0;
+        if (typeof m.hlAlpha !== 'number') m.hlAlpha = wantHl;
+        const dHl = wantHl - m.hlAlpha;
+        if (Math.abs(dHl) < 0.004) m.hlAlpha = wantHl;
+        else m.hlAlpha += dHl * Math.min(1, dt * 4.8);
+        if (m.hlAlpha > 0.012) {
+          this._draw3DHorizontalRings(m.bx, m.by, 52, tSec, 0.88 * m.hlAlpha);
+          this._drawVerticalPillar(m.bx, m.by, 56, 2.2, 0.82 * m.hlAlpha);
+        }
       }
 
       // 6. Twinkling climber headlamps for every model on the active ridge
       for (let i = 0; i < this.nodes.length; i++) {
         const m = this.nodes[i];
         const isTop = m.rank === 1;
-        const isFocus = activeFocusId === m.row.id;
-        const dimOther = Boolean(activeFocusId && !isFocus);
+        const hl = m.hlAlpha || 0;
+        const isHov = this.hoveredId === m.row.id;
         const tw = 0.56 + 0.29 * Math.sin(tSec * m.spd1 + m.ph1) + 0.15 * Math.sin(tSec * m.spd2 + m.ph2);
-        const pulse = tSec * (isTop || isFocus ? 0.44 : 0.30) + i * 0.21;
-        const baseR = isFocus ? 3.9 : isTop ? 3.4 : 2.15 + (m.val / Math.max(20, this.topVal)) * 0.85;
-        const inten = isFocus ? 1.22 : dimOther ? 0.38 : isTop ? 1.10 : 0.92;
-        this._drawBeacon(m.bx, m.by, baseR, Math.max(0.25, tw), pulse, isTop || isFocus, inten);
+        const pulse = tSec * (hl > 0.5 ? 0.44 : 0.30) + i * 0.21;
+        const baseR = (2.15 + (m.val / Math.max(20, this.topVal)) * 0.85) + hl * 1.15 + (isHov ? 0.45 : 0);
+        const inten = 0.88 + hl * 0.30 + (isHov ? 0.16 : 0);
+        this._drawBeacon(m.bx, m.by, baseR, Math.max(0.25, tw), pulse, isTop || hl > 0.35 || isHov, inten);
       }
 
       // 7. Live moving frontier beacon during 0 -> 100 Dawn preview
