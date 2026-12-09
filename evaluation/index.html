@@ -74,7 +74,7 @@
             <div>
               <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:var(--accent);">OFFICIAL EVALUATION PROTOCOL</div>
               <strong style="font-size:15px;color:var(--text);">Evaluation Integrity &amp; Reproducibility Protocol</strong>
-              <div style="font-size:13px;color:var(--muted);">20 episodes/task · Fixed SONIC WBC (or IK+WBC for agents) · Exact stage-weighted Progress Score (Tables 7–10).</div>
+              <div style="font-size:13px;color:var(--muted);">20 episodes/task · Fixed SONIC WBC (or IK+WBC for agents) · Exact stage-weighted Progress Score.</div>
             </div>
             <a class="outline-cta" href="#protocol" style="padding:6px 14px;font-size:12px;">Read the protocol ↓</a>
           </div>
@@ -239,10 +239,10 @@
             <img src="../assets/real-world-g1.jpg" alt="HumanoidDojo-Real Unitree G1 Drawer Retrieval" />
           </div>
           <div class="eval-copy">
-            <div class="eyebrow">HUMANOIDDOJO-REAL · TABLES 6 &amp; 10</div>
-            <h2 class="section-title eval-title">Physical Unitree G1 Evaluation (RW1–RW4)</h2>
+            <div class="eyebrow">HUMANOIDDOJO-REAL</div>
+            <h2 class="section-title eval-title">Physical Unitree G1 Evaluation</h2>
             <p class="section-subtitle">
-              Four real-world loco-manipulation workflows collected with 50 expert teleoperation demonstrations per task (200 real episodes) using ZED Mini stereo RGB + SONIC WBC. Across five evaluated policies (Table 6), <strong>π0.5</strong>, <strong>Xiaomi-Robotics-1</strong>, and <strong>XR-1</strong> tie at <strong>20.0% avg SR</strong> with complementary per-task wins, followed by <strong>Ψ0</strong> (10.0%) and <strong>GR00T N1.7</strong> (0.0%).
+              Four real-world loco-manipulation tasks on the physical Unitree G1 (200 teleoperation demos · ZED Mini stereo RGB + SONIC WBC).
             </p>
             <div style="margin-top:20px;">
               <a class="outline-cta" href="../leaderboard/#real">Inspect Real-World Leaderboard →</a>
@@ -252,24 +252,24 @@
 
         <div class="specs-grid-4" style="margin-top:28px;">
           <div class="spec-tile">
-            <div class="spec-tile-label">RW1 · ARTICULATED</div>
+            <div class="spec-tile-label">ARTICULATED</div>
             <div class="spec-tile-val">Drawer Toy Retrieval</div>
-            <div class="spec-tile-sub">Retrieve a toy from the drawer. (Xiaomi-R1: 40% · π0.5: 20% · XR-1: 20%)</div>
+            <div class="spec-tile-sub">Open the drawer and retrieve a toy.</div>
           </div>
           <div class="spec-tile">
-            <div class="spec-tile-label">RW2 · TRANSFER</div>
+            <div class="spec-tile-label">TRANSFER</div>
             <div class="spec-tile-val">Cushion to Chair</div>
-            <div class="spec-tile-sub">Pick up a cushion from the table and place it on the chair. (Xiaomi-R1: 20% · Ψ0: 20%)</div>
+            <div class="spec-tile-sub">Pick up a cushion from the table and place it on the chair.</div>
           </div>
           <div class="spec-tile">
-            <div class="spec-tile-label">RW3 · WHOLE-BODY</div>
+            <div class="spec-tile-label">WHOLE-BODY</div>
             <div class="spec-tile-val">Pedal Waste Disposal</div>
-            <div class="spec-tile-sub">Pick up a bottle from the table and discard it in the trash bin. (π0.5: 60% · XR-1: 60% · Xiaomi-R1: 20%)</div>
+            <div class="spec-tile-sub">Pick up a bottle and discard it into the pedal trash bin.</div>
           </div>
           <div class="spec-tile">
-            <div class="spec-tile-label">RW4 · MULTI-STAGE</div>
+            <div class="spec-tile-label">MULTI-STAGE</div>
             <div class="spec-tile-val">Kneel &amp; Basket Lift</div>
-            <div class="spec-tile-sub">Retrieve a toy while kneeling, place it in the basket on the table, and lift the loaded basket. (Ψ0: 20%)</div>
+            <div class="spec-tile-sub">Kneel to retrieve a toy, place it in the basket, and lift it.</div>
           </div>
         </div>
       </div>
@@ -278,7 +278,7 @@
     <!-- 4. Complete Stage-by-Stage Scoring Rubric Browser -->
     <section class="section section-alt" id="task-browser" data-reveal>
       <div class="container">
-        <div class="eyebrow">STAGE-BY-STAGE SCORING RUBRICS · TABLES 7 &amp; 8</div>
+        <div class="eyebrow">STAGE-BY-STAGE SCORING RUBRICS</div>
         <h2 class="section-title">Stage-Wise Scoring &amp; Task Rubric Explorer</h2>
         <p class="section-subtitle" style="max-width:78ch;">
           Every task is decomposed into verifiable sub-stages weighted by difficulty (<strong>dᵢ</strong>) and criticality (<strong>kᵢ</strong>), summing to <strong>100.0 points</strong>. Watch one featured rollout example below, and browse all 44 tasks as lightweight rubric cards — click any card to load its 6-model rollout videos on demand.
