@@ -2673,9 +2673,7 @@ wait</code></pre>
 
         <h2 id="sub-schemas">Package &amp; JSON</h2>
         <p>
-          All leaderboard data is machine-validated by <code>eval_data/validate.py</code>. Scores (<code>sr</code>,
-          <code>ps</code>, <code>stage_rates</code>) must lie in <code>[0.0, 100.0]</code> rounded to at most
-          <strong>1 decimal place</strong>, using a lowercase model slug (e.g., <code>my-policy-v1</code>):
+          Submit your leaderboard Pull Request against <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener"><code>HumanoidDojo/HumanoidDojo.github.io</code> ↗</a> updating <code>eval_data/{models,per_episode_metrics,per_task_metrics,rollouts}.json</code> and adding representative clips under <code>eval_data/rollouts/&lt;model_slug&gt;/&lt;TASK_ID&gt;.mp4</code>. Every PR is automatically checked by GitHub Actions running <code>eval_data/validate.py --require-ffprobe</code> (scores in <code>[0.0, 100.0]</code> rounded to at most <strong>1 decimal place</strong>):
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>json · per_episode_metrics.json &amp; per_task_metrics.json schema</span><button class="code-copy-btn" type="button">Copy</button></div>
