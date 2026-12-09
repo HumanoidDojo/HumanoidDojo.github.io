@@ -1074,8 +1074,50 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .db-dock-sep {
   width: 1px;
   height: 12px;
-  background: rgba(244, 210, 138, 0.22);
+  background: rgba(244, 210, 138, 0.28);
   margin: 0 2px;
+}
+
+.db-dock-btn-ghost {
+  color: rgba(226, 232, 240, 0.84);
+  font-weight: 500;
+  padding: 7px 13px;
+}
+
+.db-dock-btn-ghost:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(226, 232, 240, 0.34);
+}
+
+.db-summit-slogan {
+  position: absolute;
+  top: 13.5%;
+  left: 50%;
+  transform: translate(-50%, 14px);
+  width: max-content;
+  max-width: 86%;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif SC', serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.75vw, 42px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: #fffaf0;
+  text-shadow:
+    0 2px 20px rgba(8, 12, 24, 0.82),
+    0 0 38px rgba(255, 206, 110, 0.58),
+    0 0 80px rgba(246, 180, 74, 0.28);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
+}
+
+.db-summit-slogan.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 #mountain-pins {
@@ -4941,6 +4983,16 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
   .db-dock-btn {
     font-size: 10.5px;
     padding: 5px 11px;
+  }
+  .db-dock-btn-ghost {
+    padding: 5px 9px;
+  }
+  .db-summit-slogan {
+    top: 14.2%;
+    max-width: 88%;
+    white-space: normal;
+    font-size: 17px;
+    letter-spacing: 0.03em;
   }
   .db-ridge-lbl .db-lbl-rank { font-size: 9px; }
   .db-ridge-lbl .db-lbl-nm { font-size: 10.5px; }

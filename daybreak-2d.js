@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    - 5-stage strictly monotonic 16:9 obsidian-gold mountain plates
      (0 pure black -> 22 deep indigo -> 44 first light -> 72 twilight -> 100 dawn)
-   - Screen-masked rotating fractal Milky Way + 460 orbiting stars (Galactic Dawn)
+   - Screen-masked rotating fractal Milky Way + 460 orbiting stars (星河天明)
    - 4 distinct geological rock-hugging ascent ridges sharing 100 · FIRST LIGHT:
        * sim  (Main): West Arête          (outer-left sunlit skyline ridge)
        * dex  (Dex):  SW Central Buttress (inner-left golden spine)
@@ -273,6 +273,7 @@
       this.targetScore = 30.8;
       this.displayScore = 30.8;
       this.previewPlaying = false;
+      this.previewState = 'idle'; // 'idle' | 'playing' | 'summit'
       this.previewScore = 30.8;
       this.previewPause = 0;
       this.trailStyle = 'c'; // 3D tapered ribbon only
@@ -350,8 +351,11 @@
           <div class="db-mh-title" id="db-mh-title">MAIN</div>
           <div class="db-mh-sub" id="db-mh-sub">69.2% TO FIRST LIGHT</div>
         </div>
+        <div class="db-summit-slogan" id="db-summit-slogan" aria-live="polite">Seek the summit, at first light.</div>
         <div class="db-mini-dock" aria-label="Visualization controls">
           <button type="button" class="db-dock-btn" id="db-preview-btn">▶ Dawn 0→100</button>
+          <span class="db-dock-sep" id="db-dock-sep" hidden></span>
+          <button type="button" class="db-dock-btn db-dock-btn-ghost" id="db-live-btn" hidden>Live SOTA</button>
         </div>
       `;
       this.stageEl.appendChild(hud);
@@ -362,24 +366,70 @@
       this.elScoreNum = null;
       this.elScoreUnit = null;
       this.elPhaseTxt = null;
+      this.elSlogan = hud.querySelector('#db-summit-slogan');
       this.elPreviewBtn = hud.querySelector('#db-preview-btn');
+      this.elDockSep = hud.querySelector('#db-dock-sep');
+      this.elLiveBtn = hud.querySelector('#db-live-btn');
 
       if (this.elPreviewBtn) {
         this.elPreviewBtn.addEventListener('click', () => {
-          this.previewPlaying = !this.previewPlaying;
-          if (this.previewPlaying) {
-            this.previewScore = 0;
-            this.previewPause = 0;
-            this.elPreviewBtn.classList.add('active');
-            this.elPreviewBtn.textContent = '⏸ Live SOTA';
+          if (this.previewState === 'idle' || this.previewState === 'summit') {
+            this._startPreview();
           } else {
-            const rest = this.getRestingScore();
-            this.targetScore = rest;
-            this._updateHudText(rest);
-            this.elPreviewBtn.classList.remove('active');
-            this.elPreviewBtn.textContent = '▶ Dawn 0→100';
+            this._exitPreview();
           }
         });
+      }
+      if (this.elLiveBtn) {
+        this.elLiveBtn.addEventListener('click', () => {
+          this._exitPreview();
+        });
+      }
+    }
+
+    _startPreview() {
+      this.previewPlaying = true;
+      this.previewState = 'playing';
+      this.previewScore = 0;
+      this.previewPause = 0;
+      if (this.elSlogan) this.elSlogan.classList.remove('visible');
+      if (this.elDockSep) this.elDockSep.hidden = true;
+      if (this.elLiveBtn) this.elLiveBtn.hidden = true;
+      if (this.elPreviewBtn) {
+        this.elPreviewBtn.classList.add('active');
+        this.elPreviewBtn.textContent = '⏸ Live SOTA';
+      }
+    }
+
+    _enterSummit() {
+      this.previewPlaying = true;
+      this.previewState = 'summit';
+      this.previewScore = 100;
+      this.displayScore = 100;
+      this._updateHudText(100);
+      if (this.elSlogan) this.elSlogan.classList.add('visible');
+      if (this.elPreviewBtn) {
+        this.elPreviewBtn.classList.add('active');
+        this.elPreviewBtn.textContent = '↺ Replay';
+      }
+      if (this.elDockSep) this.elDockSep.hidden = false;
+      if (this.elLiveBtn) this.elLiveBtn.hidden = false;
+    }
+
+    _exitPreview(syncHud = true) {
+      this.previewPlaying = false;
+      this.previewState = 'idle';
+      if (this.elSlogan) this.elSlogan.classList.remove('visible');
+      if (this.elDockSep) this.elDockSep.hidden = true;
+      if (this.elLiveBtn) this.elLiveBtn.hidden = true;
+      if (this.elPreviewBtn) {
+        this.elPreviewBtn.classList.remove('active');
+        this.elPreviewBtn.textContent = '▶ Dawn 0→100';
+      }
+      if (syncHud) {
+        const rest = this.getRestingScore();
+        this.targetScore = rest;
+        this._updateHudText(rest);
       }
     }
 
@@ -405,7 +455,11 @@
       ];
       Promise.all(loaders).then(() => {
         this.assetsReady = true;
-        this.displayScore = this.targetScore;
+        if (new URLSearchParams(window.location.search).get('summit') === '1') {
+          this._enterSummit();
+        } else {
+          this.displayScore = this.targetScore;
+        }
         this._drawFrame(this._nowSec(), 0.016);
       });
     }
@@ -453,11 +507,7 @@
       this.allTrackTops[this.track] = this.topVal;
 
       if (this.previewPlaying) {
-        this.previewPlaying = false;
-        if (this.elPreviewBtn) {
-          this.elPreviewBtn.classList.remove('active');
-          this.elPreviewBtn.textContent = '▶ Dawn 0→100';
-        }
+        this._exitPreview(false);
       }
       this.targetScore = this.topVal;
       this._updateHudText(this.topVal);
@@ -490,11 +540,7 @@
         }
       }
       if (this.previewPlaying) {
-        this.previewPlaying = false;
-        if (this.elPreviewBtn) {
-          this.elPreviewBtn.classList.remove('active');
-          this.elPreviewBtn.textContent = '▶ Dawn 0→100';
-        }
+        this._exitPreview(false);
       }
       const rest = this.getRestingScore();
       this.targetScore = rest;
@@ -923,15 +969,11 @@
     }
 
     resetView() {
-      this.previewPlaying = false;
+      this._exitPreview(false);
       this.lockedId = null;
       this.lockedVal = null;
       this.targetScore = this.topVal;
       this._setHoverState(null, true);
-      if (this.elPreviewBtn) {
-        this.elPreviewBtn.classList.remove('active');
-        this.elPreviewBtn.textContent = '▶ Dawn 0→100';
-      }
       this._updateHudText(this.topVal);
     }
 
@@ -1311,21 +1353,17 @@
 
       // Update live or preview score smoothly
       if (this.previewPlaying) {
-        if (this.previewPause > 0) {
-          this.previewPause -= dt;
-        } else {
-          this.previewScore += (this.previewScore < 44 ? 10.5 : 13.5) * dt;
+        if (this.previewState === 'playing') {
+          this.previewScore += (this.previewScore < 44 ? 11.5 : 14.5) * dt;
           if (this.previewScore >= 100) {
-            this.previewScore = 100;
-            this.previewPause = 1.6;
+            this._enterSummit();
+          } else {
+            this.displayScore = this.previewScore;
+            this._updateHudText(this.displayScore);
           }
+        } else {
+          this.displayScore = 100;
         }
-        if (this.previewScore >= 100 && this.previewPause <= 0.01) {
-          this.previewScore = 0;
-          this.previewPause = 0.6;
-        }
-        this.displayScore = this.previewScore;
-        this._updateHudText(this.displayScore);
       } else {
         const diff = this.targetScore - this.displayScore;
         if (Math.abs(diff) < 0.05) this.displayScore = this.targetScore;
@@ -1381,7 +1419,7 @@
         ctx.globalAlpha = 1.0;
       }
 
-      // 2. Screen-masked rotating fractal Milky Way + 460 orbiting stars (Galactic Dawn)
+      // 2. Screen-masked rotating fractal Milky Way + 460 orbiting stars (星河天明)
       if (this.skyMode === 'stars' && this.skyMaskImg) {
         const mwVis = s <= 0 ? 1.0 : s >= 68 ? 0.0 : Math.pow(1.0 - s / 68.0, 1.35);
         if (mwVis > 0.008) {
