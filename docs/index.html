@@ -5,39 +5,131 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — HumanoidDojo</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Official HumanoidDojo Documentation: overview, installation & asset downloads, Policy Hub, configurations, quick evaluation, submission, troubleshooting, and all 4 benchmarks (Main, Dex, Tac, Real)." />
+  <meta name="description" content="Official HumanoidDojo Documentation: overview, install & download, Policy Hub, configurations, quick evaluation, GPT-6-Astra Codex & RoboExperience guide, submission, troubleshooting, and all 4 benchmarks (Main, Dex, Tac, Real)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261208e" />
   <style>
     .docs-shell {
-      max-width: 1260px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 100px 24px 80px;
+      padding: 88px 24px 72px;
       display: grid;
-      grid-template-columns: 272px minmax(0, 1fr);
-      gap: 48px;
+      grid-template-columns: 264px minmax(0, 1fr) 224px;
+      gap: 36px;
       align-items: start;
     }
+    /* Left Sidebar (Starlight / RoboDojo Style) */
     .docs-sidebar {
       position: sticky;
-      top: 86px;
-      max-height: calc(100vh - 104px);
+      top: 84px;
+      max-height: calc(100vh - 102px);
       overflow-y: auto;
       border-right: 1px solid var(--line-soft);
-      padding-right: 18px;
+      padding-right: 16px;
       scrollbar-width: thin;
     }
+    .docs-search-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .docs-search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 34px 8px 32px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .docs-search-input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .docs-search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--soft);
+      pointer-events: none;
+    }
+    .docs-search-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: var(--soft);
+      background: #ffffff;
+      pointer-events: none;
+    }
+    .docs-search-results {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 40;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .docs-search-results.open {
+      display: block;
+    }
+    .docs-search-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: var(--font-ui);
+    }
+    .docs-search-item:hover {
+      background: var(--surface-2);
+    }
+    .docs-search-item strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .docs-search-item span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--soft);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .docs-nav-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .docs-nav-group-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 8px;
+      padding: 5px 8px;
       border: none;
       background: transparent;
       font-family: var(--font-ui);
@@ -64,7 +156,7 @@
     }
     .docs-nav-list {
       list-style: none;
-      margin: 4px 0 0 10px;
+      margin: 4px 0 0 9px;
       padding: 0 0 0 10px;
       border-left: 1px solid var(--line-soft);
       display: flex;
@@ -92,7 +184,7 @@
     }
     .docs-nav-sub {
       list-style: none;
-      margin: 2px 0 4px 12px;
+      margin: 2px 0 4px 10px;
       padding: 0 0 0 8px;
       border-left: 1px solid var(--line-soft);
       display: flex;
@@ -103,123 +195,141 @@
       font-size: 12.5px;
       padding: 4px 8px;
     }
-    .docs-sidebar-links {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line-soft);
+    /* Right Sidebar: On this page */
+    .docs-otp {
+      position: sticky;
+      top: 84px;
+      max-height: calc(100vh - 102px);
+      overflow-y: auto;
+      padding-left: 16px;
+      border-left: 1px solid var(--line-soft);
+    }
+    .docs-otp-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+    .docs-otp-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .docs-sidebar-links a {
+    .docs-otp-list a {
+      display: block;
       font-size: 12.5px;
+      line-height: 1.45;
       color: var(--muted);
       text-decoration: none;
-      padding: 5px 10px;
-      border-radius: 6px;
+      padding: 3px 0;
     }
-    .docs-sidebar-links a:hover {
-      background: var(--surface-2);
+    .docs-otp-list a:hover,
+    .docs-otp-list a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .docs-otp-list a.otp-h3 {
+      padding-left: 12px;
+      font-size: 12px;
+      color: var(--soft);
+    }
+    .docs-otp-links {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .docs-otp-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .docs-otp-links a:hover {
       color: var(--accent);
     }
+    /* Center Content Area (Multi-page focused view) */
     .docs-content {
       min-width: 0;
     }
-    .docs-hero {
-      padding-bottom: 26px;
-      margin-bottom: 34px;
-      border-bottom: 1px solid var(--line-soft);
+    .docs-page {
+      display: none;
+      animation: docsFade 0.16s ease;
     }
-    .docs-eyebrow {
+    .docs-page.active {
+      display: block;
+    }
+    @keyframes docsFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .docs-breadcrumb {
       font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .docs-hero h1 {
-      font-size: clamp(28px, 3.6vw, 38px);
+    .docs-page h1 {
+      font-size: clamp(28px, 3.2vw, 36px);
       line-height: 1.2;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
-      margin: 0 0 12px;
+      margin: 0 0 14px;
     }
-    .docs-hero p {
+    .docs-lead {
       font-size: 15.5px;
-      line-height: 1.68;
+      line-height: 1.7;
       color: var(--muted);
-      margin: 0;
-      max-width: 780px;
+      margin: 0 0 22px;
     }
-    .docs-part-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 6px;
-    }
-    .docs-section {
-      scroll-margin-top: 96px;
-      margin-bottom: 52px;
-    }
-    .docs-anchor-alias {
-      display: block;
-      position: relative;
-      top: -96px;
-      visibility: hidden;
-      height: 0;
-    }
-    .docs-section h2 {
-      font-size: 22px;
+    .docs-page h2 {
+      scroll-margin-top: 94px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--text);
-      margin: 0 0 14px;
+      margin: 34px 0 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--line-soft);
     }
-    .docs-section h3 {
-      scroll-margin-top: 96px;
+    .docs-page h3 {
+      scroll-margin-top: 94px;
       font-size: 16px;
       font-weight: 700;
       color: var(--text);
       margin: 24px 0 10px;
     }
-    .docs-section h4 {
-      scroll-margin-top: 96px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 18px 0 8px;
-    }
-    .docs-section p,
-    .docs-section li {
+    .docs-page p,
+    .docs-page li {
       font-size: 14.5px;
       line-height: 1.72;
       color: var(--muted);
     }
-    .docs-section ul,
-    .docs-section ol {
+    .docs-page ul,
+    .docs-page ol {
       padding-left: 20px;
       margin: 8px 0 16px;
     }
-    .docs-section li {
+    .docs-page li {
       margin-bottom: 6px;
     }
-    .docs-section a {
+    .docs-page a {
       color: var(--accent);
       text-decoration: none;
       font-weight: 500;
     }
-    .docs-section a:hover {
+    .docs-page a:hover {
       text-decoration: underline;
     }
-    .docs-section code {
+    .docs-page code {
       font-family: var(--font-mono);
       font-size: 12.6px;
       background: var(--surface-code);
@@ -227,17 +337,47 @@
       padding: 2px 6px;
       border-radius: 5px;
     }
+    .docs-figure {
+      margin: 0 0 24px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-2);
+    }
+    .docs-figure img {
+      display: block;
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+    }
+    .docs-figure figcaption {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--soft);
+      text-align: center;
+      border-top: 1px solid var(--line-soft);
+    }
     .docs-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
-      margin: 16px 0 22px;
+      margin: 18px 0 24px;
     }
     .docs-mini-card {
       background: var(--surface-2);
       border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-radius: 11px;
+      padding: 15px 16px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .docs-mini-card-link {
+      display: block;
+      text-decoration: none !important;
+      color: inherit;
+    }
+    .docs-mini-card-link:hover .docs-mini-card {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
     .docs-mini-card-k {
       font-family: var(--font-mono);
@@ -299,8 +439,8 @@
       padding: 14px 16px;
       overflow-x: auto;
       font-family: var(--font-mono);
-      font-size: 12.6px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.62;
       color: #e2e8f0;
     }
     .code-card pre code {
@@ -321,6 +461,10 @@
       line-height: 1.65;
       color: var(--text);
     }
+    .docs-callout-warn {
+      border-left-color: #d97706;
+      background: #fffbeb;
+    }
     .docs-callout strong {
       color: var(--text);
     }
@@ -338,9 +482,9 @@
     .docs-table th,
     .docs-table td {
       text-align: left;
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-bottom: 1px solid var(--line-soft);
-      vertical-align: top;
+      vertical-align: middle;
     }
     .docs-table th {
       background: var(--surface-2);
@@ -355,6 +499,14 @@
     }
     .docs-table tr:last-child td {
       border-bottom: none;
+    }
+    .task-thumb {
+      width: 72px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line-soft);
+      display: block;
     }
     .badge-ok {
       display: inline-block;
@@ -386,11 +538,59 @@
     .badge-tier-elm { background: #fef3c7; color: #92400e; }
     .badge-tier-clm { background: #fce7f3; color: #9d174d; }
     .badge-tier-dex { background: #ede9fe; color: #5b21b6; }
-    @media (max-width: 920px) {
+    /* Previous / Next Starlight Pagination */
+    .docs-pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .docs-pager-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line-soft);
+      background: var(--surface-2);
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .docs-pager-btn:hover {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+    .docs-pager-btn.next {
+      text-align: right;
+      grid-column: 2;
+    }
+    .docs-pager-label {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .docs-pager-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    @media (max-width: 1120px) {
+      .docs-shell {
+        grid-template-columns: 248px minmax(0, 1fr);
+      }
+      .docs-otp {
+        display: none;
+      }
+    }
+    @media (max-width: 860px) {
       .docs-shell {
         grid-template-columns: 1fr;
-        gap: 24px;
-        padding-top: 86px;
+        gap: 20px;
+        padding-top: 82px;
       }
       .docs-sidebar {
         position: static;
@@ -399,8 +599,12 @@
         border-bottom: 1px solid var(--line-soft);
         padding: 0 0 16px;
       }
-      .docs-sidebar-links {
-        display: none;
+      .docs-pager {
+        grid-template-columns: 1fr;
+      }
+      .docs-pager-btn.next {
+        grid-column: auto;
+        text-align: left;
       }
     }
   </style>
@@ -441,7 +645,15 @@
   </div>
 
   <main class="docs-shell">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
     <aside class="docs-sidebar" aria-label="Documentation navigation" id="docs-toc">
+      <div class="docs-search-wrap">
+        <span class="docs-search-icon" aria-hidden="true">🔍</span>
+        <input class="docs-search-input" id="docs-search-input" type="search" placeholder="Search docs..." autocomplete="off" aria-label="Search documentation" />
+        <span class="docs-search-kbd">/</span>
+        <div class="docs-search-results" id="docs-search-results"></div>
+      </div>
+
       <div class="docs-nav-group">
         <button class="docs-nav-group-btn" type="button" aria-expanded="true">
           <span>Home</span><span class="docs-nav-chevron">▾</span>
@@ -456,12 +668,13 @@
           <span>Usage</span><span class="docs-nav-chevron">▾</span>
         </button>
         <ul class="docs-nav-list">
-          <li><a href="#overview" class="active">Overview</a></li>
-          <li><a href="#install-download">Install &amp; Download</a></li>
-          <li><a href="#policy-hub">Policy Hub</a></li>
-          <li><a href="#configurations">Configurations</a></li>
-          <li><a href="#quick-evaluation">Quick Evaluation</a></li>
-          <li><a href="#submission">HumanoidDojo Submission</a></li>
+          <li><a href="#overview" data-page="overview" class="active">Overview</a></li>
+          <li><a href="#install-download" data-page="install-download">Install &amp; Download</a></li>
+          <li><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></li>
+          <li><a href="#configurations" data-page="configurations">Configurations</a></li>
+          <li><a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a></li>
+          <li><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a></li>
+          <li><a href="#submission" data-page="submission">HumanoidDojo Submission</a></li>
         </ul>
       </div>
 
@@ -470,9 +683,9 @@
           <span>Common Issues</span><span class="docs-nav-chevron">▾</span>
         </button>
         <ul class="docs-nav-list">
-          <li><a href="#issues-overview">Overview</a></li>
-          <li><a href="#issues-install">Installation Issues</a></li>
-          <li><a href="#issues-eval">Evaluation Issues</a></li>
+          <li><a href="#issues-overview" data-page="issues-overview">Overview</a></li>
+          <li><a href="#issues-install" data-page="issues-install">Installation Issues</a></li>
+          <li><a href="#issues-eval" data-page="issues-eval">Evaluation Issues</a></li>
         </ul>
       </div>
 
@@ -481,18 +694,18 @@
           <span>Simulation Benchmarks</span><span class="docs-nav-chevron">▾</span>
         </button>
         <ul class="docs-nav-list">
-          <li><a href="#tasks-overview">Overview &amp; Protocol</a></li>
+          <li><a href="#tasks-overview" data-page="tasks-overview">Overview &amp; Protocol</a></li>
           <li>
-            <a href="#benchmark-main">HumanoidDojo-Main</a>
+            <a href="#benchmark-main" data-page="benchmark-main">HumanoidDojo-Main</a>
             <ul class="docs-nav-sub">
-              <li><a href="#tasks-apartment">Apartment (H01–H10)</a></li>
-              <li><a href="#tasks-office">Office (O01–O10)</a></li>
-              <li><a href="#tasks-retail">Retail (R01–R10)</a></li>
-              <li><a href="#tasks-industry">Industry (I01–I10)</a></li>
+              <li><a href="#tasks-apartment" data-page="benchmark-main" data-anchor="tasks-apartment">Apartment (H01–H10)</a></li>
+              <li><a href="#tasks-office" data-page="benchmark-main" data-anchor="tasks-office">Office (O01–O10)</a></li>
+              <li><a href="#tasks-retail" data-page="benchmark-main" data-anchor="tasks-retail">Retail (R01–R10)</a></li>
+              <li><a href="#tasks-industry" data-page="benchmark-main" data-anchor="tasks-industry">Industry (I01–I10)</a></li>
             </ul>
           </li>
-          <li><a href="#benchmark-dex">HumanoidDojo-Dex</a></li>
-          <li><a href="#benchmark-tac">HumanoidDojo-Tac</a></li>
+          <li><a href="#benchmark-dex" data-page="benchmark-dex">HumanoidDojo-Dex</a></li>
+          <li><a href="#benchmark-tac" data-page="benchmark-tac">HumanoidDojo-Tac</a></li>
         </ul>
       </div>
 
@@ -501,85 +714,80 @@
           <span>Real Robot Benchmark</span><span class="docs-nav-chevron">▾</span>
         </button>
         <ul class="docs-nav-list">
-          <li><a href="#benchmark-real">HumanoidDojo-Real</a></li>
+          <li><a href="#benchmark-real" data-page="benchmark-real">HumanoidDojo-Real</a></li>
         </ul>
       </div>
 
       <div class="docs-nav-group">
         <button class="docs-nav-group-btn" type="button" aria-expanded="true">
-          <span>Compliance</span><span class="docs-nav-chevron">▾</span>
+          <span>Community</span><span class="docs-nav-chevron">▾</span>
         </button>
         <ul class="docs-nav-list">
-          <li><a href="#compliance">License &amp; Rights Notice</a></li>
+          <li><a href="#community" data-page="community">Community &amp; Compliance</a></li>
         </ul>
-      </div>
-
-      <div class="docs-sidebar-links">
-        <a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv:2612.11989) ↗</a>
-        <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub Repository ↗</a>
-        <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HF Dataset ↗</a>
-        <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HF Scenes v1.0 ↗</a>
-        <a href="../evaluation/">Interactive Task Rubrics →</a>
-        <a href="../leaderboard/">Leaderboard →</a>
       </div>
     </aside>
 
-    <article class="docs-content">
-      <div class="docs-hero">
-        <div class="docs-eyebrow">Official Documentation · v1.0.0</div>
-        <h1>HumanoidDojo Documentation</h1>
-        <p>
-          Complete technical guide for installing the benchmark CLI, assembling <code>scenes/v1.0/</code> OpenUSD/MuJoCo
-          environments, sourcing official upstream policy base weights, reproducing closed-loop evaluation, and exploring
-          all four benchmarks — <strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, and <strong>Real</strong>.
-        </p>
-      </div>
+    <!-- ==================== CENTER PAGE CONTAINER ==================== -->
+    <div class="docs-content" id="docs-content">
 
-      <!-- ==================== USAGE: OVERVIEW ==================== -->
-      <section class="docs-section" id="overview">
-        <div class="docs-part-label">Usage</div>
-        <h2>Overview</h2>
-        <p>
+      <!-- PAGE 1: OVERVIEW -->
+      <article class="docs-page active" id="page-overview" data-page-id="overview" data-title="Overview" data-group="Usage">
+        <div class="docs-breadcrumb">Usage · Overview</div>
+        <h1>Overview</h1>
+        <p class="docs-lead">
           <strong>HumanoidDojo</strong> is a unified humanoid loco-manipulation benchmark spanning
           <strong>4 evaluation suites</strong> (<strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, and
           <strong>Real</strong>), <strong>56 tasks</strong>, <strong>164 verifiable stages</strong>, and
-          <strong>2,800 demonstrations</strong> across 6 real-world-inspired environments. Simulation physics runs on
-          <strong>MuJoCo 3.3.1</strong> (500 Hz) paired with photorealistic <strong>NVIDIA Isaac Sim 5.1</strong> PathTracing
-          rendering. Starting with <strong>v1.0</strong>, scene bundles separate <strong>HF-hosted asset-only archives</strong>
-          from <strong>Git-managed runtime code</strong> and keep all third-party model weights external.
+          <strong>2,800 demonstrations</strong> across 6 real-world-inspired environments.
         </p>
 
+        <figure class="docs-figure">
+          <img src="../assets/overview-figure1.jpg" alt="HumanoidDojo benchmark overview across 6 environments and 4 suites" />
+          <figcaption>HumanoidDojo dual-engine architecture (MuJoCo 3.3.1 physics @ 500 Hz + NVIDIA Isaac Sim 5.1 PathTracing) across 4 benchmark suites.</figcaption>
+        </figure>
+
+        <h2 id="overview-suites">Four Benchmark Suites</h2>
         <div class="docs-cards-grid">
-          <div class="docs-mini-card">
-            <div class="docs-mini-card-k">Suite 01 · Main</div>
-            <div class="docs-mini-card-v">HumanoidDojo-Main</div>
-            <div class="docs-mini-card-s">40 tasks · 129 stages · 2,000 demos across Apartment, Office, Retail, and Industry (Unitree G1 + Dex3-1).</div>
-          </div>
-          <div class="docs-mini-card">
-            <div class="docs-mini-card-k">Suite 02 · Dex</div>
-            <div class="docs-mini-card-v">HumanoidDojo-Dex</div>
-            <div class="docs-mini-card-s">4 tasks · 12 stages · 200 demos with 20-DoF Wuji Hand v1 in the Convenience Store (<code>Store_Right80</code>).</div>
-          </div>
-          <div class="docs-mini-card">
-            <div class="docs-mini-card-k">Suite 03 · Tac</div>
-            <div class="docs-mini-card-v">HumanoidDojo-Tac</div>
-            <div class="docs-mini-card-s">8 tasks · 23 stages · 400 demos evaluating <code>3×11</code> Dex3-1 &amp; <code>24×32</code> Wuji contact-depth TacMaps.</div>
-          </div>
-          <div class="docs-mini-card">
-            <div class="docs-mini-card-k">Suite 04 · Real</div>
-            <div class="docs-mini-card-v">HumanoidDojo-Real</div>
-            <div class="docs-mini-card-s">4 physical Unitree G1 tasks · 200 teleop demos with ZED Mini stereo RGB + SONIC WBC.</div>
-          </div>
+          <a class="docs-mini-card-link" href="#benchmark-main" data-page="benchmark-main">
+            <div class="docs-mini-card">
+              <div class="docs-mini-card-k">Suite 01 · Simulation</div>
+              <div class="docs-mini-card-v">HumanoidDojo-Main</div>
+              <div class="docs-mini-card-s">40 tasks · 129 stages · 2,000 demos across Apartment, Office, Retail, and Industry (Unitree G1 + Dex3-1).</div>
+            </div>
+          </a>
+          <a class="docs-mini-card-link" href="#benchmark-dex" data-page="benchmark-dex">
+            <div class="docs-mini-card">
+              <div class="docs-mini-card-k">Suite 02 · Simulation</div>
+              <div class="docs-mini-card-v">HumanoidDojo-Dex</div>
+              <div class="docs-mini-card-s">4 tasks · 12 stages · 200 demos with 20-DoF Wuji Hand v1 in Convenience Store (<code>Store_Right80</code>).</div>
+            </div>
+          </a>
+          <a class="docs-mini-card-link" href="#benchmark-tac" data-page="benchmark-tac">
+            <div class="docs-mini-card">
+              <div class="docs-mini-card-k">Suite 03 · Simulation</div>
+              <div class="docs-mini-card-v">HumanoidDojo-Tac</div>
+              <div class="docs-mini-card-s">8 tasks · 23 stages · 400 demos evaluating <code>3×11</code> Dex3-1 &amp; <code>24×32</code> Wuji contact-depth TacMaps.</div>
+            </div>
+          </a>
+          <a class="docs-mini-card-link" href="#benchmark-real" data-page="benchmark-real">
+            <div class="docs-mini-card">
+              <div class="docs-mini-card-k">Suite 04 · Real Robot</div>
+              <div class="docs-mini-card-v">HumanoidDojo-Real</div>
+              <div class="docs-mini-card-s">4 physical Unitree G1 tasks · 200 teleop demos with ZED Mini stereo RGB + SONIC WBC.</div>
+            </div>
+          </a>
         </div>
 
+        <h2 id="overview-resources">Official Repositories &amp; Resources</h2>
+        <p>
+          Starting with <strong>v1.0</strong>, scene bundles separate <strong>HF-hosted asset-only archives</strong> from
+          <strong>Git-managed runtime code</strong>, and all third-party pre-trained/fine-tuned weights remain external.
+        </p>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
-              <tr>
-                <th>Resource</th>
-                <th>Location</th>
-                <th>License / Scope</th>
-              </tr>
+              <tr><th>Resource</th><th>Location</th><th>License / Scope</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -604,28 +812,31 @@
               </tr>
               <tr>
                 <td><strong>Whole-Body Controllers</strong></td>
-                <td><a href="https://huggingface.co/nvidia/GEAR-SONIC" target="_blank" rel="noopener">nvidia/GEAR-SONIC</a> (external)</td>
-                <td>NVIDIA Open Model License (auto-fetched)</td>
+                <td><a href="https://huggingface.co/nvidia/GEAR-SONIC" target="_blank" rel="noopener">nvidia/GEAR-SONIC</a> &amp; <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T-WBC</a></td>
+                <td>External upstream (auto-fetched)</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </section>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-      <!-- ==================== USAGE: INSTALL & DOWNLOAD ==================== -->
-      <section class="docs-section" id="install-download">
-        <span class="docs-anchor-alias" id="installation"></span>
-        <span class="docs-anchor-alias" id="assets"></span>
-        <div class="docs-part-label">Usage</div>
-        <h2>Install &amp; Download</h2>
+      <!-- PAGE 2: INSTALL & DOWNLOAD -->
+      <article class="docs-page" id="page-install-download" data-page-id="install-download" data-title="Install & Download" data-group="Usage">
+        <div class="docs-breadcrumb">Usage · Install &amp; Download</div>
+        <h1>Install &amp; Download</h1>
+        <p class="docs-lead">
+          Set up the <code>humanoiddojo</code> CLI, create the host Isaac Sim 5.1 rendering environment, download the
+          demonstration dataset, and assemble asset-only <code>scenes/v1.0/</code> bundles with Git-managed runtime code.
+        </p>
 
-        <h3>System Requirements</h3>
+        <h2 id="install-reqs">System Requirements</h2>
         <ul>
           <li><strong>CLI &amp; Manifest Verification</strong>: Linux (Ubuntu 22.04/24.04), Python 3.10+, Git.</li>
-          <li><strong>Closed-Loop Simulation &amp; Rendering</strong>: Linux x86_64, NVIDIA RTX GPU (verified on single RTX 4090), NVIDIA Driver, Docker + NVIDIA Container Toolkit, a separate host Python 3.11 environment, and Isaac Sim 5.1.0.0.</li>
+          <li><strong>Closed-Loop Simulation &amp; Rendering</strong>: Linux x86_64, NVIDIA RTX GPU (verified on single RTX 4090), NVIDIA Driver, Docker + NVIDIA Container Toolkit, separate host Python 3.11 environment, and Isaac Sim 5.1.0.0.</li>
         </ul>
 
-        <h3>1. Install the Main CLI</h3>
+        <h2 id="install-cli">1. Install the Main CLI</h2>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>git clone https://github.com/HumanoidDojo/HumanoidDojo-Benchmark.git
@@ -639,27 +850,23 @@ python3 -m venv /path/to/workspace/cli-env
 /path/to/workspace/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" check</code></pre>
         </div>
 
-        <h3 id="isaac-python-environment">2. Create the Host Python 3.11 + Isaac Sim 5.1 Environment</h3>
+        <h2 id="isaac-python-environment">2. Host Python 3.11 + Isaac Sim 5.1 Environment</h2>
         <p>
-          The CLI environment above, the Docker container Python installations, and the host Isaac Sim rendering environment
-          are completely independent. Replace <code>/path/to/isaac-env</code> with a new absolute directory outside the
-          Git repository and reuse that exact path in all launch commands.
+          Keep <code>cli-env</code>, Docker image Pythons, and the host Isaac Sim environment strictly separate.
+          Replace <code>/path/to/isaac-env</code> with an absolute directory outside the Git repository.
         </p>
-        <p><strong>Option A — Python 3.11 is already installed:</strong></p>
+        <h3>Option A — Existing Python 3.11</h3>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>python3.11 --version &amp;&amp;
 python3.11 -m venv /path/to/isaac-env</code></pre>
         </div>
-        <p><strong>Option B — Conda is installed (installs Python 3.11 in one step):</strong></p>
+        <h3>Option B — Conda</h3>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>conda create --prefix /path/to/isaac-env python=3.11 pip -y</code></pre>
         </div>
-        <p>
-          After creating the Python 3.11 environment, install Isaac Sim 5.1.0.0 and MuJoCo 3.3.1 (see the
-          <a href="https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_python.html" target="_blank" rel="noopener">NVIDIA Isaac Sim 5.1 Python guide</a>):
-        </p>
+        <h3>Install Isaac Sim 5.1.0.0 &amp; MuJoCo 3.3.1</h3>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>/path/to/isaac-env/bin/python --version &amp;&amp;
@@ -668,47 +875,21 @@ python3.11 -m venv /path/to/isaac-env</code></pre>
 /path/to/isaac-env/bin/python -m pip install mujoco==3.3.1 numpy==1.26.0 pillow==11.3.0</code></pre>
         </div>
 
-        <h3>3. Download the Demonstration Dataset (<code>HumanoidLab/HumanoidDojo</code>)</h3>
+        <h2 id="download-dataset">3. Download Demonstration Dataset</h2>
+        <p>
+          <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo</a>
+          hosts <strong>2,800 expert demonstrations</strong> (50 episodes/task) across all 4 suites:
+        </p>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
-              <tr>
-                <th>Suite</th>
-                <th>Tasks</th>
-                <th>Stages</th>
-                <th>Demos</th>
-                <th>Robot &amp; Sensors</th>
-              </tr>
+              <tr><th>Suite</th><th>Tasks</th><th>Stages</th><th>Demos</th><th>Robot &amp; Sensors</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>HumanoidDojo-Main</strong></td>
-                <td>40</td>
-                <td>129</td>
-                <td>2,000</td>
-                <td>Unitree G1 + Dex3-1 (Apartment, Office, Retail, Industry)</td>
-              </tr>
-              <tr>
-                <td><strong>HumanoidDojo-Dex</strong></td>
-                <td>4</td>
-                <td>12</td>
-                <td>200</td>
-                <td>Unitree G1 + 20-DoF Wuji Hand v1 (<code>Store_Right80</code>)</td>
-              </tr>
-              <tr>
-                <td><strong>HumanoidDojo-Tac</strong></td>
-                <td>8</td>
-                <td>23</td>
-                <td>400</td>
-                <td>Unitree G1 + Dex3-1 (<code>3×11</code>) &amp; Wuji Hand (<code>24×32</code> TacMaps)</td>
-              </tr>
-              <tr>
-                <td><strong>HumanoidDojo-Real</strong></td>
-                <td>4</td>
-                <td>Binary SR</td>
-                <td>200</td>
-                <td>Physical Unitree G1 + ZED Mini stereo RGB + SONIC WBC</td>
-              </tr>
+              <tr><td><strong>HumanoidDojo-Main</strong></td><td>40</td><td>129</td><td>2,000</td><td>Unitree G1 + Dex3-1 (Apartment, Office, Retail, Industry)</td></tr>
+              <tr><td><strong>HumanoidDojo-Dex</strong></td><td>4</td><td>12</td><td>200</td><td>Unitree G1 + 20-DoF Wuji Hand v1 (<code>Store_Right80</code>)</td></tr>
+              <tr><td><strong>HumanoidDojo-Tac</strong></td><td>8</td><td>23</td><td>400</td><td>Unitree G1 + Dex3-1 (<code>3×11</code>) &amp; Wuji Hand (<code>24×32</code> TacMaps)</td></tr>
+              <tr><td><strong>HumanoidDojo-Real</strong></td><td>4</td><td>Binary SR</td><td>200</td><td>Physical Unitree G1 + ZED Mini stereo RGB + SONIC WBC</td></tr>
             </tbody>
           </table>
         </div>
@@ -718,24 +899,16 @@ python3.11 -m venv /path/to/isaac-env</code></pre>
 hf download HumanoidLab/HumanoidDojo   --repo-type dataset   --local-dir /absolute/workspace/humanoiddojo-dataset</code></pre>
         </div>
 
-        <h3>4. Download, Assemble &amp; Verify Scene Assets (<code>scenes/v1.0/</code>)</h3>
+        <h2 id="download-scenes">4. Download, Assemble &amp; Verify Scene Assets (<code>scenes/v1.0/</code>)</h2>
         <p>
-          All archives under <code>scenes/v1.0/</code> on
-          <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo-Scenes</a>
-          are <strong>asset-only and weight-free</strong>. Executable runtime scripts live in GitHub under
-          <code>runtime/scene-bundles/</code> and are merged with the downloaded assets via
-          <code>tools/assemble_scene_bundle.py</code> (see
-          <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/SCENE-ASSET-INSTALLATION.md" target="_blank" rel="noopener">SCENE-ASSET-INSTALLATION.md</a>).
+          Archives on <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo-Scenes</a>
+          are <strong>asset-only and weight-free</strong>. Always assemble them with Git runtime code via
+          <code>tools/assemble_scene_bundle.py</code>.
         </p>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
-              <tr>
-                <th>Archive (<code>scenes/v1.0/</code>)</th>
-                <th>Contents</th>
-                <th>Files / Size</th>
-                <th>SHA-256 (prefix)</th>
-              </tr>
+              <tr><th>Archive (<code>scenes/v1.0/</code>)</th><th>Contents</th><th>Files / Size</th><th>SHA-256 (prefix)</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -765,17 +938,9 @@ hf download HumanoidLab/HumanoidDojo   --repo-type dataset   --local-dir /absolu
             </tbody>
           </table>
         </div>
-        <div class="docs-callout">
-          <strong>Important (Asset-Only Split):</strong> Extracting an archive with <code>tar -xzf</code> alone does
-          <strong>not</strong> include runtime code. Always combine downloaded assets with your GitHub checkout using
-          <code>tools/assemble_scene_bundle.py</code> (or <code>portable/xr1_h01/install.py</code> for H01).
-        </div>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>cd /path/to/HumanoidDojo-Benchmark
-
-# Inspect available scene bundles
-humanoiddojo --repo "$(pwd)" scenes list
 
 # 1. Download a pinned v1.0 asset archive (add --token-file /abs/path if private)
 python3 tools/scenes.py download   --bundle full40-render-control   --output /absolute/downloads/scenes
@@ -789,46 +954,30 @@ python3 tools/prepare_scene_bundle.py verify   --delivery /absolute/workspaces/f
 # 4. Attach external official controllers (GEAR-SONIC / GR00T-WBC / SIMPLE)
 python3 tools/prepare_scene_bundle.py prepare   --delivery /absolute/workspaces/full40-render-control</code></pre>
         </div>
-        <p>
-          Use the exact same commands with <code>fivefinger-cpu</code> or <code>fivefinger-render-control</code>.
-          To bulk-download and checksum-verify all v1.0 archives directly from Hugging Face:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>hf download HumanoidLab/HumanoidDojo-Scenes   --repo-type dataset   --include "scenes/v1.0/*"   --local-dir /absolute/downloads/dojo-scenes
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-cd /absolute/downloads/dojo-scenes/scenes/v1.0
-sha256sum -c SHA256SUMS</code></pre>
-        </div>
-      </section>
-
-      <!-- ==================== USAGE: POLICY HUB ==================== -->
-      <section class="docs-section" id="policy-hub">
-        <span class="docs-anchor-alias" id="policies"></span>
-        <div class="docs-part-label">Usage</div>
-        <h2>Policy Hub</h2>
-        <p>
-          HumanoidDojo standardizes method archives, upstream weight manifests, and isolated training/inference launchers
-          for <strong>8 generalist policies</strong>. Every worker mounts datasets and source code read-only and writes
-          checkpoints and logs exclusively to an external workspace directory.
+      <!-- PAGE 3: POLICY HUB -->
+      <article class="docs-page" id="page-policy-hub" data-page-id="policy-hub" data-title="Policy Hub" data-group="Usage">
+        <div class="docs-breadcrumb">Usage · Policy Hub</div>
+        <h1>Policy Hub</h1>
+        <p class="docs-lead">
+          Unified method archives, official upstream base model download links, and isolated worker launchers for
+          <strong>8 generalist VLA / WAM policies</strong> plus agentic evaluation via <strong>GPT-6-Astra</strong>.
         </p>
+
         <div class="docs-callout">
           <strong>External Base Weights Policy:</strong> To strictly comply with upstream model licenses, HumanoidDojo
           does <strong>not</strong> mirror or redistribute third-party pre-trained or fine-tuned policy checkpoints.
           Download each base model directly from its official upstream repository below (pinned commits and SHA-256
-          manifests are recorded in <code>resources/catalog.json</code> and <code>policies/&lt;MODEL&gt;/README.md</code>),
-          then fine-tune on <code>HumanoidLab/HumanoidDojo</code>.
+          manifests live in <code>resources/catalog.json</code>), then fine-tune on <code>HumanoidLab/HumanoidDojo</code>.
         </div>
 
+        <h2 id="policy-catalog">Official Upstream Base Model Sources</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
-              <tr>
-                <th>Policy</th>
-                <th>CLI Name</th>
-                <th>Official Upstream Base Model</th>
-                <th>Manifest &amp; Status</th>
-              </tr>
+              <tr><th>Policy</th><th>CLI Name</th><th>Official Upstream Base Model</th><th>Manifest &amp; Status</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -882,210 +1031,524 @@ sha256sum -c SHA256SUMS</code></pre>
                 <td>Official upstream checkpoint (user-provided)</td>
                 <td><code>policies/StarVLA/README.md</code> · <span class="badge-note">Archive</span></td>
               </tr>
+              <tr>
+                <td><strong>GPT-6-Astra (Agent)</strong></td>
+                <td>RoboExperience</td>
+                <td><a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">zhanxch/RoboExperience</a> + IK + GR00T WBC</td>
+                <td><a href="#gpt-evaluation" data-page="gpt-evaluation">See Codex Guide →</a></td>
+              </tr>
             </tbody>
           </table>
         </div>
 
-        <h3>CLI Training &amp; Inference Entry Points</h3>
+        <h2 id="policy-cli">Isolated Training &amp; Inference CLI</h2>
+        <p>
+          Every worker mounts datasets and source code read-only and writes checkpoints exclusively to an external
+          workspace directory outside the Git repository:
+        </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># List registered policies and inspect isolated worker flags
-humanoiddojo --repo /path/to/HumanoidDojo-Benchmark models
+          <pre><code>humanoiddojo --repo /path/to/HumanoidDojo-Benchmark models
 humanoiddojo --repo /path/to/HumanoidDojo-Benchmark train XR1 -- --help
 humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code></pre>
         </div>
-        <p>
-          Low-level whole-body controllers (<code>nvidia/GEAR-SONIC</code>, <code>NVlabs/GR00T-WholeBodyControl</code>,
-          and <code>physical-superintelligence-lab/SIMPLE</code>) are also kept external and automatically fetched from
-          their pinned official commits via <code>resources/controller-acquisition.json</code>.
-        </p>
-      </section>
 
-      <!-- ==================== USAGE: CONFIGURATIONS ==================== -->
-      <section class="docs-section" id="configurations">
-        <span class="docs-anchor-alias" id="configuration"></span>
-        <div class="docs-part-label">Usage</div>
-        <h2>Configurations</h2>
+        <h2 id="policy-wbc">Whole-Body Low-Level Controllers</h2>
         <p>
-          Simulation physics, camera extrinsics, PathTracing settings, initial-state slots, and scoring rules are frozen
-          across benchmark runs to guarantee fair cross-policy comparison (see
-          <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/SCENE-VISUALS.md" target="_blank" rel="noopener">SCENE-VISUALS.md</a>
-          and
-          <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/LOCAL-CHANGES-20261208.md" target="_blank" rel="noopener">LOCAL-CHANGES-20261208.md</a>).
+          Learned VLA/WAM policies use fixed <strong>NVIDIA GEAR-SONIC</strong> (<code>model_encoder.onnx</code> +
+          <code>model_decoder.onnx</code>), while agentic deployments use decoupled <strong>GR00T WBC</strong>
+          (<code>GR00T-WholeBodyControl-Balance.onnx</code> + <code>Walk.onnx</code>). All controller binaries are
+          auto-fetched from their pinned official upstream commits via <code>resources/controller-acquisition.json</code>.
+        </p>
+        <div class="docs-pager" data-pager></div>
+      </article>
+
+      <!-- PAGE 4: CONFIGURATIONS -->
+      <article class="docs-page" id="page-configurations" data-page-id="configurations" data-title="Configurations" data-group="Usage">
+        <div class="docs-breadcrumb">Usage · Configurations</div>
+        <h1>Configurations</h1>
+        <p class="docs-lead">
+          Physics stepping, camera extrinsics, PathTracing parameters, initial-state slots, and scoring predicates are
+          frozen across benchmark runs to guarantee reproducible cross-policy comparison.
         </p>
 
+        <h2 id="cfg-runtime">Frozen Simulation &amp; Rendering Parameters</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
-              <tr>
-                <th>Parameter</th>
-                <th>Frozen Benchmark Value</th>
-                <th>Notes</th>
-              </tr>
+              <tr><th>Field / Parameter</th><th>Frozen Value</th><th>Description</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>Physics Engine</strong></td>
-                <td>MuJoCo 3.3.1 @ <code>500 Hz</code></td>
-                <td>Isaac Sim does not step PhysX; <code>mj_setConst</code> called after overrides</td>
-              </tr>
-              <tr>
-                <td><strong>Policy Control Rate</strong></td>
-                <td><code>50 Hz</code> (XR-1) / <code>30 Hz</code> → <code>50 Hz</code> WBC (Psi0)</td>
-                <td>Model-specific action timebase mapped to 50 Hz low-level control loop</td>
-              </tr>
-              <tr>
-                <td><strong>Whole-Body Controller</strong></td>
-                <td>NVIDIA GEAR-SONIC (29 body DoF)</td>
-                <td><code>model_encoder.onnx</code> (2 s settle) + <code>model_decoder.onnx</code>; hands driven by dedicated servos</td>
-              </tr>
-              <tr>
-                <td><strong>Episode Timing</strong></td>
-                <td><code>2.0 s</code> settle + <code>180 s</code> scoring horizon</td>
-                <td>Frozen initial-state slots: 800 Main (20/task) + 80 Dex (20/task)</td>
-              </tr>
-              <tr>
-                <td><strong>Ego Camera (<code>guobench_ego</code>)</strong></td>
-                <td><code>640 × 480</code> RGB · <code>50°</code> pitch · <code>70°</code> vFOV</td>
-                <td>Rendered via Isaac Sim 5.1 PathTracing; 1440×900 profile is showcase-only</td>
-              </tr>
-              <tr>
-                <td><strong>PathTracing Profile</strong></td>
-                <td><code>4 spp</code> + OptiX denoiser</td>
-                <td>ISO 64, f/5, 1/50 s shutter; auto-exposure &amp; depth-of-field disabled</td>
-              </tr>
-              <tr>
-                <td><strong>Tactile Sensors</strong></td>
-                <td>Dex3-1 <code>3 × 11</code> · Wuji Hand <code>24 × 32</code></td>
-                <td>Contact-depth <code>TacMaps</code> generated inside the tactile runtime</td>
-              </tr>
-              <tr>
-                <td><strong>Determinism Seed</strong></td>
-                <td>Master seed <code>20261201</code></td>
-                <td>Derived XR-1 policy seed <code>6439225613001754760</code></td>
-              </tr>
+              <tr><td><code>physics.engine</code></td><td>MuJoCo 3.3.1 @ <code>500 Hz</code></td><td>Isaac Sim renders visuals only and does not step PhysX; <code>mj_setConst</code> called after overrides.</td></tr>
+              <tr><td><code>policy.rate_hz</code></td><td><code>50 Hz</code> (XR-1) / <code>30 Hz</code> (Psi0)</td><td>Policy action timebase mapped to the 50 Hz low-level control loop.</td></tr>
+              <tr><td><code>wbc.controller</code></td><td>GEAR-SONIC (29 body DoF)</td><td><code>model_encoder.onnx</code> (2 s settle) + <code>model_decoder.onnx</code>; hands driven by dedicated servos.</td></tr>
+              <tr><td><code>episode.timing</code></td><td><code>2.0 s</code> settle + <code>180 s</code> horizon</td><td>Frozen initial-state slots: 800 Main (20/task) + 80 Dex (20/task).</td></tr>
+              <tr><td><code>camera.guobench_ego</code></td><td><code>640 × 480</code> RGB · <code>50°</code> pitch · <code>70°</code> vFOV</td><td>Ego-centric policy input stream; 1440×900 profile is showcase-only.</td></tr>
+              <tr><td><code>renderer.pathtracing</code></td><td>Isaac Sim 5.1 · <code>4 spp</code> + OptiX</td><td>ISO 64, f/5, 1/50 s shutter; auto-exposure and depth-of-field disabled.</td></tr>
+              <tr><td><code>tactile.sensors</code></td><td>Dex3-1 <code>3 × 11</code> · Wuji <code>24 × 32</code></td><td>Contact-depth <code>TacMaps</code> computed inside the tactile runtime.</td></tr>
+              <tr><td><code>seed.master</code></td><td><code>20261201</code></td><td>Derived XR-1 policy seed <code>6439225613001754760</code>.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Repository &amp; Workspace Layout</h3>
+        <h2 id="cfg-manifests">Key Configuration Manifests</h2>
+        <div class="code-card">
+          <div class="code-card-head"><span>json · portable/xr1_h01/release.json (excerpt)</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>{
+  "id": "xr1-h01-741-v2-assets",
+  "repository": "HumanoidLab/HumanoidDojo-Scenes",
+  "revision": "2414552c6da55a5fd161cbc4ee0964c79456e8d1",
+  "scene": {
+    "hub_path": "scenes/v1.0/xr1-h01-741-v1-assets.tar.gz",
+    "bytes": 675573728,
+    "sha256": "e414d757f7e6a8ae3048395272701a72490dac98878835d9c099311fd8fc1173",
+    "assets_only": true
+  },
+  "checkpoint": {
+    "distribution": "user-provided"
+  }
+}</code></pre>
+        </div>
+
+        <h2 id="cfg-layout">Repository &amp; Workspace Layout</h2>
         <div class="code-card">
           <div class="code-card-head"><span>text</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>HumanoidDojo-Benchmark/                 # Read-only Git checkout (never write outputs here)
-├── datasets/v1.0/manifest.json         # Pinned HF demonstration dataset inventory
-├── resources/catalog.json              # Master registry of external weights &amp; v1.0 scenes
+          <pre><code>HumanoidDojo-Benchmark/                  # Read-only Git checkout (never write outputs here)
+├── datasets/v1.0/manifest.json          # Pinned HF demonstration dataset inventory
+├── resources/catalog.json               # Master registry of external weights &amp; v1.0 scenes
 ├── resources/controller-acquisition.json # Official SONIC / GR00T-WBC / SIMPLE URLs + SHA-256
-├── runtime/scene-bundles/              # Git-managed simulation, tactile &amp; scoring code
-├── policies/&lt;MODEL&gt;/README.md          # Per-policy recipes &amp; upstream weight notes
-└── portable/xr1_h01/                   # Turnkey H01 closed-loop Docker &amp; replay entry
+├── runtime/scene-bundles/               # Git-managed simulation, tactile &amp; scoring code
+├── policies/&lt;MODEL&gt;/README.md           # Per-policy recipes &amp; upstream weight notes
+└── portable/xr1_h01/                    # Turnkey H01/01 closed-loop Docker &amp; replay entry
 
-/absolute/workspaces/&lt;bundle&gt;/          # External writable workspace (outside Git repo)
-├── INSTALL.json                        # Verified archive &amp; runtime SHA-256 seal
-├── bundle/                             # Assembled HF assets + Git runtime scripts
-└── runs/&lt;UTC_STAMP&gt;/                   # Per-episode logs, outcome.json, states.npz, PNGs</code></pre>
+/absolute/workspaces/&lt;bundle&gt;/           # External writable workspace (outside Git repo)
+├── INSTALL.json                         # Verified archive &amp; runtime SHA-256 seal
+├── bundle/                              # Assembled HF assets + Git runtime scripts
+└── runs/&lt;UTC_STAMP&gt;/                    # Per-episode logs, outcome.json, states.npz, PNGs</code></pre>
         </div>
         <p>
-          Contributors modifying scripts under <code>runtime/scene-bundles/</code> can refresh Git code manifests without
-          re-uploading HF archives using <code>python3 tools/resources/refresh_scene_code.py --write</code>.
+          See <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/SCENE-VISUALS.md" target="_blank" rel="noopener">SCENE-VISUALS.md</a>
+          and <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/LOCAL-CHANGES-20261208.md" target="_blank" rel="noopener">LOCAL-CHANGES-20261208.md</a>
+          for full visibility and scoring-rule details.
         </p>
-      </section>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-      <!-- ==================== USAGE: QUICK EVALUATION ==================== -->
-      <section class="docs-section" id="quick-evaluation">
-        <span class="docs-anchor-alias" id="xr1-reproduction"></span>
-        <div class="docs-part-label">Usage</div>
-        <h2>Quick Evaluation (XR-1 H01 Closed-Loop)</h2>
-        <p>
-          The <code>portable/xr1_h01/</code> directory provides a self-contained closed-loop evaluation entry for
-          Apartment <strong>H01</strong> using MuJoCo 3.3.1 physics and
-          Isaac Sim 5.1 PathTracing rendering, verified on a single RTX 4090.
+      <!-- PAGE 5: QUICK EVALUATION (MODELED DIRECTLY ON ROBODOJO QUICK-EVALUATION) -->
+      <article class="docs-page" id="page-quick-evaluation" data-page-id="quick-evaluation" data-title="Quick Evaluation" data-group="Usage">
+        <div class="docs-breadcrumb">Usage · Quick Evaluation</div>
+        <h1>Quick Evaluation</h1>
+        <p class="docs-lead">
+          HumanoidDojo evaluation runs in isolated MuJoCo physics, Isaac Sim rendering, and policy workers.
+          The turnkey single-episode entry point is:
         </p>
+
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>python3 -I -B portable/xr1_h01/run.py --workspace &lt;WORKSPACE&gt; [options]</code></pre>
+        </div>
+
+        <p>
+          Before running evaluation, finish <a href="#install-download" data-page="install-download">Install &amp; Download</a>
+          and review the frozen parameters in <a href="#configurations" data-page="configurations">Configurations</a>.
+          For agentic LLM evaluation using Codex / RoboExperience, see
+          <a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a>.
+        </p>
+
+        <figure class="docs-figure">
+          <img src="../assets/hero-sim.jpg" alt="HumanoidDojo closed-loop simulation and PathTracing rendering" />
+          <figcaption>Dual-engine closed-loop rollout: MuJoCo 3.3.1 physics synchronized with Isaac Sim 5.1 PathTracing observations over local Unix sockets.</figcaption>
+        </figure>
+
         <div class="docs-callout">
-          <strong>Policy Weights Are Not Bundled:</strong> Neither Docker images nor Hugging Face distribute fine-tuned
-          XR-1 checkpoints (including the archived reference <code>checkpoint-40000</code>). You can immediately run
-          <code>--preflight-only</code> without any checkpoint to verify the MuJoCo frozen start and SONIC controller, or
-          evaluate your own fine-tuned XR-1 checkpoint with <code>--allow-custom-checkpoint</code>.
+          <strong>External Weights Policy:</strong> Neither the Docker images nor Hugging Face distribute fine-tuned
+          policy checkpoints (including the archived reference <code>checkpoint-40000</code>). Run
+          <strong>Preflight / Smoke Test</strong> below without any checkpoint first, then pass your own fine-tuned
+          checkpoint with <code>--allow-custom-checkpoint</code>.
         </div>
 
-        <h3>Step 1: Build Isolated Docker Images</h3>
+        <h2 id="qe-prepare">Preparation (Docker &amp; Scene Install)</h2>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>cd HumanoidDojo-Benchmark/portable/xr1_h01
 
+# 1. Build isolated simulator &amp; policy containers
 docker build -f Dockerfile.sim -t humanoiddojo-xr1-h01-sim:741-v1 . &amp;&amp;
-docker build -f Dockerfile.policy -t humanoiddojo-xr1-h01-policy:741-v1 .</code></pre>
-        </div>
-        <p>
-          Ensure you have also created the host Isaac Sim Python 3.11 environment from
-          <a href="#isaac-python-environment">Install &amp; Download (Step 2)</a> before running full visual rollouts.
-        </p>
+docker build -f Dockerfile.policy -t humanoiddojo-xr1-h01-policy:741-v1 .
 
-        <h3>Step 2: Fetch &amp; Install the H01 Scene Bundle</h3>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># Add --token-file /absolute/private/hf-token if the HF scene repo is private
+# 2. Download &amp; assemble the v1.0 asset-only H01 bundle + NVIDIA GEAR-SONIC controllers
+#    (Add --token-file /absolute/private/hf-token if the HF repo is private)
 python3 -I -B fetch.py --output /absolute/downloads/xr1-h01
 python3 -I -B install.py   --archive /absolute/downloads/xr1-h01/xr1-h01-741-v1-assets.tar.gz   --workspace /absolute/workspaces/xr1-h01</code></pre>
         </div>
 
-        <h3>Step 3: Preflight &amp; Closed-Loop Rollout</h3>
+        <h2 id="qe-smoke">Preflight / Smoke Test</h2>
         <p>
-          For full inference, fine-tune XR-1 from upstream <code>X-Humanoid/XR-1-Stage2</code> on
-          <code>HumanoidLab/HumanoidDojo</code> (<a href="#policy-hub">Policy Hub</a>) and place
-          <code>data_features.json</code> + <code>pretrained_model/{config.json, model.safetensors}</code> in
-          <code>/absolute/models/xr1-h01</code>:
+          Run <code>--preflight-only</code> first when validating a new machine, Docker build, or scene installation.
+          It executes the 2.0-second SONIC standing settle inside MuJoCo 3.3.1 and passes only when
+          <code>preflight/check.json</code> confirms <strong>zero model diffs</strong> and
+          <strong>zero max absolute error</strong> in <code>qpos</code> / <code>qvel</code> — no policy checkpoint or
+          Isaac Sim environment is required:
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># 1. Preflight check (no policy checkpoint or Isaac Sim required; verifies frozen H01 start)
-python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --preflight-only
+          <pre><code>python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --preflight-only</code></pre>
+        </div>
 
-# 2. Full closed-loop rollout with your fine-tuned XR-1 checkpoint
-python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --checkpoint /absolute/models/xr1-h01   --isaac-python /path/to/isaac-env/bin/python   --allow-custom-checkpoint</code></pre>
+        <h2 id="qe-single">Single-Episode Closed-Loop Eval</h2>
+        <p>
+          For same-machine closed-loop evaluation, <code>run.py</code> orchestrates all three isolated workers over
+          local Unix domain sockets and automatically stops every worker on completion:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>text</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>portable/xr1_h01/run.py
+  ├── Host Isaac Sim 5.1 renderer  (/exchange/figure.sock · 640×480 4 spp PathTracing)
+  ├── Docker policy container      (/exchange/policy.sock · XR-1 50 Hz actions, GPU 0)
+  └── Docker MuJoCo 3.3.1 sim      (500 Hz physics + SONIC WBC · max 180 s scoring)</code></pre>
         </div>
         <p>
-          Run outputs are indexed in <code>&lt;workspace&gt;/latest-run.json</code> and saved under
-          <code>runs/&lt;UTC_STAMP&gt;/</code>: <code>result.json</code> (status, preflight diff, SHA-256 receipt),
-          <code>simulation/outcome.json</code>, 50 Hz trajectories (<code>simulation/trajectory/states.npz</code> and
-          <code>scene.mjb</code>), <code>simulation/first-isaac-observation.png</code>, and worker logs.
+          Fine-tune XR-1 from official upstream <code>X-Humanoid/XR-1-Stage2</code> on
+          <code>HumanoidLab/HumanoidDojo</code> (<a href="#policy-hub" data-page="policy-hub">Policy Hub</a>), place
+          <code>data_features.json</code> + <code>pretrained_model/{config.json, model.safetensors}</code> in
+          <code>/absolute/models/xr1-h01</code>, and launch:
         </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --checkpoint /absolute/models/xr1-h01   --isaac-python /path/to/isaac-env/bin/python   --allow-custom-checkpoint</code></pre>
+        </div>
 
-        <h3>Step 4: MuJoCo Offline Video Replay (Optional)</h3>
+        <h3>Required &amp; Common Arguments</h3>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Argument</th><th>Default</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>--workspace</code></td><td><em>required</em></td><td>Installed workspace directory created by <code>install.py</code> (must be outside Git repo).</td></tr>
+              <tr><td><code>--checkpoint</code></td><td><em>required*</em></td><td>Directory containing <code>data_features.json</code> and <code>pretrained_model/</code> (*optional with <code>--preflight-only</code>).</td></tr>
+              <tr><td><code>--isaac-python</code></td><td><em>required*</em></td><td>Absolute path to host Python 3.11 venv binary with Isaac Sim 5.1.0.0 (*optional with <code>--preflight-only</code>).</td></tr>
+              <tr><td><code>--allow-custom-checkpoint</code></td><td><code>false</code></td><td>Allow user-trained XR-1 checkpoints without matching the archived reference <code>checkpoint-40000</code> SHA-256.</td></tr>
+              <tr><td><code>--preflight-only</code></td><td><code>false</code></td><td>Verify frozen H01/01 MuJoCo start and exit without launching policy or Isaac Sim.</td></tr>
+              <tr><td><code>--policy-image</code></td><td><code>humanoiddojo-xr1-h01-policy:741-v1</code></td><td>Docker image tag or ID for the isolated policy server container.</td></tr>
+              <tr><td><code>--sim-image</code></td><td><code>humanoiddojo-xr1-h01-sim:741-v1</code></td><td>Docker image tag or ID for the isolated MuJoCo simulation container.</td></tr>
+              <tr><td><code>--driver-bundle</code></td><td><code>None</code></td><td>Optional verified NVIDIA driver snapshot directory for hosts without NVIDIA Container Toolkit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="qe-complete">Complete Benchmark Evaluation &amp; Outputs</h2>
         <p>
-          Render a 20 fps side-by-side H.264 MP4 directly from any recorded trajectory without re-running inference
-          (requires NVIDIA EGL; refuses CPU Mesa/llvmpipe fallback):
+          Publication-style evaluation across <strong>HumanoidDojo-Main</strong> (40 tasks),
+          <strong>HumanoidDojo-Dex</strong> (4 tasks), and <strong>HumanoidDojo-Tac</strong> (8 tasks) runs
+          <strong>20 episodes per task</strong> over frozen initial-state slots using the assembled scene bundles
+          (<code>full40-render-control</code>, <code>fivefinger-cpu</code>, <code>fivefinger-render-control</code>) and
+          the isolated CLI policy runner:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># Inspect model-specific inference options for any registered policy
+humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer XR1 -- --help
+humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer Psi0 -- --help
+humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code></pre>
+        </div>
+
+        <h3>Run Output Artifacts</h3>
+        <p>
+          Every run records its path in <code>&lt;workspace&gt;/latest-run.json</code> and writes structured artifacts
+          under <code>runs/&lt;UTC_STAMP&gt;/</code>:
+        </p>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Artifact</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>result.json</code></td><td>Master receipt: <code>result.status</code> (<code>SUCCESS</code>/<code>FAIL</code>), preflight diff, <code>checkpoint_mode</code>, file SHA-256s, and worker exit status.</td></tr>
+              <tr><td><code>simulation/outcome.json</code></td><td>Unified physical stage scoring, binary SR, weighted PS, and scored seconds.</td></tr>
+              <tr><td><code>simulation/trajectory/states.npz</code></td><td>Complete 50 Hz integrated states paired with <code>scene.mjb</code> for offline replay.</td></tr>
+              <tr><td><code>simulation/first-isaac-observation.png</code></td><td>Actual first 640×480 RGB PathTracing frame sent to the policy.</td></tr>
+              <tr><td><code>renderer.log</code>, <code>policy.log</code>, <code>simulation.log</code></td><td>Per-worker diagnostic logs for debugging startup or timing anomalies.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="qe-replay">MuJoCo Offline Video Replay</h2>
+        <p>
+          Render a 20 fps side-by-side (1280×480) H.264 MP4 from any saved trajectory without re-running inference
+          (requires hardware NVIDIA EGL; refuses Mesa/llvmpipe fallback):
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>/absolute/replay-env/bin/python -I -B   runtime-template/runtime/xr1-741/deployment/mujoco_replay.py   --input /absolute/workspaces/xr1-h01/runs/RUN_ID/simulation/trajectory   --output /absolute/replay-output   --video</code></pre>
         </div>
-      </section>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-      <!-- ==================== USAGE: SUBMISSION ==================== -->
-      <section class="docs-section" id="submission">
-        <div class="docs-part-label">Usage</div>
-        <h2>HumanoidDojo Submission</h2>
-        <p>
-          Official community leaderboard submissions are open for all three simulation suites —
-          <strong>HumanoidDojo-Main</strong>, <strong>HumanoidDojo-Dex</strong>, and <strong>HumanoidDojo-Tac</strong> —
-          covering VLA, World-Action Model (WAM), Imitation Learning (IL), and Agentic policies.
+      <!-- PAGE 6: GPT-6-ASTRA (CODEX & ROBOEXPERIENCE EVALUATION GUIDE) -->
+      <article class="docs-page" id="page-gpt-evaluation" data-page-id="gpt-evaluation" data-title="GPT-6-Astra (Codex)" data-group="Usage">
+        <div class="docs-breadcrumb">Usage · Agentic Policy Evaluation</div>
+        <h1>GPT-6-Astra Evaluation (Codex &amp; RoboExperience)</h1>
+        <p class="docs-lead">
+          Guide for deploying and evaluating <strong>GPT-6-Astra</strong> (or compatible OpenAI Codex / reasoning
+          agents) on <strong>HumanoidDojo-Main</strong> using
+          <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">RoboExperience</a>,
+          explicit inverse kinematics (IK), a 36-dimensional control interface (<code>command36</code>), and decoupled
+          <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T WBC</a>.
         </p>
-        <ol>
-          <li><strong>Evaluate under the Unified Protocol</strong>: Run <strong>20 episodes per task</strong> using the fixed SONIC WBC (or IK+WBC for agentic pipelines), with standard ego RGB (+ tactile maps for Tac) and zero privileged ground-truth state access.</li>
-          <li><strong>Export Verification Artifacts</strong>: Record per-task Success Rate (SR), stage-weighted Progress Score (PS), per-stage completion flags, and representative rollout MP4s.</li>
-          <li><strong>Submit Application</strong>: Use the <a href="../evaluation/#apply-eval">Evaluation Application Portal</a> or open a <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues/new?template=policy_submission.yml" target="_blank" rel="noopener">Policy Submission Issue</a> on GitHub with your track selection, policy summary, and paper/code link.</li>
-          <li><strong>Verification &amp; Listing</strong>: Our maintainers review protocol compliance and publish verified models with stage-funnel breakdowns on the <a href="../leaderboard/">Official Leaderboard</a>.</li>
-        </ol>
-      </section>
 
-      <!-- ==================== COMMON ISSUES ==================== -->
-      <section class="docs-section" id="issues-overview">
-        <span class="docs-anchor-alias" id="faq"></span>
-        <div class="docs-part-label">Common Issues</div>
-        <h2>Troubleshooting Overview</h2>
+        <h2 id="gpt-overview">Deployment Architecture</h2>
         <p>
-          Before opening a bug report, run the built-in diagnostic chain to isolate whether an issue comes from the CLI
-          checkout, scene assembly, or GPU runtime:
+          Our GPT-6-Astra deployment builds on
+          <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">RoboExperience</a>
+          (<code>refactor/v3-generalization</code>), reusing its structured experience representation, on-demand retrieval,
+          plan recording, and tool-based execution loop.
+        </p>
+        <ul>
+          <li><strong>Shared Simulation Pipeline</strong>: Uses the identical <code>HumanoidDojo-Main</code> integration pipeline as learned policies — <strong>MuJoCo 3.3.1</strong> for physics simulation and <strong>NVIDIA Isaac Sim 5.1</strong> for RTX PathTracing visual observations.</li>
+          <li><strong>High-Reasoning Multimodal Decisions</strong>: Runs with <strong>high reasoning effort</strong>, making step-by-step decisions from ego RGB observations, robot proprioception, and structured execution feedback.</li>
+          <li><strong>2-Demo Experience Bank &amp; Online Distillation</strong>: Each task's experience bank is initialized from <strong>two expert demonstrations</strong>, from which GPT distills phase observations and operation outcomes into conditional lessons for on-demand retrieval during execution. After each valid rollout, its experience and generated lessons are appended to the task-specific bank before the next rollout begins.</li>
+          <li><strong>Strict Evaluation Integrity</strong>: <strong>No model weights are updated</strong>, and <strong>no human action intervention</strong> is introduced during evaluation.</li>
+        </ul>
+
+        <h2 id="gpt-command36">36-Dimensional Control Interface (<code>command36</code>)</h2>
+        <p>
+          The model explicitly invokes an <strong>inverse kinematics (IK)</strong> tool to assist arm joint target
+          generation and submits the following zero-based 36-dimensional control vector:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>python · Zero-based 36-DoF control command specification</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>command36 = [
+    # 0–6: Left-hand joint targets, rad
+    left_hand_thumb_0_joint,
+    left_hand_thumb_1_joint,
+    left_hand_thumb_2_joint,
+    left_hand_middle_0_joint,
+    left_hand_middle_1_joint,
+    left_hand_index_0_joint,
+    left_hand_index_1_joint,
+
+    # 7–13: Right-hand joint targets, rad
+    right_hand_thumb_0_joint,
+    right_hand_thumb_1_joint,
+    right_hand_thumb_2_joint,
+    right_hand_index_0_joint,
+    right_hand_index_1_joint,
+    right_hand_middle_0_joint,
+    right_hand_middle_1_joint,
+
+    # 14–20: Left-arm joint targets, rad
+    left_shoulder_pitch_joint,
+    left_shoulder_roll_joint,
+    left_shoulder_yaw_joint,
+    left_elbow_joint,
+    left_wrist_roll_joint,
+    left_wrist_pitch_joint,
+    left_wrist_yaw_joint,
+
+    # 21–27: Right-arm joint targets, rad
+    right_shoulder_pitch_joint,
+    right_shoulder_roll_joint,
+    right_shoulder_yaw_joint,
+    right_elbow_joint,
+    right_wrist_roll_joint,
+    right_wrist_pitch_joint,
+    right_wrist_yaw_joint,
+
+    # 28–30: Nominal waist joint references, rad
+    waist_roll_joint,
+    waist_pitch_joint,
+    waist_yaw_joint,
+
+    # 31–35: Base and navigation commands
+    base_height,        # 31: Absolute base height, m
+    forward_velocity,   # 32: Forward velocity, m/s
+    lateral_velocity,   # 33: Lateral velocity, m/s
+    turning_flag,       # 34: Turning enable flag, 0 or 1
+    target_yaw,         # 35: Target heading in the world frame, rad
+]</code></pre>
+        </div>
+
+        <div class="docs-callout docs-callout-warn">
+          <strong>Asymmetric Finger Ordering:</strong> Both hands use continuous joint targets, and the asymmetric
+          index/middle finger ordering above <strong>must be preserved</strong> — left hand places
+          <code>middle_0, middle_1</code> (indices 3–4) <em>before</em> <code>index_0, index_1</code> (indices 5–6),
+          whereas right hand places <code>index_0, index_1</code> (indices 10–11) <em>before</em>
+          <code>middle_0, middle_1</code> (indices 12–13). Waist entries (28–30) serve as nominal references, while the
+          decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T WBC</a>
+          policy generates the executed waist and leg joint targets.
+        </div>
+
+        <h2 id="gpt-protocol">Execution Contract &amp; Rollout Budget</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Setting</th><th>Specification</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Control Frequency</strong></td><td><code>50 Hz</code> executed in short action segments, followed by feedback-based replanning.</td></tr>
+              <tr><td><strong>Physics Stepping</strong></td><td>Paused during model inference so reasoning latency does not corrupt physical stability.</td></tr>
+              <tr><td><strong>Initial State</strong></td><td>Default initial state in a fresh environment for every rollout.</td></tr>
+              <tr><td><strong>Rollout Limits</strong></td><td>Maximum <strong>250 model calls</strong> and <strong>180 seconds</strong> of simulated execution per rollout.</td></tr>
+              <tr><td><strong>Experience Update</strong></td><td>Task-specific bank initialized from 2 expert demos; valid rollout experience &amp; lessons appended sequentially before the next rollout.</td></tr>
+              <tr><td><strong>Parallel Evaluation</strong></td><td>Independent workers run tasks in parallel, retaining model requests, token usage, action audit logs, scores, and trajectories for rendering.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="gpt-codex-tutorial">Codex / Agentic Calling Tutorial</h2>
+        <p>
+          Follow these steps to wire OpenAI Codex (or an OpenAI Responses API reasoning agent) into RoboExperience and
+          the assembled <code>full40-render-control</code> HumanoidDojo-Main environment.
+        </p>
+
+        <h3>Step 1: Prepare RoboExperience &amp; HumanoidDojo-Main Scene</h3>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># 1. Clone RoboExperience on the v3-generalization branch
+git clone -b refactor/v3-generalization https://github.com/zhanxch/RoboExperience.git /absolute/workspaces/RoboExperience
+cd /absolute/workspaces/RoboExperience
+
+# 2. Ensure full40-render-control + GR00T-WholeBodyControl ONNX policies are assembled
+#    (Run from HumanoidDojo-Benchmark; fetches GR00T-WholeBodyControl-Balance/Walk.onnx automatically)
+python3 /path/to/HumanoidDojo-Benchmark/tools/prepare_scene_bundle.py prepare   --delivery /absolute/workspaces/full40-render-control</code></pre>
+        </div>
+
+        <h3>Step 2: Configure Codex CLI / OpenAI Reasoning Credentials</h3>
+        <p>
+          Install OpenAI Codex CLI (or the Python <code>openai</code> SDK) and pin high reasoning effort:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># Install Codex CLI (Node.js 22+) or OpenAI Python SDK
+npm install -g @openai/codex
+# or: pip install -U openai
+
+# Export API credentials (never commit keys into Git)
+export OPENAI_API_KEY="sk-..."
+export HUMANOIDDOJO_SCENE_DIR="/absolute/workspaces/full40-render-control/bundle"
+export ROBOEXPERIENCE_DIR="/absolute/workspaces/RoboExperience"</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head"><span>toml · ~/.codex/config.toml (high reasoning effort)</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>model = "gpt-6-astra"          # Or your target OpenAI reasoning/Codex model ID
+model_reasoning_effort = "high"
+approval_policy = "never"      # Non-interactive automated benchmark workers</code></pre>
+        </div>
+
+        <h3>Step 3: Initialize the 2-Demo Experience Bank</h3>
+        <p>
+          Select two expert demonstrations per task from <code>HumanoidLab/HumanoidDojo</code> and distill their phase
+          observations and operation outcomes into conditional lessons inside your task experience bank before launching
+          rollout 1:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash · Example non-interactive Codex distillation call</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>codex exec   --config model_reasoning_effort=high   --sandbox read-only   "Distill the two expert demonstrations under /absolute/workspace/humanoiddojo-dataset/H01/ into RoboExperience conditional lessons (phase observations, grasp/navigation preconditions, and failure recovery rules) and write JSON to /absolute/workspaces/exp_bank/H01_init.json."</code></pre>
+        </div>
+
+        <h3>Step 4: Tool-Based Execution Loop Adapter (IK + <code>command36</code> + GR00T WBC)</h3>
+        <p>
+          Expose two deterministic tools to the reasoning model — <code>solve_arm_ik</code> (computes collision-checked
+          7-DoF arm targets from SE(3) end-effector poses) and <code>execute_command36</code> (steps MuJoCo + Isaac Sim
+          at 50 Hz with decoupled GR00T WBC while pausing physics during model calls):
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>python · Reference adapter loop (pauses physics during inference)</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>import json
+from pathlib import Path
+from openai import OpenAI
+
+MAX_MODEL_CALLS = 250
+MAX_SIM_SECONDS = 180.0
+CONTROL_HZ = 50
+
+client = OpenAI()
+
+def run_task_rollout(env, exp_bank, task_id: str, out_dir: Path):
+    """Run one fresh HumanoidDojo-Main episode with paused-physics tool loop."""
+    obs = env.reset_default(task_id)   # Fresh environment, default initial state
+    sim_time = 0.0
+    calls = 0
+    audit_log, token_log = [], []
+
+    lessons = exp_bank.retrieve(task_id=task_id, observation=obs)
+
+    while calls &lt; MAX_MODEL_CALLS and sim_time &lt; MAX_SIM_SECONDS and not env.done:
+        # Physics is PAUSED while waiting for GPT-6-Astra reasoning
+        response = client.responses.create(
+            model="gpt-6-astra",
+            reasoning={"effort": "high"},
+            input=build_multimodal_prompt(obs, lessons, sim_time, calls),
+            tools=[SOLVE_ARM_IK_TOOL, EXECUTE_COMMAND36_TOOL],
+        )
+        calls += 1
+        token_log.append(response.usage.model_dump())
+
+        for tool_call in extract_tool_calls(response):
+            if tool_call.name == "solve_arm_ik":
+                ik_q = env.solve_arm_ik(**tool_call.arguments)
+                feed_tool_result(tool_call.id, ik_q)
+            elif tool_call.name == "execute_command36":
+                cmd36 = tool_call.arguments["command36"]   # Len 36, exact asymmetric hand order
+                duration_s = tool_call.arguments["duration_s"]
+                assert len(cmd36) == 36
+                # Executes at 50 Hz with decoupled GR00T WBC for waist/legs
+                obs, feedback, dt = env.step_segment_groot_wbc(cmd36, duration_s, hz=CONTROL_HZ)
+                sim_time += dt
+                audit_log.append({"call": calls, "sim_s": sim_time, "cmd36": cmd36, "feedback": feedback})
+
+    outcome = env.finalize_score()     # Stage-wise PS + strict SR
+    save_worker_artifacts(out_dir, outcome, audit_log, token_log, env.trajectory)
+    if outcome["valid"]:
+        exp_bank.append_rollout_and_distill(task_id, audit_log, outcome)
+    return outcome</code></pre>
+        </div>
+
+        <h3>Step 5: Parallel Workers &amp; Audit Artifacts</h3>
+        <p>
+          Launch independent task workers across available GPUs/processes (one isolated environment &amp; output
+          directory per worker) so each task updates its own experience bank sequentially across rollouts without
+          cross-worker contention:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash · Parallel worker launch pattern</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># Run independent workers per task in parallel; retain requests, tokens, audit logs, scores &amp; trajectories
+for TASK in H01 H02 O01 R01 I01; do
+  python3 run_gpt_worker.py     --task "$TASK"     --scene-dir "$HUMANOIDDOJO_SCENE_DIR"     --exp-bank "/absolute/workspaces/exp_bank/${TASK}.json"     --output "/absolute/workspaces/gpt_runs/${TASK}"     --max-calls 250     --max-sim-s 180 &amp;
+done
+wait</code></pre>
+        </div>
+        <div class="docs-pager" data-pager></div>
+      </article>
+
+      <!-- PAGE 7: SUBMISSION -->
+      <article class="docs-page" id="page-submission" data-page-id="submission" data-title="HumanoidDojo Submission" data-group="Usage">
+        <div class="docs-breadcrumb">Usage · Submission</div>
+        <h1>HumanoidDojo Submission</h1>
+        <p class="docs-lead">
+          Official leaderboard submissions are open for all three reproducible simulation suites —
+          <strong>HumanoidDojo-Main</strong>, <strong>HumanoidDojo-Dex</strong>, and <strong>HumanoidDojo-Tac</strong> —
+          across VLA, World-Action Model (WAM), Imitation Learning (IL), and Agentic policies.
+        </p>
+
+        <h2 id="sub-steps">Submission Workflow</h2>
+        <ol>
+          <li><strong>Evaluate under the Unified Protocol</strong>: Run <strong>20 episodes per task</strong> using fixed SONIC WBC (or IK + decoupled GR00T WBC for agentic policies) with standard ego RGB (+ tactile maps for Tac) and zero privileged ground-truth state access.</li>
+          <li><strong>Export Verification Artifacts</strong>: Save per-task SR, stage-weighted PS, per-stage completion flags, and representative rollout MP4s (plus request/token/action audit logs for agentic models).</li>
+          <li><strong>Submit Application</strong>: Complete the <a href="../evaluation/#apply-eval">Evaluation Application Portal</a> or open a <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues/new?template=policy_submission.yml" target="_blank" rel="noopener">Policy Submission Issue</a> on GitHub.</li>
+          <li><strong>Review &amp; Listing</strong>: Maintainers verify protocol compliance and publish verified models with stage-funnel breakdowns on the <a href="../leaderboard/">Official Leaderboard</a>.</li>
+        </ol>
+        <div class="docs-pager" data-pager></div>
+      </article>
+
+      <!-- PAGE 8: COMMON ISSUES OVERVIEW -->
+      <article class="docs-page" id="page-issues-overview" data-page-id="issues-overview" data-title="Common Issues Overview" data-group="Common Issues">
+        <div class="docs-breadcrumb">Common Issues · Overview</div>
+        <h1>Troubleshooting Overview</h1>
+        <p class="docs-lead">
+          Run the four-step diagnostic chain below to quickly isolate whether an issue comes from the CLI checkout,
+          scene asset assembly, or GPU runtime before filing an issue.
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
@@ -1094,47 +1557,100 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark check
 python3 tools/prepare_scene_bundle.py verify --delivery /absolute/workspaces/full40-render-control
 python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 --preflight-only</code></pre>
         </div>
+        <div class="docs-cards-grid">
+          <a class="docs-mini-card-link" href="#issues-install" data-page="issues-install">
+            <div class="docs-mini-card">
+              <div class="docs-mini-card-k">Category 01</div>
+              <div class="docs-mini-card-v">Installation Issues →</div>
+              <div class="docs-mini-card-s">Python 3.11 / Isaac Sim envs, asset-only tarballs, HF tokens, and Xet download stalls.</div>
+            </div>
+          </a>
+          <a class="docs-mini-card-link" href="#issues-eval" data-page="issues-eval">
+            <div class="docs-mini-card">
+              <div class="docs-mini-card-k">Category 02</div>
+              <div class="docs-mini-card-v">Evaluation Issues →</div>
+              <div class="docs-mini-card-s">Custom checkpoint flags, Docker GPU access, NVIDIA EGL replay, and GPU variance.</div>
+            </div>
+          </a>
+        </div>
+        <div class="docs-pager" data-pager></div>
+      </article>
+
+      <!-- PAGE 9: INSTALLATION ISSUES -->
+      <article class="docs-page" id="page-issues-install" data-page-id="issues-install" data-title="Installation Issues" data-group="Common Issues">
+        <div class="docs-breadcrumb">Common Issues · Installation</div>
+        <h1>Installation Issues</h1>
+        <h2 id="ii-py311"><code>python3.11: command not found</code> or missing <code>isaac-env/bin/python</code></h2>
         <p>
-          If a check fails, inspect the categories below or file an issue with full logs at
-          <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues" target="_blank" rel="noopener">GitHub Issues</a>
-          (see <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>).
+          The host Python 3.11 interpreter is separate from <code>cli-env</code> and Docker images. Create it via
+          <code>venv</code> or <code>conda create --prefix /path/to/isaac-env python=3.11 pip -y</code>
+          (<a href="#install-download" data-page="install-download" data-anchor="isaac-python-environment">Install &amp; Download Step 2</a>).
+          Already-built Docker images do not need rebuilding.
         </p>
-      </section>
-
-      <section class="docs-section" id="issues-install">
-        <div class="docs-part-label">Common Issues</div>
-        <h2>Installation Issues</h2>
-        <ul>
-          <li><strong><code>python3.11: command not found</code> or missing <code>isaac-env/bin/python</code></strong>: The host Python 3.11 interpreter is independent of <code>cli-env</code> and Docker images. Create it via <code>venv</code> or <code>conda create --prefix /path/to/isaac-env python=3.11 pip -y</code> (<a href="#isaac-python-environment">Install &amp; Download Step 2</a>). Already-built Docker images do not need rebuilding.</li>
-          <li><strong>Extracted scene archive is missing scripts</strong>: Archives under <code>scenes/v1.0/</code> contain assets only. Run <code>tools/assemble_scene_bundle.py</code> (or <code>portable/xr1_h01/install.py</code>) from your GitHub checkout to merge runtime code.</li>
-          <li><strong>Output directory rejected by CLI</strong>: Every CLI and scene assembler requires an <strong>absolute path</strong> located <strong>outside</strong> the Git repository so repository SHA-256 integrity checks remain clean.</li>
-          <li><strong>Private HF download authentication / slow or stalled Xet transfers</strong>: Pass a read-only token via <code>--token-file /absolute/private/hf-token</code> (never commit tokens or paste them into command histories). If <code>hf download</code> stalls at 0%, export <code>HF_HUB_DISABLE_XET=1</code> and retry.</li>
-          <li><strong>Isaac Sim EULA prompt or wrong Python resolved</strong>: The launcher automatically sets <code>OMNI_KIT_ACCEPT_EULA=YES</code>. Always pass <code>/path/to/isaac-env/bin/python</code> directly without resolving symlinks to system Python.</li>
-        </ul>
-      </section>
-
-      <section class="docs-section" id="issues-eval">
-        <div class="docs-part-label">Common Issues</div>
-        <h2>Evaluation Issues</h2>
-        <ul>
-          <li><strong><code>Checkpoint file mismatch</code> in <code>portable/xr1_h01/run.py</code></strong>: By default, <code>run.py</code> verifies the archived reference <code>checkpoint-40000</code> SHA-256 (which is not distributed). Pass <code>--allow-custom-checkpoint</code> to evaluate your own fine-tuned XR-1 checkpoint, or run <code>--preflight-only</code> without a checkpoint to test the physics setup.</li>
-          <li><strong>Docker GPU access without NVIDIA Container Toolkit</strong>: Install NVIDIA Container Toolkit for standard <code>--gpus device=0</code> support, or pass a verified <code>--driver-bundle /absolute/driver-snapshot</code> where supported.</li>
-          <li><strong>MuJoCo offline replay rejects Mesa / llvmpipe</strong>: <code>mujoco_replay.py</code> requires hardware NVIDIA EGL. Ensure <code>NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics</code> inside Docker, or point <code>__EGL_VENDOR_LIBRARY_FILENAMES</code> to your NVIDIA EGL vendor JSON on multi-GPU/mixed-driver hosts.</li>
-          <li><strong>Interpreting episode outcomes &amp; GPU variance</strong>: A zero process exit code only indicates clean shutdown—always inspect <code>result.json</code> (<code>result.status == "SUCCESS"</code>). Minor trajectory timing differences across RTX GPU generations are expected due to floating-point nondeterminism.</li>
-        </ul>
-      </section>
-
-      <!-- ==================== SIMULATION BENCHMARKS ==================== -->
-      <section class="docs-section" id="tasks-overview">
-        <span class="docs-anchor-alias" id="tasks-protocol"></span>
-        <div class="docs-part-label">Simulation Benchmarks</div>
-        <h2>Overview &amp; Scoring Protocol</h2>
+        <h2 id="ii-assets">Extracted <code>scenes/v1.0/</code> archive missing runtime scripts</h2>
         <p>
-          HumanoidDojo's simulation benchmarks span three suites — <strong>HumanoidDojo-Main</strong> (40 tasks),
-          <strong>HumanoidDojo-Dex</strong> (4 tasks), and <strong>HumanoidDojo-Tac</strong> (8 tasks) — totaling
-          <strong>52 simulation tasks</strong> and <strong>164 verifiable stages</strong> across three loco-manipulation
-          complexity tiers:
+          All Hugging Face archives under <code>scenes/v1.0/</code> are asset-only. Always combine them with your GitHub
+          checkout using <code>tools/assemble_scene_bundle.py</code> (or <code>portable/xr1_h01/install.py</code>).
         </p>
+        <h2 id="ii-path">Output directory rejected by CLI</h2>
+        <p>
+          Every CLI and scene assembler requires an <strong>absolute path</strong> located <strong>outside</strong> the
+          Git repository so repository SHA-256 integrity checks stay clean.
+        </p>
+        <h2 id="ii-hf">Hugging Face private token or stalled downloads</h2>
+        <p>
+          Pass a read-only token via <code>--token-file /absolute/private/hf-token</code> (never commit tokens to Git).
+          If <code>hf download</code> stalls at 0%, export <code>HF_HUB_DISABLE_XET=1</code> and retry.
+        </p>
+        <h2 id="ii-eula">Isaac Sim EULA prompt or wrong Python binary</h2>
+        <p>
+          The launcher automatically sets <code>OMNI_KIT_ACCEPT_EULA=YES</code>. Always pass
+          <code>/path/to/isaac-env/bin/python</code> directly without resolving symlinks to system Python.
+        </p>
+        <div class="docs-pager" data-pager></div>
+      </article>
+
+      <!-- PAGE 10: EVALUATION ISSUES -->
+      <article class="docs-page" id="page-issues-eval" data-page-id="issues-eval" data-title="Evaluation Issues" data-group="Common Issues">
+        <div class="docs-breadcrumb">Common Issues · Evaluation</div>
+        <h1>Evaluation Issues</h1>
+        <h2 id="ei-ckpt"><code>Checkpoint file mismatch</code> in <code>portable/xr1_h01/run.py</code></h2>
+        <p>
+          By default, <code>run.py</code> checks the archived reference <code>checkpoint-40000</code> SHA-256 (which is
+          not distributed). Pass <code>--allow-custom-checkpoint</code> to evaluate your own fine-tuned XR-1 checkpoint,
+          or run <code>--preflight-only</code> without a checkpoint to verify physics and SONIC stabilization.
+        </p>
+        <h2 id="ei-gpu">Docker GPU access without NVIDIA Container Toolkit</h2>
+        <p>
+          Install NVIDIA Container Toolkit for standard <code>--gpus device=0</code> support, or pass a verified
+          <code>--driver-bundle /absolute/driver-snapshot</code> on legacy deployments.
+        </p>
+        <h2 id="ei-egl">Offline MuJoCo replay rejects Mesa / llvmpipe</h2>
+        <p>
+          <code>mujoco_replay.py</code> requires hardware NVIDIA EGL. Set
+          <code>NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics</code> inside Docker, or set
+          <code>__EGL_VENDOR_LIBRARY_FILENAMES</code> to your NVIDIA vendor JSON on multi-vendor hosts.
+        </p>
+        <h2 id="ei-status">Outcome status &amp; cross-GPU variance</h2>
+        <p>
+          A zero process exit code only indicates clean worker shutdown — always inspect <code>result.json</code>
+          (<code>result.status == "SUCCESS"</code>). Minor trajectory timing differences across RTX GPU generations are
+          expected due to floating-point nondeterminism.
+        </p>
+        <div class="docs-pager" data-pager></div>
+      </article>
+
+      <!-- PAGE 11: SIMULATION BENCHMARKS OVERVIEW & PROTOCOL -->
+      <article class="docs-page" id="page-tasks-overview" data-page-id="tasks-overview" data-title="Overview & Protocol" data-group="Simulation Benchmarks">
+        <div class="docs-breadcrumb">Simulation Benchmarks · Overview &amp; Protocol</div>
+        <h1>Simulation Tasks &amp; Scoring Protocol</h1>
+        <p class="docs-lead">
+          HumanoidDojo's simulation benchmarks comprise <strong>52 tasks</strong> and <strong>164 verifiable stages</strong>
+          across <strong>Main</strong> (40), <strong>Dex</strong> (4), and <strong>Tac</strong> (8), structured along
+          three loco-manipulation complexity tiers.
+        </p>
+
+        <h2 id="tp-tiers">Complexity Tiers</h2>
         <div class="docs-cards-grid">
           <div class="docs-mini-card">
             <div class="docs-mini-card-k">BLM · Basic</div>
@@ -1152,125 +1668,131 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
             <div class="docs-mini-card-s">Simultaneous locomotion and heavy/bulky or tightly constrained bimanual manipulation.</div>
           </div>
         </div>
+
+        <h2 id="tp-metrics">Scoring Metrics</h2>
         <ul>
-          <li><strong>Binary Success Rate (SR)</strong>: An episode succeeds only if every mandatory stage completes in sequence, all constraints hold, and the final goal state stays stable for at least <strong>1.0 s</strong>.</li>
-          <li><strong>Stage-Weighted Progress Score (PS, 0–100)</strong>: Every verifiable stage <em>i</em> carries difficulty <em>dᵢ</em> and criticality <em>kᵢ</em>, giving normalized weight <code>wᵢ = dᵢkᵢ / Σ dⱼkⱼ</code> and <code>PS = 100 · Σ wᵢ cᵢ</code>.</li>
-          <li><strong>Standard Evaluation Budget</strong>: <strong>20 episodes per task</strong> over frozen initial-state slots under fixed SONIC WBC (or IK+WBC for agentic pipelines). Browse interactive per-stage rubrics and 6-model videos on the <a href="../evaluation/#task-browser">Interactive Task Rubric Explorer →</a>.</li>
+          <li><strong>Binary Success Rate (SR)</strong>: An episode succeeds only if every mandatory stage completes in sequence, all constraints hold, and the final goal state remains stable for at least <strong>1.0 s</strong>.</li>
+          <li><strong>Stage-Weighted Progress Score (PS, 0–100)</strong>: Each verifiable stage <em>i</em> carries difficulty <em>dᵢ</em> and criticality <em>kᵢ</em>, yielding normalized weight <code>wᵢ = dᵢkᵢ / Σ dⱼkⱼ</code> and <code>PS = 100 · Σ wᵢ cᵢ</code>.</li>
+          <li><strong>Evaluation Budget</strong>: <strong>20 episodes per task</strong> over frozen initial-state slots. Inspect interactive per-stage point weights and 6-model videos on the <a href="../evaluation/#task-browser">Interactive Task Rubric Explorer →</a>.</li>
         </ul>
-      </section>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-      <!-- SUITE 1: HUMANOIDDOJO-MAIN -->
-      <section class="docs-section" id="benchmark-main">
-        <div class="docs-part-label">Benchmark Suite 1 · Simulation</div>
-        <h2>HumanoidDojo-Main (40 Tasks · 129 Stages)</h2>
-        <p>
-          Core whole-body loco-manipulation suite evaluated on <strong>Unitree G1 + Dex3-1</strong> across four indoor and
-          industrial environments (2,000 expert demonstrations, 800 frozen initial-state slots, scene archive
+      <!-- PAGE 12: HUMANOIDDOJO-MAIN -->
+      <article class="docs-page" id="page-benchmark-main" data-page-id="benchmark-main" data-title="HumanoidDojo-Main" data-group="Simulation Benchmarks">
+        <div class="docs-breadcrumb">Benchmark Suite 1 · Simulation</div>
+        <h1>HumanoidDojo-Main (40 Tasks · 129 Stages)</h1>
+        <p class="docs-lead">
+          Core whole-body loco-manipulation suite on <strong>Unitree G1 + Dex3-1</strong> across four indoor and
+          industrial environments (2,000 demonstrations · 800 frozen initial-state slots ·
           <code>full40-render-control-assets.tar.gz</code>). View results on the
-          <a href="../leaderboard/#main">HumanoidDojo-Main Leaderboard →</a>.
+          <a href="../leaderboard/#main">Main Leaderboard →</a>.
         </p>
 
-        <h3 id="tasks-apartment">Apartment (H01–H10)</h3>
+        <figure class="docs-figure">
+          <img src="../assets/four_scenes_preview.jpg" alt="HumanoidDojo-Main four simulation environments: Apartment, Office, Retail, Industry" />
+          <figcaption>The four HumanoidDojo-Main environments rendered with Isaac Sim 5.1 PathTracing: Apartment, Office, Retail, and Industry.</figcaption>
+        </figure>
+
+        <h2 id="tasks-apartment">Apartment (H01–H10)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead>
-              <tr><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr>
-            </thead>
+            <thead><tr><th>Preview</th><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr></thead>
             <tbody>
-              <tr><td><code>H01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Lift a cardboard box from the table.</td></tr>
-              <tr><td><code>H02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Place a bowl from the table in the kitchen sink.</td></tr>
-              <tr><td><code>H03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Transfer a frying pan from the stove to the dining table behind the robot.</td></tr>
-              <tr><td><code>H04</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Bend down and open the washing-machine door.</td></tr>
-              <tr><td><code>H05</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Set a fallen soap bottle upright.</td></tr>
-              <tr><td><code>H06</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Move the upright teddy bear from the bed to the adjacent table.</td></tr>
-              <tr><td><code>H07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Carry the cup from the dining table to the sofa side table.</td></tr>
-              <tr><td><code>H08</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Open the refrigerator and transfer the apple to the sink.</td></tr>
-              <tr><td><code>H09</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>4</td><td>Use the foot pedal to discard a bottle in the trash bin.</td></tr>
-              <tr><td><code>H10</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>4</td><td>Pack a teddy bear into a storage box and move the loaded box to the desk.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h01.jpg" alt="H01" loading="lazy" /></td><td><code>H01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Lift a cardboard box from the table.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h02.jpg" alt="H02" loading="lazy" /></td><td><code>H02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Place a bowl from the table in the kitchen sink.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h03.jpg" alt="H03" loading="lazy" /></td><td><code>H03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Transfer a frying pan from the stove to the dining table behind the robot.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h04.jpg" alt="H04" loading="lazy" /></td><td><code>H04</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Bend down and open the washing-machine door.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h05.jpg" alt="H05" loading="lazy" /></td><td><code>H05</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Set a fallen soap bottle upright.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h06.jpg" alt="H06" loading="lazy" /></td><td><code>H06</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Move the upright teddy bear from the bed to the adjacent table.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h07.jpg" alt="H07" loading="lazy" /></td><td><code>H07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Carry the cup from the dining table to the sofa side table.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h08.jpg" alt="H08" loading="lazy" /></td><td><code>H08</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Open the refrigerator and transfer the apple to the sink.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h09.jpg" alt="H09" loading="lazy" /></td><td><code>H09</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>4</td><td>Use the foot pedal to discard a bottle in the trash bin.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/h10.jpg" alt="H10" loading="lazy" /></td><td><code>H10</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>4</td><td>Pack a teddy bear into a storage box and move the loaded box to the desk.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3 id="tasks-office">Office (O01–O10)</h3>
+        <h2 id="tasks-office">Office (O01–O10)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead>
-              <tr><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr>
-            </thead>
+            <thead><tr><th>Preview</th><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr></thead>
             <tbody>
-              <tr><td><code>O01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Attach a magnetic eraser to the whiteboard.</td></tr>
-              <tr><td><code>O02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Place the tabletop tape roll in the storage basket.</td></tr>
-              <tr><td><code>O03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>1</td><td>Pick up and hold the tabletop marker.</td></tr>
-              <tr><td><code>O04</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Extract a leaning file box and place it on desk S01.</td></tr>
-              <tr><td><code>O05</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Carry a storage basket from the drawer cabinet to the meeting table.</td></tr>
-              <tr><td><code>O06</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Open the right drawer of the printer cabinet and retrieve the large stapler.</td></tr>
-              <tr><td><code>O07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Push a wheeled office chair from the window-side workstation to another desk.</td></tr>
-              <tr><td><code>O08</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Open the filing cabinet and remove a file box with one hand.</td></tr>
-              <tr><td><code>O09</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>3</td><td>Erase the word “Robot” from the whiteboard.</td></tr>
-              <tr><td><code>O10</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>3</td><td>Place the lightweight floor cushion on the meeting chair.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o01.jpg" alt="O01" loading="lazy" /></td><td><code>O01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Attach a magnetic eraser to the whiteboard.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o02.jpg" alt="O02" loading="lazy" /></td><td><code>O02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Place the tabletop tape roll in the storage basket.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o03.jpg" alt="O03" loading="lazy" /></td><td><code>O03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>1</td><td>Pick up and hold the tabletop marker.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o04.jpg" alt="O04" loading="lazy" /></td><td><code>O04</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Extract a leaning file box and place it on desk S01.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o05.jpg" alt="O05" loading="lazy" /></td><td><code>O05</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Carry a storage basket from the drawer cabinet to the meeting table.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o06.jpg" alt="O06" loading="lazy" /></td><td><code>O06</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Open the right drawer of the printer cabinet and retrieve the large stapler.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o07.jpg" alt="O07" loading="lazy" /></td><td><code>O07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Push a wheeled office chair from the window-side workstation to another desk.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o08.jpg" alt="O08" loading="lazy" /></td><td><code>O08</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Open the filing cabinet and remove a file box with one hand.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o09.jpg" alt="O09" loading="lazy" /></td><td><code>O09</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>3</td><td>Erase the word “Robot” from the whiteboard.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/o10.jpg" alt="O10" loading="lazy" /></td><td><code>O10</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>3</td><td>Place the lightweight floor cushion on the meeting chair.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3 id="tasks-retail">Retail (R01–R10)</h3>
+        <h2 id="tasks-retail">Retail (R01–R10)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead>
-              <tr><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr>
-            </thead>
+            <thead><tr><th>Preview</th><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr></thead>
             <tbody>
-              <tr><td><code>R01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>1</td><td>Scan the barcode on top of the package.</td></tr>
-              <tr><td><code>R02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Lift and hold the shopping basket.</td></tr>
-              <tr><td><code>R03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Place a boxed product from the counter in the adjacent shopping basket.</td></tr>
-              <tr><td><code>R04</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Place a bottled drink from the shelf in the adjacent shopping basket.</td></tr>
-              <tr><td><code>R05</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Transfer a boxed product from the shelf near the checkout to the checkout counter.</td></tr>
-              <tr><td><code>R06</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Return a drink from the counter to a reserved shelf slot behind the robot.</td></tr>
-              <tr><td><code>R07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Bend down to lift a shopping basket from the floor and place it on the checkout counter.</td></tr>
-              <tr><td><code>R08</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Open the cooler and transfer a bottled drink to the counter.</td></tr>
-              <tr><td><code>R09</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>3</td><td>Move a boxed product from the bottom shelf to the shopping basket by the wall.</td></tr>
-              <tr><td><code>R10</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>6</td><td>Push the shopping cart to the checkout and unload two boxed products onto the counter.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r01.jpg" alt="R01" loading="lazy" /></td><td><code>R01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>1</td><td>Scan the barcode on top of the package.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r02.jpg" alt="R02" loading="lazy" /></td><td><code>R02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Lift and hold the shopping basket.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r03.jpg" alt="R03" loading="lazy" /></td><td><code>R03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Place a boxed product from the counter in the adjacent shopping basket.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r04.jpg" alt="R04" loading="lazy" /></td><td><code>R04</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Place a bottled drink from the shelf in the adjacent shopping basket.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r05.jpg" alt="R05" loading="lazy" /></td><td><code>R05</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Transfer a boxed product from the shelf near the checkout to the checkout counter.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r06.jpg" alt="R06" loading="lazy" /></td><td><code>R06</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Return a drink from the counter to a reserved shelf slot behind the robot.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r07.jpg" alt="R07" loading="lazy" /></td><td><code>R07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Bend down to lift a shopping basket from the floor and place it on the checkout counter.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r08.jpg" alt="R08" loading="lazy" /></td><td><code>R08</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Open the cooler and transfer a bottled drink to the counter.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r09.jpg" alt="R09" loading="lazy" /></td><td><code>R09</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>3</td><td>Move a boxed product from the bottom shelf to the shopping basket by the wall.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/r10.jpg" alt="R10" loading="lazy" /></td><td><code>R10</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>6</td><td>Push the shopping cart to the checkout and unload two boxed products onto the counter.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3 id="tasks-industry">Industry (I01–I10)</h3>
+        <h2 id="tasks-industry">Industry (I01–I10)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead>
-              <tr><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr>
-            </thead>
+            <thead><tr><th>Preview</th><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr></thead>
             <tbody>
-              <tr><td><code>I01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Transfer a hubbed sprocket to the receiving bin on the adjacent cart.</td></tr>
-              <tr><td><code>I02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Transfer a pneumatic manifold to the receiving bin on the adjacent cart.</td></tr>
-              <tr><td><code>I03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Transfer a bridge bracket to the receiving bin on the adjacent cart.</td></tr>
-              <tr><td><code>I04</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Open the door and enter the warehouse.</td></tr>
-              <tr><td><code>I05</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Carry a cardboard box from the shelf to the conveyor.</td></tr>
-              <tr><td><code>I06</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Move a medium cardboard box from the right side of the conveyor to a reserved shelf slot.</td></tr>
-              <tr><td><code>I07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Move a medium cardboard box from the upper pallet stack to the shelf.</td></tr>
-              <tr><td><code>I08</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Push a four-wheeled cart to the area beside the conveyor.</td></tr>
-              <tr><td><code>I09</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>6</td><td>Load three parts into a basket and transport it on a two-tier cart.</td></tr>
-              <tr><td><code>I10</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>3</td><td>Move a medium cardboard box from the left end of the conveyor to the designated top-tier pallet slot.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i01.jpg" alt="I01" loading="lazy" /></td><td><code>I01</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Transfer a hubbed sprocket to the receiving bin on the adjacent cart.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i02.jpg" alt="I02" loading="lazy" /></td><td><code>I02</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Transfer a pneumatic manifold to the receiving bin on the adjacent cart.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i03.jpg" alt="I03" loading="lazy" /></td><td><code>I03</code></td><td><span class="badge-tier badge-tier-blm">BLM</span></td><td>3</td><td>Transfer a bridge bracket to the receiving bin on the adjacent cart.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i04.jpg" alt="I04" loading="lazy" /></td><td><code>I04</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Open the door and enter the warehouse.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i05.jpg" alt="I05" loading="lazy" /></td><td><code>I05</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Carry a cardboard box from the shelf to the conveyor.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i06.jpg" alt="I06" loading="lazy" /></td><td><code>I06</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>4</td><td>Move a medium cardboard box from the right side of the conveyor to a reserved shelf slot.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i07.jpg" alt="I07" loading="lazy" /></td><td><code>I07</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Move a medium cardboard box from the upper pallet stack to the shelf.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i08.jpg" alt="I08" loading="lazy" /></td><td><code>I08</code></td><td><span class="badge-tier badge-tier-elm">ELM</span></td><td>3</td><td>Push a four-wheeled cart to the area beside the conveyor.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i09.jpg" alt="I09" loading="lazy" /></td><td><code>I09</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>6</td><td>Load three parts into a basket and transport it on a two-tier cart.</td></tr>
+              <tr><td><img class="task-thumb" src="../assets/tasks/i10.jpg" alt="I10" loading="lazy" /></td><td><code>I10</code></td><td><span class="badge-tier badge-tier-clm">CLM</span></td><td>3</td><td>Move a medium cardboard box from the left end of the conveyor to the designated top-tier pallet slot.</td></tr>
             </tbody>
           </table>
         </div>
-      </section>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-      <!-- SUITE 2: HUMANOIDDOJO-DEX -->
-      <section class="docs-section" id="benchmark-dex">
-        <span class="docs-anchor-alias" id="tasks-dex-tac"></span>
-        <div class="docs-part-label">Benchmark Suite 2 · Simulation</div>
-        <h2>HumanoidDojo-Dex (4 Tasks · 12 Stages)</h2>
-        <p>
-          High-DoF dexterous five-finger loco-manipulation suite evaluated on <strong>Unitree G1 + 20-DoF Wuji Hand v1</strong>
-          in the convenience store scene (<code>Store_Right80</code>, 200 demonstrations, 80 frozen initial-state slots across
-          <code>fivefinger-cpu-assets.tar.gz</code> and <code>fivefinger-render-control-assets.tar.gz</code>). View results on
-          the <a href="../leaderboard/#dex">HumanoidDojo-Dex Leaderboard →</a>.
+      <!-- PAGE 13: HUMANOIDDOJO-DEX -->
+      <article class="docs-page" id="page-benchmark-dex" data-page-id="benchmark-dex" data-title="HumanoidDojo-Dex" data-group="Simulation Benchmarks">
+        <div class="docs-breadcrumb">Benchmark Suite 2 · Simulation</div>
+        <h1>HumanoidDojo-Dex (4 Tasks · 12 Stages)</h1>
+        <p class="docs-lead">
+          High-DoF dexterous five-finger loco-manipulation suite evaluated on
+          <strong>Unitree G1 + 20-DoF Wuji Hand v1</strong> in the convenience store scene
+          (<code>Store_Right80</code>, 200 demonstrations, 80 frozen initial-state slots across
+          <code>fivefinger-cpu-assets.tar.gz</code> and <code>fivefinger-render-control-assets.tar.gz</code>).
+          View results on the <a href="../leaderboard/#dex">Dex Leaderboard →</a>.
         </p>
+
+        <figure class="docs-figure">
+          <img src="../assets/dex-wuji.jpg" alt="HumanoidDojo-Dex Unitree G1 with 20-DoF Wuji Hand v1" />
+          <figcaption>Unitree G1 equipped with 20-DoF Wuji Hand v1 performing dexterous five-finger manipulation in Store_Right80.</figcaption>
+        </figure>
+
+        <h2 id="dex-tasks">Task Inventory (S01–S04)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead>
-              <tr><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr>
-            </thead>
+            <thead><tr><th>Code</th><th>Tier</th><th>Stages</th><th>Task Description</th></tr></thead>
             <tbody>
               <tr><td><code>S01</code></td><td><span class="badge-tier badge-tier-dex">DEX</span></td><td>3</td><td>Transfer the designated beef meatball skewer from the oden cooker to the red paper cup.</td></tr>
               <tr><td><code>S02</code></td><td><span class="badge-tier badge-tier-dex">DEX</span></td><td>3</td><td>Transfer the rightmost sausage skewer, as seen from the operating side of the grill, to the foil tray.</td></tr>
@@ -1279,23 +1801,29 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
             </tbody>
           </table>
         </div>
-      </section>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-      <!-- SUITE 3: HUMANOIDDOJO-TAC -->
-      <section class="docs-section" id="benchmark-tac">
-        <div class="docs-part-label">Benchmark Suite 3 · Simulation</div>
-        <h2>HumanoidDojo-Tac (8 Tasks · 23 Stages)</h2>
-        <p>
-          Tactile-augmented manipulation suite comparing vision-only vs. vision-plus-tactile policies across 8 contact-rich
-          tasks (400 demonstrations): 4 tasks with <strong>Dex3-1</strong> (<code>3 × 11</code> = 33 taxels) and 4 tasks with
-          <strong>Wuji Hand v1</strong> (<code>24 × 32</code> = 643 contact-depth points, <code>TacMaps</code>). View results
-          on the <a href="../leaderboard/#tac">HumanoidDojo-Tac Leaderboard →</a>.
+      <!-- PAGE 14: HUMANOIDDOJO-TAC -->
+      <article class="docs-page" id="page-benchmark-tac" data-page-id="benchmark-tac" data-title="HumanoidDojo-Tac" data-group="Simulation Benchmarks">
+        <div class="docs-breadcrumb">Benchmark Suite 3 · Simulation</div>
+        <h1>HumanoidDojo-Tac (8 Tasks · 23 Stages)</h1>
+        <p class="docs-lead">
+          Tactile-augmented manipulation suite comparing vision-only vs. vision-plus-tactile policies across 8
+          contact-rich tasks (400 demonstrations): 4 tasks with <strong>Dex3-1</strong> (<code>3 × 11</code> = 33 taxels)
+          and 4 tasks with <strong>Wuji Hand v1</strong> (<code>24 × 32</code> = 643 contact-depth points,
+          <code>TacMaps</code>). View results on the <a href="../leaderboard/#tac">Tac Leaderboard →</a>.
         </p>
+
+        <figure class="docs-figure">
+          <img src="../assets/hardware-arena.jpg" alt="HumanoidDojo-Tac tactile sensing and robot hand hardware" />
+          <figcaption>Contact-depth tactile sensing across 7-DoF Dex3-1 (3×11 taxels) and 20-DoF Wuji Hand v1 (24×32 TacMaps).</figcaption>
+        </figure>
+
+        <h2 id="tac-tasks">Task Inventory (8 Contact-Rich Tasks)</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead>
-              <tr><th>Code</th><th>Tactile Sensor</th><th>Stages</th><th>Task Description</th></tr>
-            </thead>
+            <thead><tr><th>Code</th><th>Tactile Sensor</th><th>Stages</th><th>Task Description</th></tr></thead>
             <tbody>
               <tr><td><code>H05</code></td><td>Dex3-1 (3×11 taxels)</td><td>3</td><td>Set a fallen soap bottle upright.</td></tr>
               <tr><td><code>O03</code></td><td>Dex3-1 (3×11 taxels)</td><td>1</td><td>Pick up and hold the tabletop marker.</td></tr>
@@ -1308,23 +1836,29 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
             </tbody>
           </table>
         </div>
-      </section>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-      <!-- ==================== SUITE 4: REAL ROBOT BENCHMARK ==================== -->
-      <section class="docs-section" id="benchmark-real">
-        <div class="docs-part-label">Benchmark Suite 4 · Real Robot</div>
-        <h2>HumanoidDojo-Real (4 Tasks · Unitree G1)</h2>
-        <p>
+      <!-- PAGE 15: HUMANOIDDOJO-REAL -->
+      <article class="docs-page" id="page-benchmark-real" data-page-id="benchmark-real" data-title="HumanoidDojo-Real" data-group="Real Robot Benchmark">
+        <div class="docs-breadcrumb">Benchmark Suite 4 · Real Robot</div>
+        <h1>HumanoidDojo-Real (4 Tasks · Unitree G1)</h1>
+        <p class="docs-lead">
           Real-world validation suite on the physical <strong>Unitree G1</strong> humanoid robot equipped with a
-          <strong>ZED Mini</strong> stereo RGB camera and <strong>SONIC WBC</strong>, comprising 4 loco-manipulation tasks
-          with 50 expert teleoperation demonstrations per task (200 real episodes total). View baseline results on the
-          <a href="../leaderboard/#real">HumanoidDojo-Real Leaderboard →</a>.
+          <strong>ZED Mini</strong> stereo RGB camera and <strong>SONIC WBC</strong>, comprising 4 loco-manipulation
+          tasks with 50 expert teleoperation demonstrations per task (200 real episodes total). View baseline results on
+          the <a href="../leaderboard/#real">Real-World Leaderboard →</a>.
         </p>
+
+        <figure class="docs-figure">
+          <img src="../assets/real-world-g1.jpg" alt="HumanoidDojo-Real physical Unitree G1 evaluation" />
+          <figcaption>Physical Unitree G1 executing real-world loco-manipulation with ZED Mini stereo RGB and SONIC whole-body control.</figcaption>
+        </figure>
+
+        <h2 id="real-tasks">Real-World Tasks</h2>
         <div class="docs-table-wrap">
           <table class="docs-table">
-            <thead>
-              <tr><th>Task</th><th>Category</th><th>Task Description</th></tr>
-            </thead>
+            <thead><tr><th>Task</th><th>Category</th><th>Task Description</th></tr></thead>
             <tbody>
               <tr><td><strong>Drawer Toy Retrieval</strong></td><td>Articulated</td><td>Open the drawer and retrieve a toy.</td></tr>
               <tr><td><strong>Cushion to Chair</strong></td><td>Transfer</td><td>Pick up a cushion from the table and place it on the chair.</td></tr>
@@ -1334,23 +1868,64 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           </table>
         </div>
         <div class="docs-callout">
-          <strong>Benchmark Scope Note:</strong> Real-world demonstrations are included in <code>HumanoidLab/HumanoidDojo</code>
-          for training and sim-to-real research; external official leaderboard submissions currently cover the three reproducible
-          simulation suites (<strong>Main</strong>, <strong>Dex</strong>, and <strong>Tac</strong>).
+          <strong>Benchmark Scope Note:</strong> Real-world demonstrations are included in
+          <code>HumanoidLab/HumanoidDojo</code> for training and sim-to-real research; external official leaderboard
+          submissions currently cover the three reproducible simulation suites (<strong>Main</strong>,
+          <strong>Dex</strong>, and <strong>Tac</strong>).
         </div>
-      </section>
+        <div class="docs-pager" data-pager></div>
+      </article>
 
-      <!-- ==================== COMPLIANCE ==================== -->
-      <section class="docs-section" id="compliance">
-        <div class="docs-part-label">Compliance</div>
-        <h2>License &amp; Rights Notice</h2>
+      <!-- PAGE 16: COMMUNITY & COMPLIANCE -->
+      <article class="docs-page" id="page-community" data-page-id="community" data-title="Community & Compliance" data-group="Community">
+        <div class="docs-breadcrumb">Community · Compliance</div>
+        <h1>Community, Citation &amp; Compliance</h1>
+        <p class="docs-lead">
+          Connect with the HumanoidDojo maintainers, cite our paper, and review licensing and rights-holder policies.
+        </p>
+
+        <h2 id="comm-links">Community &amp; Support</h2>
         <ul>
-          <li><strong>Licensing Architecture</strong>: Original GitHub repository code is licensed under <strong>MIT</strong>; Hugging Face demonstration datasets and original scene assets are licensed under <strong>Apache-2.0</strong>; third-party simulators, libraries, and assets retain their respective original licenses (see <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/THIRD_PARTY.md" target="_blank" rel="noopener">THIRD_PARTY.md</a> and <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.md</a>).</li>
-          <li><strong>External Weights Policy</strong>: HumanoidDojo does not redistribute third-party pre-trained or fine-tuned policy checkpoints, NVIDIA controller weights, or proprietary driver binaries.</li>
-          <li><strong>Non-Commercial Research &amp; Rights-Holder Takedown</strong>: Any product branding or commercial identifiers appearing in simulated environments are included solely to reproduce realistic everyday settings for non-commercial scientific research in embodied AI, with no affiliation, sponsorship, or endorsement. Rights holders may contact <a href="mailto:xsuo0919@gmail.com">xsuo0919@gmail.com</a> or open a GitHub issue for prompt attribution correction or removal.</li>
+          <li><strong>Bug Reports &amp; Feature Requests</strong>: <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+          <li><strong>Contributing Guidelines</strong>: <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a></li>
+          <li><strong>Direct Contact &amp; Rights-Holder Inquiries</strong>: <a href="mailto:xsuo0919@gmail.com">xsuo0919@gmail.com</a></li>
         </ul>
-      </section>
-    </article>
+
+        <h2 id="comm-cite">Citation</h2>
+        <div class="code-card">
+          <div class="code-card-head"><span>bibtex</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>@article{guo2026humanoiddojo,
+  title   = {HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks},
+  author  = {Guo, Erxin and Kang, Jiaxu and Huang, Yucheng and Pei, Jiangbo and Wen, Feifan and Chen, Senrong and Sun, Maosheng and Wei, Yujie and Guan, Zerong and Li, Kaiyang and Song, Xuhua and Zheng, Wenxun and Zhou, Shangchen and Cao, Guiping and Guan, Weili and Zhang, Ruiheng and Su, Xiu and Long, Xiaoxiao and Zhang, Qiang and Zhao, Sicheng and Xia, Xiaobo and Yang, Jufeng and Zhao, Bo and Liu, Tongliang and Lin, Liang and Lu, Cewu and Gong, Yihong and Wang, Tianmiao and Yang, Shuo},
+  journal = {arXiv preprint arXiv:2612.11989},
+  year    = {2026},
+  url     = {https://humanoiddojo.github.io/}
+}</code></pre>
+        </div>
+
+        <h2 id="compliance">Licensing &amp; Rights-Holder Notice</h2>
+        <ul>
+          <li><strong>Licensing Architecture</strong>: Original GitHub repository code is licensed under <strong>MIT</strong>; Hugging Face demonstration datasets and original scene assets are licensed under <strong>Apache-2.0</strong>; third-party simulators, libraries, and assets retain their respective original licenses (<a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/THIRD_PARTY.md" target="_blank" rel="noopener">THIRD_PARTY.md</a> and <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.md</a>).</li>
+          <li><strong>External Weights Policy</strong>: HumanoidDojo does not redistribute third-party pre-trained or fine-tuned policy checkpoints, NVIDIA controller weights, or proprietary driver binaries.</li>
+          <li><strong>Non-Commercial Research &amp; Takedown Policy</strong>: Any product branding or commercial identifiers appearing in simulated environments are included solely to reproduce realistic everyday settings for non-commercial scientific research in embodied AI, with no affiliation, sponsorship, or endorsement. Rights holders may contact <a href="mailto:xsuo0919@gmail.com">xsuo0919@gmail.com</a> or open a GitHub issue for prompt attribution correction or removal.</li>
+        </ul>
+        <div class="docs-pager" data-pager></div>
+      </article>
+    </div>
+
+    <!-- ==================== RIGHT SIDEBAR (ON THIS PAGE) ==================== -->
+    <aside class="docs-otp" aria-label="On this page">
+      <div class="docs-otp-title">On this page</div>
+      <ul class="docs-otp-list" id="docs-otp-list"></ul>
+      <div class="docs-otp-links">
+        <a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv:2612.11989) ↗</a>
+        <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub Repository ↗</a>
+        <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HF Dataset ↗</a>
+        <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HF Scenes v1.0 ↗</a>
+        <a href="../evaluation/">Interactive Rubrics →</a>
+        <a href="../leaderboard/">Leaderboard →</a>
+      </div>
+    </aside>
   </main>
 
   <footer class="site-footer">
@@ -1371,7 +1946,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
       drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
     }
 
-    // Collapsible sidebar groups (RoboDojo-style tree)
+    // Collapsible sidebar groups
     document.querySelectorAll('.docs-nav-group-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const grp = btn.closest('.docs-nav-group');
@@ -1393,69 +1968,220 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
       });
     });
 
-    // Sidebar scroll-spy (supports both section and sub-heading anchors)
-    const tocLinks = Array.from(document.querySelectorAll('#docs-toc .docs-nav-list a:not(.docs-external-nav)'));
-    const targets = tocLinks
-      .map(link => ({ link, id: link.getAttribute('href').slice(1), el: document.getElementById(link.getAttribute('href').slice(1)) }))
-      .filter(t => t.el);
-    let navigationTarget = null;
-    const setCurrentTarget = id => {
-      tocLinks.forEach(link => {
-        const active = link.getAttribute('href') === '#' + id;
-        link.classList.toggle('active', active);
-        if (active) {
-          link.setAttribute('aria-current', 'location');
+    // Multi-page Starlight router + backward-compatible anchor aliases
+    const pages = Array.from(document.querySelectorAll('.docs-page'));
+    const pageOrder = pages.map(p => ({
+      id: p.dataset.pageId,
+      title: p.dataset.title,
+      group: p.dataset.group,
+      el: p
+    }));
+    const pageById = Object.fromEntries(pageOrder.map(p => [p.id, p]));
+    const legacyAliases = {
+      'installation': { page: 'install-download', anchor: 'install-cli' },
+      'assets': { page: 'install-download', anchor: 'download-dataset' },
+      'isaac-python-environment': { page: 'install-download', anchor: 'isaac-python-environment' },
+      'policies': { page: 'policy-hub', anchor: null },
+      'configuration': { page: 'configurations', anchor: null },
+      'xr1-reproduction': { page: 'quick-evaluation', anchor: null },
+      'faq': { page: 'issues-overview', anchor: null },
+      'tasks-protocol': { page: 'tasks-overview', anchor: 'tp-metrics' },
+      'tasks-apartment': { page: 'benchmark-main', anchor: 'tasks-apartment' },
+      'tasks-office': { page: 'benchmark-main', anchor: 'tasks-office' },
+      'tasks-retail': { page: 'benchmark-main', anchor: 'tasks-retail' },
+      'tasks-industry': { page: 'benchmark-main', anchor: 'tasks-industry' },
+      'tasks-dex-tac': { page: 'benchmark-dex', anchor: null },
+      'compliance': { page: 'community', anchor: 'compliance' }
+    };
+
+    // Populate Previous / Next cards on every page
+    pageOrder.forEach((p, idx) => {
+      const pager = p.el.querySelector('[data-pager]');
+      if (!pager) return;
+      const prev = pageOrder[idx - 1];
+      const next = pageOrder[idx + 1];
+      let html = '';
+      if (prev) {
+        html += `<a class="docs-pager-btn prev" href="#${prev.id}" data-page="${prev.id}"><span class="docs-pager-label">← Previous</span><span class="docs-pager-title">${prev.title}</span></a>`;
+      }
+      if (next) {
+        html += `<a class="docs-pager-btn next" href="#${next.id}" data-page="${next.id}"><span class="docs-pager-label">Next →</span><span class="docs-pager-title">${next.title}</span></a>`;
+      }
+      pager.innerHTML = html;
+    });
+
+    const otpList = document.getElementById('docs-otp-list');
+    const sidebarLinks = Array.from(document.querySelectorAll('#docs-toc a[data-page]'));
+
+    function renderOnThisPage(pageEl) {
+      if (!otpList) return;
+      const headings = Array.from(pageEl.querySelectorAll('h2, h3')).filter(h => h.id);
+      if (!headings.length) {
+        otpList.innerHTML = '<li><a href="#top" class="active">Overview</a></li>';
+        return;
+      }
+      otpList.innerHTML = headings.map((h, i) =>
+        `<li><a href="#${h.id}" class="${h.tagName === 'H3' ? 'otp-h3' : ''} ${i === 0 ? 'active' : ''}" data-otp-id="${h.id}">${h.textContent}</a></li>`
+      ).join('');
+      otpList.querySelectorAll('a[data-otp-id]').forEach(a => {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          const target = document.getElementById(a.dataset.otpId);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          otpList.querySelectorAll('a').forEach(x => x.classList.toggle('active', x === a));
+        });
+      });
+    }
+
+    function showPage(pageId, anchorId, pushHash) {
+      const targetPage = pageById[pageId] || pageById['overview'];
+      pages.forEach(p => p.classList.toggle('active', p === targetPage.el));
+
+      sidebarLinks.forEach(link => {
+        const match = anchorId
+          ? (link.dataset.page === targetPage.id && link.dataset.anchor === anchorId)
+          : (link.dataset.page === targetPage.id && !link.dataset.anchor);
+        link.classList.toggle('active', match);
+        if (match) {
           const grp = link.closest('.docs-nav-group');
           if (grp && grp.classList.contains('collapsed')) {
             grp.classList.remove('collapsed');
             const b = grp.querySelector('.docs-nav-group-btn');
             if (b) b.setAttribute('aria-expanded', 'true');
           }
-        } else {
-          link.removeAttribute('aria-current');
         }
       });
-    };
-    const onScroll = () => {
-      if (navigationTarget) {
-        setCurrentTarget(navigationTarget);
+      // Fallback highlight on main page link if anchor didn't match a sub-link
+      if (!sidebarLinks.some(l => l.classList.contains('active'))) {
+        const mainLink = sidebarLinks.find(l => l.dataset.page === targetPage.id && !l.dataset.anchor);
+        if (mainLink) mainLink.classList.add('active');
+      }
+
+      renderOnThisPage(targetPage.el);
+      document.title = `${targetPage.title} — HumanoidDojo Documentation`;
+
+      if (pushHash) {
+        const nextHash = '#' + (anchorId || targetPage.id);
+        if (window.location.hash !== nextHash) history.pushState(null, '', nextHash);
+      }
+      if (anchorId) {
+        const el = document.getElementById(anchorId);
+        if (el) {
+          requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function resolveHash() {
+      const raw = decodeURIComponent(window.location.hash.slice(1));
+      if (!raw) { showPage('overview', null, false); return; }
+      if (pageById[raw]) { showPage(raw, null, false); return; }
+      if (legacyAliases[raw]) { showPage(legacyAliases[raw].page, legacyAliases[raw].anchor, false); return; }
+      const el = document.getElementById(raw);
+      if (el) {
+        const owner = el.closest('.docs-page');
+        if (owner) { showPage(owner.dataset.pageId, raw, false); return; }
+      }
+      showPage('overview', null, false);
+    }
+
+    // Delegate all internal doc links (sidebar, cards, inline links, pager)
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[data-page]');
+      if (!a) return;
+      e.preventDefault();
+      showPage(a.dataset.page, a.dataset.anchor || null, true);
+    });
+
+    window.addEventListener('hashchange', resolveHash);
+    window.addEventListener('popstate', resolveHash);
+
+    // On-this-page scroll spy for active page
+    window.addEventListener('scroll', () => {
+      const activePage = document.querySelector('.docs-page.active');
+      if (!activePage || !otpList) return;
+      const headings = Array.from(activePage.querySelectorAll('h2[id], h3[id]'));
+      if (!headings.length) return;
+      let cur = headings[0].id;
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= 120) cur = h.id;
+      }
+      otpList.querySelectorAll('a[data-otp-id]').forEach(a => {
+        a.classList.toggle('active', a.dataset.otpId === cur);
+      });
+    }, { passive: true });
+
+    // Instant client-side Search (supports '/' or Ctrl+K)
+    const searchInput = document.getElementById('docs-search-input');
+    const searchResults = document.getElementById('docs-search-results');
+    const searchIndex = [];
+    pageOrder.forEach(p => {
+      searchIndex.push({
+        pageId: p.id,
+        anchor: null,
+        title: p.title,
+        group: p.group,
+        text: p.el.innerText.replace(/\s+/g, ' ').trim()
+      });
+      p.el.querySelectorAll('h2[id], h3[id]').forEach(h => {
+        searchIndex.push({
+          pageId: p.id,
+          anchor: h.id,
+          title: `${p.title} › ${h.textContent}`,
+          group: p.group,
+          text: `${h.textContent} ${(h.nextElementSibling?.innerText || '')}`.replace(/\s+/g, ' ').trim()
+        });
+      });
+    });
+
+    function runSearch(q) {
+      const term = q.trim().toLowerCase();
+      if (!term) {
+        searchResults.classList.remove('open');
+        searchResults.innerHTML = '';
         return;
       }
-      let current = targets[0]?.id;
-      for (const t of targets) {
-        if (t.el.getBoundingClientRect().top <= 135) current = t.id;
-      }
-      if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) {
-        current = targets[targets.length - 1]?.id;
-      }
-      setCurrentTarget(current);
-    };
-    tocLinks.forEach(link => link.addEventListener('click', () => {
-      navigationTarget = link.hash.slice(1);
-      setCurrentTarget(navigationTarget);
-    }));
-    const onHashChange = () => {
-      const rawHash = decodeURIComponent(window.location.hash.slice(1));
-      const direct = targets.find(t => t.id === rawHash);
-      if (direct) {
-        navigationTarget = direct.id;
+      const hits = searchIndex
+        .filter(item => item.title.toLowerCase().includes(term) || item.text.toLowerCase().includes(term))
+        .slice(0, 10);
+      if (!hits.length) {
+        searchResults.innerHTML = '<div style="padding:10px;font-size:12.5px;color:var(--soft);">No matching sections found.</div>';
       } else {
-        const el = rawHash ? document.getElementById(rawHash) : null;
-        navigationTarget = el?.closest('.docs-section')?.id || null;
+        searchResults.innerHTML = hits.map(h => {
+          const idx = h.text.toLowerCase().indexOf(term);
+          const snippet = idx >= 0 ? h.text.slice(Math.max(0, idx - 28), idx + 82) : h.text.slice(0, 90);
+          return `<button class="docs-search-item" type="button" data-spage="${h.pageId}" data-sanchor="${h.anchor || ''}"><strong>${h.title}</strong><span>${snippet}</span></button>`;
+        }).join('');
+        searchResults.querySelectorAll('.docs-search-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            showPage(btn.dataset.spage, btn.dataset.sanchor || null, true);
+            searchResults.classList.remove('open');
+            searchInput.value = '';
+          });
+        });
       }
-      onScroll();
-    };
-    const onManualScroll = () => {
-      navigationTarget = null;
-      onScroll();
-    };
-    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
-      window.addEventListener(type, onManualScroll, { passive: true });
-    });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    window.addEventListener('hashchange', onHashChange);
-    onHashChange();
+      searchResults.classList.add('open');
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', e => runSearch(e.target.value));
+      document.addEventListener('keydown', e => {
+        if ((e.key === '/' || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) && document.activeElement !== searchInput && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === 'Escape') {
+          searchResults.classList.remove('open');
+          searchInput.blur();
+        }
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.docs-search-wrap')) searchResults.classList.remove('open');
+      });
+    }
+
+    resolveHash();
   </script>
 </body>
 </html>
