@@ -516,7 +516,7 @@
         ].join('\n');
 
         try { navigator.clipboard.writeText(body); } catch {}
-        const url = `https://github.com/HumanoidDojo/HumanoidDojo.github.io/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+        const url = `https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
         window.open(url, '_blank', 'noopener');
         const toast = $('#toast');
         if (toast) {
