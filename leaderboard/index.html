@@ -49,67 +49,29 @@
   </div>
 
   <main>
-    <section class="section subpage-hero-section" style="padding-bottom:64px;">
+    <section class="section subpage-hero-section" style="padding-top:26px;padding-bottom:64px;">
       <div class="container lb-wide-container">
-        <div class="subpage-head" style="margin-bottom:14px;">
-          <h1 class="paper-main-title" style="margin:0;">HumanoidDojo Leaderboard</h1>
-        </div>
-
-        <!-- Two-Column Layout: Sticky Left TOC + Submit, News, Before Daybreak & 4 Stacked Leaderboards -->
-        <div class="lb-page-layout">
+        <!-- Two-Column Layout: Sticky Left TOC + Protocol, News, Before Daybreak & 4 Stacked Leaderboards -->
+        <div class="lb-page-layout" style="margin-top:0;">
           <aside class="lb-toc" aria-label="On this page">
             <div class="lb-toc-inner">
               <div class="lb-toc-title">ON THIS PAGE</div>
               <nav class="lb-toc-nav" id="lb-toc-nav">
-                <a class="lb-toc-link active" href="#submit-model" data-toc-id="submit-model"><span class="toc-num">01</span><span>Submit Policy</span></a>
-                <a class="lb-toc-link" href="#protocol" data-toc-id="protocol"><span class="toc-num">02</span><span>Evaluation Protocol</span></a>
-                <a class="lb-toc-link" href="#lb-news" data-toc-id="lb-news"><span class="toc-num">03</span><span>News</span></a>
-                <a class="lb-toc-link" href="#frontier" data-toc-id="frontier"><span class="toc-num">04</span><span>Before Daybreak</span></a>
-                <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">05</span><span>HumanoidDojo-Main</span></a>
-                <a class="lb-toc-link" href="#dex" data-toc-id="dex"><span class="toc-num">06</span><span>HumanoidDojo-Dex</span></a>
-                <a class="lb-toc-link" href="#tac" data-toc-id="tac"><span class="toc-num">07</span><span>HumanoidDojo-Tac</span></a>
-                <a class="lb-toc-link" href="#real" data-toc-id="real"><span class="toc-num">08</span><span>HumanoidDojo-Real</span></a>
+                <a class="lb-toc-link active" href="#protocol" data-toc-id="protocol"><span class="toc-num">01</span><span>Evaluation Protocol</span></a>
+                <a class="lb-toc-link" href="#lb-news" data-toc-id="lb-news"><span class="toc-num">02</span><span>News</span></a>
+                <a class="lb-toc-link" href="#frontier" data-toc-id="frontier"><span class="toc-num">03</span><span>Before Daybreak</span></a>
+                <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">04</span><span>HumanoidDojo-Main</span></a>
+                <a class="lb-toc-link" href="#dex" data-toc-id="dex"><span class="toc-num">05</span><span>HumanoidDojo-Dex</span></a>
+                <a class="lb-toc-link" href="#tac" data-toc-id="tac"><span class="toc-num">06</span><span>HumanoidDojo-Tac</span></a>
+                <a class="lb-toc-link" href="#real" data-toc-id="real"><span class="toc-num">07</span><span>HumanoidDojo-Real</span></a>
               </nav>
             </div>
           </aside>
 
           <div class="lb-main-col">
-            <!-- 01. Open Submissions (Top Priority Banner) -->
-            <div id="submit-model" class="lb-anchor-block">
-              <div class="leaderboard-card lb-submit-banner">
-                <div class="subpage-head" style="margin-bottom:14px;align-items:center;">
-                  <h2 class="section-title" style="font-size:21px;margin:0;">Submit Your Policy to HumanoidDojo</h2>
-                  <a class="primary-cta" href="../evaluation/#apply-eval">Apply for Evaluation →</a>
-                </div>
-
-                <div class="specs-grid-4 lb-submit-steps">
-                  <div class="spec-tile">
-                    <div class="spec-tile-label">STEP 01 · EVALUATE</div>
-                    <div class="spec-tile-val">Run 20 Ep / Task</div>
-                    <div class="spec-tile-sub">Train &amp; evaluate with SONIC WBC (or IK+WBC for agents) across Main, Dex, Tac, or Real.</div>
-                  </div>
-                  <div class="spec-tile">
-                    <div class="spec-tile-label">STEP 02 · EXPORT</div>
-                    <div class="spec-tile-val">Stage JSON &amp; MP4</div>
-                    <div class="spec-tile-sub">Log per-stage completion flags, weighted Progress Scores, and representative rollout clips.</div>
-                  </div>
-                  <div class="spec-tile">
-                    <div class="spec-tile-label">STEP 03 · APPLY</div>
-                    <div class="spec-tile-val">Eval Application</div>
-                    <div class="spec-tile-sub">Submit your team details via our Evaluation Portal or open a Pull Request in the repo.</div>
-                  </div>
-                  <div class="spec-tile">
-                    <div class="spec-tile-label">STEP 04 · VERIFY</div>
-                    <div class="spec-tile-val">Official Listing</div>
-                    <div class="spec-tile-sub">Our team validates reproducibility and publishes your model with logo &amp; stage funnels.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 02. Evaluation Integrity & Anti-Gaming Protocol Entry Card -->
+            <!-- 01. Evaluation Integrity & Anti-Gaming Protocol Entry Card -->
             <div id="protocol" class="lb-anchor-block">
-              <div class="leaderboard-card" style="padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+              <div class="leaderboard-card lb-submit-banner" style="padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
                 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                   <span class="ink-lum-pill" style="padding:2px 9px;font-size:10.5px;font-family:var(--font-mono);font-weight:700;text-transform:uppercase;">Protocol</span>
                   <a href="./protocol/" style="font-size:17px;font-weight:700;color:var(--text);letter-spacing:-0.01em;text-decoration:none;">Evaluation Integrity and Anti-Gaming Protocols</a>
@@ -118,7 +80,7 @@
               </div>
             </div>
 
-            <!-- 03. Recent Evaluation & Submission News Timeline -->
+            <!-- 02. Recent Evaluation & Submission News Timeline -->
             <div id="lb-news" class="lb-anchor-block">
               <section class="lb-news-card" aria-label="Leaderboard News">
                 <div class="lb-news-head">
