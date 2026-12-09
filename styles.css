@@ -1041,8 +1041,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.62), 0 0 22px rgba(245, 192, 92, 0.20);
 }
 
-#frontier-tac-hand[hidden] {
+#frontier-tac-hand[hidden],
+#dawn-lock-reset[hidden] {
   display: none !important;
+}
+
+body.lb-daybreak-page .mountain-card {
+  padding: 14px;
 }
 
 .db-dock-btn {
