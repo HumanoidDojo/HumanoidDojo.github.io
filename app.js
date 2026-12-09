@@ -883,6 +883,11 @@
     const isReal = t === 'real';
     const suf = isReal ? ' (SR)' : ' (SR/PS)';
     const allRows = isTac ? getTacRowsForHand(hand) : (DATA.leaderboard[t] || []);
+    const rankMetric = isReal ? 'score' : (st.sortKey || st.rankBy);
+    const trueRankMap = new Map();
+    [...allRows]
+      .sort((a, b) => (b[rankMetric] ?? -1) - (a[rankMetric] ?? -1))
+      .forEach((row, idx) => trueRankMap.set(row.id, idx + 1));
 
     const filtered = allRows.filter(r => {
       if (st.typeFilter !== 'ALL' && r.type !== st.typeFilter) return false;
@@ -920,9 +925,10 @@
       ? filtered.map((r, i) => {
           const extUrl = r.url || getModelUrl(r.id);
           const isLocked = Boolean(state.lockedModel && state.lockedModel.id === r.id);
+          const trueRank = trueRankMap.get(r.id) ?? (i + 1);
           return `
           <tr data-row-id="${r.id}" data-row-track="${t}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}${isLocked ? ' is-locked' : ''}">
-            <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
+            <td class="rank-cell">${trueRank <= 3 ? medals[trueRank - 1] : trueRank}</td>
             <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
             <td><span class="type-badge type-${r.type}">${r.type}</span></td>
             ${!isReal ? `<td class="${srClass}">${r.sr.toFixed(1)}%</td>` : ''}
@@ -1419,13 +1425,21 @@
     });
 
     const medals = ['🥇', '🥈', '🥉'];
+    const fullTrackRows = DATA.leaderboard[state.track] || rows;
+    const singleRankKey = isReal ? 'score' : (state.sortKey || 'score');
+    const singleRankMap = new Map();
+    [...fullTrackRows]
+      .sort((a, b) => (b[singleRankKey] ?? -1) - (a[singleRankKey] ?? -1))
+      .forEach((row, idx) => singleRankMap.set(row.id, idx + 1));
+
     $('#lb-tbody').innerHTML = rows.length
       ? rows
           .map((r, i) => {
             const extUrl = r.url || getModelUrl(r.id);
+            const trueRank = singleRankMap.get(r.id) ?? (i + 1);
             return `
             <tr data-row-id="${r.id}" class="${state.highlightedModelId === r.id ? 'highlighted' : ''}" title="${extUrl ? `Visit ${r.model} official website ↗` : r.model}">
-              <td class="rank-cell">${i < 3 ? medals[i] : i + 1}</td>
+              <td class="rank-cell">${trueRank <= 3 ? medals[trueRank - 1] : trueRank}</td>
               <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
               <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
