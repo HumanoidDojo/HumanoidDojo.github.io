@@ -453,21 +453,6 @@
         this.summitFlash = 1.0;
         this.summitShake = 1.0;
         try { if (navigator.vibrate) navigator.vibrate([22, 40, 50]); } catch {}
-        // Burst of celebratory golden dawn embers rising from the summit peak
-        for (let i = 0; i < 24; i++) {
-          const ang = -Math.PI * (0.12 + Math.random() * 0.76);
-          const spd = 28 + Math.random() * 88;
-          this.climbSparks.push({
-            x: APEX_X + (Math.random() - 0.5) * 6,
-            y: APEX_Y + (Math.random() - 0.5) * 4,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 14,
-            life: 0,
-            maxLife: 0.9 + Math.random() * 1.15,
-            size: 0.9 + Math.random() * 2.1,
-            ph: Math.random() * Math.PI * 2
-          });
-        }
       }
       this._updateHudText(100);
       if (this.elSlogan) this.elSlogan.classList.add('visible');
@@ -1493,23 +1478,6 @@
         try { if (navigator.vibrate) navigator.vibrate(steep > 0.55 ? 12 : 7); } catch {}
       }
 
-      // Spawn organic golden stardust embers shedding backward & upward (denser effort sparks on steeper faces!)
-      const spawnCount = Math.max(1, Math.round(dt * (42 + 28 * speedFactor + 48 * steep + 26 * summitTension)));
-      for (let i = 0; i < spawnCount && this.climbSparks.length < 84; i++) {
-        const spread = (Math.random() - 0.5) * (0.95 + 0.45 * steep);
-        const backSpeed = 14 + Math.random() * (34 * speedFactor + 20 * steep);
-        this.climbSparks.push({
-          x: jx - tx * (Math.random() * 5) + (Math.random() - 0.5) * 3.5,
-          y: jy - ty * (Math.random() * 5) + (Math.random() - 0.5) * 3.5,
-          vx: -tx * backSpeed + nx * spread * 28 + (Math.random() - 0.5) * 18,
-          vy: -ty * backSpeed + ny * spread * 20 - (14 + Math.random() * 24),
-          life: 0,
-          maxLife: 0.52 + Math.random() * 0.85,
-          size: 0.75 + Math.random() * 1.85,
-          ph: Math.random() * Math.PI * 2
-        });
-      }
-
       const cx = jx * SX;
       const cy = jy * SY;
 
@@ -1888,11 +1856,10 @@
         this._drawBeacon(m.bx, m.by, baseR, Math.max(0.25, tw), pulse, isTop || hl > 0.35 || isHov, inten);
       }
 
-      // 7. Dynamic ridge-hugging ascending comet, alpenglow wake & shedding stardust embers during 0 -> 100 Dawn
+      // 7. Dynamic ridge-hugging ascending beacon & alpenglow wake during 0 -> 100 Dawn
       if (this.previewPlaying && this.previewState === 'playing' && s > 0.6 && s < 99.6) {
         this._drawAscendingComet(s, tSec, dt);
       }
-      this._updateAndDrawSparks(tSec, dt);
       this._drawSummitIgnition(dt);
 
       // 8. Summit beacon (100 · FIRST LIGHT) shared by all 4 ridges!
