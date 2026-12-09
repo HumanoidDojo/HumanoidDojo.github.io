@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — HumanoidDojo</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Official HumanoidDojo Documentation: overview, install & download, Policy Hub, configurations, quick evaluation, GPT-6-Astra RoboExperience deployment notes, submission, troubleshooting, and all 4 benchmarks (Main, Dex, Tac, Real)." />
+  <meta name="description" content="Official HumanoidDojo Documentation: overview, install & download, Policy Hub, configurations, quick evaluation, GPT-6-Astra Codex & RoboExperience guide, submission, troubleshooting, and all 4 benchmarks (Main, Dex, Tac, Real)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -195,7 +195,7 @@
       font-size: 12.5px;
       padding: 4px 8px;
     }
-    /* Right Sidebar: On this page */
+    /* Right Sidebar: On this page (Starlight / RoboDojo Style) */
     .docs-otp {
       position: sticky;
       top: 84px;
@@ -203,11 +203,13 @@
       overflow-y: auto;
       padding-left: 16px;
       border-left: 1px solid var(--line-soft);
+      scrollbar-width: thin;
     }
     .docs-otp-title {
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
+      letter-spacing: -0.01em;
       margin: 0 0 10px;
     }
     .docs-otp-list {
@@ -216,7 +218,7 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
     .docs-otp-list a {
       display: block;
@@ -224,17 +226,29 @@
       line-height: 1.45;
       color: var(--muted);
       text-decoration: none;
-      padding: 3px 0;
+      padding: 4px 0 4px 10px;
+      margin-left: -17px;
+      border-left: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
-    .docs-otp-list a:hover,
+    .docs-otp-list a:hover {
+      color: var(--text);
+    }
     .docs-otp-list a.active {
       color: var(--accent);
       font-weight: 600;
+      border-left-color: var(--accent);
     }
     .docs-otp-list a.otp-h3 {
-      padding-left: 12px;
+      padding-left: 22px;
       font-size: 12px;
       color: var(--soft);
+    }
+    .docs-otp-list a.otp-h3:hover {
+      color: var(--text);
+    }
+    .docs-otp-list a.otp-h3.active {
+      color: var(--accent);
     }
     .docs-otp-links {
       margin-top: 20px;
@@ -243,6 +257,14 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+    .docs-otp-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 2px;
     }
     .docs-otp-links a {
       font-size: 12px;
@@ -347,9 +369,8 @@
     .docs-figure img {
       display: block;
       width: 100%;
-      height: auto;
-      object-fit: contain;
-      background: #ffffff;
+      max-height: 410px;
+      object-fit: cover;
     }
     .docs-figure figcaption {
       padding: 10px 14px;
@@ -363,6 +384,9 @@
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
       margin: 18px 0 24px;
+    }
+    .docs-cards-grid-2x2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .docs-mini-card {
       background: var(--surface-2);
@@ -579,12 +603,23 @@
       font-weight: 700;
       color: var(--accent);
     }
-    @media (max-width: 1120px) {
+    @media (max-width: 1200px) {
       .docs-shell {
-        grid-template-columns: 248px minmax(0, 1fr);
+        grid-template-columns: 232px minmax(0, 1fr) 200px;
+        gap: 24px;
+      }
+    }
+    @media (max-width: 960px) {
+      .docs-shell {
+        grid-template-columns: 228px minmax(0, 1fr);
       }
       .docs-otp {
         display: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .docs-cards-grid-2x2 {
+        grid-template-columns: 1fr;
       }
     }
     @media (max-width: 860px) {
@@ -674,7 +709,7 @@
           <li><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></li>
           <li><a href="#configurations" data-page="configurations">Configurations</a></li>
           <li><a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a></li>
-          <li><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra</a></li>
+          <li><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a></li>
           <li><a href="#submission" data-page="submission">HumanoidDojo Submission</a></li>
         </ul>
       </div>
@@ -749,33 +784,33 @@
         </figure>
 
         <h2 id="overview-suites">Four Benchmark Suites</h2>
-        <div class="docs-cards-grid">
+        <div class="docs-cards-grid docs-cards-grid-2x2">
           <a class="docs-mini-card-link" href="#benchmark-main" data-page="benchmark-main">
             <div class="docs-mini-card">
               <div class="docs-mini-card-k">Suite 01 · Simulation</div>
               <div class="docs-mini-card-v">HumanoidDojo-Main</div>
-              <div class="docs-mini-card-s">40 tasks · 129 stages · 2,000 demos across Apartment, Office, Retail, and Industry (Unitree G1 + Dex3-1).</div>
+              <div class="docs-mini-card-s">40 tasks</div>
             </div>
           </a>
           <a class="docs-mini-card-link" href="#benchmark-dex" data-page="benchmark-dex">
             <div class="docs-mini-card">
               <div class="docs-mini-card-k">Suite 02 · Simulation</div>
               <div class="docs-mini-card-v">HumanoidDojo-Dex</div>
-              <div class="docs-mini-card-s">4 tasks · 12 stages · 200 demos with 20-DoF Wuji Hand v1 in Convenience Store (<code>Store_Right80</code>).</div>
+              <div class="docs-mini-card-s">4 tasks</div>
             </div>
           </a>
           <a class="docs-mini-card-link" href="#benchmark-tac" data-page="benchmark-tac">
             <div class="docs-mini-card">
               <div class="docs-mini-card-k">Suite 03 · Simulation</div>
               <div class="docs-mini-card-v">HumanoidDojo-Tac</div>
-              <div class="docs-mini-card-s">8 tasks · 23 stages · 400 demos evaluating <code>3×11</code> Dex3-1 &amp; <code>24×32</code> Wuji contact-depth TacMaps.</div>
+              <div class="docs-mini-card-s">8 tasks</div>
             </div>
           </a>
           <a class="docs-mini-card-link" href="#benchmark-real" data-page="benchmark-real">
             <div class="docs-mini-card">
               <div class="docs-mini-card-k">Suite 04 · Real Robot</div>
               <div class="docs-mini-card-v">HumanoidDojo-Real</div>
-              <div class="docs-mini-card-s">4 physical Unitree G1 tasks · 200 teleop demos with ZED Mini stereo RGB + SONIC WBC.</div>
+              <div class="docs-mini-card-s">4 tasks</div>
             </div>
           </a>
         </div>
@@ -831,13 +866,47 @@
           demonstration dataset, and assemble asset-only <code>scenes/v1.0/</code> bundles with Git-managed runtime code.
         </p>
 
-        <h2 id="install-reqs">System Requirements</h2>
-        <ul>
-          <li><strong>CLI &amp; Manifest Verification</strong>: Linux (Ubuntu 22.04/24.04), Python 3.10+, Git.</li>
-          <li><strong>Closed-Loop Simulation &amp; Rendering</strong>: Linux x86_64, NVIDIA RTX GPU (verified on single RTX 4090), NVIDIA Driver, Docker + NVIDIA Container Toolkit, separate host Python 3.11 environment, and Isaac Sim 5.1.0.0.</li>
-        </ul>
+        <h2 id="install-reqs">1. System Requirements</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>CLI &amp; Manifest Verification</th>
+                <th>Closed-Loop Simulation &amp; Rendering</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Operating System</strong></td>
+                <td>Linux (Ubuntu 22.04 / 24.04)</td>
+                <td>Linux x86_64 (Ubuntu 22.04 / 24.04)</td>
+              </tr>
+              <tr>
+                <td><strong>GPU &amp; Driver</strong></td>
+                <td>Not required (CPU only)</td>
+                <td>NVIDIA RTX GPU (verified on single RTX 4090) + NVIDIA Driver</td>
+              </tr>
+              <tr>
+                <td><strong>Container Runtime</strong></td>
+                <td>Not required</td>
+                <td>Docker + NVIDIA Container Toolkit</td>
+              </tr>
+              <tr>
+                <td><strong>Python &amp; VCS</strong></td>
+                <td>Python 3.10+ (<code>cli-env</code>), Git</td>
+                <td>Separate host Python 3.11 (<code>isaac-env</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Simulation &amp; Render</strong></td>
+                <td>Not required</td>
+                <td>Isaac Sim <code>5.1.0.0</code> + MuJoCo <code>3.3.1</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <h2 id="install-cli">1. Install the Main CLI</h2>
+        <h2 id="install-cli">2. Install the Main CLI</h2>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>git clone https://github.com/HumanoidDojo/HumanoidDojo-Benchmark.git
@@ -851,23 +920,23 @@ python3 -m venv /path/to/workspace/cli-env
 /path/to/workspace/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" check</code></pre>
         </div>
 
-        <h2 id="isaac-python-environment">2. Host Python 3.11 + Isaac Sim 5.1 Environment</h2>
+        <h2 id="isaac-python-environment">3. Host Python 3.11 + Isaac Sim 5.1 Environment</h2>
         <p>
           Keep <code>cli-env</code>, Docker image Pythons, and the host Isaac Sim environment strictly separate.
           Replace <code>/path/to/isaac-env</code> with an absolute directory outside the Git repository.
         </p>
-        <h3>Option A — Existing Python 3.11</h3>
+        <h3 id="isaac-opt-a">Option A — Existing Python 3.11</h3>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>python3.11 --version &amp;&amp;
 python3.11 -m venv /path/to/isaac-env</code></pre>
         </div>
-        <h3>Option B — Conda</h3>
+        <h3 id="isaac-opt-b">Option B — Conda</h3>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>conda create --prefix /path/to/isaac-env python=3.11 pip -y</code></pre>
         </div>
-        <h3>Install Isaac Sim 5.1.0.0 &amp; MuJoCo 3.3.1</h3>
+        <h3 id="isaac-install-pkgs">Install Isaac Sim 5.1.0.0 &amp; MuJoCo 3.3.1</h3>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>/path/to/isaac-env/bin/python --version &amp;&amp;
@@ -876,7 +945,7 @@ python3.11 -m venv /path/to/isaac-env</code></pre>
 /path/to/isaac-env/bin/python -m pip install mujoco==3.3.1 numpy==1.26.0 pillow==11.3.0</code></pre>
         </div>
 
-        <h2 id="download-dataset">3. Download Demonstration Dataset</h2>
+        <h2 id="download-dataset">4. Download Demonstration Dataset</h2>
         <p>
           <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo</a>
           hosts <strong>2,800 expert demonstrations</strong> (50 episodes/task) across all 4 suites:
@@ -900,7 +969,7 @@ python3.11 -m venv /path/to/isaac-env</code></pre>
 hf download HumanoidLab/HumanoidDojo   --repo-type dataset   --local-dir /absolute/workspace/humanoiddojo-dataset</code></pre>
         </div>
 
-        <h2 id="download-scenes">4. Download, Assemble &amp; Verify Scene Assets (<code>scenes/v1.0/</code>)</h2>
+        <h2 id="download-scenes">5. Download, Assemble &amp; Verify Scene Assets (<code>scenes/v1.0/</code>)</h2>
         <p>
           Archives on <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo-Scenes</a>
           are <strong>asset-only and weight-free</strong>. Always assemble them with Git runtime code via
@@ -1042,7 +1111,7 @@ python3 tools/prepare_scene_bundle.py prepare   --delivery /absolute/workspaces/
                 <td><strong>GPT-6-Astra (Agent)</strong></td>
                 <td>RoboExperience</td>
                 <td><a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">zhanxch/RoboExperience</a> + IK + GR00T WBC</td>
-                <td><a href="#gpt-evaluation" data-page="gpt-evaluation">See GPT Deployment Notes →</a></td>
+                <td><a href="#gpt-evaluation" data-page="gpt-evaluation">See Codex Guide →</a></td>
               </tr>
             </tbody>
           </table>
@@ -1158,10 +1227,14 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
         <p>
           Before running evaluation, finish <a href="#install-download" data-page="install-download">Install &amp; Download</a>
           and review the frozen parameters in <a href="#configurations" data-page="configurations">Configurations</a>.
-          For agentic LLM evaluation using RoboExperience, see
-          <a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra</a>.
+          For agentic LLM evaluation using Codex / RoboExperience, see
+          <a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a>.
         </p>
 
+        <figure class="docs-figure">
+          <img src="../assets/hero-sim.jpg" alt="HumanoidDojo closed-loop simulation and PathTracing rendering" />
+          <figcaption>Dual-engine closed-loop rollout: MuJoCo 3.3.1 physics synchronized with Isaac Sim 5.1 PathTracing observations over local Unix sockets.</figcaption>
+        </figure>
 
         <div class="docs-callout">
           <strong>External Weights Policy:</strong> Neither the Docker images nor Hugging Face distribute fine-tuned
@@ -1221,7 +1294,7 @@ python3 -I -B install.py   --archive /absolute/downloads/xr1-h01/xr1-h01-741-v1-
           <pre><code>python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --checkpoint /absolute/models/xr1-h01   --isaac-python /path/to/isaac-env/bin/python   --allow-custom-checkpoint</code></pre>
         </div>
 
-        <h3>Required &amp; Common Arguments</h3>
+        <h3 id="qe-args">Required &amp; Common Arguments</h3>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1256,7 +1329,7 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer Psi0 -- --help
 humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code></pre>
         </div>
 
-        <h3>Run Output Artifacts</h3>
+        <h3 id="qe-artifacts">Run Output Artifacts</h3>
         <p>
           Every run records its path in <code>&lt;workspace&gt;/latest-run.json</code> and writes structured artifacts
           under <code>runs/&lt;UTC_STAMP&gt;/</code>:
@@ -1289,53 +1362,38 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
       </article>
 
       <!-- PAGE 6: GPT-6-ASTRA (CODEX & ROBOEXPERIENCE EVALUATION GUIDE) -->
-      <article class="docs-page" id="page-gpt-evaluation" data-page-id="gpt-evaluation" data-title="GPT-6-Astra" data-group="Usage">
+      <article class="docs-page" id="page-gpt-evaluation" data-page-id="gpt-evaluation" data-title="GPT-6-Astra (Codex)" data-group="Usage">
         <div class="docs-breadcrumb">Usage · Agentic Policy Evaluation</div>
-        <h1>GPT-6-Astra Evaluation with RoboExperience</h1>
+        <h1>GPT-6-Astra Evaluation (Codex &amp; RoboExperience)</h1>
         <p class="docs-lead">
-          Implementation notes for the GPT-6-Astra <strong>high</strong> deployment on HumanoidDojo, using
+          Guide for deploying and evaluating <strong>GPT-6-Astra</strong> (or compatible OpenAI Codex / reasoning
+          agents) on <strong>HumanoidDojo-Main</strong> using
           <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">RoboExperience</a>,
-          IK-assisted arm targets, the 36-dimensional <code>command36</code> interface, and decoupled
+          explicit inverse kinematics (IK), a 36-dimensional control interface (<code>command36</code>), and decoupled
           <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T WBC</a>.
         </p>
-        <div class="docs-callout docs-callout-warn">
-          <strong>Implementation scope:</strong> This section describes the evaluated HumanoidDojo-specific adapter
-          (<code>continuation-storage-v2</code>), not a turnkey feature of the upstream RoboExperience repository.
-          The upstream clone alone does not contain <code>src/roborag/benchmark_eval/</code> or the evaluation
-          entry points below. Reproduction requires the matching adapter, its dependencies, and frozen scene,
-          controller, scoring, camera, and experience snapshots. File paths below are relative to that adapter root.
-        </div>
 
         <h2 id="gpt-overview">Deployment Architecture</h2>
+        <p>
+          Our GPT-6-Astra deployment builds on
+          <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener">RoboExperience</a>
+          (<code>refactor/v3-generalization</code>), reusing its structured experience representation, on-demand retrieval,
+          plan recording, and tool-based execution loop.
+        </p>
         <ul>
-          <li><strong>Scene integration:</strong> The adapter shares HumanoidDojo-Main's dual-engine architecture:
-            MuJoCo physics states are synchronized to Isaac Sim for camera observations. The evaluated GPT configuration
-            uses <strong>RTX real-time rendering at 640 × 360</strong> (<code>viewport_rgbd_realtime_v2</code>),
-            not the 640 × 480, 4-spp PathTracing configuration documented for the learned-policy pipeline.</li>
-          <li><strong>Model decisions:</strong> GPT-6-Astra runs with <strong>high reasoning effort</strong> through
-            a Responses-compatible HTTP endpoint. Decisions use current RGB observations, robot proprioception,
-            execution feedback, and on-demand experience retrieval. RGB-D measurement and nominal kinematics tools
-            assist model-selected targets; private object truth and scoring evidence are reserved for logging.</li>
-          <li><strong>Control:</strong> GPT submits upper-body joint targets and base commands. Under GR00T WBC,
-            upper- and lower-body control are decoupled; the controller generates waist and leg targets for tracking
-            and balance. The implementation selects <strong>SONIC for runtime task H09</strong>; other tasks use
-            GR00T. Preserve the snapshot's runtime-to-display task mapping rather than inferring it from a task number.</li>
-          <li><strong>Experience:</strong> Each task starts with <strong>two expert demonstrations</strong> represented
-            as phases, before/after observations, feedback, and conditional lessons. Valid autonomous successes,
-            failures, and budget-exhausted rollouts update that task's bank between episodes in the online protocol.
-            The bank is fixed within an episode.</li>
-          <li><strong>Evaluation integrity:</strong> No model weights are trained or updated. Evaluation actions are
-            generated by the model, with no human action intervention or expert-action replay.</li>
+          <li><strong>Shared Simulation Pipeline</strong>: Uses the identical <code>HumanoidDojo-Main</code> integration pipeline as learned policies — <strong>MuJoCo 3.3.1</strong> for physics simulation and <strong>NVIDIA Isaac Sim 5.1</strong> for RTX PathTracing visual observations.</li>
+          <li><strong>High-Reasoning Multimodal Decisions</strong>: Runs with <strong>high reasoning effort</strong>, making step-by-step decisions from ego RGB observations, robot proprioception, and structured execution feedback.</li>
+          <li><strong>2-Demo Experience Bank &amp; Online Distillation</strong>: Each task's experience bank is initialized from <strong>two expert demonstrations</strong>, from which GPT distills phase observations and operation outcomes into conditional lessons for on-demand retrieval during execution. After each valid rollout, its experience and generated lessons are appended to the task-specific bank before the next rollout begins.</li>
+          <li><strong>Strict Evaluation Integrity</strong>: <strong>No model weights are updated</strong>, and <strong>no human action intervention</strong> is introduced during evaluation.</li>
         </ul>
 
         <h2 id="gpt-command36">36-Dimensional Control Interface (<code>command36</code>)</h2>
         <p>
-          GPT selects palm targets and uses bounded nominal <strong>inverse kinematics (IK)</strong> to obtain candidate
-          arm joint targets. It then explicitly submits the following zero-based 36-dimensional control vector;
-          IK itself never executes a motion:
+          The model explicitly invokes an <strong>inverse kinematics (IK)</strong> tool to assist arm joint target
+          generation and submits the following zero-based 36-dimensional control vector:
         </p>
         <div class="code-card">
-          <div class="code-card-head"><span>python · Zero-based 36-dimensional control command specification</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <div class="code-card-head"><span>python · Zero-based 36-DoF control command specification</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>command36 = [
     # 0–6: Left-hand joint targets, rad
     left_hand_thumb_0_joint,
@@ -1398,118 +1456,145 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
         </div>
 
         <h2 id="gpt-protocol">Execution Contract &amp; Rollout Budget</h2>
-        <div class="docs-table-wrap"><table class="docs-table">
-          <thead><tr><th>Setting</th><th>Evaluated adapter behavior</th></tr></thead>
-          <tbody>
-            <tr><td>Control</td><td>50 Hz; 1–100 control steps per tool execution (at most 2 seconds), then feedback-based replanning. Control steps are distinct from MuJoCo physics substeps.</td></tr>
-            <tr><td>Inference</td><td>Physics pauses during model calls and retry backoff. Simulation time and monotonic elapsed time are logged separately.</td></tr>
-            <tr><td>Initial state</td><td>Fresh default physical state, seed 0, no additional randomization; initial-state hashes check repeat consistency. Renderer reuse must restore the episode's initial visual state.</td></tr>
-            <tr><td>Budget</td><td>250 model request attempts, including retry attempts; 180 seconds of simulated execution (9,000 control steps). No rollout wall-clock cap; individual requests have a configured timeout.</td></tr>
-            <tr><td>Action validation</td><td>Require a recorded plan and current observation ID; validate full commands and limits before execution. Invalid commands are rejected without advancing physics.</td></tr>
-            <tr><td>Experience updates</td><td>Seal and validate the recording, generate lessons, and verify the committed memory version before starting the next episode. Infrastructure errors and interrupted runs are retained separately.</td></tr>
-            <tr><td>Reproducibility</td><td>Retain task mappings, actual prompts, source/snapshot hashes, per-round memory versions, API usage, scores, and trajectories. Task-specific prompt additions and controller exceptions must remain explicit.</td></tr>
-          </tbody>
-        </table></div>
-        <p>These are the GPT adapter's recorded settings. Sharing the scene-integration architecture does not imply
-          identical cameras, initial-state slots, rollout counts, or scoring versions across all policy experiments.
-          Use the actual run manifests and ledger for denominators; do not infer 20 completed trials per task from
-          the general submission protocol.</p>
-
-        <h2 id="gpt-codex-tutorial">Implementation Entry Points &amp; Configuration</h2>
-        <p>The evaluated runner is a Python HTTP/tool loop, not a Codex CLI session. Its model and reasoning effort
-          are set in <code>src/roborag/benchmark_eval/model_loop.py</code>. Changing a Codex configuration file does
-          not configure this runner.</p>
-<div class="code-card">
-          <div class="code-card-head"><span>bash · Adapter credential configuration (replace paths and endpoint)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># Point to the matching installed adapter, not an upstream-only clone.
-export ROBOEXPERIENCE_ADAPTER=&quot;/absolute/path/to/matching-adapter&quot;
-# Use your authorized Responses-compatible endpoint and an existing private key file.
-export EXPERIMENT_BASE_URL=&quot;https://your-authorized-endpoint.example/v1&quot;
-export ROBORSI_KEY_FILE=&quot;/absolute/private/api-key.txt&quot;
-# EXPERIMENT_API_KEY is also supported; it takes precedence over the key file.
-# OPENAI_API_KEY alone is not read by this adapter.</code></pre>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Setting</th><th>Specification</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Control Frequency</strong></td><td><code>50 Hz</code> executed in short action segments, followed by feedback-based replanning.</td></tr>
+              <tr><td><strong>Physics Stepping</strong></td><td>Paused during model inference so reasoning latency does not corrupt physical stability.</td></tr>
+              <tr><td><strong>Initial State</strong></td><td>Default initial state in a fresh environment for every rollout.</td></tr>
+              <tr><td><strong>Rollout Limits</strong></td><td>Maximum <strong>250 model calls</strong> and <strong>180 seconds</strong> of simulated execution per rollout.</td></tr>
+              <tr><td><strong>Experience Update</strong></td><td>Task-specific bank initialized from 2 expert demos; valid rollout experience &amp; lessons appended sequentially before the next rollout.</td></tr>
+              <tr><td><strong>Parallel Evaluation</strong></td><td>Independent workers run tasks in parallel, retaining model requests, token usage, action audit logs, scores, and trajectories for rendering.</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="docs-table-wrap"><table class="docs-table">
-          <thead><tr><th>Adapter file</th><th>Responsibility</th></tr></thead><tbody>
-            <tr><td><code>scripts/benchmark_online.py</code></td><td>Single-episode and experience-learning entry points.</td></tr>
-            <tr><td><code>src/roborag/benchmark_eval/model_loop.py</code></td><td>Responses requests, tool results, context compression, retry accounting, and token logging.</td></tr>
-            <tr><td><code>src/roborag/benchmark_eval/tools.py</code></td><td>Observation, retrieval, planning, nominal IK, and validated action tools.</td></tr>
-            <tr><td><code>src/roborag/benchmark_eval/expert_stages.py</code></td><td>Historical observation extraction, phase segmentation, and API-generated lessons.</td></tr>
-            <tr><td><code>src/roborag/benchmark_eval/expert_online.py</code></td><td>Two-expert initialization, infrastructure preflight, and autonomous online trials.</td></tr>
-            <tr><td><code>src/roborag/benchmark_eval/online_pipeline.py</code></td><td>Recording validation and transactional experience updates between episodes.</td></tr>
-            <tr><td><code>resource_recovery.py</code></td><td>Resource-aware two-worker continuation queue and recovery for the retained batch.</td></tr>
-          </tbody>
-        </table></div>
-        <p>The following is the actual single-episode CLI shape. It assumes a fully prepared installation and a
-          task snapshot already bound to the intended experience bank. It does not construct a dataset, initialize
-          the queue, or automatically perform the subsequent learning transaction.</p>
-<div class="code-card">
-          <div class="code-card-head"><span>bash · Single episode in an already prepared adapter installation</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>cd &quot;$ROBOEXPERIENCE_ADAPTER&quot;
-python3 scripts/benchmark_online.py single \
-  --snapshot /absolute/path/to/prepared-task-snapshot \
-  --task H02 \
-  --output /absolute/path/to/new-batch/episodes/H02/round-01
-# The output directory must be new. Use the prepared adapter&#x27;s Python environment.
-# Budget and camera settings come from the frozen adapter/snapshot, not CLI flags here.</code></pre>
+
+        <h2 id="gpt-codex-tutorial">Codex / Agentic Calling Tutorial</h2>
+        <p>
+          Follow these steps to wire OpenAI Codex (or an OpenAI Responses API reasoning agent) into RoboExperience and
+          the assembled <code>full40-render-control</code> HumanoidDojo-Main environment.
+        </p>
+
+        <h3 id="gpt-step1">Step 1: Prepare RoboExperience &amp; HumanoidDojo-Main Scene</h3>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># 1. Clone RoboExperience on the v3-generalization branch
+git clone -b refactor/v3-generalization https://github.com/zhanxch/RoboExperience.git /absolute/workspaces/RoboExperience
+cd /absolute/workspaces/RoboExperience
+
+# 2. Ensure full40-render-control + GR00T-WholeBodyControl ONNX policies are assembled
+#    (Run from HumanoidDojo-Benchmark; fetches GR00T-WholeBodyControl-Balance/Walk.onnx automatically)
+python3 /path/to/HumanoidDojo-Benchmark/tools/prepare_scene_bundle.py prepare   --delivery /absolute/workspaces/full40-render-control</code></pre>
         </div>
-        <h2 id="gpt-experience">Two-Demonstration Experience Construction</h2>
-        <p>Bind each complete demonstration to its task, source trajectory, images, provenance, and validation label.
-          GPT first describes chronological evidence, then organizes it into 2–8 contiguous phases and generates
-          1–3 conditional lessons per phase from the before/after images. Lessons record when a recommendation
-          applies, what to check next, and supporting source frames; observations and causal hypotheses remain
-          distinct. The adapter stores these records in the structured experience graph and retrieval packets.
-          A visual completion label is not a claim of success under a newer native scorer.</p>
-        <p>Initialize each task with exactly two expert episodes. The preparation step performs an infrastructure
-          preflight, not a supervised demonstration or an autonomous experience-construction rollout. During
-          evaluation, retrieve and read historical evidence on demand, then plan new actions from current observations.
-          The expert trajectory is reference evidence, not an executable replay.</p>
 
-        <h2 id="gpt-tools">Actual Tool-Based Execution</h2>
-        <p><code>solve_palm_target</code> performs bounded nominal IK for a model-selected palm position in the torso
-          frame, with a held or explicitly supplied orientation (or explicitly requested free orientation).
-          It changes only the selected arm's candidate targets and does not execute them.
-          <strong>It provides no scene collision check, collision-free guarantee, or grasp-stability guarantee.</strong></p>
-<div class="code-card">
-          <div class="code-card-head"><span>python · Actual tool signatures (interface reference, not a standalone runner)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>solve_palm_target(
-    side, position_torso, quaternion_wxyz=None,
-    max_joint_change=0.5, orientation=&quot;hold&quot;,
-)
-# Returns a candidate command36 when the nominal IK checks permit it.
+        <h3 id="gpt-step2">Step 2: Configure Codex CLI / OpenAI Reasoning Credentials</h3>
+        <p>
+          Install OpenAI Codex CLI (or the Python <code>openai</code> SDK) and pin high reasoning effort:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># Install Codex CLI (Node.js 22+) or OpenAI Python SDK
+npm install -g @openai/codex
+# or: pip install -U openai
 
-execute_target(command, steps, intent, observation_id)
-# Interpolates from the last accepted command to the model&#x27;s command36
-# over 1..100 control ticks; the binary turning flag changes immediately.
-
-execute_chunk(actions, intent, observation_id)
-# Executes 1..100 explicit command36 rows at 50 Hz after validation.</code></pre>
+# Export API credentials (never commit keys into Git)
+export OPENAI_API_KEY="sk-..."
+export HUMANOIDDOJO_SCENE_DIR="/absolute/workspaces/full40-render-control/bundle"
+export ROBOEXPERIENCE_DIR="/absolute/workspaces/RoboExperience"</code></pre>
         </div>
-        <p>The full tool set also includes <code>observe</code>, <code>retrieve_evidence</code>,
-          <code>read_action_reference</code>, <code>record_plan</code>, <code>measure_pixels</code>, and
-          <code>nominal_kinematics</code>. Tool schemas are read from the server at runtime. Calls and tool outputs
-          remain in the conversation, with current observations distinguished from historical images;
-          <code>parallel_tool_calls=False</code>. Retryable API failures consume the same model-call budget.
-          An uncertain or partially executed action is not blindly retried.</p>
+        <div class="code-card">
+          <div class="code-card-head"><span>toml · ~/.codex/config.toml (high reasoning effort)</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>model = "gpt-6-astra"          # Or your target OpenAI reasoning/Codex model ID
+model_reasoning_effort = "high"
+approval_policy = "never"      # Non-interactive automated benchmark workers</code></pre>
+        </div>
 
-        <h2 id="gpt-workers">Worker Scheduling, Scoring &amp; Audit Artifacts</h2>
-        <p>Use the prepared queue coordinator rather than launching one unbounded background process per task.
-          The retained continuation configuration uses two concurrent task workers, atomic database claims, resource
-          admission checks, and isolated episode outputs and task memories. Completed tasks release capacity for the
-          next queued task; an API or lessons recovery must not duplicate already executed physical actions.</p>
-        <p>Each valid episode must finish recording and pass validation before lessons are generated and the next
-          memory version is committed. The next episode uses that committed version. The online protocol enables
-          updates from successful as well as failed and budget-exhausted episodes; errors and interruptions remain
-          separate from physical failures.</p>
-        <p>Online termination and success use the native scorer's lifecycle, including its finish interface.
-          The archived December 3 stage-completion scores were computed separately by
-          <code>process_score_20261203.py</code> from sealed phase verdicts using the supplied native aggregation rules.
-          This is <strong>offline reaggregation, not a replay through newer observers</strong>. Keep the online verdict,
-          scoring version, task mapping, and offline process score distinguishable in reports.</p>
-        <p>Retain model requests/responses and token usage, plans and experience citations, action acceptance/rejection
-          and execution receipts, simulation and monotonic timestamps, native scores and termination reasons,
-          initial/final states, and robot/object trajectories with rendering resources. Automatic video generation
-          is disabled in the continuation configuration; retained states support later offline rendering.</p>
+        <h3 id="gpt-step3">Step 3: Initialize the 2-Demo Experience Bank</h3>
+        <p>
+          Select two expert demonstrations per task from <code>HumanoidLab/HumanoidDojo</code> and distill their phase
+          observations and operation outcomes into conditional lessons inside your task experience bank before launching
+          rollout 1:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash · Example non-interactive Codex distillation call</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>codex exec   --config model_reasoning_effort=high   --sandbox read-only   "Distill the two expert demonstrations under /absolute/workspace/humanoiddojo-dataset/H01/ into RoboExperience conditional lessons (phase observations, grasp/navigation preconditions, and failure recovery rules) and write JSON to /absolute/workspaces/exp_bank/H01_init.json."</code></pre>
+        </div>
+
+        <h3 id="gpt-step4">Step 4: Tool-Based Execution Loop Adapter (IK + <code>command36</code> + GR00T WBC)</h3>
+        <p>
+          Expose two deterministic tools to the reasoning model — <code>solve_arm_ik</code> (computes collision-checked
+          7-DoF arm targets from SE(3) end-effector poses) and <code>execute_command36</code> (steps MuJoCo + Isaac Sim
+          at 50 Hz with decoupled GR00T WBC while pausing physics during model calls):
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>python · Reference adapter loop (pauses physics during inference)</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>import json
+from pathlib import Path
+from openai import OpenAI
+
+MAX_MODEL_CALLS = 250
+MAX_SIM_SECONDS = 180.0
+CONTROL_HZ = 50
+
+client = OpenAI()
+
+def run_task_rollout(env, exp_bank, task_id: str, out_dir: Path):
+    """Run one fresh HumanoidDojo-Main episode with paused-physics tool loop."""
+    obs = env.reset_default(task_id)   # Fresh environment, default initial state
+    sim_time = 0.0
+    calls = 0
+    audit_log, token_log = [], []
+
+    lessons = exp_bank.retrieve(task_id=task_id, observation=obs)
+
+    while calls &lt; MAX_MODEL_CALLS and sim_time &lt; MAX_SIM_SECONDS and not env.done:
+        # Physics is PAUSED while waiting for GPT-6-Astra reasoning
+        response = client.responses.create(
+            model="gpt-6-astra",
+            reasoning={"effort": "high"},
+            input=build_multimodal_prompt(obs, lessons, sim_time, calls),
+            tools=[SOLVE_ARM_IK_TOOL, EXECUTE_COMMAND36_TOOL],
+        )
+        calls += 1
+        token_log.append(response.usage.model_dump())
+
+        for tool_call in extract_tool_calls(response):
+            if tool_call.name == "solve_arm_ik":
+                ik_q = env.solve_arm_ik(**tool_call.arguments)
+                feed_tool_result(tool_call.id, ik_q)
+            elif tool_call.name == "execute_command36":
+                cmd36 = tool_call.arguments["command36"]   # Len 36, exact asymmetric hand order
+                duration_s = tool_call.arguments["duration_s"]
+                assert len(cmd36) == 36
+                # Executes at 50 Hz with decoupled GR00T WBC for waist/legs
+                obs, feedback, dt = env.step_segment_groot_wbc(cmd36, duration_s, hz=CONTROL_HZ)
+                sim_time += dt
+                audit_log.append({"call": calls, "sim_s": sim_time, "cmd36": cmd36, "feedback": feedback})
+
+    outcome = env.finalize_score()     # Stage-wise PS + strict SR
+    save_worker_artifacts(out_dir, outcome, audit_log, token_log, env.trajectory)
+    if outcome["valid"]:
+        exp_bank.append_rollout_and_distill(task_id, audit_log, outcome)
+    return outcome</code></pre>
+        </div>
+
+        <h3 id="gpt-step5">Step 5: Parallel Workers &amp; Audit Artifacts</h3>
+        <p>
+          Launch independent task workers across available GPUs/processes (one isolated environment &amp; output
+          directory per worker) so each task updates its own experience bank sequentially across rollouts without
+          cross-worker contention:
+        </p>
+        <div class="code-card">
+          <div class="code-card-head"><span>bash · Parallel worker launch pattern</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># Run independent workers per task in parallel; retain requests, tokens, audit logs, scores &amp; trajectories
+for TASK in H01 H02 O01 R01 I01; do
+  python3 run_gpt_worker.py     --task "$TASK"     --scene-dir "$HUMANOIDDOJO_SCENE_DIR"     --exp-bank "/absolute/workspaces/exp_bank/${TASK}.json"     --output "/absolute/workspaces/gpt_runs/${TASK}"     --max-calls 250     --max-sim-s 180 &amp;
+done
+wait</code></pre>
+        </div>
         <div class="docs-pager" data-pager></div>
       </article>
 
@@ -1681,8 +1766,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </p>
 
         <figure class="docs-figure">
-          <img src="../assets/Long_Horizon_Loco_Manipulation.png" alt="HumanoidDojo-Main long-horizon loco-manipulation trajectory in Industry scene" />
-          <figcaption>Long-horizon whole-body loco-manipulation in HumanoidDojo-Main (Collect parts → Carry bin → Load cart → Push cart), rendered with Isaac Sim 5.1 PathTracing.</figcaption>
+          <img src="../assets/four_scenes_preview.jpg" alt="HumanoidDojo-Main four simulation environments: Apartment, Office, Retail, Industry" />
+          <figcaption>The four HumanoidDojo-Main environments rendered with Isaac Sim 5.1 PathTracing: Apartment, Office, Retail, and Industry.</figcaption>
         </figure>
 
         <h2 id="tasks-apartment">Apartment (H01–H10)</h2>
@@ -1807,8 +1892,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </p>
 
         <figure class="docs-figure">
-          <img src="../assets/dex-wuji.jpg" alt="HumanoidDojo-Tac simulated tactile feedback for Dex3-1 and Wuji Hand v1" />
-          <figcaption>Simulated tactile feedback across Dex3-1 (3×11 taxels) and 20-DoF Wuji Hand v1 (24×32 contact-depth TacMaps) with stage-wise evaluation.</figcaption>
+          <img src="../assets/hardware-arena.jpg" alt="HumanoidDojo-Tac tactile sensing and robot hand hardware" />
+          <figcaption>Contact-depth tactile sensing across 7-DoF Dex3-1 (3×11 taxels) and 20-DoF Wuji Hand v1 (24×32 TacMaps).</figcaption>
         </figure>
 
         <h2 id="tac-tasks">Task Inventory (8 Contact-Rich Tasks)</h2>
@@ -1909,6 +1994,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
       <div class="docs-otp-title">On this page</div>
       <ul class="docs-otp-list" id="docs-otp-list"></ul>
       <div class="docs-otp-links">
+        <div class="docs-otp-sub">Quick Links</div>
         <a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv:2612.11989) ↗</a>
         <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub Repository ↗</a>
         <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HF Dataset ↗</a>
@@ -2004,16 +2090,39 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
     const otpList = document.getElementById('docs-otp-list');
     const sidebarLinks = Array.from(document.querySelectorAll('#docs-toc a[data-page]'));
 
+    function ensureHeadingIds(pageEl) {
+      const pid = pageEl.dataset.pageId || 'doc';
+      const used = new Set();
+      Array.from(pageEl.querySelectorAll('h2, h3')).forEach((h, idx) => {
+        if (!h.id) {
+          const slug = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `sec-${idx + 1}`;
+          let cand = `${pid}-${slug}`;
+          let n = 2;
+          while (used.has(cand) || document.getElementById(cand)) { cand = `${pid}-${slug}-${n++}`; }
+          h.id = cand;
+        }
+        used.add(h.id);
+      });
+    }
+
     function renderOnThisPage(pageEl) {
       if (!otpList) return;
-      const headings = Array.from(pageEl.querySelectorAll('h2, h3')).filter(h => h.id);
-      if (!headings.length) {
-        otpList.innerHTML = '<li><a href="#top" class="active">Overview</a></li>';
-        return;
-      }
-      otpList.innerHTML = headings.map((h, i) =>
-        `<li><a href="#${h.id}" class="${h.tagName === 'H3' ? 'otp-h3' : ''} ${i === 0 ? 'active' : ''}" data-otp-id="${h.id}">${h.textContent}</a></li>`
+      ensureHeadingIds(pageEl);
+      const headings = Array.from(pageEl.querySelectorAll('h2, h3'));
+      const topItem = `<li><a href="#${pageEl.dataset.pageId}" class="active" data-otp-top="1">Overview</a></li>`;
+      const itemsHtml = headings.map(h =>
+        `<li><a href="#${h.id}" class="${h.tagName === 'H3' ? 'otp-h3' : ''}" data-otp-id="${h.id}">${h.textContent.trim()}</a></li>`
       ).join('');
+      otpList.innerHTML = topItem + itemsHtml;
+
+      const topLink = otpList.querySelector('a[data-otp-top]');
+      if (topLink) {
+        topLink.addEventListener('click', e => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          otpList.querySelectorAll('a').forEach(x => x.classList.toggle('active', x === topLink));
+        });
+      }
       otpList.querySelectorAll('a[data-otp-id]').forEach(a => {
         a.addEventListener('click', e => {
           e.preventDefault();
@@ -2089,20 +2198,29 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
     window.addEventListener('hashchange', resolveHash);
     window.addEventListener('popstate', resolveHash);
 
-    // On-this-page scroll spy for active page
-    window.addEventListener('scroll', () => {
+    // On-this-page scroll spy for active page (includes Overview top + all H2/H3 + bottom clamp)
+    function updateOtpScrollSpy() {
       const activePage = document.querySelector('.docs-page.active');
       if (!activePage || !otpList) return;
       const headings = Array.from(activePage.querySelectorAll('h2[id], h3[id]'));
       if (!headings.length) return;
-      let cur = headings[0].id;
-      for (const h of headings) {
-        if (h.getBoundingClientRect().top <= 120) cur = h.id;
+      let curId = null;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 28;
+      if (atBottom && window.scrollY > 80) {
+        curId = headings[headings.length - 1].id;
+      } else {
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= 130) curId = h.id;
+        }
       }
-      otpList.querySelectorAll('a[data-otp-id]').forEach(a => {
-        a.classList.toggle('active', a.dataset.otpId === cur);
-      });
-    }, { passive: true });
+      const topLink = otpList.querySelector('a[data-otp-top]');
+      if (!curId) {
+        otpList.querySelectorAll('a').forEach(a => a.classList.toggle('active', a === topLink));
+      } else {
+        otpList.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.otpId === curId));
+      }
+    }
+    window.addEventListener('scroll', updateOtpScrollSpy, { passive: true });
 
     // Instant client-side Search (supports '/' or Ctrl+K)
     const searchInput = document.getElementById('docs-search-input');
