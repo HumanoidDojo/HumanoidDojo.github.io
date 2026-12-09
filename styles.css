@@ -118,22 +118,22 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .nav-bar {
-  max-width: 1240px;
+  max-width: 1660px;
   margin: 0 auto;
-  height: 84px;
-  padding: 0 28px;
+  height: 96px;
+  padding: 0 36px;
   background: rgba(255, 255, 255, 0.96);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 36px;
   transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-header.scrolled .nav-bar {
-  max-width: 1020px;
-  height: 64px;
-  padding: 0 30px;
+  max-width: 1280px;
+  height: 74px;
+  padding: 0 36px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
@@ -149,7 +149,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .brand-logo-video {
-  height: 40px;
+  height: 48px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -157,32 +157,32 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .site-header.scrolled .brand-logo-video {
-  height: 34px;
+  height: 40px;
 }
 
 .nav-center {
   display: flex;
   align-items: center;
-  gap: 44px;
+  gap: 56px;
   transition: gap 0.25s ease;
 }
 
 .site-header.scrolled .nav-center {
-  gap: 34px;
+  gap: 42px;
 }
 
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 36px;
 }
 
 .nav-link {
   position: relative;
-  font-size: 15.5px;
+  font-size: 17.5px;
   font-weight: 500;
   color: var(--muted);
-  padding: 8px 4px;
+  padding: 10px 4px;
   letter-spacing: 0.005em;
   white-space: nowrap;
   transition: color 0.18s ease;
@@ -4463,15 +4463,29 @@ body.lb-daybreak-page {
   color: #f1f5f9;
 }
 
-body.lb-daybreak-page .nav-bar {
-  background: rgba(8, 14, 28, 0.56);
+body.lb-daybreak-page .site-header {
+  background: rgba(8, 14, 28, 0.62);
   border-bottom: 1px solid rgba(148, 175, 220, 0.14);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
+body.lb-daybreak-page .site-header.scrolled {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body.lb-daybreak-page .nav-bar {
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 body.lb-daybreak-page .site-header.scrolled .nav-bar {
-  background: rgba(10, 16, 32, 0.82);
+  background: rgba(10, 16, 32, 0.86);
   border: 1px solid rgba(246, 206, 128, 0.24);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 body.lb-daybreak-page .nav-link { color: rgba(226, 232, 240, 0.78); }
@@ -4741,16 +4755,18 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
   color: #f6ce7a;
 }
 .lb-news-text a {
-  color: #93c5fd;
-  font-weight: 600;
+  color: #ffffff;
+  font-weight: 700;
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 .lb-news-text a:hover {
   color: #fde6a8;
   text-decoration: underline;
 }
 .lb-news-text strong {
-  color: #f8fafc;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 /* ==========================================================================
