@@ -4915,13 +4915,13 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
     left: 3.5%;
   }
   .db-mh-title {
-    font-size: 13px;
-    letter-spacing: 0.16em;
+    font-size: 16px;
+    letter-spacing: 0.22em;
   }
   .db-mh-eyebrow,
   .db-mh-sub {
     font-size: 8px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.10em;
   }
   .db-status-top {
     top: 3.2%;

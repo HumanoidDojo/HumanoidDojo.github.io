@@ -347,8 +347,8 @@
       hud.className = 'db-hud-layer';
       hud.innerHTML = `
         <div class="db-masthead">
-          <div class="db-mh-title" id="db-mh-title">HUMANOID DOJO · MAIN</div>
-          <div class="db-mh-sub" id="db-mh-sub">FOUR ASCENT ROUTES · ONE 100% SUMMIT</div>
+          <div class="db-mh-title" id="db-mh-title">MAIN</div>
+          <div class="db-mh-sub" id="db-mh-sub">69.2% TO FIRST LIGHT</div>
         </div>
         <div class="db-mini-dock" aria-label="Visualization controls">
           <button type="button" class="db-dock-btn" id="db-preview-btn">▶ Dawn 0→100</button>
@@ -424,12 +424,12 @@
       const routeMeta = ROUTES[this.track] || ROUTES.sim;
       const handTag = this.track === 'tac' ? (this.tacHand === 'wuji' ? ' · WUJI HAND' : ' · DEX3-1') : '';
       if (this.elEyebrow) this.elEyebrow.textContent = `BEFORE DAYBREAK · ${routeMeta.ridgeName}${handTag}`;
-      if (this.elTitle) this.elTitle.textContent = routeMeta.suiteName.replace('HumanoidDojo-', 'HUMANOID DOJO · ').toUpperCase();
+      if (this.elTitle) this.elTitle.textContent = routeMeta.short;
       if (this.elSub) {
         const rem = Math.max(0, 100 - val).toFixed(1);
         this.elSub.textContent = val >= 99.5
-          ? 'DAYBREAK REACHED · 100.0% SUMMIT'
-          : `NOT YET DAYLIGHT · ${rem}% TO FIRST LIGHT`;
+          ? '100.0% SUMMIT REACHED'
+          : `${rem}% TO FIRST LIGHT`;
       }
       if (this.elScoreNum) this.elScoreNum.textContent = Number(val).toFixed(1);
       if (this.elScoreUnit) this.elScoreUnit.textContent = this._unitText();
