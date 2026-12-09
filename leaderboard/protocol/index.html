@@ -423,8 +423,9 @@
               <a class="protocol-toc-link is-sub" href="#agent-instructions" data-ptoc="agent-instructions">1. Task Prompts</a>
               <a class="protocol-toc-link is-sub" href="#agent-control-contract" data-ptoc="agent-control-contract">2. Control Contract</a>
               <a class="protocol-toc-link is-sub" href="#agent-budget-experience" data-ptoc="agent-budget-experience">3. Experience &amp; Caps</a>
-              <a class="protocol-toc-link is-sub" href="#agent-api-logs" data-ptoc="agent-api-logs">4. API &amp; Audit Logs</a>
-              <a class="protocol-toc-link is-sub" href="#agent-star-marker" data-ptoc="agent-star-marker">5. Deviation Marker (*)</a>
+              <a class="protocol-toc-link is-sub" href="#agent-no-replay" data-ptoc="agent-no-replay">4. No Action Replay</a>
+              <a class="protocol-toc-link is-sub" href="#agent-api-logs" data-ptoc="agent-api-logs">5. API &amp; Audit Logs</a>
+              <a class="protocol-toc-link is-sub" href="#agent-star-marker" data-ptoc="agent-star-marker">6. Deviation Marker (*)</a>
             </nav>
           </aside>
 
@@ -558,7 +559,7 @@
                   <strong>Strict Ban on Iterative Optimization over Evaluation Rollouts.</strong> Across all tracks—including VLA, WAM, IL, and the Agent Track—rollout rewards, stage scores, failure traces, or execution records obtained from evaluation runs must <strong>never</strong> be used for reinforcement learning, hyperparameter tuning, checkpoint selection, prompt engineering, or tool/skill-library refinement.
                 </div>
                 <p>
-                  Training or fine-tuning policies on the published 50-episode demonstration dataset (<code>HumanoidLab/HumanoidDojo</code>) prior to evaluation is standard and permitted. Episode-local replanning and bounded within-task experience accumulation expressly permitted under Section 3 of the <a href="#agent-track-rules" style="color:var(--accent);">Agent Track Rules</a> do not constitute prohibited cross-run tuning, provided the underlying model weights, system prompts, and tools remain completely frozen.
+                  Training or fine-tuning policies on the published 50-episode demonstration dataset (<code>HumanoidLab/HumanoidDojo</code>) prior to evaluation is standard and permitted; however, reading, retrieving, or replaying demonstration action trajectories at test time (including via interpolation, time-scaling, or coordinate transformation) is strictly prohibited across all tracks. Episode-local replanning and bounded within-task experience accumulation expressly permitted under Section 3 of the <a href="#agent-track-rules" style="color:var(--accent);">Agent Track Rules</a> do not constitute prohibited cross-run tuning, provided the underlying model weights, system prompts, and tools remain completely frozen.
                 </p>
                 <p>
                   <strong>Deterministic Video Selection (No Cherry-Picking):</strong> Each task's published rollout clip must correspond to the recorded evaluation episode whose Progress Score is closest to that task's unrounded 20-episode mean PS (breaking ties first by shortest episode duration, and then by lowest zero-based episode index <code>00</code>–<code>19</code>), rather than cherry-picking isolated outlier rollouts.
@@ -614,7 +615,7 @@
             <section class="protocol-section" id="agent-track-rules">
               <h2>Agent Track Rules</h2>
               <p>
-                Agentic foundation-model deployments (such as GPT-6-Astra built on <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener" style="color:var(--accent);">RoboExperience</a>) operate under a paused-physics tool-and-IK loop distinct from 50 Hz end-to-end neural policies. To guarantee apples-to-apples comparability on <strong>HumanoidDojo-Main</strong>, all Agent Track submissions must comply with the five provisions below.
+                Agentic foundation-model deployments (such as GPT-6-Astra built on <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener" style="color:var(--accent);">RoboExperience</a>) operate under a paused-physics tool-and-IK loop distinct from 50 Hz end-to-end neural policies. To guarantee apples-to-apples comparability on <strong>HumanoidDojo-Main</strong>, all Agent Track submissions must comply with the six provisions below.
               </p>
 
               <div class="protocol-subsection" id="agent-instructions">
@@ -653,15 +654,26 @@
                 </ul>
               </div>
 
+              <div class="protocol-subsection" id="agent-no-replay">
+                <h3>4. No Task-Specific Scripts, Hardcoded Waypoints, or Action Replay</h3>
+                <p>
+                  Agent Track submissions must use a general, task-agnostic reasoning and control pipeline across all evaluated tasks:
+                </p>
+                <ul class="protocol-list">
+                  <li><strong>No Per-Task Script Routing or Hardcoded Waypoints:</strong> Routing by <code>task_id</code>, task name, or scene layout to pre-authored single-task control programs, finite-state machines, fitted grasp heights, or hardcoded waypoint sequences inside the Agent, harness, or skill library is prohibited;</li>
+                  <li><strong>Strict Ban on Demonstration Trajectory Replay:</strong> Directly reading, retrieving, or replaying joint/WBC action sequences from <code>HumanoidLab/HumanoidDojo</code> demonstrations—including via interpolation, time-scaling, or coordinate/pose transformation—as an episode's executed motion is strictly prohibited. Demonstration priors permitted under Section 3 may serve only as reference evidence for distilling conditional lessons; all executed <code>command36</code> motions must be planned online from current visual and proprioceptive observations.</li>
+                </ul>
+              </div>
+
               <div class="protocol-subsection" id="agent-api-logs">
-                <h3>4. API Snapshot Disclosures &amp; Complete Audit Logs</h3>
+                <h3>5. API Snapshot Disclosures &amp; Complete Audit Logs</h3>
                 <p>
                   Independent task workers may run tasks in parallel (while keeping rollouts within each task sequential when bank appending is enabled) and must retain complete, unaltered audit artifacts for every rollout: raw model requests and responses, response model-version strings, token usage, reasoning-effort settings, tool/IK action audit logs, deterministic scores, and trajectory data for subsequent rendering and committee verification.
                 </p>
               </div>
 
               <div class="protocol-subsection" id="agent-star-marker">
-                <h3>5. Rule-Deviation Disclosure Marker (<code>*</code>)</h3>
+                <h3>6. Rule-Deviation Disclosure Marker (<code>*</code>)</h3>
                 <p>
                   Because agentic reasoning, skill-library, and experience-retrieval architectures are rapidly evolving, submissions that explore non-standard call budgets, alternative initial-state schedules, or &gt;2 demonstration priors may still be considered for reference listing. The HumanoidDojo committee reserves the right to annotate any submission—including previously listed entries—with an explicit <strong><code>*</code></strong> marker and a public compliance note documenting its exact rule deviations. A <code>*</code> annotation is a transparent comparability disclosure, not a negative judgment on scientific merit.
                 </p>
