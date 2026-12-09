@@ -636,6 +636,13 @@ sha256sum -c SHA256SUMS</code></pre>
           <strong>H01 (Pick up tabletop cardboard box, frozen initial state 01)</strong> using MuJoCo 3.3.1 physics
           and Isaac Sim 5.1 PathTracing rendering, verified on a single RTX 4090.
         </p>
+        <div class="docs-callout">
+          <strong>Policy Weights Are Not Bundled:</strong> Following our external-weights compliance policy, neither the Docker
+          images nor the Hugging Face repositories distribute fine-tuned XR-1 policy checkpoints (including the archived reference
+          <code>checkpoint-40000</code>). You can immediately run <code>--preflight-only</code> without any policy checkpoint to
+          verify the MuJoCo scene and SONIC controller, or fine-tune XR-1 from official upstream base weights
+          (see <a href="#policies">Section 5</a>) and evaluate it with <code>--allow-custom-checkpoint</code>.
+        </div>
 
         <h3>Step 1: Build Docker Images &amp; Isaac Sim Python Environment</h3>
         <p>
@@ -713,25 +720,28 @@ python3 -I -B install.py \
   --workspace /absolute/workspaces/xr1-h01</code></pre>
         </div>
 
-        <h3>Step 3: Place Formal Checkpoint &amp; Run Closed-Loop Evaluation</h3>
+        <h3>Step 3: Run Preflight &amp; Closed-Loop Evaluation</h3>
         <p>
-          Place the formal Apartment H01–H10 <code>checkpoint-40000</code> (<code>data_features.json</code> +
-          <code>pretrained_model/{config.json, model.safetensors}</code>) in <code>/absolute/models/xr1-h01</code>, then launch:
+          First verify the frozen MuJoCo start and SONIC controller without any policy weights. To run full closed-loop
+          inference, fine-tune XR-1 from upstream <code>X-Humanoid/XR-1-Stage2</code> on
+          <code>HumanoidLab/HumanoidDojo</code> (see <a href="#policies">Section 5</a>), place your checkpoint
+          (<code>data_features.json</code> + <code>pretrained_model/{config.json, model.safetensors}</code>) in
+          <code>/absolute/models/xr1-h01</code>, and launch with <code>--allow-custom-checkpoint</code> (omit that flag
+          only when strictly matching the archived reference <code>checkpoint-40000</code> SHA-256 in <code>release.json</code>):
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># Optional preflight check (verifies scene, initial states, and renderer without loading policy)
+          <pre><code># 1. Preflight check (no policy checkpoint or Isaac Sim required; verifies frozen H01/01 start)
+python3 -I -B run.py \
+  --workspace /absolute/workspaces/xr1-h01 \
+  --preflight-only
+
+# 2. Full closed-loop rollout with your fine-tuned XR-1 checkpoint
 python3 -I -B run.py \
   --workspace /absolute/workspaces/xr1-h01 \
   --checkpoint /absolute/models/xr1-h01 \
   --isaac-python /path/to/isaac-env/bin/python \
-  --preflight-only
-
-# Full closed-loop rollout (automatically stops policy &amp; renderer on completion)
-python3 -I -B run.py \
-  --workspace /absolute/workspaces/xr1-h01 \
-  --checkpoint /absolute/models/xr1-h01 \
-  --isaac-python /path/to/isaac-env/bin/python</code></pre>
+  --allow-custom-checkpoint</code></pre>
         </div>
 
         <p>
@@ -745,9 +755,17 @@ python3 -I -B run.py \
       <section class="docs-section" id="policies">
         <h2>5. Policy Training &amp; Inference</h2>
         <p>
-          HumanoidDojo includes standardized method archives and isolated worker launchers for 8 generalist policies.
-          Workers mount datasets and code read-only and write outputs exclusively to an external workspace directory.
+          HumanoidDojo includes standardized method archives, upstream weight manifests, and isolated worker launchers for
+          8 generalist policies. Workers mount datasets and code read-only and write outputs exclusively to an external
+          workspace directory.
         </p>
+        <div class="docs-callout">
+          <strong>External Base Weights Policy:</strong> To strictly respect upstream model licenses, HumanoidDojo does
+          <strong>not</strong> mirror or redistribute third-party pre-trained or fine-tuned policy weights. Download each
+          base model directly from its official upstream repository below (pinned commits and SHA-256 manifests are recorded
+          in <code>resources/catalog.json</code> and <code>policies/&lt;MODEL&gt;/README.md</code>), then fine-tune on
+          <code>HumanoidLab/HumanoidDojo</code>.
+        </div>
 
         <div class="docs-table-wrap">
           <table class="docs-table">
@@ -755,20 +773,71 @@ python3 -I -B run.py \
               <tr>
                 <th>Policy</th>
                 <th>CLI Name</th>
-                <th>Isolated Runtime Verification</th>
+                <th>Upstream Base Model Source</th>
+                <th>Manifest / Status</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>π0.5 (OpenPI)</strong></td><td><code>pi05</code></td><td><span class="badge-ok">Verified (Train + Infer)</span></td></tr>
-              <tr><td><strong>Isaac-GR00T</strong></td><td><code>GR00T</code></td><td><span class="badge-ok">Verified (Train + Infer)</span></td></tr>
-              <tr><td><strong>Psi0</strong></td><td><code>Psi0</code></td><td><span class="badge-ok">Verified (Train + Infer)</span></td></tr>
-              <tr><td><strong>XR-1</strong></td><td><code>XR1</code></td><td><span class="badge-ok">Verified (Train + Infer)</span></td></tr>
-              <tr><td><strong>FastWAM</strong></td><td><code>FastWAM</code></td><td><span class="badge-ok">Verified (Train + Infer)</span></td></tr>
-              <tr><td><strong>Xiaomi-Robotics-1</strong></td><td><code>XiaomiXR1</code></td><td><span class="badge-ok">Verified (Train + Infer)</span></td></tr>
-              <tr><td><strong>StarVLA / OpenWAM</strong></td><td><code>StarVLA</code>, <code>OpenWAM</code></td><td><span class="badge-note">Method Archive Included</span></td></tr>
+              <tr>
+                <td><strong>Isaac-GR00T</strong></td>
+                <td><code>GR00T</code></td>
+                <td><a href="https://huggingface.co/nvidia/GR00T-N1.7-3B" target="_blank" rel="noopener">nvidia/GR00T-N1.7-3B</a></td>
+                <td><code>resources/groot-files.json</code> · <span class="badge-ok">Verified</span></td>
+              </tr>
+              <tr>
+                <td><strong>Psi0</strong></td>
+                <td><code>Psi0</code></td>
+                <td><a href="https://huggingface.co/USC-PSI-Lab/psi-model" target="_blank" rel="noopener">USC-PSI-Lab/psi-model</a></td>
+                <td><code>portable/psi0/weights/manifest.json</code> · <span class="badge-ok">Verified</span></td>
+              </tr>
+              <tr>
+                <td><strong>XR-1</strong></td>
+                <td><code>XR1</code></td>
+                <td>
+                  <a href="https://modelscope.cn/models/X-Humanoid/XR-1-Stage1-UVMC" target="_blank" rel="noopener">X-Humanoid/XR-1-Stage1-UVMC</a>,
+                  <a href="https://modelscope.cn/models/X-Humanoid/XR-1-Stage2" target="_blank" rel="noopener">XR-1-Stage2</a>
+                </td>
+                <td><code>resources/xr1-files.json</code> · <span class="badge-ok">Verified</span></td>
+              </tr>
+              <tr>
+                <td><strong>Xiaomi-Robotics-1</strong></td>
+                <td><code>XiaomiXR1</code></td>
+                <td><a href="https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-5B" target="_blank" rel="noopener">XiaomiRobotics/Xiaomi-Robotics-1-5B</a></td>
+                <td><code>resources/xiaomi-files.json</code> · <span class="badge-ok">Verified</span></td>
+              </tr>
+              <tr>
+                <td><strong>OpenWAM</strong></td>
+                <td><code>OpenWAM</code></td>
+                <td><a href="https://huggingface.co/OpenWAM/OpenWAM-Alpha-Pretrain-Foundation-Model" target="_blank" rel="noopener">OpenWAM/OpenWAM-Alpha-Pretrain-Foundation-Model</a></td>
+                <td><code>resources/openwam-files.json</code> · <span class="badge-note">Archive</span></td>
+              </tr>
+              <tr>
+                <td><strong>π0.5 (OpenPI)</strong></td>
+                <td><code>pi05</code></td>
+                <td><a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener">Physical-Intelligence/openpi</a> (official upstream)</td>
+                <td><code>policies/pi05/README.md</code> · <span class="badge-ok">Verified</span></td>
+              </tr>
+              <tr>
+                <td><strong>FastWAM</strong></td>
+                <td><code>FastWAM</code></td>
+                <td>Official upstream checkpoint (user-provided)</td>
+                <td><code>policies/FastWAM/README.md</code> · <span class="badge-ok">Verified</span></td>
+              </tr>
+              <tr>
+                <td><strong>StarVLA</strong></td>
+                <td><code>StarVLA</code></td>
+                <td>Official upstream checkpoint (user-provided)</td>
+                <td><code>policies/StarVLA/README.md</code> · <span class="badge-note">Archive</span></td>
+              </tr>
             </tbody>
           </table>
         </div>
+
+        <p style="font-size:13.5px;color:var(--muted);">
+          Whole-body low-level controllers (<code>nvidia/GEAR-SONIC</code>, <code>NVlabs/GR00T-WholeBodyControl</code>,
+          and <code>physical-superintelligence-lab/SIMPLE</code>) are also kept external and automatically fetched from
+          their pinned official upstream URLs during scene assembly via <code>resources/controller-acquisition.json</code>.
+        </p>
 
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
