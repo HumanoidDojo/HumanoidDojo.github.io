@@ -924,12 +924,9 @@
     return `
       <section class="leaderboard-card lb-board-card lb-anchor-block" id="${meta.anchor}" data-board-track="${t}">
         <div class="lb-board-head">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <h2 class="lb-board-title">${meta.title}</h2>
-              <span class="lb-board-badge">${meta.badge}</span>
-            </div>
-            <p class="lb-board-sub">${meta.sub}</p>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 class="lb-board-title">${meta.title}</h2>
+            <span class="lb-board-badge">${meta.badge}</span>
           </div>
           <button class="outline-cta lb-sync-frontier-btn" data-sync-frontier="${t}" type="button" style="padding:5px 12px;font-size:11.5px;white-space:nowrap;">
             ${state.track === t ? '● On Frontier' : 'Show on Frontier ↑'}
