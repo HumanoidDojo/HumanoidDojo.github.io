@@ -351,7 +351,7 @@
           <div class="db-mh-sub" id="db-mh-sub">FOUR ASCENT ROUTES · ONE 100% SUMMIT</div>
         </div>
         <div class="db-mini-dock" aria-label="Visualization controls">
-          <button type="button" class="db-dock-btn" id="db-preview-btn" title="Animate dawn 0 → 100 along this ridge">▶ Dawn 0→100</button>
+          <button type="button" class="db-dock-btn" id="db-preview-btn">▶ Dawn 0→100</button>
         </div>
       `;
       this.stageEl.appendChild(hud);
@@ -658,12 +658,8 @@
           } else {
             const canLeft = (it.bx - pad - it.lw) >= vxMin;
             const canRight = (it.bx + pad + it.lw) <= vxMax;
-            // Keep bottom-center '▶ Dawn 0→100' dock unobstructed!
-            const dockMid = vx + vw * 0.5;
-            const hitsDockRight = it.by > 785 && (it.bx + pad) < (dockMid + 145) && (it.bx + pad + it.lw) > (dockMid - 145);
             const pref = idx % 2 === 0 ? 'left' : 'right';
-            if (hitsDockRight && canLeft) it.side = 'left';
-            else if (pref === 'left' && canLeft) it.side = 'left';
+            if (pref === 'left' && canLeft) it.side = 'left';
             else if (pref === 'right' && canRight) it.side = 'right';
             else if (canRight) it.side = 'right';
             else it.side = 'left';
@@ -685,7 +681,7 @@
         // - HARD-GUARANTEES #01 >= hardTop (225) AND last model (GR00T) <= botLimit (838)
         //   so NO model can EVER clip off the top or bottom on ANY screen size!
         const hardTop = isMobileCrop ? 255 : 225;
-        const botLimit = isMobileCrop ? 768 : 838;
+        const botLimit = isMobileCrop ? 842 : 852;
         const ly = items.map(it => Math.max(hardTop, Math.min(botLimit, it.by)));
 
         const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + (isMobileCrop ? 2 : 3);
