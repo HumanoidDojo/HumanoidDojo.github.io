@@ -305,7 +305,10 @@
       this.previewPlaying = false;
       this.previewState = 'idle'; // 'idle' | 'playing' | 'summit'
       this.previewScore = 30.8;
+      this.previewProgress = 0;
       this.previewPause = 0;
+      this.climbSparks = [];
+      this.summitFlash = 0;
       this.trailStyle = 'c'; // 3D tapered ribbon only
       this.skyMode = 'stars';
 
@@ -421,7 +424,10 @@
       this.previewPlaying = true;
       this.previewState = 'playing';
       this.previewScore = 0;
+      this.previewProgress = 0;
       this.previewPause = 0;
+      this.climbSparks = [];
+      this.summitFlash = 0;
       if (this.elSlogan) this.elSlogan.classList.remove('visible');
       if (this.elDockSep) this.elDockSep.hidden = true;
       if (this.elLiveBtn) this.elLiveBtn.hidden = true;
@@ -432,10 +438,30 @@
     }
 
     _enterSummit() {
+      const wasPlaying = this.previewState === 'playing';
       this.previewPlaying = true;
       this.previewState = 'summit';
       this.previewScore = 100;
+      this.previewProgress = 1;
       this.displayScore = 100;
+      if (wasPlaying) {
+        this.summitFlash = 1.0;
+        // Burst of celebratory golden dawn embers rising from the summit peak
+        for (let i = 0; i < 24; i++) {
+          const ang = -Math.PI * (0.12 + Math.random() * 0.76);
+          const spd = 28 + Math.random() * 88;
+          this.climbSparks.push({
+            x: APEX_X + (Math.random() - 0.5) * 6,
+            y: APEX_Y + (Math.random() - 0.5) * 4,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 14,
+            life: 0,
+            maxLife: 0.9 + Math.random() * 1.15,
+            size: 0.9 + Math.random() * 2.1,
+            ph: Math.random() * Math.PI * 2
+          });
+        }
+      }
       this._updateHudText(100);
       if (this.elSlogan) this.elSlogan.classList.add('visible');
       if (this.elPreviewBtn) {
@@ -1420,13 +1446,202 @@
       ctx.restore();
     }
 
+    _drawAscendingComet(s, tSec, dt) {
+      const ctx = this.ctx;
+      const frac = Math.max(0, Math.min(1, s / 100));
+      const [lx, ly] = routePoint(this.track, frac);
+      const [tx, ty] = routeTangent(this.track, frac);
+      const angle = Math.atan2(ty * SY, tx * SX);
+      const steep = Math.max(0, Math.min(1, -ty));
+      const speedFactor = typeof this._ascentSpeedNorm === 'number'
+        ? this._ascentSpeedNorm
+        : (0.45 + 0.55 * Math.sin(frac * Math.PI));
+      const pulse = 0.84 + 0.16 * Math.sin(tSec * 7.5);
+
+      // Spawn organic golden stardust embers shedding backward & upward (denser effort sparks on steeper faces!)
+      const spawnCount = Math.max(1, Math.round(dt * (48 + 34 * speedFactor + 36 * steep)));
+      for (let i = 0; i < spawnCount && this.climbSparks.length < 72; i++) {
+        const spread = (Math.random() - 0.5) * 0.95;
+        const backSpeed = 16 + Math.random() * 44 * speedFactor;
+        const nx = -ty;
+        const ny = tx;
+        this.climbSparks.push({
+          x: lx - tx * (Math.random() * 6) + (Math.random() - 0.5) * 3.5,
+          y: ly - ty * (Math.random() * 6) + (Math.random() - 0.5) * 3.5,
+          vx: -tx * backSpeed + nx * spread * 24 + (Math.random() - 0.5) * 14,
+          vy: -ty * backSpeed + ny * spread * 18 - (14 + Math.random() * 22),
+          life: 0,
+          maxLife: 0.45 + Math.random() * 0.72,
+          size: 0.75 + Math.random() * 1.75,
+          ph: Math.random() * Math.PI * 2
+        });
+      }
+
+      const cx = lx * SX;
+      const cy = ly * SY;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+
+      // 1. Warm alpenglow illumination pool bathing the rock face around the ascending star
+      const poolR = (48 + 26 * speedFactor) * SX;
+      const poolG = ctx.createRadialGradient(cx, cy, 0, cx, cy, poolR);
+      poolG.addColorStop(0.0, `rgba(255,232,168,${(0.46 * pulse).toFixed(3)})`);
+      poolG.addColorStop(0.32, `rgba(255,182,76,${(0.22 * pulse).toFixed(3)})`);
+      poolG.addColorStop(0.68, `rgba(240,132,42,${(0.07 * pulse).toFixed(3)})`);
+      poolG.addColorStop(1.0, 'rgba(240,132,42,0)');
+      ctx.fillStyle = poolG;
+      ctx.beginPath();
+      ctx.arc(cx, cy, poolR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Keep the iconic glowing star beacon + breathing pillar + subtle dynamic 3D rings,
+      //    enhanced with ridge-aligned motion wake, anamorphic glint & shedding golden stardust trail!
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      const wakeLen = (28 + 30 * speedFactor) * SX;
+      const wakeG = ctx.createLinearGradient(0, 0, -wakeLen, 0);
+      wakeG.addColorStop(0.0, `rgba(255,232,162,${(0.52 * pulse).toFixed(3)})`);
+      wakeG.addColorStop(0.45, `rgba(255,172,62,${(0.22 * pulse).toFixed(3)})`);
+      wakeG.addColorStop(1.0, 'rgba(255,140,42,0)');
+      ctx.fillStyle = wakeG;
+      ctx.beginPath();
+      ctx.moveTo(4 * SX, 0);
+      ctx.quadraticCurveTo(-4 * SX, -5.5 * SY, -wakeLen, 0);
+      ctx.quadraticCurveTo(-4 * SX, 5.5 * SY, 4 * SX, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Subtle IMAX horizontal optical streak breathing with ascent speed
+      const flareW = (44 + 34 * speedFactor * pulse) * SX;
+      const flareG = ctx.createLinearGradient(cx - flareW, cy, cx + flareW, cy);
+      flareG.addColorStop(0.0, 'rgba(255,220,140,0)');
+      flareG.addColorStop(0.36, `rgba(255,226,154,${(0.24 * pulse).toFixed(3)})`);
+      flareG.addColorStop(0.5, `rgba(255,254,244,${(0.76 * pulse).toFixed(3)})`);
+      flareG.addColorStop(0.64, `rgba(255,226,154,${(0.24 * pulse).toFixed(3)})`);
+      flareG.addColorStop(1.0, 'rgba(255,220,140,0)');
+      ctx.strokeStyle = flareG;
+      ctx.lineWidth = 1.45 * SY;
+      ctx.beginPath();
+      ctx.moveTo(cx - flareW, cy);
+      ctx.lineTo(cx + flareW, cy);
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Iconic star beacon + dynamic breathing rings & vertical pillar
+      const ltw = 0.72 + 0.28 * Math.sin(tSec * 4.6);
+      this._draw3DHorizontalRings(lx, ly, 42 + 12 * speedFactor, tSec + 0.35, 0.78 + 0.22 * pulse);
+      this._drawVerticalPillar(lx, ly, 56 + 16 * speedFactor, 2.2, 0.80 + 0.20 * pulse);
+      this._drawBeacon(lx, ly, 3.3 + 0.6 * speedFactor, ltw, tSec * 0.65, true, 1.12);
+    }
+
+    _updateAndDrawSparks(tSec, dt) {
+      if (!this.climbSparks.length) return;
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const next = [];
+      for (let i = 0; i < this.climbSparks.length; i++) {
+        const p = this.climbSparks[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) continue;
+        // Gentle alpine wind drag + upward thermal curl
+        p.vx *= Math.pow(0.28, dt);
+        p.vy = p.vy * Math.pow(0.35, dt) - 10 * dt;
+        p.x += (p.vx + Math.sin(tSec * 6.5 + p.ph) * 6) * dt;
+        p.y += p.vy * dt;
+        const u = p.life / p.maxLife;
+        const fade = Math.sin(Math.min(1, u * 4.5) * Math.PI * 0.5) * Math.pow(1 - u, 1.45);
+        const tw = 0.65 + 0.35 * Math.sin(tSec * 14 + p.ph);
+        const a = Math.max(0, Math.min(1, fade * tw));
+        const px = p.x * SX;
+        const py = p.y * SY;
+        const pr = p.size * (1 - u * 0.45) * SX;
+
+        const sg = ctx.createRadialGradient(px, py, 0, px, py, pr * 3.4);
+        sg.addColorStop(0.0, `rgba(255,253,238,${(0.95 * a).toFixed(3)})`);
+        sg.addColorStop(0.38, `rgba(255,204,102,${(0.55 * a).toFixed(3)})`);
+        sg.addColorStop(1.0, 'rgba(255,156,48,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(px, py, pr * 3.4, 0, Math.PI * 2);
+        ctx.fill();
+        next.push(p);
+      }
+      this.climbSparks = next;
+      ctx.restore();
+    }
+
+    _drawSummitIgnition(dt) {
+      if (this.summitFlash <= 0.005) return;
+      this.summitFlash = Math.max(0, this.summitFlash - dt * 0.72);
+      const u = 1.0 - this.summitFlash; // 0 -> 1 expansion
+      const easeOut = 1 - Math.pow(1 - u, 3);
+      const fade = Math.pow(this.summitFlash, 1.35);
+      const ctx = this.ctx;
+      const cx = APEX_X * SX;
+      const cy = APEX_Y * SY;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+
+      // Expanding golden dawn shockwave bloom
+      const rBloom = (28 + easeOut * 165) * SX;
+      const bg = ctx.createRadialGradient(cx, cy, 0, cx, cy, rBloom);
+      bg.addColorStop(0.0, `rgba(255,253,238,${(0.88 * fade).toFixed(3)})`);
+      bg.addColorStop(0.32, `rgba(255,214,122,${(0.42 * fade).toFixed(3)})`);
+      bg.addColorStop(0.68, `rgba(255,172,68,${(0.14 * fade).toFixed(3)})`);
+      bg.addColorStop(1.0, 'rgba(255,172,68,0)');
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rBloom, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Delicate expanding solar ring
+      const rRing = (16 + easeOut * 145) * SX;
+      ctx.strokeStyle = `rgba(255,236,178,${(0.62 * fade).toFixed(3)})`;
+      ctx.lineWidth = (2.2 * (1 - easeOut * 0.6)) * SX;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rRing, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Wide horizontal first-light lens flash
+      const fw = (80 + easeOut * 280) * SX;
+      const fg = ctx.createLinearGradient(cx - fw, cy, cx + fw, cy);
+      fg.addColorStop(0, 'rgba(255,228,158,0)');
+      fg.addColorStop(0.5, `rgba(255,253,240,${(0.85 * fade).toFixed(3)})`);
+      fg.addColorStop(1, 'rgba(255,228,158,0)');
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = 2.1 * SY;
+      ctx.beginPath();
+      ctx.moveTo(cx - fw, cy);
+      ctx.lineTo(cx + fw, cy);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
     _drawFrame(tSec, dt) {
       if (!this.displayCtx) return;
 
       // Update live or preview score smoothly
       if (this.previewPlaying) {
         if (this.previewState === 'playing') {
-          this.previewScore += (this.previewScore < 44 ? 11.5 : 14.5) * dt;
+          const curFrac = Math.max(0, Math.min(1, this.previewScore / 100));
+          const [, ty] = routeTangent(this.track, curFrac);
+          // Physical alpine slope speed: steep cliffs climb slower (~7.5 pts/s), gentler benches surge (~24 pts/s)
+          const steep = Math.max(0, Math.min(1, -ty));
+          const launch = 0.58 + 0.42 * Math.min(1, this.previewScore / 10);
+          const summitGrip = this.previewScore > 86
+            ? 1.0 - 0.34 * ((this.previewScore - 86) / 14)
+            : 1.0;
+          const rawRate = (25.5 - 17.5 * Math.pow(steep, 1.15)) * launch * summitGrip;
+          const rate = Math.max(5.8, Math.min(26.0, rawRate));
+          this._ascentSpeedNorm = Math.max(0.15, Math.min(1.0, (rate - 5.8) / 20.2));
+          this.previewScore = Math.min(100, this.previewScore + rate * dt);
           if (this.previewScore >= 100) {
             this._enterSummit();
           } else {
@@ -1497,53 +1712,99 @@
         ctx.fillRect(0, 0, CW, CH);
       }
 
-      // 2. Screen-masked rotating fractal Milky Way + 460 orbiting stars (星河天明)
-      if (this.skyMode === 'stars' && this.skyMaskImg) {
-        const mwVis = s <= 0 ? 1.0 : s >= 68 ? 0.0 : Math.pow(1.0 - s / 68.0, 1.35);
-        if (mwVis > 0.008) {
-          const sctx = this.sctx;
-          sctx.clearRect(0, 0, W, H);
-          sctx.globalCompositeOperation = 'source-over';
-          sctx.globalAlpha = 1.0;
-          // Pure constant-speed celestial drift decoupled from score s (zero starfield jitter when hovering/selecting models!)
-          const rot = tSec * 0.012;
-          if (this.mwImg) {
+      // 2. Banding-free GPU procedural sky + rotating fractal Milky Way + 460 orbiting stars, masked by sky_mask.png
+      //    Completely replaces JPEG-quantized sky pixels (eliminating all horizontal chroma stripes on OLED/mobile!)
+      if (this.skyMaskImg) {
+        const SKY_STAGES = [
+          { s: 0,   top: [3, 4, 8],     mid: [3, 4, 8],     low: [4, 5, 10],    glowA: 0.00 },
+          { s: 22,  top: [4, 6, 11],    mid: [5, 9, 18],    low: [10, 16, 28],  glowA: 0.05 },
+          { s: 44,  top: [6, 8, 14],    mid: [9, 15, 28],   low: [15, 22, 39],  glowA: 0.14 },
+          { s: 72,  top: [7, 21, 43],   mid: [22, 37, 63],  low: [62, 71, 90],  glowA: 0.58 },
+          { s: 100, top: [8, 27, 56],   mid: [29, 49, 82],  low: [82, 92, 114], glowA: 0.88 }
+        ];
+        let sk0 = SKY_STAGES[0], sk1 = SKY_STAGES[SKY_STAGES.length - 1];
+        for (let i = 0; i < SKY_STAGES.length - 1; i++) {
+          if (s >= SKY_STAGES[i].s && s <= SKY_STAGES[i + 1].s) {
+            sk0 = SKY_STAGES[i];
+            sk1 = SKY_STAGES[i + 1];
+            break;
+          }
+        }
+        const sf = sk1.s === sk0.s ? 0 : (s - sk0.s) / (sk1.s - sk0.s);
+        const lerpRgb = (a, b, f) =>
+          `rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`;
+
+        const sctx = this.sctx;
+        sctx.clearRect(0, 0, W, H);
+        sctx.globalCompositeOperation = 'source-over';
+        sctx.globalAlpha = 1.0;
+
+        // Smooth 3-stop zenith-to-horizon gradient (0% JPEG quantization / 0% horizontal stripes)
+        const skyGrad = sctx.createLinearGradient(0, 0, 0, H * 0.78);
+        skyGrad.addColorStop(0.0, lerpRgb(sk0.top, sk1.top, sf));
+        skyGrad.addColorStop(0.42, lerpRgb(sk0.mid, sk1.mid, sf));
+        skyGrad.addColorStop(1.0, lerpRgb(sk0.low, sk1.low, sf));
+        sctx.fillStyle = skyGrad;
+        sctx.fillRect(0, 0, W, H);
+
+        // Warm western sunrise horizon glow (matches sunlit left face at dawn)
+        const glowA = sk0.glowA + (sk1.glowA - sk0.glowA) * sf;
+        if (glowA > 0.005) {
+          const sunGrad = sctx.createRadialGradient(W * 0.06, H * 0.72, 10, W * 0.14, H * 0.66, W * 0.72);
+          sunGrad.addColorStop(0.0, `rgba(214, 166, 120, ${(glowA * 0.85).toFixed(3)})`);
+          sunGrad.addColorStop(0.36, `rgba(176, 134, 118, ${(glowA * 0.44).toFixed(3)})`);
+          sunGrad.addColorStop(0.70, `rgba(74, 88, 122, ${(glowA * 0.16).toFixed(3)})`);
+          sunGrad.addColorStop(1.0, 'rgba(12, 24, 52, 0)');
+          sctx.fillStyle = sunGrad;
+          sctx.fillRect(0, 0, W, H);
+        }
+
+        // Rotating fractal Milky Way + 460 twinkling stars screened onto the smooth GPU sky
+        if (this.skyMode === 'stars') {
+          const mwVis = s <= 0 ? 1.0 : s >= 68 ? 0.0 : Math.pow(1.0 - s / 68.0, 1.35);
+          if (mwVis > 0.008) {
+            const rot = tSec * 0.012;
+            if (this.mwImg) {
+              sctx.save();
+              sctx.globalCompositeOperation = 'screen';
+              sctx.globalAlpha = mwVis * 0.80;
+              sctx.translate(this.POLE_X, this.POLE_Y);
+              sctx.rotate(rot);
+              sctx.drawImage(this.mwImg, -1080, -680, 2160, 2160);
+              sctx.restore();
+            }
             sctx.save();
-            sctx.globalAlpha = mwVis * 0.80;
-            sctx.translate(this.POLE_X, this.POLE_Y);
-            sctx.rotate(rot);
-            sctx.drawImage(this.mwImg, -1080, -680, 2160, 2160);
+            sctx.globalCompositeOperation = 'screen';
+            for (let i = 0; i < this.orbitStars.length; i++) {
+              const st = this.orbitStars[i];
+              const vis = Math.max(0, Math.min(1, (st.fadeOut - s) / 22));
+              if (vis <= 0.01) continue;
+              const aCur = st.ang + rot;
+              const sx = this.POLE_X + Math.cos(aCur) * st.rad;
+              const sy = this.POLE_Y + Math.sin(aCur) * st.rad;
+              if (sx < -16 || sx > W + 16 || sy < -16 || sy > H * 0.78) continue;
+              const tw = 0.72 + 0.28 * Math.sin(tSec * st.spd + st.ph);
+              const alpha = st.baseA * vis * tw * Math.min(1.0, mwVis * 1.2);
+              sctx.fillStyle = `rgba(${st.col},${alpha.toFixed(3)})`;
+              sctx.beginPath();
+              sctx.arc(sx, sy, st.size, 0, Math.PI * 2);
+              sctx.fill();
+            }
             sctx.restore();
           }
-          sctx.save();
-          sctx.globalCompositeOperation = 'screen';
-          for (let i = 0; i < this.orbitStars.length; i++) {
-            const st = this.orbitStars[i];
-            const vis = Math.max(0, Math.min(1, (st.fadeOut - s) / 22));
-            if (vis <= 0.01) continue;
-            const aCur = st.ang + rot;
-            const sx = this.POLE_X + Math.cos(aCur) * st.rad;
-            const sy = this.POLE_Y + Math.sin(aCur) * st.rad;
-            if (sx < -16 || sx > W + 16 || sy < -16 || sy > H * 0.78) continue;
-            const tw = 0.72 + 0.28 * Math.sin(tSec * st.spd + st.ph);
-            const alpha = st.baseA * vis * tw * Math.min(1.0, mwVis * 1.2);
-            sctx.fillStyle = `rgba(${st.col},${alpha.toFixed(3)})`;
-            sctx.beginPath();
-            sctx.arc(sx, sy, st.size, 0, Math.PI * 2);
-            sctx.fill();
-          }
-          sctx.restore();
-          sctx.save();
-          sctx.globalCompositeOperation = 'destination-in';
-          sctx.globalAlpha = 1.0;
-          sctx.drawImage(this.skyMaskImg, 0, 0, W, H);
-          sctx.restore();
-
-          ctx.save();
-          ctx.globalCompositeOperation = 'screen';
-          ctx.drawImage(this.starCanvas, 0, 0, CW, CH);
-          ctx.restore();
         }
+
+        // Mask the entire GPU sky + stars cleanly to the sky silhouette and composite over mountain rock
+        sctx.save();
+        sctx.globalCompositeOperation = 'destination-in';
+        sctx.globalAlpha = 1.0;
+        sctx.drawImage(this.skyMaskImg, 0, 0, W, H);
+        sctx.restore();
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(this.starCanvas, 0, 0, CW, CH);
+        ctx.restore();
       }
 
       // 3. Draw ONLY the active track's climbing route (clean, zero clutter from other tracks!)
@@ -1580,14 +1841,12 @@
         this._drawBeacon(m.bx, m.by, baseR, Math.max(0.25, tw), pulse, isTop || hl > 0.35 || isHov, inten);
       }
 
-      // 7. Live moving frontier beacon during 0 -> 100 Dawn preview
-      if (this.previewPlaying && s > 1.5 && s < 98.5) {
-        const [lx, ly] = routePoint(this.track, s / 100);
-        const ltw = 0.72 + 0.28 * Math.sin(tSec * 4.2);
-        this._draw3DHorizontalRings(lx, ly, 48, tSec + 0.35, 0.92);
-        this._drawVerticalPillar(lx, ly, 62, 2.3, 0.88);
-        this._drawBeacon(lx, ly, 3.4, ltw, tSec * 0.65, true, 1.12);
+      // 7. Dynamic ridge-hugging ascending comet, alpenglow wake & shedding stardust embers during 0 -> 100 Dawn
+      if (this.previewPlaying && this.previewState === 'playing' && s > 0.6 && s < 99.6) {
+        this._drawAscendingComet(s, tSec, dt);
       }
+      this._updateAndDrawSparks(tSec, dt);
+      this._drawSummitIgnition(dt);
 
       // 8. Summit beacon (100 · FIRST LIGHT) shared by all 4 ridges!
       const stw = 0.62 + 0.38 * Math.sin(tSec * 1.9 + 1.2);
