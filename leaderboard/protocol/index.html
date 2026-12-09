@@ -460,7 +460,7 @@
               <div class="protocol-subsection" id="sim-slots-controllers">
                 <h3>Simulation Protocol, Frozen Slots &amp; Dual Metrics</h3>
                 <p>
-                  Every simulation task provides <strong>50 teleoperation demonstrations</strong> for training (<code>HumanoidLab/HumanoidDojo</code>) and <strong>20 held-out frozen initial-state slots (<code>01</code>–<code>20</code>)</strong> generated under master seed <code>20261201</code> for evaluation. Modifying scene USD/MJCF geometry, object masses, friction coefficients, lighting rigs, camera intrinsics/extrinsics (<code>640×480</code> <code>guobench_ego</code>, including the <code>35°</code> downward pitch on Retail scenes and <code>32</code>-frame RTX warmup on Wuji scenes), or controller gains is prohibited.
+                  Every simulation task provides <strong>50 teleoperation demonstrations</strong> for training (<code>HumanoidLab/HumanoidDojo</code>) and <strong>20 held-out frozen initial-state slots (<code>01</code>–<code>20</code>)</strong> generated under master seed <code>20261201</code> for evaluation. Modifying scene USD/MJCF geometry, object masses, friction coefficients, lighting rigs, camera intrinsics/extrinsics (<code>640×480</code> torso ego RGB), or controller gains is prohibited.
                 </p>
                 <div class="protocol-table-wrap">
                   <table class="protocol-table">
@@ -477,13 +477,13 @@
                         <td><strong>HumanoidDojo-Main</strong></td>
                         <td>40 tasks · 129 stages<br>(800 rollouts)</td>
                         <td>MuJoCo <code>500 Hz</code> · Policy <code>50 Hz</code><br>Isaac Sim <code>PathTracing</code></td>
-                        <td>Unitree G1 + 7-DoF Dex3-1 (<code>state46</code> → <code>action78</code> via frozen SONIC WBC, or IK + <code>command36</code> for Agents); <code>640×480</code> ego RGB.</td>
+                        <td>Unitree G1 + 7-DoF Dex3-1 (46-D state → 78-D action via frozen SONIC WBC, or 36-D IK for Agents); <code>640×480</code> ego RGB.</td>
                       </tr>
                       <tr>
                         <td><strong>HumanoidDojo-Dex</strong></td>
                         <td>4 Store tasks · 12 stages<br>(80 rollouts)</td>
                         <td>MuJoCo <code>1000 Hz</code> · Policy <code>50 Hz</code><br>Isaac Sim <code>RaytracedLighting</code></td>
-                        <td>Unitree G1 + 20-DoF five-finger Wuji Hand v1 (<code>state72</code> → <code>action104</code> via frozen SONIC WBC); <code>640×480</code> ego RGB.</td>
+                        <td>Unitree G1 + 20-DoF five-finger Wuji Hand v1 (72-D state → 104-D action via frozen SONIC WBC); <code>640×480</code> ego RGB.</td>
                       </tr>
                       <tr>
                         <td><strong>HumanoidDojo-Tac</strong></td>
@@ -508,7 +508,7 @@
               <div class="protocol-subsection" id="sensory-anti-gaming">
                 <h3>Sensory Boundaries &amp; Prohibition on Rollout-Feedback Tuning</h3>
                 <p>
-                  <strong>Strict Sensory Boundary:</strong> Policies may access only rendered <code>guobench_ego</code> RGB frames, permitted robot joint/IMU proprioception, the canonical task language prompt, and—solely in <code>HumanoidDojo-Tac</code>—simulated contact-depth TacMaps. Reading privileged MuJoCo simulator state (ground-truth object poses, velocities, contact forces, internal stage predicates, or USD/MJCF scene-graph attributes) at test time constitutes benchmark gaming and results in immediate disqualification.
+                  <strong>Strict Sensory Boundary:</strong> Policies may access only rendered <code>640×480</code> ego RGB frames, permitted robot joint/IMU proprioception, the canonical task language prompt, and—solely in <code>HumanoidDojo-Tac</code>—simulated contact-depth TacMaps. Reading privileged MuJoCo simulator state (ground-truth object poses, velocities, contact forces, internal stage predicates, or USD/MJCF scene-graph attributes) at test time constitutes benchmark gaming and results in immediate disqualification.
                 </p>
                 <div class="protocol-callout is-warn">
                   <strong>Strict Ban on Iterative Optimization over Evaluation Rollouts.</strong> Across all tracks—including VLA, WAM, IL, and the Agent Track—rollout rewards, stage scores, failure traces, or execution records obtained from the 20 frozen evaluation slots must <strong>never</strong> be used for reinforcement learning, hyperparameter tuning, checkpoint selection, prompt engineering, or tool/skill-library refinement.

@@ -1751,7 +1751,7 @@ python3 -m venv /absolute/workspaces/cli-env
         <h2 id="isaac-python-environment">2. Isaac Sim 5.1</h2>
         <p>
           Keep <code>cli-env</code>, Docker image Pythons, and the host Isaac Sim environment strictly separate.
-          Isaac Sim 5.1.0.0 wheels (146 wheels, ~7.96 GB verified in <code>resources/isaac-material-files.json</code>)
+          Isaac Sim 5.1.0.0 wheels
           are fetched directly from NVIDIA's PyPI index under the NVIDIA Omniverse EULA:
         </p>
         <div class="code-card">
@@ -1771,7 +1771,7 @@ python3.11 --version &amp;&amp; python3.11 -m venv /absolute/isaac-env
         <h2 id="download-dataset">3. Download Dataset</h2>
         <p>
           <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HumanoidLab/HumanoidDojo</a>
-          provides <strong>2,800 expert demonstrations</strong> (50 episodes/task, 10,618 files, <strong>20.25 GB</strong>,
+          provides <strong>2,800 expert demonstrations</strong> (50 episodes/task, <strong>20.3 GB</strong>,
           pinned revision <code>40ac5eceae...</code>) in <strong>LeRobot v2.1</strong> format:
         </p>
         <div class="docs-table-wrap">
@@ -1790,7 +1790,7 @@ python3.11 --version &amp;&amp; python3.11 -m venv /absolute/isaac-env
                 <td>HumanoidDojo-Main</td>
                 <td><code class="wrap-ok">'Humanoid-Main '/&lt;Scene&gt;/&lt;Task&gt;/</code></td>
                 <td><div class="cell-main">40 tasks &middot; 2,000 demos</div><div class="cell-sub">129 stages</div></td>
-                <td><div class="cell-main">30 &amp; 50 Hz</div><div class="cell-sub">15.00 GiB (8,480 files)</div></td>
+                <td><div class="cell-main">30 &amp; 50 Hz</div><div class="cell-sub">15.00 GiB</div></td>
               </tr>
               <tr>
                 <td>HumanoidDojo-Dex</td>
@@ -1808,7 +1808,7 @@ python3.11 --version &amp;&amp; python3.11 -m venv /absolute/isaac-env
                 <td>HumanoidDojo-Real</td>
                 <td><code class="wrap-ok">Humanoid-Real/maching/&lt;slug&gt;/30hz/</code></td>
                 <td><div class="cell-main">4 tasks &middot; 200 demos</div><div class="cell-sub">Unitree G1</div></td>
-                <td><div class="cell-main">30 Hz</div><div class="cell-sub">0.53 GiB (424 files)</div></td>
+                <td><div class="cell-main">30 Hz</div><div class="cell-sub">0.53 GiB</div></td>
               </tr>
             </tbody>
           </table>
@@ -1884,25 +1884,25 @@ print("Frames:", len(table), "State dim:", len(table["observation.state"][0].as_
               <tr>
                 <td><div class="cell-main">full40-render-control</div><div class="cell-sub"><code>*-assets.tar.gz</code></div></td>
                 <td><div class="cell-main">4 Main environments (40 tasks)</div><div class="cell-sub">OpenUSD scenes, 800 slots, G1 meshes</div></td>
-                <td><div class="cell-main">2.60 GiB</div><div class="cell-sub">5,363 files</div></td>
+                <td><div class="cell-main">2.60 GiB</div></td>
                 <td><div class="cell-main">8 files (~211 MB)</div><div class="cell-sub">SONIC, GR00T, SIMPLE</div></td>
               </tr>
               <tr>
                 <td><div class="cell-main">fivefinger-render-control</div><div class="cell-sub"><code>*-assets.tar.gz</code></div></td>
                 <td><div class="cell-main">Convenience store OpenUSD</div><div class="cell-sub">Wuji Hand visual &amp; tactile assets</div></td>
-                <td><div class="cell-main">532 MiB</div><div class="cell-sub">323 files</div></td>
+                <td><div class="cell-main">532 MiB</div></td>
                 <td><div class="cell-main">2 files (91 MB)</div><div class="cell-sub">GEAR-SONIC ONNX</div></td>
               </tr>
               <tr>
                 <td><div class="cell-main">fivefinger-cpu</div><div class="cell-sub"><code>*-assets.tar.gz</code></div></td>
                 <td><div class="cell-main">Wuji Hand MuJoCo physics</div><div class="cell-sub">S01–S04 MJCF models &amp; 80 slots</div></td>
-                <td><div class="cell-main">954 MiB</div><div class="cell-sub">847 files</div></td>
+                <td><div class="cell-main">954 MiB</div></td>
                 <td><div class="cell-main">2 files (91 MB)</div><div class="cell-sub">GEAR-SONIC ONNX</div></td>
               </tr>
               <tr>
                 <td><div class="cell-main">xr1-h01-741-v1</div><div class="cell-sub"><code>*-assets.tar.gz</code></div></td>
                 <td><div class="cell-main">Turnkey H01/01 smoke bundle</div><div class="cell-sub">Apartment H01 scene &amp; reference slot</div></td>
-                <td><div class="cell-main">644 MiB</div><div class="cell-sub">419 files</div></td>
+                <td><div class="cell-main">644 MiB</div></td>
                 <td><div class="cell-main">Auto-fetched</div><div class="cell-sub">Via <code>fetch.py</code></div></td>
               </tr>
             </tbody>
@@ -2116,7 +2116,7 @@ if __name__ == "__main__":
             </thead>
             <tbody>
               <tr>
-                <td>SonicAdapter &amp; Psi0<div class="cell-sub"><code>action78[64:78]</code>, <code>g1_policy_api</code></div></td>
+                <td>SonicAdapter &amp; Psi0<div class="cell-sub">Low-level hand targets</div></td>
                 <td><code>thumb_0..2, index_0..1, middle_0..1</code></td>
                 <td><code>thumb_0..2, index_0..1, middle_0..1</code></td>
               </tr>
@@ -2168,85 +2168,85 @@ python3 -I -B portable/pi05/run.py --help</code></pre>
         <div class="docs-breadcrumb">Usage · Configurations</div>
         <h1>Configurations</h1>
         <p class="docs-lead">
-          Suite-by-suite physics, camera, and RTX renderer parameters, embodiment observation/action tensor contracts, and workspace directory layout.
+          Core simulation, rendering, and embodiment specifications across all four benchmark suites.
         </p>
 
         <h2 id="cfg-suites">Simulation Parameters</h2>
         <div class="docs-table-wrap">
           <table class="docs-table fixed-cols">
-            <colgroup><col style="width:19%;"/><col style="width:31%;"/><col style="width:28%;"/><col style="width:22%;"/></colgroup>
+            <colgroup><col style="width:19%;"/><col style="width:28%;"/><col style="width:28%;"/><col style="width:25%;"/></colgroup>
             <thead>
-              <tr><th>Parameter</th><th>HumanoidDojo-Main (40 Tasks)</th><th>HumanoidDojo-Dex &amp; Tac-Wuji</th><th>HumanoidDojo-Real (Unitree G1)</th></tr>
+              <tr><th>Parameter</th><th>HumanoidDojo-Main</th><th>HumanoidDojo-Dex &amp; Tac-Wuji</th><th>HumanoidDojo-Real</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td>Physics Engine</td>
-                <td><div class="cell-main">MuJoCo 3.3.1 @ 500 Hz</div><div class="cell-sub">dt = 0.002 s &middot; 10 substeps / tick</div></td>
-                <td><div class="cell-main">MuJoCo 3.3.1 @ 1,000 Hz</div><div class="cell-sub">dt = 0.001 s &middot; 20 substeps / tick</div></td>
-                <td><div class="cell-main">Physical World</div><div class="cell-sub">Unitree SDK2 / onboard DDS</div></td>
+                <td>Physics</td>
+                <td>MuJoCo 3.3.1 &middot; 500 Hz</td>
+                <td>MuJoCo 3.3.1 &middot; 1,000 Hz</td>
+                <td>Physical Unitree G1</td>
               </tr>
               <tr>
-                <td>Whole-Body Control</td>
-                <td><div class="cell-main">GEAR-SONIC @ 50 Hz</div><div class="cell-sub">or decoupled GR00T-WBC (Agent)</div></td>
-                <td><div class="cell-main">GEAR-SONIC @ 50 Hz</div><div class="cell-sub">+ 40-DoF Wuji position servos</div></td>
-                <td><div class="cell-main">Onboard GEAR-SONIC WBC</div><div class="cell-sub">30 Hz high-level policy stream</div></td>
+                <td>Control</td>
+                <td>50 Hz (GEAR-SONIC / GR00T-WBC)</td>
+                <td>50 Hz (GEAR-SONIC + Wuji)</td>
+                <td>30 Hz (Onboard GEAR-SONIC)</td>
               </tr>
               <tr>
-                <td>Episode Horizon</td>
-                <td><div class="cell-main">180 s cap (9,000 ticks)</div><div class="cell-sub">Preceded by 2.0 s standing settle</div></td>
-                <td><div class="cell-main">180 s cap</div><div class="cell-sub">Preceded by 2.0 s standing settle</div></td>
-                <td><div class="cell-main">Standardized physical trials</div><div class="cell-sub">50 demos / 5 eval trials per task</div></td>
+                <td>Horizon</td>
+                <td>180 s (2 s initial settle)</td>
+                <td>180 s (2 s initial settle)</td>
+                <td>5 eval trials / task</td>
               </tr>
               <tr>
-                <td>Ego Camera</td>
-                <td><div class="cell-main">640&times;480 RGB &middot; 50&deg; pitch, 70&deg; vFOV</div><div class="cell-sub">Retail R01–R10: 35&deg; pitch &middot; I01–I03, I07–I09: 45&deg; / 78&deg; vFOV</div></td>
-                <td><div class="cell-main">640&times;480 RGB &middot; 45&deg; pitch, 78&deg; vFOV</div><div class="cell-sub">Torso ego mount <code>guobench_ego</code></div></td>
-                <td><div class="cell-main">Stereolabs ZED Mini</div><div class="cell-sub">Head-mounted stereo RGB @ 30 Hz</div></td>
+                <td>Camera</td>
+                <td>640&times;480 Torso Ego RGB</td>
+                <td>640&times;480 Torso Ego RGB</td>
+                <td>ZED Mini Stereo RGB (30 Hz)</td>
               </tr>
               <tr>
-                <td>Isaac Sim 5.1</td>
-                <td><div class="cell-main">PathTracing (4 spp, OptiX, AgX)</div><div class="cell-sub">ISO 64, f/5.0, 1/50 s &middot; 16 warmup frames</div></td>
-                <td><div class="cell-main">RaytracedLighting (ACES)</div><div class="cell-sub">ISO 1200, f/2.8, -0.65 EV &middot; 32 warmup frames</div></td>
-                <td><div class="cell-main">Optical capture</div><div class="cell-sub">Real indoor lighting</div></td>
+                <td>Rendering</td>
+                <td>Isaac Sim 5.1 &middot; PathTracing</td>
+                <td>Isaac Sim 5.1 &middot; RaytracedLighting</td>
+                <td>Real-world capture</td>
               </tr>
               <tr>
-                <td>Evaluation Slots</td>
-                <td><div class="cell-main">800 frozen slots (20 / task)</div><div class="cell-sub">Master seed 20261201</div></td>
-                <td><div class="cell-main">80 frozen slots (20 / task)</div><div class="cell-sub">Master seed 20261201</div></td>
-                <td><div class="cell-main">Physical reset markers</div><div class="cell-sub">200 teleop demos total</div></td>
+                <td>Scale</td>
+                <td>40 tasks &middot; 20 slots / task</td>
+                <td>4 tasks &middot; 20 slots / task</td>
+                <td>4 tasks &middot; 50 demos / task</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2 id="cfg-embodiments">Embodiment &amp; Tensors</h2>
+        <h2 id="cfg-embodiments">Embodiments</h2>
         <div class="docs-table-wrap">
           <table class="docs-table fixed-cols">
-            <colgroup><col style="width:21%;"/><col style="width:13%;"/><col style="width:22%;"/><col style="width:22%;"/><col style="width:22%;"/></colgroup>
+            <colgroup><col style="width:23%;"/><col style="width:15%;"/><col style="width:22%;"/><col style="width:18%;"/><col style="width:22%;"/></colgroup>
             <thead>
-              <tr><th>Embodiment</th><th>DoF</th><th>Proprioception</th><th>Tactile (Tac Suite)</th><th>Action Contract</th></tr>
+              <tr><th>Embodiment</th><th>DoF</th><th>Proprioception</th><th>Tactile (Tac)</th><th>Action Space</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td>Unitree G1 + Dex3-1<div class="cell-sub">Main, Tac-Dex3</div></td>
-                <td><div class="cell-main nowrap">43 DoF</div><div class="cell-sub nowrap">29 body + 2&times;7</div></td>
-                <td><div class="cell-main"><code>state46</code> (float32[46])</div><div class="cell-sub">43 joint rad + 3 pelvis gravity</div></td>
-                <td><div class="cell-main nowrap">3 &times; 11 / hand</div><div class="cell-sub">66 taxels total (9 patches/hand)</div></td>
-                <td><div class="cell-main"><code>action78</code> (64 SONIC + 14 hand)</div><div class="cell-sub">Agent: <code>command36</code> (IK + GR00T WBC)</div></td>
+                <td>Unitree G1 + Dex3-1<div class="cell-sub">Main, Tac</div></td>
+                <td><div class="cell-main">43 DoF</div><div class="cell-sub">29 body + 2&times;7</div></td>
+                <td><div class="cell-main">46-D</div><div class="cell-sub">43 joints + 3 gravity</div></td>
+                <td><div class="cell-main">3 &times; 11 / hand</div><div class="cell-sub">66 taxels</div></td>
+                <td><div class="cell-main">78-D (64 WBC + 14)</div><div class="cell-sub">Agent: 36-D IK</div></td>
               </tr>
               <tr>
-                <td>Unitree G1 + Wuji v1<div class="cell-sub">Dex, Tac-Wuji</div></td>
-                <td><div class="cell-main nowrap">69 DoF</div><div class="cell-sub nowrap">29 body + 2&times;20</div></td>
-                <td><div class="cell-main"><code>state72</code> (float32[72])</div><div class="cell-sub">29 body + 40 Wuji rad + 3 gravity</div></td>
-                <td><div class="cell-main nowrap">[2, 1, 24, 32]</div><div class="cell-sub">1,536 float32 in [0, 1], d_max = 15 mm</div></td>
-                <td><div class="cell-main"><code>action104</code> (64 SONIC + 40 Wuji)</div><div class="cell-sub">Clipped to actuator ctrlrange</div></td>
+                <td>Unitree G1 + Wuji v1<div class="cell-sub">Dex, Tac</div></td>
+                <td><div class="cell-main">69 DoF</div><div class="cell-sub">29 body + 2&times;20</div></td>
+                <td><div class="cell-main">72-D</div><div class="cell-sub">69 joints + 3 gravity</div></td>
+                <td><div class="cell-main">2 &times; 24 &times; 32</div><div class="cell-sub">Depth TacMaps</div></td>
+                <td><div class="cell-main">104-D</div><div class="cell-sub">64 WBC + 40 hand</div></td>
               </tr>
               <tr>
                 <td>Physical Unitree G1<div class="cell-sub">Real</div></td>
-                <td><div class="cell-main nowrap">43 DoF</div><div class="cell-sub nowrap">29 body + 2&times;7</div></td>
-                <td><div class="cell-main"><code>state46</code> @ 30 Hz</div><div class="cell-sub">Unitree SDK2 / DDS</div></td>
-                <td><div class="cell-main">Vision + Proprio</div><div class="cell-sub">No tactile array</div></td>
-                <td><div class="cell-main"><code>action78</code></div><div class="cell-sub">Onboard GEAR-SONIC + 14 Dex3-1</div></td>
+                <td><div class="cell-main">43 DoF</div><div class="cell-sub">29 body + 2&times;7</div></td>
+                <td><div class="cell-main">46-D</div><div class="cell-sub">30 Hz onboard</div></td>
+                <td><div class="cell-main">—</div></td>
+                <td><div class="cell-main">78-D</div><div class="cell-sub">64 WBC + 14 hand</div></td>
               </tr>
             </tbody>
           </table>
@@ -2256,7 +2256,7 @@ python3 -I -B portable/pi05/run.py --help</code></pre>
         <div class="code-card">
           <div class="code-card-head"><span>text</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>HumanoidDojo-Benchmark/                   # Read-only Git checkout (never write outputs here)
-├── datasets/v1.0/manifest.json           # Pinned HF demonstration dataset inventory (10,618 files)
+├── datasets/v1.0/manifest.json           # Pinned HF demonstration dataset inventory
 ├── resources/catalog.json                # Master registry of external weights &amp; v1.0 scenes
 ├── resources/controller-acquisition.json # Official SONIC / GR00T-WBC / SIMPLE / nvoptix URLs + SHA-256
 ├── runtime/scene-bundles/                # Git-managed simulation, tactile &amp; scoring code
@@ -3048,16 +3048,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         <div class="docs-breadcrumb">Benchmark Suite 2 · Simulation</div>
         <h1>HumanoidDojo-Dex (4 Tasks · 12 Stages)</h1>
         <p class="docs-lead">
-          High-DoF dexterous five-finger loco-manipulation suite on <strong>Unitree G1 + 20-DoF Wuji Hand v1</strong>
-          (69 DoF, <code>1,000 Hz</code> MuJoCo, <code>state72</code> → <code>action104</code>) in the convenience
-          store scene (<code>Store_Right80</code>, 200 demos, 80 frozen slots). View results on the
-          <a href="../leaderboard/#dex">Dex Leaderboard →</a>.
+          High-DoF five-finger manipulation suite on <strong>Unitree G1 + 20-DoF Wuji Hand v1</strong> (69 DoF, 200 demos, 80 frozen evaluation slots) in the Convenience Store environment. View baseline results on the <a href="../leaderboard/#dex">Dex Leaderboard &rarr;</a>.
         </p>
-
-        <figure class="docs-figure">
-          <img src="../assets/dex-wuji.jpg" alt="HumanoidDojo-Dex Unitree G1 with 20-DoF Wuji Hand v1" />
-          <figcaption>Unitree G1 equipped with 20-DoF Wuji Hand v1 performing dexterous five-finger manipulation in Store_Right80.</figcaption>
-        </figure>
 
         <h2 id="dex-tasks">Store Tasks (S01–S04)</h2>
         <div class="tcard-grid">
@@ -3091,21 +3083,16 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
               <span class="suite-bento-title">Wuji Hand v1 TacMaps</span>
               <span class="suite-bento-stat">4 Tasks &middot; S01–S04</span>
             </div>
-            <div class="suite-bento-desc">[2, 1, 24, 32] contact-depth images (431 active pixels/hand, normalized by 15 mm max depth).</div>
+            <div class="suite-bento-desc">24 &times; 32 contact-depth TacMaps per hand for five-finger manipulation.</div>
           </div>
         </div>
 
-        <figure class="docs-figure">
-          <img src="../assets/dex-wuji.jpg" alt="HumanoidDojo-Tac simulated tactile feedback for Dex3-1 and Wuji Hand v1" />
-          <figcaption>Simulated tactile feedback across Dex3-1 (3×11 taxels) and 20-DoF Wuji Hand v1 (24×32 contact-depth TacMaps) with stage-wise evaluation.</figcaption>
-        </figure>
-
         <h2 id="tac-tasks">Tactile Tasks</h2>
         <div class="tcard-grid">
-<div class="tcard" data-tier="ELM"><button class="tcard-media" type="button" data-zoom-src="../assets/tasks/h05.jpg" data-zoom-caption="H05 — Set a fallen soap bottle upright." aria-label="Zoom H05 preview"><img src="../assets/tasks/h05.jpg" alt="H05 preview" loading="lazy" /><span class="tcard-zoom-hint">Zoom</span></button><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">H05</span></div><div class="tcard-badges"><span class="tcard-sensor">Dex3-1 · 3×11 TacMap</span><span class="tcard-stcnt">3 stages</span></div></div><div class="tcard-title">Set a fallen soap bottle upright.</div><p class="tcard-prompt">“Set the fallen soap dispenser bottle upright on the countertop and release it so it remains stable.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (3 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Establish control of the bottle.</div><div class="tcard-smeta">18.2 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Rotate the bottle upright.</div><div class="tcard-smeta">54.5 pts &middot; d=2, k=3</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Set it on its base on the original surface and release it stably.</div><div class="tcard-smeta">27.3 pts &middot; d=1, k=3</div></div></div></div></details></div></div>
-<div class="tcard" data-tier="BLM"><button class="tcard-media" type="button" data-zoom-src="../assets/tasks/o03.jpg" data-zoom-caption="O03 — Pick up and hold the tabletop marker." aria-label="Zoom O03 preview"><img src="../assets/tasks/o03.jpg" alt="O03 preview" loading="lazy" /><span class="tcard-zoom-hint">Zoom</span></button><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">O03</span></div><div class="tcard-badges"><span class="tcard-sensor">Dex3-1 · 3×11 TacMap</span><span class="tcard-stcnt">1 stage</span></div></div><div class="tcard-title">Pick up and hold the tabletop marker.</div><p class="tcard-prompt">“Pick up the marker from the desk.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (1 stage)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Grasp the marker, lift it at least 3 cm clear of the table, and hold it unsupported by the environment for at least 0.5 s.</div><div class="tcard-smeta">100.0 pts &middot; d=2, k=2</div></div></div></div></details></div></div>
-<div class="tcard" data-tier="ELM"><button class="tcard-media" type="button" data-zoom-src="../assets/tasks/r06.jpg" data-zoom-caption="R06 — Return a drink from the counter to a reserved shelf slot behind the robot." aria-label="Zoom R06 preview"><img src="../assets/tasks/r06.jpg" alt="R06 preview" loading="lazy" /><span class="tcard-zoom-hint">Zoom</span></button><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">R06</span></div><div class="tcard-badges"><span class="tcard-sensor">Dex3-1 · 3×11 TacMap</span><span class="tcard-stcnt">4 stages</span></div></div><div class="tcard-title">Return a drink from the counter to a reserved shelf slot behind the robot.</div><p class="tcard-prompt">“Pick up the drink bottle from the counter, carry it to the designated shelf tier behind you, place it upright on any free space on that tier, release it, and let it stand stably.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (4 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Pick up the drink from the counter.</div><div class="tcard-smeta">9.5 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Turn and carry it to the rear shelf.</div><div class="tcard-smeta">19.1 pts &middot; d=2, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Align it with the reserved slot.</div><div class="tcard-smeta">28.6 pts &middot; d=3, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S4</span><div class="tcard-sbody"><div class="tcard-scrit">Place and release it stably without knocking adjacent products off the shelf.</div><div class="tcard-smeta">42.9 pts &middot; d=3, k=3</div></div></div></div></details></div></div>
-<div class="tcard" data-tier="BLM"><button class="tcard-media" type="button" data-zoom-src="../assets/tasks/i01.jpg" data-zoom-caption="I01 — Transfer a hubbed sprocket to the receiving bin on the adjacent cart." aria-label="Zoom I01 preview"><img src="../assets/tasks/i01.jpg" alt="I01 preview" loading="lazy" /><span class="tcard-zoom-hint">Zoom</span></button><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">I01</span></div><div class="tcard-badges"><span class="tcard-sensor">Dex3-1 · 3×11 TacMap</span><span class="tcard-stcnt">3 stages</span></div></div><div class="tcard-title">Transfer a hubbed sprocket to the receiving bin on the adjacent cart.</div><p class="tcard-prompt">“Pick one flat-lying hubbed sprocket from the shallow parts tray on the left side of the workbench. Place it fully inside the receiving bin on the adjacent cart, release it, and let it remain stably supported for one second.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (3 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Extract one hubbed sprocket from its parts bin.</div><div class="tcard-smeta">28.6 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Move the selected sprocket to the cart’s receiving bin.</div><div class="tcard-smeta">28.6 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Release it inside the bin and verify stability for at least 1 s.</div><div class="tcard-smeta">42.9 pts &middot; d=1, k=3</div></div></div></div></details></div></div>
+<div class="tcard" data-tier="ELM"><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">H05</span></div><div class="tcard-badges"><span class="tcard-sensor">Dex3-1 · 3×11 TacMap</span><span class="tcard-stcnt">3 stages</span></div></div><div class="tcard-title">Set a fallen soap bottle upright.</div><p class="tcard-prompt">“Set the fallen soap dispenser bottle upright on the countertop and release it so it remains stable.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (3 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Establish control of the bottle.</div><div class="tcard-smeta">18.2 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Rotate the bottle upright.</div><div class="tcard-smeta">54.5 pts &middot; d=2, k=3</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Set it on its base on the original surface and release it stably.</div><div class="tcard-smeta">27.3 pts &middot; d=1, k=3</div></div></div></div></details></div></div>
+<div class="tcard" data-tier="BLM"><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">O03</span></div><div class="tcard-badges"><span class="tcard-sensor">Dex3-1 · 3×11 TacMap</span><span class="tcard-stcnt">1 stage</span></div></div><div class="tcard-title">Pick up and hold the tabletop marker.</div><p class="tcard-prompt">“Pick up the marker from the desk.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (1 stage)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Grasp the marker, lift it at least 3 cm clear of the table, and hold it unsupported by the environment for at least 0.5 s.</div><div class="tcard-smeta">100.0 pts &middot; d=2, k=2</div></div></div></div></details></div></div>
+<div class="tcard" data-tier="ELM"><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">R06</span></div><div class="tcard-badges"><span class="tcard-sensor">Dex3-1 · 3×11 TacMap</span><span class="tcard-stcnt">4 stages</span></div></div><div class="tcard-title">Return a drink from the counter to a reserved shelf slot behind the robot.</div><p class="tcard-prompt">“Pick up the drink bottle from the counter, carry it to the designated shelf tier behind you, place it upright on any free space on that tier, release it, and let it stand stably.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (4 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Pick up the drink from the counter.</div><div class="tcard-smeta">9.5 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Turn and carry it to the rear shelf.</div><div class="tcard-smeta">19.1 pts &middot; d=2, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Align it with the reserved slot.</div><div class="tcard-smeta">28.6 pts &middot; d=3, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S4</span><div class="tcard-sbody"><div class="tcard-scrit">Place and release it stably without knocking adjacent products off the shelf.</div><div class="tcard-smeta">42.9 pts &middot; d=3, k=3</div></div></div></div></details></div></div>
+<div class="tcard" data-tier="BLM"><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">I01</span></div><div class="tcard-badges"><span class="tcard-sensor">Dex3-1 · 3×11 TacMap</span><span class="tcard-stcnt">3 stages</span></div></div><div class="tcard-title">Transfer a hubbed sprocket to the receiving bin on the adjacent cart.</div><p class="tcard-prompt">“Pick one flat-lying hubbed sprocket from the shallow parts tray on the left side of the workbench. Place it fully inside the receiving bin on the adjacent cart, release it, and let it remain stably supported for one second.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (3 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Extract one hubbed sprocket from its parts bin.</div><div class="tcard-smeta">28.6 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Move the selected sprocket to the cart’s receiving bin.</div><div class="tcard-smeta">28.6 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Release it inside the bin and verify stability for at least 1 s.</div><div class="tcard-smeta">42.9 pts &middot; d=1, k=3</div></div></div></div></details></div></div>
 <div class="tcard" data-tier="DEX"><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">S01</span></div><div class="tcard-badges"><span class="tcard-sensor">Wuji · 24×32 TacMap</span><span class="tcard-stcnt">3 stages</span></div></div><div class="tcard-title">Transfer the designated beef meatball skewer from the oden cooker to the red paper cup.</div><p class="tcard-prompt">“Walk forward to the oden cooker and turn left. Pinch the bamboo stick of the beef meatball skewer in the lower-right corner of the target compartment and lift it. Place it into the red paper tube on the right-hand side”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (3 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Approach the operating side and face the cooker for 0.3 s.</div><div class="tcard-smeta">10.0 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Lift the skewer by its bamboo shaft and hold it clear of external support for 0.5 s.</div><div class="tcard-smeta">45.0 pts &middot; d=3, k=3</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Release the skewer with all three meatballs inside the cup and the cup’s base or inner wall supporting the skewer.</div><div class="tcard-smeta">45.0 pts &middot; d=3, k=3</div></div></div></div></details></div></div>
 <div class="tcard" data-tier="DEX"><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">S02</span></div><div class="tcard-badges"><span class="tcard-sensor">Wuji · 24×32 TacMap</span><span class="tcard-stcnt">3 stages</span></div></div><div class="tcard-title">Transfer the rightmost sausage skewer, as seen from the operating side of the grill, to the foil tray.</div><p class="tcard-prompt">“Walk forward to the grill and turn left. Grasp the bamboo stick of the rightmost sausage skewer. Lift the skewer off the sausage grill and place it in the tray on the right.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (3 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Approach the operating side and face the grill for 0.3 s.</div><div class="tcard-smeta">11.8 pts &middot; d=1, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Lift the skewer by its bamboo shaft and hold it clear of external support for 0.5 s.</div><div class="tcard-smeta">52.9 pts &middot; d=3, k=3</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Release the skewer with the entire sausage inside the tray and supported by the tray floor.</div><div class="tcard-smeta">35.3 pts &middot; d=2, k=3</div></div></div></div></details></div></div>
 <div class="tcard" data-tier="DEX"><div class="tcard-body"><div class="tcard-info"><div class="tcard-top"><div class="tcard-id-group"><span class="tcard-code">S03</span></div><div class="tcard-badges"><span class="tcard-sensor">Wuji · 24×32 TacMap</span><span class="tcard-stcnt">3 stages</span></div></div><div class="tcard-title">Use a hand broom and dustpan to sweep the crumpled paper ball from the white tabletop into the dustpan.</div><p class="tcard-prompt">“Start in front of the short side of the counter. Pick up the dustpan with your left hand and the broom with your right hand. Turn around to your right and walk to the white table to the right of your initial facing direction. Sweep the white paper ball into the dustpan.”</p></div><details class="tcard-rubric"><summary><span>Stage rubric (3 stages)</span><span class="tcard-pts">100 pts</span></summary><div class="tcard-stages"><div class="tcard-stage-row"><span class="tcard-snum">S1</span><div class="tcard-sbody"><div class="tcard-scrit">Grasp the dustpan handle with the left hand and the broom handle with the right. Hold both tools clear of external support for 0.5 s.</div><div class="tcard-smeta">21.1 pts &middot; d=2, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S2</span><div class="tcard-sbody"><div class="tcard-scrit">Carry both tools to the white table and face the paper ball’s starting position for 0.3 s.</div><div class="tcard-smeta">31.6 pts &middot; d=3, k=2</div></div></div><div class="tcard-stage-row"><span class="tcard-snum">S3</span><div class="tcard-sbody"><div class="tcard-scrit">Use the broom to sweep the ball over the dustpan’s front lip. Keep both tools under control while the ball rests fully inside the pan, supported by its floor, for 0.5 s.</div><div class="tcard-smeta">47.4 pts &middot; d=3, k=3</div></div></div></div></details></div></div>
@@ -3137,8 +3124,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
           <table class="docs-table">
             <thead><tr><th>Subsystem</th><th>Specification</th></tr></thead>
             <tbody>
-              <tr><td><strong>Robot Embodiment</strong></td><td>Physical Unitree G1 (29 body DoF) + dual Unitree Dex3-1 three-finger hands (14 hand DoF = 43 actuated DoF) over Unitree SDK2 / DDS.</td></tr>
-              <tr><td><strong>Visual &amp; State Stream</strong></td><td>Head-mounted Stereolabs ZED Mini stereo RGB (<code>observation.images.ego_view</code> @ <code>30 Hz</code>) + <code>state46</code> proprioception.</td></tr>
+              <tr><td><strong>Robot Embodiment</strong></td><td>Physical Unitree G1 (29 body DoF) + dual 7-DoF Dex3-1 hands (43 DoF total).</td></tr>
+              <tr><td><strong>Visual &amp; State Stream</strong></td><td>Head-mounted Stereolabs ZED Mini stereo RGB (30 Hz) + 46-D robot proprioception.</td></tr>
               <tr><td><strong>Whole-Body Control &amp; Teleop</strong></td><td>Onboard NVIDIA GEAR-SONIC WBC; 200 demonstrations collected via 50 Hz PICO VR whole-body teleoperation (50 demos/task).</td></tr>
             </tbody>
           </table>
