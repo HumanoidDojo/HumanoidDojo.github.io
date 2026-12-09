@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261209f" />
+  <link rel="stylesheet" href="../styles.css?v=20261209g" />
 </head>
 <body class="lb-daybreak-page" data-lb-theme="night">
   <canvas id="lb-cosmos-canvas" aria-hidden="true"></canvas>
@@ -133,36 +133,26 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer lb-compact-footer">
     <div class="container lb-wide-container">
-      <div class="lb-footer-row">
-        <div class="lb-footer-brand">
-          <a class="brand-logo" href="../" aria-label="HumanoidDojo">
-            <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-dark.png">
-              <source src="../assets/HumanoidDojo-dark.webm" type="video/webm" />
-              <img src="../assets/logo-dark.png" alt="HumanoidDojo" class="brand-logo-video" />
-            </video>
-          </a>
-        </div>
-        <div class="lb-footer-cols">
-          <div class="lb-footer-col">
-            <h4>Benchmark</h4>
-            <a href="../#home-paper">Overview</a>
-            <a href="./protocol/">Integrity Protocol</a>
-            <a href="../evaluation/">Evaluation &amp; Apply</a>
-            <a href="./#main">Main Leaderboard</a>
-          </div>
-          <div class="lb-footer-col">
-            <h4>Tracks</h4>
-            <a href="./#main">HumanoidDojo-Main</a>
-            <a href="./#dex">HumanoidDojo-Dex</a>
-            <a href="./#tac">HumanoidDojo-Tac</a>
-            <a href="./#real">HumanoidDojo-Real</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 HumanoidDojo Team · Open Research Initiative across 15 Institutions</span>
+      <div class="lb-footer-bar">
+        <a class="brand-logo lb-footer-brand" href="../" aria-label="HumanoidDojo">
+          <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-dark.png">
+            <source src="../assets/HumanoidDojo-dark.webm" type="video/webm" />
+            <img src="../assets/logo-dark.png" alt="HumanoidDojo" class="brand-logo-video" />
+          </video>
+        </a>
+        <nav class="lb-footer-inline" aria-label="Footer">
+          <a href="../">Overview</a>
+          <a href="./protocol/">Protocol</a>
+          <a href="../evaluation/">Evaluation</a>
+          <span class="lb-footer-sep" aria-hidden="true">·</span>
+          <a href="./#main">Main</a>
+          <a href="./#dex">Dex</a>
+          <a href="./#tac">Tac</a>
+          <a href="./#real">Real</a>
+        </nav>
+        <span class="lb-footer-copy">© 2026 HumanoidDojo Team</span>
       </div>
     </div>
   </footer>

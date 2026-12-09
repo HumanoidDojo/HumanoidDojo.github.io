@@ -396,6 +396,32 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--accent);
 }
 
+.hero-side-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  line-height: 1;
+  background: rgba(15, 23, 42, 0.44);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+.hero-side-prev { left: 18px; }
+.hero-side-next { right: 18px; }
+.hero-side-arrow:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  border-color: #ffffff;
+  transform: translateY(-50%) scale(1.05);
+}
+
 .carousel-dots {
   display: flex;
   align-items: center;
@@ -4892,43 +4918,42 @@ body.lb-daybreak-page .back-to-top {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
 }
 
-/* Clean aligned Leaderboard footer (Logo left, Benchmark + Tracks right) */
-.lb-footer-row {
+/* Sleek single-row Apple/Linear-style Leaderboard footer */
+.site-footer.lb-compact-footer {
+  padding: 26px 0;
+}
+.lb-footer-bar {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 36px 56px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(148, 175, 220, 0.14);
+  gap: 18px 32px;
 }
 .lb-footer-brand .brand-logo-video {
-  height: 44px;
+  height: 36px;
   transform: none;
 }
-.lb-footer-cols {
+.lb-footer-inline {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 36px 88px;
+  gap: 10px 24px;
 }
-.lb-footer-col {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.lb-footer-col h4 {
-  margin: 0 0 4px;
+.lb-footer-inline a {
   font-size: 13.5px;
-  font-weight: 700;
-  color: #f8fafc;
-  letter-spacing: 0.02em;
-}
-.lb-footer-col a {
-  font-size: 13.5px;
-  color: #94a3b8;
+  font-weight: 500;
+  color: #cbd5e1;
   text-decoration: none;
   transition: color 0.15s ease;
 }
-.lb-footer-col a:hover {
+.lb-footer-inline a:hover {
   color: #f6ce7a;
+}
+.lb-footer-sep {
+  color: rgba(148, 175, 220, 0.42);
+}
+.lb-footer-copy {
+  font-size: 12.5px;
+  color: #94a3b8;
+  white-space: nowrap;
 }
