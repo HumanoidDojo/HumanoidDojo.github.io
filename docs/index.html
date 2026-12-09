@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — HumanoidDojo</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Official documentation for HumanoidDojo: installation, dataset & scene downloads, XR-1 H01/01 reproduction, policy training, and troubleshooting." />
+  <meta name="description" content="Official documentation for HumanoidDojo: installation, dataset & scene downloads, XR-1 H01 reproduction, policy training, and troubleshooting." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -345,7 +345,7 @@
         <li><a href="#overview" class="active">1. Overview</a></li>
         <li><a href="#installation">2. Installation</a></li>
         <li><a href="#assets">3. Datasets &amp; Scenes</a></li>
-        <li><a href="#xr1-reproduction">4. XR-1 H01/01 Rollout</a></li>
+        <li><a href="#xr1-reproduction">4. XR-1 H01 Rollout</a></li>
         <li><a href="#policies">5. Policy Training &amp; Eval</a></li>
         <li><a href="#configuration">6. Configuration &amp; Tasks</a></li>
         <li><a href="#faq">7. Common Issues &amp; License</a></li>
@@ -366,7 +366,7 @@
         <p>
           Complete technical reference for installing the <code>humanoiddojo</code> CLI, downloading the demonstration
           dataset and asset-only <code>scenes/v1.0/</code> OpenUSD/MuJoCo bundles, assembling Git-managed runtime code,
-          reproducing the verified XR-1 H01/01 Isaac Sim PathTracing rollout, and running isolated baseline training and inference.
+          reproducing the verified XR-1 H01 Isaac Sim PathTracing rollout, and running isolated baseline training and inference.
         </p>
       </div>
 
@@ -376,10 +376,10 @@
         <p>
           <strong>HumanoidDojo</strong> is a unified humanoid loco-manipulation benchmark covering
           <strong>56 tasks</strong>, <strong>164 verifiable stages</strong>, and <strong>2,800 demonstrations</strong>
-          across 6 real-world-inspired environments. Physics simulation runs on <strong>MuJoCo 3.3.1</strong> (500 Hz)
+          across 6 real-world-inspired environments. Physics simulation runs on <strong>MuJoCo 3.3.1</strong>
           with photorealistic rendering via <strong>NVIDIA Isaac Sim 5.1</strong> PathTracing.
           Starting with <strong>v1.0</strong>, scene bundles separate <strong>HF-hosted asset-only archives</strong> from
-          <strong>Git-managed runtime code</strong> so algorithms and scoring fixes can be updated without re-downloading multi-gigabyte assets.
+          <strong>Git-managed runtime code</strong>.
         </p>
         <div class="docs-table-wrap">
           <table class="docs-table">
@@ -420,13 +420,12 @@
       <section class="docs-section" id="installation">
         <h2>2. Installation</h2>
         <p>
-          The main <code>humanoiddojo</code> CLI requires <strong>Python 3.10+</strong> and has zero machine-learning
-          dependencies. Always keep your workspace directory separate from the cloned Git repository.
+          The main <code>humanoiddojo</code> CLI requires <strong>Python 3.10+</strong>.
         </p>
 
         <h3>System Requirements</h3>
         <ul>
-          <li><strong>CLI &amp; Manifest Verification</strong>: Linux (Ubuntu 22.04/24.04), macOS, or Windows with Python 3.10+ and Git.</li>
+          <li><strong>CLI &amp; Manifest Verification</strong>: Linux (Ubuntu 22.04/24.04) with Python 3.10+ and Git.</li>
           <li><strong>Closed-Loop Simulation &amp; Rendering</strong>: Linux x86_64, NVIDIA RTX GPU (verified on single RTX 4090), NVIDIA Driver, Docker + NVIDIA Container Toolkit, a separate host Python 3.11 environment, and Isaac Sim 5.1.0.0.</li>
         </ul>
 
@@ -450,10 +449,6 @@ python3 -m venv /path/to/workspace/cli-env
           does not create it. Follow <a href="#isaac-python-environment">Step 1 in Section 4</a> when preparing rendering.
         </div>
 
-        <div class="docs-callout">
-          <strong>Windows Users:</strong> Enable Git long paths before cloning:
-          <code>git config --global core.longpaths true</code>.
-        </div>
       </section>
 
       <!-- 3. Datasets & Scenes -->
@@ -559,7 +554,7 @@ hf download HumanoidLab/HumanoidDojo \
               </tr>
               <tr>
                 <td><code>xr1-h01-741-v1-assets.tar.gz</code></td>
-                <td>Verified XR-1 H01/01 closed-loop reproduction scene, tokenizer assets, and reference data</td>
+                <td>Verified XR-1 H01 closed-loop reproduction scene, tokenizer assets, and reference data</td>
                 <td>419 · 644.3 MiB</td>
                 <td><code>e414d757f7e6a8ae</code></td>
               </tr>
@@ -628,12 +623,12 @@ sha256sum -c SHA256SUMS</code></pre>
         </p>
       </section>
 
-      <!-- 4. XR-1 H01/01 Reproduction -->
+      <!-- 4. XR-1 H01 Reproduction -->
       <section class="docs-section" id="xr1-reproduction">
-        <h2>4. XR-1 H01/01 Closed-Loop Reproduction</h2>
+        <h2>4. XR-1 H01 Closed-Loop Reproduction</h2>
         <p>
           The <code>portable/xr1_h01/</code> directory provides a turnkey reproduction entry for Apartment
-          <strong>H01 (Pick up tabletop cardboard box, frozen initial state 01)</strong> using MuJoCo 3.3.1 physics
+          <strong>H01</strong> using MuJoCo 3.3.1 physics
           and Isaac Sim 5.1 PathTracing rendering, verified on a single RTX 4090.
         </p>
         <div class="docs-callout">
@@ -731,7 +726,7 @@ python3 -I -B install.py \
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># 1. Preflight check (no policy checkpoint or Isaac Sim required; verifies frozen H01/01 start)
+          <pre><code># 1. Preflight check (no policy checkpoint or Isaac Sim required; verifies frozen H01 start)
 python3 -I -B run.py \
   --workspace /absolute/workspaces/xr1-h01 \
   --preflight-only
@@ -855,7 +850,7 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
           (synchronized in Dec 8, 2026 validation release) to guarantee comparability:
         </p>
         <ul>
-          <li><strong>Control &amp; Physics</strong>: 50 Hz policy control, 500 Hz MuJoCo 3.3.1 physics (with replay clipping fix), 2.0 s initial standing stabilization, 180 s scoring horizon, five-finger first-frame warmup, validated S04 fixed initial states, and updated H03/O04 final scoring rules.</li>
+          <li><strong>Control &amp; Physics</strong>: Model-specific policy action timebases (Psi0: 30 Hz actions mapped to the 50 Hz low-level control loop; XR-1: 50 Hz actions), MuJoCo 3.3.1 physics (with replay clipping fix), 2.0 s initial standing stabilization, 180 s scoring horizon, five-finger first-frame warmup, validated S04 fixed initial states, and updated H03/O04 final scoring rules.</li>
           <li><strong>Visual Observations &amp; Visibility</strong>: 640×480 RGB camera, 50° downward pitch, 70° vertical FOV, verified NVIDIA Isaac Sim 5.1 PathTracing 4 spp with OptiX denoiser (ISO 64, f/5, 1/50 s, auto-exposure &amp; DoF disabled), per-task visibility rules, and unchanged 741 visual assets for Office, Retail, and Factory (<a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/SCENE-VISUALS.md" target="_blank" rel="noopener">SCENE-VISUALS.md</a>).</li>
           <li><strong>Task Catalog &amp; Release Notes</strong>: Browse all 56 tasks, stage-wise scoring predicates, and real-world protocols on the interactive <a href="../evaluation/">Evaluation Protocol Page →</a>, or inspect the detailed <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/LOCAL-CHANGES-20261208.md" target="_blank" rel="noopener">Dec 8 runtime &amp; scoring update notes</a> and aligned HF prompts in GitHub.</li>
         </ul>
@@ -867,7 +862,6 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
         <ul>
           <li><strong><code>python3.11: command not found</code> or missing <code>isaac-env/bin/python</code></strong>: The host Python 3.11 interpreter or its environment has not been created. Follow the <a href="#isaac-python-environment">Python 3.11 environment setup in Section 4</a>; Conda is an alternative when the interpreter is missing. Complete environment creation before running pip. The CLI environment and Docker images are separate and successful Docker builds do not need repeating.</li>
           <li><strong>Extracted scene archive missing scripts</strong>: Scene archives under <code>scenes/v1.0/</code> are asset-only. Run <code>tools/assemble_scene_bundle.py</code> (or <code>portable/xr1_h01/install.py</code>) from your GitHub checkout to combine assets with runtime code.</li>
-          <li><strong>Windows <code>Filename too long</code> during clone</strong>: Run <code>git config --global core.longpaths true</code> before cloning <code>HumanoidDojo-Benchmark</code>.</li>
           <li><strong>Output directory rejected by CLI</strong>: All CLI commands require an <strong>absolute path</strong> located <strong>outside</strong> the Git repository to keep repository integrity checks clean.</li>
           <li><strong>Isaac Sim EULA prompt</strong>: The launcher automatically sets <code>OMNI_KIT_ACCEPT_EULA=YES</code>. Always pass the virtual environment Python binary path directly without resolving symlinks to system Python.</li>
           <li><strong>Contributing &amp; Issue Reports</strong>: Follow <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> and submit bug reports or leaderboard inquiries via <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues" target="_blank" rel="noopener">GitHub Issues</a>.</li>
@@ -912,15 +906,51 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
     // Sidebar scroll-spy
     const sections = Array.from(document.querySelectorAll('.docs-section'));
     const tocLinks = Array.from(document.querySelectorAll('#docs-toc a'));
+    let navigationTarget = null;
+    const setCurrentSection = id => {
+      tocLinks.forEach(link => {
+        const active = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
     const onScroll = () => {
+      // Preserve the selected link while its anchor scrolls into view.
+      if (navigationTarget) {
+        setCurrentSection(navigationTarget);
+        return;
+      }
       let current = sections[0]?.id;
       for (const sec of sections) {
         if (sec.getBoundingClientRect().top <= 130) current = sec.id;
       }
-      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+      // The last section can be too short to reach the header offset.
+      if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1]?.id;
+      }
+      setCurrentSection(current);
     };
+    tocLinks.forEach(link => link.addEventListener('click', () => {
+      navigationTarget = link.hash.slice(1);
+      setCurrentSection(navigationTarget);
+    }));
+    const onHashChange = () => {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      navigationTarget = target?.closest('.docs-section')?.id || null;
+      onScroll();
+    };
+    const onManualScroll = () => {
+      navigationTarget = null;
+      onScroll();
+    };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type => {
+      window.addEventListener(type, onManualScroll, { passive: true });
+    });
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('hashchange', onHashChange);
+    onHashChange();
   </script>
 </body>
 </html>
