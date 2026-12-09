@@ -531,7 +531,7 @@
         <p>
           Complete technical guide for installing the benchmark CLI, assembling <code>scenes/v1.0/</code> OpenUSD/MuJoCo
           environments, sourcing official upstream policy base weights, reproducing closed-loop evaluation, and exploring
-          all four benchmark suites — <strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, and <strong>Real</strong>.
+          all four benchmarks — <strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, and <strong>Real</strong>.
         </p>
       </div>
 
@@ -977,7 +977,7 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
 ├── resources/controller-acquisition.json # Official SONIC / GR00T-WBC / SIMPLE URLs + SHA-256
 ├── runtime/scene-bundles/              # Git-managed simulation, tactile &amp; scoring code
 ├── policies/&lt;MODEL&gt;/README.md          # Per-policy recipes &amp; upstream weight notes
-└── portable/xr1_h01/                   # Turnkey H01/01 closed-loop Docker &amp; replay entry
+└── portable/xr1_h01/                   # Turnkey H01 closed-loop Docker &amp; replay entry
 
 /absolute/workspaces/&lt;bundle&gt;/          # External writable workspace (outside Git repo)
 ├── INSTALL.json                        # Verified archive &amp; runtime SHA-256 seal
@@ -994,10 +994,10 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
       <section class="docs-section" id="quick-evaluation">
         <span class="docs-anchor-alias" id="xr1-reproduction"></span>
         <div class="docs-part-label">Usage</div>
-        <h2>Quick Evaluation (XR-1 H01/01 Closed-Loop)</h2>
+        <h2>Quick Evaluation (XR-1 H01 Closed-Loop)</h2>
         <p>
           The <code>portable/xr1_h01/</code> directory provides a self-contained closed-loop evaluation entry for
-          Apartment <strong>H01 (Lift a cardboard box, frozen start 01)</strong> using MuJoCo 3.3.1 physics and
+          Apartment <strong>H01</strong> using MuJoCo 3.3.1 physics and
           Isaac Sim 5.1 PathTracing rendering, verified on a single RTX 4090.
         </p>
         <div class="docs-callout">
@@ -1037,7 +1037,7 @@ python3 -I -B install.py   --archive /absolute/downloads/xr1-h01/xr1-h01-741-v1-
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># 1. Preflight check (no policy checkpoint or Isaac Sim required; verifies frozen H01/01 start)
+          <pre><code># 1. Preflight check (no policy checkpoint or Isaac Sim required; verifies frozen H01 start)
 python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --preflight-only
 
 # 2. Full closed-loop rollout with your fine-tuned XR-1 checkpoint
