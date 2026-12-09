@@ -264,19 +264,39 @@
 
   function updateLockResetPill() {
     const pill = $('#dawn-lock-reset');
-    if (!pill) return;
-    if (state.lockedModel) {
-      const m = state.track === 'real' ? 'score' : state.rankBy;
-      const val = Number(state.lockedModel[m] ?? state.lockedModel.score ?? 0);
-      const top = getTrackTopScore(state.track, m);
-      pill.textContent = `${state.lockedModel.model} ×`;
-      pill.hidden = false;
-    } else {
-      pill.hidden = true;
+    if (pill) {
+      if (state.lockedModel) {
+        pill.textContent = `${state.lockedModel.model} ×`;
+        pill.hidden = false;
+      } else {
+        pill.hidden = true;
+      }
     }
     $$('tr[data-row-id]').forEach(tr => {
       tr.classList.toggle('is-locked', Boolean(state.lockedModel && tr.dataset.rowId === state.lockedModel.id));
     });
+  }
+
+  function initLeaderboardLiveClock() {
+    const el = $('#lb-live-clock-text');
+    if (!el) return;
+    const MONTHS = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const pad2 = n => String(n).padStart(2, '0');
+    const render = () => {
+      const nowUtc8 = new Date(Date.now() + 8 * 3600 * 1000);
+      const mon = MONTHS[nowUtc8.getUTCMonth()];
+      const day = nowUtc8.getUTCDate();
+      const yr = nowUtc8.getUTCFullYear();
+      const hh = pad2(nowUtc8.getUTCHours());
+      const mm = pad2(nowUtc8.getUTCMinutes());
+      const ss = pad2(nowUtc8.getUTCSeconds());
+      el.textContent = `${mon} ${day}, ${yr} · ${hh}:${mm}:${ss} (UTC+8)`;
+    };
+    render();
+    setInterval(render, 1000);
   }
 
   function toggleLockedModel(row, track) {
@@ -1618,5 +1638,6 @@
       $('#mobile-menu-btn').addEventListener('click', () => drawer.classList.toggle('open'));
       $$('a', drawer).forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
     }
+    initLeaderboardLiveClock();
   });
 })();

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261209o" />
+  <link rel="stylesheet" href="../styles.css?v=20261209p" />
 </head>
 <body class="lb-daybreak-page" data-lb-theme="night">
   <canvas id="lb-cosmos-canvas" aria-hidden="true"></canvas>
@@ -85,6 +85,10 @@
               <section class="lb-news-card" aria-label="Leaderboard News">
                 <div class="lb-news-head">
                   <h2 class="lb-news-title">News</h2>
+                  <div class="lb-live-clock" id="lb-live-clock" aria-live="off">
+                    <span class="lb-live-dot" aria-hidden="true"></span>
+                    <span id="lb-live-clock-text">December 9, 2026 (UTC+8)</span>
+                  </div>
                 </div>
                 <div class="lb-news-scroll" id="lb-news-list"></div>
               </section>
@@ -100,7 +104,6 @@
                   <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real</button>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <button id="dawn-lock-reset" class="dawn-lock-pill" type="button" hidden></button>
                   <div class="lb-seg" id="frontier-tac-hand" aria-label="Tac hand embodiment" hidden>
                     <button class="active" data-frontier-hand="dex3" type="button">Dex3-1</button>
                     <button data-frontier-hand="wuji" type="button">Wuji Hand</button>
@@ -180,7 +183,7 @@
   <script src="../dojo-bot.js?v=20261209a"></script>
   <script src="../data.js?v=20261209o"></script>
   <script src="../daybreak-2d.js?v=20261209m"></script>
-  <script src="../app.js?v=20261209o"></script>
+  <script src="../app.js?v=20261209p"></script>
   <script src="../scroll-fx.js?v=20261209a"></script>
 </body>
 </html>

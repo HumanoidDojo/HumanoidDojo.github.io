@@ -4776,10 +4776,35 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   padding-bottom: 10px;
   margin-bottom: 10px;
   border-bottom: 1px solid rgba(148, 175, 220, 0.14);
+}
+.lb-live-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono), Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #cbd5e1;
+}
+.lb-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f6ce7a;
+  box-shadow: 0 0 8px rgba(246, 206, 128, 0.72);
+  flex-shrink: 0;
+  animation: lbClockPulse 2.4s ease-in-out infinite;
+}
+@keyframes lbClockPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.86); }
 }
 .lb-news-title {
   margin: 0;
