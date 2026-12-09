@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluation Integrity and Anti-Gaming Protocols — HumanoidDojo Leaderboard</title>
+  <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+  <meta name="description" content="Official evaluation integrity, anti-gaming, artifact verification, and Agent Track protocols for the HumanoidDojo Leaderboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css?v=20261209a" />
+  <style>
+    .protocol-hero {
+      padding-top: 112px;
+      padding-bottom: 72px;
+    }
+    .protocol-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .protocol-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .protocol-back:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateX(-2px);
+    }
+    .protocol-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft);
+    }
+    .protocol-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+    .protocol-layout {
+      display: grid;
+      grid-template-columns: 228px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+      margin-top: 28px;
+    }
+    .protocol-toc {
+      position: sticky;
+      top: 104px;
+    }
+    .protocol-toc-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--soft);
+      padding-left: 12px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .protocol-toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-left: 1px solid var(--line);
+    }
+    .protocol-toc-link {
+      display: block;
+      padding: 7px 10px 7px 13px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .protocol-toc-link.is-sub {
+      padding-left: 24px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--soft);
+    }
+    .protocol-toc-link:hover {
+      color: var(--text);
+    }
+    .protocol-toc-link.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 700;
+    }
+    .protocol-doc {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 34px 40px 40px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+    }
+    .protocol-callout {
+      padding: 16px 20px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      margin: 0 0 24px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .protocol-callout strong {
+      color: var(--text);
+    }
+    .protocol-callout.is-warn {
+      border-left-color: #d97706;
+      background: #fffbeb;
+      border-color: rgba(217, 119, 6, 0.24);
+    }
+    .protocol-section {
+      scroll-margin-top: 104px;
+      padding-top: 26px;
+      margin-top: 26px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .protocol-section:first-of-type {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+    .protocol-section h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .protocol-subsection {
+      scroll-margin-top: 104px;
+      margin-top: 22px;
+    }
+    .protocol-subsection h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .protocol-doc p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .protocol-doc p strong,
+    .protocol-list li strong {
+      color: var(--text);
+    }
+    .protocol-doc code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      color: var(--text);
+    }
+    .protocol-list {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14.25px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .protocol-formula {
+      margin: 14px 0 18px;
+      padding: 13px 18px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text);
+      overflow-x: auto;
+    }
+    .protocol-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .protocol-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.25px;
+    }
+    .protocol-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--soft);
+    }
+    .protocol-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      color: var(--muted);
+      line-height: 1.55;
+      vertical-align: top;
+    }
+    .protocol-table tr:last-child td {
+      border-bottom: none;
+    }
+    .protocol-status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .protocol-status-card {
+      padding: 15px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .protocol-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+    .protocol-badge.is-pending {
+      background: rgba(217, 119, 6, 0.12);
+      color: #b45309;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+    .protocol-badge.is-verified {
+      background: rgba(22, 163, 74, 0.12);
+      color: #15803d;
+      border: 1px solid rgba(22, 163, 74, 0.28);
+    }
+    .protocol-footer-cta {
+      margin-top: 28px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    @media (max-width: 960px) {
+      .protocol-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .protocol-toc {
+        position: static;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+      }
+      .protocol-doc {
+        padding: 24px 20px 28px;
+      }
+      .protocol-status-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Site Navbar -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-bar" aria-label="Site">
+      <a class="brand-logo" href="../../" aria-label="HumanoidDojo Home">
+        <video class="brand-logo-video" autoplay loop muted playsinline poster="../../assets/logo-light.png">
+          <source src="../../assets/HumanoidDojo-light.webm" type="video/webm" />
+          <img src="../../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+        </video>
+      </a>
+
+      <div class="nav-center">
+        <a class="nav-link" href="../../">Home</a>
+        <a class="nav-link" href="../../docs/">Docs</a>
+        <a class="nav-link active" href="../">Leaderboard</a>
+        <a class="nav-link" href="../../evaluation/">Evaluation</a>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">Code</a>
+        <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues" target="_blank" rel="noopener">Community</a>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">☰</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="../../">Home</a>
+    <a href="../../docs/">Docs</a>
+    <a href="../">Leaderboard</a>
+    <a href="../../evaluation/">Evaluation</a>
+    <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">Code ↗</a>
+    <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues" target="_blank" rel="noopener">Community ↗</a>
+  </div>
+
+  <main>
+    <section class="section protocol-hero">
+      <div class="container">
+        <div class="protocol-toolbar">
+          <a class="protocol-back" href="../">← Leaderboard</a>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="outline-cta" href="../../docs/#submission" style="padding:6px 14px;font-size:12.5px;">Submission CLI Guide →</a>
+            <a class="primary-cta" href="../../evaluation/#apply-eval" style="padding:7px 16px;font-size:12.5px;">Apply for Evaluation →</a>
+          </div>
+        </div>
+
+        <div class="protocol-meta">
+          <span class="protocol-kicker">Protocol</span>
+          <span>Updated 2026.12.09</span>
+          <span>·</span>
+          <span>Canonical Governance Specification</span>
+        </div>
+
+        <h1 class="paper-main-title" style="margin-bottom:10px;">Evaluation Integrity and Anti-Gaming Protocols</h1>
+        <p class="section-subtitle" style="max-width:78ch;">
+          How policy submissions are evaluated, audited, verified, and published on the official HumanoidDojo leaderboard across <strong>HumanoidDojo-Main</strong>, <strong>HumanoidDojo-Dex</strong>, <strong>HumanoidDojo-Tac</strong>, and the <strong>Agent Track</strong>.
+        </p>
+
+        <div class="protocol-layout">
+          <aside class="protocol-toc" aria-label="Protocol contents">
+            <div class="protocol-toc-title">On this page</div>
+            <nav class="protocol-toc-list" id="protocol-toc-nav">
+              <a class="protocol-toc-link active" href="#protocol-overview" data-ptoc="protocol-overview">Overview &amp; Governance</a>
+              <a class="protocol-toc-link" href="#what-to-submit" data-ptoc="what-to-submit">What to Submit</a>
+              <a class="protocol-toc-link" href="#publication-details" data-ptoc="publication-details">Publication Details</a>
+              <a class="protocol-toc-link is-sub" href="#sim-slots-controllers" data-ptoc="sim-slots-controllers">Frozen Slots &amp; Controllers</a>
+              <a class="protocol-toc-link is-sub" href="#sensory-anti-gaming" data-ptoc="sensory-anti-gaming">Sensory &amp; Anti-Overfitting</a>
+              <a class="protocol-toc-link is-sub" href="#trajectory-verification" data-ptoc="trajectory-verification">Trajectory &amp; Perturbation Audit</a>
+              <a class="protocol-toc-link is-sub" href="#open-source-artifacts" data-ptoc="open-source-artifacts">Open-Source Artifacts</a>
+              <a class="protocol-toc-link is-sub" href="#model-eligibility" data-ptoc="model-eligibility">Eligibility &amp; Review</a>
+              <a class="protocol-toc-link" href="#agent-track-rules" data-ptoc="agent-track-rules">Agent Track Rules</a>
+              <a class="protocol-toc-link is-sub" href="#agent-instructions" data-ptoc="agent-instructions">1. Task Instructions</a>
+              <a class="protocol-toc-link is-sub" href="#agent-control-contract" data-ptoc="agent-control-contract">2. Control Contract</a>
+              <a class="protocol-toc-link is-sub" href="#agent-budget-experience" data-ptoc="agent-budget-experience">3. Experience &amp; Budgets</a>
+              <a class="protocol-toc-link is-sub" href="#agent-api-logs" data-ptoc="agent-api-logs">4. API Pinning &amp; Logs</a>
+              <a class="protocol-toc-link is-sub" href="#agent-star-marker" data-ptoc="agent-star-marker">5. Deviation Marker (*)</a>
+            </nav>
+          </aside>
+
+          <article class="protocol-doc" aria-label="Evaluation Integrity and Anti-Gaming Protocols">
+            <!-- Overview & Governance -->
+            <section class="protocol-section" id="protocol-overview">
+              <div class="protocol-callout">
+                <strong>Leaderboard Governance.</strong> To ensure fair, transparent, and independent benchmarking, the HumanoidDojo leaderboard is maintained as a non-commercial academic initiative across <strong>15 partner institutions</strong> without commercial funding, paid ranking placement, or corporate sponsorship.
+              </div>
+
+              <h2>Overview &amp; Verification Lifecycle</h2>
+              <p>
+                Although HumanoidDojo open-sources its MuJoCo <code>3.3.1</code> physics scenes, NVIDIA Isaac Sim <code>5.1</code> rendering pipeline, and deterministic stage-scoring engine (<code>extensions/scoring/score.py</code>), official leaderboard publication requires a standardized verification protocol to guarantee fairness, scientific reproducibility, and community supervision.
+              </p>
+              <p>
+                Public community submissions are open across all three reproducible simulation suites—<strong>HumanoidDojo-Main</strong> (40 tasks, 129 stages), <strong>HumanoidDojo-Dex</strong> (4 Store tasks, 12 stages with the 20-DoF Wuji Hand v1), and <strong>HumanoidDojo-Tac</strong> (8 tactile tasks, 23 stages with contact-depth TacMaps). <strong>HumanoidDojo-Real</strong> (physical Unitree G1) is maintained as an internal hardware reference benchmark and does not accept external remote submissions.
+              </p>
+
+              <div class="protocol-status-grid">
+                <div class="protocol-status-card">
+                  <div class="protocol-badge is-pending">● Pending Verification</div>
+                  <p style="margin:0;font-size:13.25px;">
+                    Assigned when a submission passes initial schema validation and enters official audit, prior to complete 3-day open-source artifact release, trajectory re-scoring, and perturbation verification.
+                  </p>
+                </div>
+                <div class="protocol-status-card">
+                  <div class="protocol-badge is-verified">✓ Officially Verified</div>
+                  <p style="margin:0;font-size:13.25px;">
+                    Granted only after independent trajectory re-scoring, container reproduction / perturbation checks, rollout video review, and complete public artifact verification pass review.
+                  </p>
+                </div>
+              </div>
+
+              <p>
+                Researchers may freely use HumanoidDojo for private local development without releasing code or checkpoints. Once a team applies for official leaderboard listing, verification is granted only after all five requirements below are met:
+              </p>
+              <ol class="protocol-list">
+                <li><strong>Complete 20-Slot Suite Evaluation:</strong> The policy is evaluated across all <strong>20 frozen initial-state slots (<code>01</code>–<code>20</code>) per task</strong> in the target simulation suite(s) under master seed <code>20261201</code>, <code>2.0 s</code> physics settle window, and <code>180 s</code> episode timeout.</li>
+                <li><strong>Standardized Physics, Rendering &amp; Whole-Body Control:</strong> Rollouts run on the canonical MuJoCo <code>3.3.1</code> + Isaac Sim <code>5.1</code> dual-engine runtime using the frozen <strong>NVIDIA GEAR-SONIC</strong> whole-body controller (or explicit IK + <code>command36</code> + decoupled <strong>GR00T WBC</strong> under the Agent Track).</li>
+                <li><strong>Independent Trajectory &amp; Perturbation Audit:</strong> Raw <code>50 Hz</code> kinematic trajectories (<code>states.npz</code> and <code>outcome.json</code>) reproduce reported stage completions under <code>extensions/scoring/score.py</code>, and deployable policies pass auxiliary perturbation consistency checks.</li>
+                <li><strong>Three-Day Open-Source Artifact Release:</strong> Within <strong>three (3) days</strong> of leaderboard listing, the team publicly releases deployment/training code, exact configurations, and self-hosted fine-tuned checkpoint URLs with <code>SHA256SUMS</code> (subject only to the third-party closed-source API model exception below).</li>
+                <li><strong>Public Rollout Video Inspection:</strong> Representative rollout clips (deterministically selected per task) pass <code>eval_data/validate.py --require-ffprobe</code> and are published for community inspection.</li>
+              </ol>
+            </section>
+
+            <!-- What to Submit -->
+            <section class="protocol-section" id="what-to-submit">
+              <h2>What to Submit for Evaluation</h2>
+              <p>
+                Prepare and validate your verification bundle locally before opening an application through the <a href="../../evaluation/#apply-eval" style="color:var(--accent);font-weight:600;">Evaluation Portal</a> or submitting a <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues/new?template=policy_submission.yml" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Policy Submission Issue</a>:
+              </p>
+              <ul class="protocol-list">
+                <li><strong>Deployable Policy Adapter &amp; Self-Hosted Checkpoints:</strong> Inference adapter code implementing one of HumanoidDojo's standardized IPC contracts (<code>/exchange/policy.sock</code> Unix domain socket, <code>g1-policy-v1</code> ZeroMQ server, or <code>/policy-ipc/</code> file exchange), together with self-hosted fine-tuned checkpoint download URLs and exact <code>SHA256SUMS</code> (compatible with <code>--allow-custom-checkpoint</code>). For closed-source foundation models accessed via API, provide callable evaluation instructions and the API disclosures specified under <a href="#open-source-artifacts" style="color:var(--accent);">Open-Source Artifacts</a> instead of proprietary weights.</li>
+                <li><strong>Machine-Validated Summary JSONs &amp; Rollout MP4s:</strong> Per-track metrics files reporting binary <strong>Success Rate (<code>SR</code>)</strong> and stage-weighted <strong>Progress Score (<code>PS</code>)</strong> across all tasks and stages, accompanied by H.264 <code>yuv420p</code> faststart MP4 clips (<code>&lt;= 1.5 MB</code> each) that pass <code>python3 eval_data/validate.py --submission &lt;path.json&gt; --require-ffprobe</code> with zero errors.</li>
+                <li><strong>Raw 50 Hz Trajectory Archives:</strong> Episode <code>states.npz</code> and <code>outcome.json</code> outputs enabling deterministic re-scoring via <code>extensions/scoring/score.py</code> and visual inspection via <code>mujoco_replay.py</code>.</li>
+                <li><strong>Approach Taxonomy &amp; Three-Day Release Commitment:</strong> A concise technical summary classifying the policy as <code>VLA</code>, <code>WAM</code>, <code>IL</code>, or <code>Agent</code> (combinations permitted) and confirming public release of all required artifacts within three days of leaderboard listing. If required artifacts remain unavailable after the deadline, the HumanoidDojo committee reserves the right to remove the pending entry.</li>
+              </ul>
+            </section>
+
+            <!-- Publication Details -->
+            <section class="protocol-section" id="publication-details">
+              <h2>Leaderboard Publication Details</h2>
+              <p>
+                Teams are encouraged to release preprints or technical reports on arXiv without waiting for official verification queues to complete; manuscripts should clearly distinguish local reproduction metrics from officially verified HumanoidDojo leaderboard listings. Publishing a paper does not waive artifact verification, and the three-day artifact deadline starts upon leaderboard listing.
+              </p>
+
+              <div class="protocol-subsection" id="sim-slots-controllers">
+                <h3>Simulation Protocol, Frozen Slots &amp; Dual Metrics</h3>
+                <p>
+                  Every simulation task provides <strong>50 teleoperation demonstrations</strong> for training (<code>HumanoidLab/HumanoidDojo</code>) and <strong>20 held-out frozen initial-state slots (<code>01</code>–<code>20</code>)</strong> generated under master seed <code>20261201</code> for evaluation. Modifying scene USD/MJCF geometry, object masses, friction coefficients, lighting rigs, camera intrinsics/extrinsics (<code>640×480</code> <code>guobench_ego</code>, including the <code>35°</code> downward pitch on Retail scenes and <code>32</code>-frame RTX warmup on Wuji scenes), or controller gains is prohibited.
+                </p>
+                <div class="protocol-table-wrap">
+                  <table class="protocol-table">
+                    <thead>
+                      <tr>
+                        <th>Suite</th>
+                        <th>Tasks / Stages</th>
+                        <th>Physics &amp; Renderer</th>
+                        <th>Embodiment &amp; Sensory Contract</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>HumanoidDojo-Main</strong></td>
+                        <td>40 tasks · 129 stages<br>(800 rollouts)</td>
+                        <td>MuJoCo <code>500 Hz</code> · Policy <code>50 Hz</code><br>Isaac Sim <code>PathTracing</code></td>
+                        <td>Unitree G1 + 7-DoF Dex3-1 (<code>state46</code> → <code>action78</code> via frozen SONIC WBC, or IK + <code>command36</code> for Agents); <code>640×480</code> ego RGB.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>HumanoidDojo-Dex</strong></td>
+                        <td>4 Store tasks · 12 stages<br>(80 rollouts)</td>
+                        <td>MuJoCo <code>1000 Hz</code> · Policy <code>50 Hz</code><br>Isaac Sim <code>RaytracedLighting</code></td>
+                        <td>Unitree G1 + 20-DoF five-finger Wuji Hand v1 (<code>state72</code> → <code>action104</code> via frozen SONIC WBC); <code>640×480</code> ego RGB.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>HumanoidDojo-Tac</strong></td>
+                        <td>8 tasks · 23 stages<br>(4 Dex3-1 + 4 Wuji)</td>
+                        <td>Suite-matched (<code>500 Hz</code> Dex3-1 / <code>1000 Hz</code> Wuji)</td>
+                        <td>Adds simulated contact-depth <strong>TacMaps</strong>: <code>3×11</code> per finger on Dex3-1 and <code>[2, 1, 24, 32]</code> on Wuji Hand.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  All suites report both binary task <strong>Success Rate (<code>SR</code>)</strong> (<code>100%</code> only when every stage predicate succeeds sequentially within <code>180 s</code> without robot fall or safety violation) and stage-weighted <strong>Progress Score (<code>PS</code>)</strong> weighted by intrinsic stage difficulty <em>d<sub>i</sub></em> and horizon criticality <em>k<sub>i</sub></em>:
+                </p>
+                <div class="protocol-formula">
+                  PS = [ &sum;<sub>i=1</sub><sup>K</sup> <em>s<sub>i</sub></em> &middot; (<em>d<sub>i</sub></em> &middot; <em>k<sub>i</sub></em>) &nbsp;/&nbsp; &sum;<sub>i=1</sub><sup>K</sup> (<em>d<sub>i</sub></em> &middot; <em>k<sub>i</sub></em>) ] &times; 100
+                </div>
+                <p>
+                  <strong>Single Fixed System Rule:</strong> Each leaderboard entry must represent one coherent, fixed system using identical inference code and a unified checkpoint architecture across all tasks in a suite. Per-task policy routers or oracle switches that dispatch different model families or hand-picked checkpoints per task are not accepted as a single generalist entry.
+                </p>
+              </div>
+
+              <div class="protocol-subsection" id="sensory-anti-gaming">
+                <h3>Sensory Boundaries &amp; Prohibition on Rollout-Feedback Tuning</h3>
+                <p>
+                  <strong>Strict Sensory Boundary:</strong> Policies may access only rendered <code>guobench_ego</code> RGB frames, permitted robot joint/IMU proprioception, the canonical task language prompt, and—solely in <code>HumanoidDojo-Tac</code>—simulated contact-depth TacMaps. Reading privileged MuJoCo simulator state (ground-truth object poses, velocities, contact forces, internal stage predicates, or USD/MJCF scene-graph attributes) at test time constitutes benchmark gaming and results in immediate disqualification.
+                </p>
+                <div class="protocol-callout is-warn">
+                  <strong>Strict Ban on Iterative Optimization over Evaluation Rollouts.</strong> Across all tracks—including VLA, WAM, IL, and the Agent Track—rollout rewards, stage scores, failure traces, or execution records obtained from the 20 frozen evaluation slots must <strong>never</strong> be used for reinforcement learning, hyperparameter tuning, checkpoint selection, prompt engineering, or tool/skill-library refinement.
+                </div>
+                <p>
+                  Training or fine-tuning policies on the published 50-episode demonstration dataset (<code>HumanoidLab/HumanoidDojo</code>) prior to evaluation is standard and permitted. Likewise, episode-local replanning and explicitly bounded within-task experience retrieval permitted under Section 3 of the <a href="#agent-track-rules" style="color:var(--accent);">Agent Track Rules</a> do not constitute prohibited cross-run tuning, provided the underlying system, prompts, tools, and model weights remain completely frozen.
+                </p>
+                <p>
+                  <strong>Deterministic Video Selection (No Cherry-Picking):</strong> Submitted task rollout videos must correspond to the evaluation episode whose Progress Score <code>PS</code> is closest to that task's 20-episode mean <code>PS</code> (breaking ties by lowest slot index <code>01</code>–<code>20</code>), rather than cherry-picking isolated lucky rollouts.
+                </p>
+              </div>
+
+              <div class="protocol-subsection" id="trajectory-verification">
+                <h3>Trajectory Re-Scoring &amp; Perturbation Consistency Audit</h3>
+                <p>
+                  Reported scores on the official leaderboard are verified machine-computed outputs, never unverified self-reports. During review, the HumanoidDojo team deterministically re-scores submitted <code>states.npz</code> archives with <code>extensions/scoring/score.py</code> and inspects physical plausibility via <code>mujoco_replay.py</code>.
+                </p>
+                <p>
+                  To detect overfitting, slot memorization, or open-loop trajectory scripting on the 20 public evaluation slots, submitted deployable policy containers may also be audited under <strong>held-out perturbation verification</strong> (bounded initial pose, object placement, and lighting jitter within task tolerances). Submissions exhibiting anomalous performance collapse under held-out perturbations relative to released slots will not receive verified status.
+                </p>
+              </div>
+
+              <div class="protocol-subsection" id="open-source-artifacts">
+                <h3>Open-Source Artifact Policy &amp; External Weights Compliance</h3>
+                <p>
+                  Within <strong>three (3) days</strong> of leaderboard listing, teams must publicly release a complete reproduction package containing:
+                </p>
+                <ul class="protocol-list">
+                  <li>Training / fine-tuning scripts and inference adapter code compatible with the HumanoidDojo runner;</li>
+                  <li>Self-hosted fine-tuned policy checkpoints and exact <code>SHA256SUMS</code> (in accordance with HumanoidDojo's <strong>External Weights Compliance Policy</strong>, HumanoidDojo never mirrors third-party pretrained base weights; teams host their own fine-tuned weights and link official upstream repositories for base models);</li>
+                  <li>Complete configuration files, normalization statistics, and environment/container lockfiles;</li>
+                  <li>Step-by-step model loading and closed-loop evaluation commands.</li>
+                </ul>
+                <p>
+                  <strong>Third-Party Closed-Source API Exception:</strong> Submissions built on proprietary foundation models accessed via commercial APIs (including Agent Track entries) are not required to release third-party proprietary weights. Instead, within the same three-day window, teams must publicly release their complete harness code, system prompts, prompt templates, IK/WBC wrappers, tool schemas, and full API metadata disclosures: provider name, exact model identifier, pinned snapshot/version (or evaluation dates and response-version metadata where provider pinning is unsupported, together with version-change monitoring logs), reasoning-effort level, and sampling parameters. Changing models mid-evaluation is prohibited, and API keys or credentials must never be published.
+                </p>
+              </div>
+
+              <div class="protocol-subsection" id="model-eligibility">
+                <h3>Model Eligibility, Taxonomy &amp; Pre-Submission Consultation</h3>
+                <p>
+                  <strong>Action-Source Classification Rule:</strong> Policies are classified by the <strong>actual test-time source of executed action decisions</strong>, not by wrapper naming. If continuous joint/WBC targets are predicted end-to-end from sensory inputs by a learned neural policy, the system is classified under <code>VLA</code>, <code>WAM</code>, or <code>IL</code>—even if a VLM predicts high-level subtask stages during training or inference (e.g., a VLM stage predictor conditioning a VLA action decoder is classified as <code>VLM + VLA</code>, not <code>Agent</code>). If executed motions are synthesized through symbolic tool calls, explicit IK programs, or action plans orchestrated at test time by a reasoning model, the submission is classified as <code>Agent</code> and must satisfy the <a href="#agent-track-rules" style="color:var(--accent);">Agent Track Rules</a>.
+                </p>
+                <p>
+                  To prevent ranking manipulation via trivial hyperparameter sweeps or minimally differentiated duplicates, official verified listings must satisfy <strong>at least one of Criteria 1–2</strong> and <strong>must satisfy Criterion 3</strong>:
+                </p>
+                <ol class="protocol-list">
+                  <li><strong>Architectural or Methodological Innovation:</strong> Clear, substantive contribution in model architecture, world-action representation, multimodal/tactile fusion, whole-body coordination, or agentic planning/execution beyond trivial module stacking.</li>
+                  <li><strong>Distinct Data or Pre-Training Methodology:</strong> Materially novel data curation, cross-embodiment supervision, or pre-training formulation supported by rigorous empirical ablation.</li>
+                  <li><strong>Research Disclosure &amp; Paper Commitment:</strong> Either a publicly available research paper / technical report documenting technical rationale and ablations, or a concrete timeline commitment to release one.</li>
+                </ol>
+                <p>
+                  <strong>Pre-Submission Consultation:</strong> Before running large-scale evaluations on non-standard architectures or hybrid harnesses, please consult the HumanoidDojo maintainers at <a href="mailto:xsuo0919@gmail.com" style="color:var(--accent);font-weight:600;">xsuo0919@gmail.com</a> (or via <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/issues" target="_blank" rel="noopener" style="color:var(--accent);">GitHub Issues</a>) to confirm rule compliance. The HumanoidDojo committee retains final authority to interpret these protocols and to reject, annotate, or remove non-compliant entries.
+                </p>
+              </div>
+            </section>
+
+            <!-- Agent Track Rules -->
+            <section class="protocol-section" id="agent-track-rules">
+              <h2>Agent Track Rules</h2>
+              <p>
+                Agentic foundation-model deployments (such as <code>GPT-6-Astra</code> built on <a href="https://github.com/zhanxch/RoboExperience/tree/refactor/v3-generalization" target="_blank" rel="noopener" style="color:var(--accent);">RoboExperience</a>) operate under a paused-physics tool-and-IK loop distinct from <code>50 Hz</code> end-to-end neural policies. To guarantee apples-to-apples comparability on <strong>HumanoidDojo-Main</strong>, all Agent Track submissions must comply with the five provisions below.
+              </p>
+
+              <div class="protocol-subsection" id="agent-instructions">
+                <h3>1. Canonical Task Instructions &amp; Zero Rubric Leakage</h3>
+                <p>
+                  The only externally supplied task-conditioned natural-language instruction permitted at test time is the canonical task <code>prompt</code> defined in <code>benchmark/</code>. System prompts, tool descriptions, and IK helper interfaces must be strictly task-agnostic and identical across all 40 tasks. Encoding task-specific stage rubrics, target coordinates, object IDs, or <code>(d, k, pts)</code> scoring thresholds inside prompts or tool code is prohibited.
+                </p>
+              </div>
+
+              <div class="protocol-subsection" id="agent-control-contract">
+                <h3>2. 36-D Control Contract, Decoupled WBC &amp; Paused Physics</h3>
+                <p>
+                  Agent deployments must interact with the same MuJoCo physics + Isaac Sim RTX visual rendering pipeline as end-to-end policies, making decisions strictly from rendered visual observations, allowed proprioception, and execution feedback. Arm and hand motions are generated via explicit inverse kinematics and submitted through the standardized zero-indexed <strong>36-dimensional command vector (<code>command36</code>)</strong>:
+                </p>
+                <ul class="protocol-list">
+                  <li><code>0–6</code> &amp; <code>7–13</code>: Continuous left-hand and right-hand Dex3-1 joint targets (<code>rad</code>), preserving the canonical asymmetric index/middle finger ordering;</li>
+                  <li><code>14–20</code> &amp; <code>21–27</code>: Left-arm and right-arm 7-DoF joint targets (<code>rad</code>);</li>
+                  <li><code>28–30</code>: Nominal waist roll, pitch, and yaw joint references (<code>rad</code>);</li>
+                  <li><code>31–35</code>: Base and navigation targets <code>[base_height (m), forward_velocity (m/s), lateral_velocity (m/s), turning_flag (0|1), target_yaw (rad)]</code>.</li>
+                </ul>
+                <p>
+                  Waist and locomotion commands are tracked at <code>50 Hz</code> in short action segments by the frozen decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener" style="color:var(--accent);">GR00T WBC</a> whole-body controller. Physics stepping is paused during model inference, and <strong>zero human action intervention</strong> or manual replanning override is permitted at any point.
+                </p>
+              </div>
+
+              <div class="protocol-subsection" id="agent-budget-experience">
+                <h3>3. Experience Bank Initialization &amp; Episode Call Budgets</h3>
+                <p>
+                  Each evaluation rollout must start from the default frozen slot state in a fresh environment under strict per-episode resource caps:
+                </p>
+                <ul class="protocol-list">
+                  <li><strong>Inference Call Cap:</strong> At most <strong><code>250</code> model calls</strong> per rollout;</li>
+                  <li><strong>Simulated Horizon Cap:</strong> At most <strong><code>180 s</code></strong> of simulated execution time per rollout;</li>
+                  <li><strong>Experience Bank Cap:</strong> Each task's experience bank may be initialized from <strong>at most two (<code>&lt;= 2</code>) official expert demonstrations</strong>, distilling phase observations and operation outcomes into conditional lessons;</li>
+                  <li><strong>Sequential Bank Appending &amp; Frozen Weights:</strong> After a valid rollout completes, its autonomous execution trace and distilled lessons may be appended to that task's bank before the next rollout begins, but <strong>no model weights may be updated</strong> and no privileged simulator ground-truth scores/predicates may be read into the bank.</li>
+                </ul>
+              </div>
+
+              <div class="protocol-subsection" id="agent-api-logs">
+                <h3>4. API Snapshot Disclosures &amp; Complete Audit Logs</h3>
+                <p>
+                  Parallel or sequential evaluation workers must retain complete, unaltered audit artifacts for every rollout: raw model requests and responses, response model-version strings, token usage (input, reasoning, output), reasoning-effort configuration, tool/IK invocation logs, <code>command36</code> action traces, deterministic stage scores, and <code>states.npz</code> kinematic trajectories for subsequent rendering and committee verification.
+                </p>
+              </div>
+
+              <div class="protocol-subsection" id="agent-star-marker">
+                <h3>5. Rule-Deviation Disclosure Marker (<code>*</code>)</h3>
+                <p>
+                  Because agentic reasoning, skill-library, and experience-retrieval architectures are rapidly evolving, submissions that explore non-standard budgets, alternative WBC couplings, or &gt;2 demonstration priors may still be considered for reference listing. The HumanoidDojo committee reserves the right to annotate any submission—including previously listed entries—with an explicit <strong><code>*</code></strong> marker and a public compliance note documenting its exact rule deviations. A <code>*</code> annotation is a transparent comparability disclosure, not a negative judgment on scientific merit.
+                </p>
+              </div>
+            </section>
+
+            <div class="protocol-footer-cta">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;">Ready to Benchmark Your Policy?</div>
+                <strong style="font-size:15.5px;color:var(--text);">Validate locally with <code>eval_data/validate.py</code> or apply for official verification.</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <a class="outline-cta" href="../">← Back to Leaderboard</a>
+                <a class="primary-cta" href="../../evaluation/#apply-eval">Apply for Evaluation →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../../" aria-label="HumanoidDojo">
+            <video class="brand-logo-video" autoplay loop muted playsinline poster="../../assets/logo-light.png">
+              <source src="../../assets/HumanoidDojo-light.webm" type="video/webm" />
+            </video>
+          </a>
+          <p style="margin:12px 0 0;font-size:13.5px;max-width:290px;">Whole-Body Coordination · Long-Horizon · Dex &amp; Tactile Benchmark</p>
+        </div>
+        <div>
+          <h4>Benchmark</h4>
+          <a href="../../#home-paper">Overview</a>
+          <a href="../../docs/">Documentation</a>
+          <a href="../../evaluation/">Evaluation &amp; Apply</a>
+          <a href="./">Integrity Protocol</a>
+        </div>
+        <div>
+          <h4>Leaderboards</h4>
+          <a href="../#main">HumanoidDojo-Main</a>
+          <a href="../#dex">HumanoidDojo-Dex</a>
+          <a href="../#tac">HumanoidDojo-Tac</a>
+          <a href="../#real">HumanoidDojo-Real</a>
+        </div>
+        <div>
+          <h4>Open Source</h4>
+          <a href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">GitHub Organization</a>
+          <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">HF Demonstrations</a>
+          <a href="mailto:xsuo0919@gmail.com">Contact Maintainers</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 HumanoidDojo Team · Open Research Initiative across 15 Institutions</span>
+        <span>56 Tasks · 164 Verifiable Stages · 2,800 Episodes · 6 Environments</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          drawer.classList.toggle('open');
+        });
+      }
+
+      // Sticky header shadow & back-to-top button
+      var header = document.getElementById('site-header');
+      var btt = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY || 0;
+        if (header) header.classList.toggle('scrolled', y > 16);
+        if (btt) btt.classList.toggle('visible', y > 420);
+      }, { passive: true });
+      if (btt) {
+        btt.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Left TOC scroll-spy
+      var nav = document.getElementById('protocol-toc-nav');
+      if (nav) {
+        var links = Array.prototype.slice.call(nav.querySelectorAll('.protocol-toc-link'));
+        var ids = links.map(function (a) { return a.getAttribute('data-ptoc'); }).filter(Boolean);
+        var updateSpy = function () {
+          var threshold = Math.max(132, window.innerHeight * 0.24);
+          var activeId = ids[0];
+          for (var i = 0; i < ids.length; i++) {
+            var el = document.getElementById(ids[i]);
+            if (el && el.getBoundingClientRect().top <= threshold) {
+              activeId = ids[i];
+            }
+          }
+          if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 6)) {
+            activeId = ids[ids.length - 1];
+          }
+          links.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('data-ptoc') === activeId);
+          });
+        };
+        window.addEventListener('scroll', updateSpy, { passive: true });
+        window.addEventListener('resize', updateSpy);
+        updateSpy();
+      }
+    })();
+  </script>
+</body>
+</html>
