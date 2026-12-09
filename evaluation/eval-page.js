@@ -37,7 +37,7 @@
     const pool = (DATA && DATA.allTasks) || [];
     const hit = pool.find(t => t.id.startsWith(code + ' '));
     const title = hit ? hit.id.split(' · ')[1] : code;
-    const img = hit ? hit.img : 'assets/four_scenes_preview.jpg';
+    const img = hit ? hit.img : 'assets/four_scenes_preview.jpg?v=20261209e';
     const demoVideo = hit && hit.video ? hit.video : null;
     return { title, img, demoVideo };
   }

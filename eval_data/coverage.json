@@ -31,7 +31,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "Psi0_D_08_newS01_r03",
@@ -41,7 +41,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "Psi0_D_08_newS01_r03",
@@ -51,7 +51,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "Psi0_D_08_newS01_r03",
@@ -61,7 +61,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "Psi0_D_07_newS01_r03",
@@ -71,7 +71,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "Psi0_D_07_newS01_r03",
@@ -81,7 +81,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "Psi0_D_07_newS01_r03",
@@ -91,7 +91,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "Psi0_D_07_newS01_r03",
@@ -101,7 +101,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "XR-1_D_23_newS01_r03",
@@ -111,7 +111,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "XR-1_D_23_newS01_r03",
@@ -121,7 +121,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "XR-1_D_23_newS01_r03",
@@ -131,7 +131,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "XR-1_D_23_newS01_r03",
@@ -141,7 +141,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "XR-1_D_20_newS01_r03",
@@ -151,7 +151,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "XR-1_D_20_newS01_r03",
@@ -161,7 +161,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "XR-1_D_20_newS01_r03",
@@ -171,7 +171,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     },
     {
       "source_config": "XR-1_D_20_newS01_r03",
@@ -181,7 +181,7 @@
       "planned_episodes": 20,
       "judged_episodes": 0,
       "status": "input_unverified",
-      "reason": "The supplied snapshot marks all episodes as 输入待核."
+      "reason": "The supplied snapshot marks all episodes as input_unverified."
     }
   ],
   "missing": [

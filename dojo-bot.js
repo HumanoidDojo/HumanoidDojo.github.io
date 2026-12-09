@@ -20,10 +20,10 @@
   ];
 
   const DEFAULT_MESSAGES = [
-    'Hi! 我是 HumanoidDojo 👋',
-    '点我可以切换不同表情哦 ✨',
-    '鼠标移动，我的眼睛会跟着你 👀',
-    '一起探索具身智能吧 🤖',
+    'Hi! I am HumanoidDojo 👋',
+    'Click me to switch expressions ✨',
+    'Move your cursor and my eyes will follow 👀',
+    'Explore humanoid loco-manipulation with us 🤖',
   ];
 
   let instanceCounter = 0;

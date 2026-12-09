@@ -49,7 +49,7 @@ and `psi0-tac1`. These constitute **256 scored model × task records** over
 
 GPT-6-Astra per-task/episode logs and real-world raw evaluation records were not
 present in the supplied source. The 16 five-finger configuration × task groups
-(320 planned episodes) have no judgments and are marked `输入待核`. Accordingly,
+(320 planned episodes) have no judgments and are marked `input_unverified`. Accordingly,
 Dex and Real remain empty, and missing rows are listed in `coverage.json`.
 Missing/unverified scores must be displayed as unavailable, not as zero.
 Published paper leaderboard values are not substituted for these raw records.
@@ -59,7 +59,7 @@ Published paper leaderboard values are not substituted for these raw records.
 Main task IDs follow this website's `allTasks` descriptions. **25 source task
 IDs require remapping**. For example, source H07 is the washing-machine task
 and becomes website H04; source H04 is the soap-bottle task and becomes H05.
-The complete reviewed mapping and original Chinese descriptions are retained.
+The complete reviewed task-ID mapping and English stage definitions are retained.
 
 The four tactile tasks map from source `I01/H04/O02/R05` to the required
 `I01/H05/O03/R06`: sprocket transfer, soap bottle, marker pickup, and returning

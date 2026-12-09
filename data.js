@@ -57,7 +57,7 @@ window.HUMANOIDDOJO_DATA = {
       badge: 'MuJoCo Physics · Isaac Sim Rendering · 20-DoF Wuji Hand · Unitree G1 Real',
       title: 'Six Environments',
       subtitle: '2,800 Whole-Body VR Teleoperation Demonstrations Across 4 Evaluation Settings',
-      image: 'assets/four_scenes_preview.jpg',
+      image: 'assets/four_scenes_preview.jpg?v=20261209e',
       alt: 'HumanoidDojo four benchmark environments preview'
     }
   ],
@@ -82,7 +82,7 @@ window.HUMANOIDDOJO_DATA = {
     { label: 'HumanoidDojo-Main', val: '40 Tasks · 129 Stages', sub: 'Apartment (33), Office (28), Retail (34), Industry (34) · BLM / ELM / CLM' },
     { label: 'HumanoidDojo-Dex', val: '4 Tasks · 12 Stages', sub: 'Store environment with 20-DoF five-finger Wuji Hand v1 (200 demos)' },
     { label: 'HumanoidDojo-Tac', val: '8 Tasks · 23 Stages', sub: '3×11 Dex3-1 (33 taxels) & 24×32 Wuji (643 pts) contact-depth TacMaps' },
-    { label: 'HumanoidDojo-Real', val: '4 Tasks · Unitree G1', sub: 'ZED Mini stereo RGB + SONIC WBC across RW1–RW4 (200 real demos)' }
+    { label: 'HumanoidDojo-Real', val: '4 Tasks · Unitree G1', sub: 'ZED Mini stereo RGB + SONIC WBC across 4 physical tasks (200 real demos)' }
   ],
 
   keyFindings: [
@@ -666,7 +666,7 @@ window.HUMANOIDDOJO_DATA = {
   bibtex: `@article{guo2026humanoiddojo,
   title   = {HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks},
   author  = {Guo, Erxin and Kang, Jiaxu and Huang, Yucheng and Pei, Jiangbo and Wen, Feifan and Chen, Senrong and Sun, Maosheng and Wei, Yujie and Guan, Zerong and Li, Kaiyang and Song, Xuhua and Zheng, Wenxun and Zhou, Shangchen and Cao, Guiping and Guan, Weili and Zhang, Ruiheng and Su, Xiu and Long, Xiaoxiao and Zhang, Qiang and Zhao, Sicheng and Xia, Xiaobo and Yang, Jufeng and Zhao, Bo and Liu, Tongliang and Lin, Liang and Lu, Cewu and Gong, Yihong and Wang, Tianmiao and Yang, Shuo},
-  journal = {arXiv preprint arXiv:2612.xxxxx},
+  journal = {arXiv preprint arXiv:2612.11989},
   year    = {2026},
   url     = {https://humanoiddojo.github.io/}
 }`
