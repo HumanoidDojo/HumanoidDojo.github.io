@@ -347,8 +347,9 @@
     .docs-figure img {
       display: block;
       width: 100%;
-      max-height: 410px;
-      object-fit: cover;
+      height: auto;
+      object-fit: contain;
+      background: #ffffff;
     }
     .docs-figure figcaption {
       padding: 10px 14px;
@@ -1162,8 +1163,8 @@ humanoiddojo --repo /path/to/HumanoidDojo-Benchmark infer GR00T -- --help</code>
         </p>
 
         <figure class="docs-figure">
-          <img src="../assets/hero-sim.jpg" alt="HumanoidDojo closed-loop simulation and PathTracing rendering" />
-          <figcaption>Dual-engine closed-loop rollout: MuJoCo 3.3.1 physics synchronized with Isaac Sim 5.1 PathTracing observations over local Unix sockets.</figcaption>
+          <img src="../assets/tasks/h01.jpg" alt="HumanoidDojo Apartment H01 closed-loop cardboard box lift" />
+          <figcaption>Apartment H01 (Lift a cardboard box): MuJoCo 3.3.1 physics synchronized with NVIDIA Isaac Sim 5.1 PathTracing observations over local Unix sockets.</figcaption>
         </figure>
 
         <div class="docs-callout">
@@ -1696,8 +1697,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </p>
 
         <figure class="docs-figure">
-          <img src="../assets/four_scenes_preview.jpg" alt="HumanoidDojo-Main four simulation environments: Apartment, Office, Retail, Industry" />
-          <figcaption>The four HumanoidDojo-Main environments rendered with Isaac Sim 5.1 PathTracing: Apartment, Office, Retail, and Industry.</figcaption>
+          <img src="../assets/Long_Horizon_Loco_Manipulation.png" alt="HumanoidDojo-Main long-horizon loco-manipulation trajectory in Industry scene" />
+          <figcaption>Long-horizon whole-body loco-manipulation in HumanoidDojo-Main (Collect parts → Carry bin → Load cart → Push cart), rendered with Isaac Sim 5.1 PathTracing.</figcaption>
         </figure>
 
         <h2 id="tasks-apartment">Apartment (H01–H10)</h2>
@@ -1822,8 +1823,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </p>
 
         <figure class="docs-figure">
-          <img src="../assets/hardware-arena.jpg" alt="HumanoidDojo-Tac tactile sensing and robot hand hardware" />
-          <figcaption>Contact-depth tactile sensing across 7-DoF Dex3-1 (3×11 taxels) and 20-DoF Wuji Hand v1 (24×32 TacMaps).</figcaption>
+          <img src="../assets/dex-wuji.jpg" alt="HumanoidDojo-Tac simulated tactile feedback for Dex3-1 and Wuji Hand v1" />
+          <figcaption>Simulated tactile feedback across Dex3-1 (3×11 taxels) and 20-DoF Wuji Hand v1 (24×32 contact-depth TacMaps) with stage-wise evaluation.</figcaption>
         </figure>
 
         <h2 id="tac-tasks">Task Inventory (8 Contact-Rich Tasks)</h2>
