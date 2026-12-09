@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — HumanoidDojo</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Official HumanoidDojo Documentation: overview, installation & asset downloads, Policy Hub, configurations, quick evaluation, submission, troubleshooting, and simulation tasks." />
+  <meta name="description" content="Official HumanoidDojo Documentation: overview, installation & asset downloads, Policy Hub, configurations, quick evaluation, submission, troubleshooting, and all 4 benchmarks (Main, Dex, Tac, Real)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
       margin: 0 auto;
       padding: 100px 24px 80px;
       display: grid;
-      grid-template-columns: 268px minmax(0, 1fr);
+      grid-template-columns: 272px minmax(0, 1fr);
       gap: 48px;
       align-items: start;
     }
@@ -89,6 +89,19 @@
       background: var(--accent);
       color: #ffffff;
       font-weight: 600;
+    }
+    .docs-nav-sub {
+      list-style: none;
+      margin: 2px 0 4px 12px;
+      padding: 0 0 0 8px;
+      border-left: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .docs-nav-sub a {
+      font-size: 12.5px;
+      padding: 4px 8px;
     }
     .docs-sidebar-links {
       margin-top: 18px;
@@ -465,16 +478,30 @@
 
       <div class="docs-nav-group">
         <button class="docs-nav-group-btn" type="button" aria-expanded="true">
-          <span>Simulation Tasks</span><span class="docs-nav-chevron">▾</span>
+          <span>Simulation Benchmarks</span><span class="docs-nav-chevron">▾</span>
         </button>
         <ul class="docs-nav-list">
-          <li><a href="#tasks-overview">Overview</a></li>
-          <li><a href="#tasks-protocol">Scoring &amp; Protocol</a></li>
-          <li><a href="#tasks-apartment">Apartment (H01–H10)</a></li>
-          <li><a href="#tasks-office">Office (O01–O10)</a></li>
-          <li><a href="#tasks-retail">Retail (R01–R10)</a></li>
-          <li><a href="#tasks-industry">Industry (I01–I10)</a></li>
-          <li><a href="#tasks-dex-tac">Dex &amp; Tac Suites</a></li>
+          <li><a href="#tasks-overview">Overview &amp; Protocol</a></li>
+          <li>
+            <a href="#benchmark-main">HumanoidDojo-Main</a>
+            <ul class="docs-nav-sub">
+              <li><a href="#tasks-apartment">Apartment (H01–H10)</a></li>
+              <li><a href="#tasks-office">Office (O01–O10)</a></li>
+              <li><a href="#tasks-retail">Retail (R01–R10)</a></li>
+              <li><a href="#tasks-industry">Industry (I01–I10)</a></li>
+            </ul>
+          </li>
+          <li><a href="#benchmark-dex">HumanoidDojo-Dex</a></li>
+          <li><a href="#benchmark-tac">HumanoidDojo-Tac</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <button class="docs-nav-group-btn" type="button" aria-expanded="true">
+          <span>Real Robot Benchmark</span><span class="docs-nav-chevron">▾</span>
+        </button>
+        <ul class="docs-nav-list">
+          <li><a href="#benchmark-real">HumanoidDojo-Real</a></li>
         </ul>
       </div>
 
@@ -503,8 +530,8 @@
         <h1>HumanoidDojo Documentation</h1>
         <p>
           Complete technical guide for installing the benchmark CLI, assembling <code>scenes/v1.0/</code> OpenUSD/MuJoCo
-          environments, sourcing official upstream policy base weights, reproducing closed-loop evaluation, troubleshooting
-          common runtime issues, and submitting verified simulation results.
+          environments, sourcing official upstream policy base weights, reproducing closed-loop evaluation, and exploring
+          all four benchmark suites — <strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, and <strong>Real</strong>.
         </p>
       </div>
 
@@ -514,8 +541,9 @@
         <h2>Overview</h2>
         <p>
           <strong>HumanoidDojo</strong> is a unified humanoid loco-manipulation benchmark spanning
-          <strong>56 tasks</strong> (52 simulation + 4 real-world reference), <strong>164 verifiable stages</strong>, and
-          <strong>2,800 demonstrations</strong> across 6 real-world-inspired environments. Physics runs on
+          <strong>4 evaluation suites</strong> (<strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, and
+          <strong>Real</strong>), <strong>56 tasks</strong>, <strong>164 verifiable stages</strong>, and
+          <strong>2,800 demonstrations</strong> across 6 real-world-inspired environments. Simulation physics runs on
           <strong>MuJoCo 3.3.1</strong> (500 Hz) paired with photorealistic <strong>NVIDIA Isaac Sim 5.1</strong> PathTracing
           rendering. Starting with <strong>v1.0</strong>, scene bundles separate <strong>HF-hosted asset-only archives</strong>
           from <strong>Git-managed runtime code</strong> and keep all third-party model weights external.
@@ -523,24 +551,24 @@
 
         <div class="docs-cards-grid">
           <div class="docs-mini-card">
-            <div class="docs-mini-card-k">Step 01 · Setup</div>
-            <div class="docs-mini-card-v">Install &amp; Assemble</div>
-            <div class="docs-mini-card-s">Install the CLI, download dataset &amp; <code>scenes/v1.0/</code> assets, and assemble Git runtime code.</div>
+            <div class="docs-mini-card-k">Suite 01 · Main</div>
+            <div class="docs-mini-card-v">HumanoidDojo-Main</div>
+            <div class="docs-mini-card-s">40 tasks · 129 stages · 2,000 demos across Apartment, Office, Retail, and Industry (Unitree G1 + Dex3-1).</div>
           </div>
           <div class="docs-mini-card">
-            <div class="docs-mini-card-k">Step 02 · Policies</div>
-            <div class="docs-mini-card-v">Policy Hub</div>
-            <div class="docs-mini-card-s">Fetch upstream base weights directly from official repos and fine-tune on <code>HumanoidLab/HumanoidDojo</code>.</div>
+            <div class="docs-mini-card-k">Suite 02 · Dex</div>
+            <div class="docs-mini-card-v">HumanoidDojo-Dex</div>
+            <div class="docs-mini-card-s">4 tasks · 12 stages · 200 demos with 20-DoF Wuji Hand v1 in the Convenience Store (<code>Store_Right80</code>).</div>
           </div>
           <div class="docs-mini-card">
-            <div class="docs-mini-card-k">Step 03 · Evaluate</div>
-            <div class="docs-mini-card-v">Closed-Loop Rollout</div>
-            <div class="docs-mini-card-s">Verify frozen starts via <code>--preflight-only</code> and run isolated MuJoCo + Isaac Sim evaluation.</div>
+            <div class="docs-mini-card-k">Suite 03 · Tac</div>
+            <div class="docs-mini-card-v">HumanoidDojo-Tac</div>
+            <div class="docs-mini-card-s">8 tasks · 23 stages · 400 demos evaluating <code>3×11</code> Dex3-1 &amp; <code>24×32</code> Wuji contact-depth TacMaps.</div>
           </div>
           <div class="docs-mini-card">
-            <div class="docs-mini-card-k">Step 04 · Submit</div>
-            <div class="docs-mini-card-v">Leaderboard</div>
-            <div class="docs-mini-card-s">Submit verified Main, Dex, or Tac simulation metrics (20 episodes/task) for official listing.</div>
+            <div class="docs-mini-card-k">Suite 04 · Real</div>
+            <div class="docs-mini-card-v">HumanoidDojo-Real</div>
+            <div class="docs-mini-card-s">4 physical Unitree G1 tasks · 200 teleop demos with ZED Mini stereo RGB + SONIC WBC.</div>
           </div>
         </div>
 
@@ -1038,9 +1066,9 @@ python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --checkpoint /
         <div class="docs-part-label">Usage</div>
         <h2>HumanoidDojo Submission</h2>
         <p>
-          We welcome community submissions across all three simulation suites — <strong>HumanoidDojo-Main</strong>,
-          <strong>HumanoidDojo-Dex</strong>, and <strong>HumanoidDojo-Tac</strong> — for VLA, World-Action Model (WAM),
-          Imitation Learning (IL), and Agentic policies.
+          Official community leaderboard submissions are open for all three simulation suites —
+          <strong>HumanoidDojo-Main</strong>, <strong>HumanoidDojo-Dex</strong>, and <strong>HumanoidDojo-Tac</strong> —
+          covering VLA, World-Action Model (WAM), Imitation Learning (IL), and Agentic policies.
         </p>
         <ol>
           <li><strong>Evaluate under the Unified Protocol</strong>: Run <strong>20 episodes per task</strong> using the fixed SONIC WBC (or IK+WBC for agentic pipelines), with standard ego RGB (+ tactile maps for Tac) and zero privileged ground-truth state access.</li>
@@ -1096,13 +1124,16 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </ul>
       </section>
 
-      <!-- ==================== SIMULATION TASKS ==================== -->
+      <!-- ==================== SIMULATION BENCHMARKS ==================== -->
       <section class="docs-section" id="tasks-overview">
-        <div class="docs-part-label">Simulation Tasks</div>
-        <h2>Simulation Tasks Overview</h2>
+        <span class="docs-anchor-alias" id="tasks-protocol"></span>
+        <div class="docs-part-label">Simulation Benchmarks</div>
+        <h2>Overview &amp; Scoring Protocol</h2>
         <p>
-          HumanoidDojo's simulation benchmark comprises <strong>52 tasks</strong> and <strong>164 verifiable sub-stages</strong>
-          organized across three simulation suites and three loco-manipulation complexity tiers:
+          HumanoidDojo's simulation benchmarks span three suites — <strong>HumanoidDojo-Main</strong> (40 tasks),
+          <strong>HumanoidDojo-Dex</strong> (4 tasks), and <strong>HumanoidDojo-Tac</strong> (8 tasks) — totaling
+          <strong>52 simulation tasks</strong> and <strong>164 verifiable stages</strong> across three loco-manipulation
+          complexity tiers:
         </p>
         <div class="docs-cards-grid">
           <div class="docs-mini-card">
@@ -1121,26 +1152,25 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
             <div class="docs-mini-card-s">Simultaneous locomotion and heavy/bulky or tightly constrained bimanual manipulation.</div>
           </div>
         </div>
-        <p>
-          For interactive per-stage point weights and 6-model rollout videos, visit the
-          <a href="../evaluation/#task-browser">Interactive Task Rubric Explorer →</a>.
-        </p>
-      </section>
-
-      <section class="docs-section" id="tasks-protocol">
-        <div class="docs-part-label">Simulation Tasks</div>
-        <h2>Scoring &amp; Verification Protocol</h2>
         <ul>
-          <li><strong>Binary Success Rate (SR)</strong>: An episode succeeds only if every mandatory stage completes in order, all operational constraints hold, and the final goal state remains stable for at least <strong>1.0 s</strong>.</li>
-          <li><strong>Stage-Weighted Progress Score (PS, 0–100)</strong>: Every verifiable stage <em>i</em> carries difficulty <em>dᵢ</em> and criticality <em>kᵢ</em>, giving normalized weight <code>wᵢ = dᵢkᵢ / Σ dⱼkⱼ</code> and <code>PS = 100 · Σ wᵢ cᵢ</code>. Completed-stage credit is preserved even when downstream stages fail.</li>
-          <li><strong>Standard Evaluation Budget</strong>: <strong>20 episodes per task</strong> over frozen initial-state slots (<code>M = 20</code>), evaluated under fixed SONIC WBC (or IK+WBC for agentic pipelines).</li>
+          <li><strong>Binary Success Rate (SR)</strong>: An episode succeeds only if every mandatory stage completes in sequence, all constraints hold, and the final goal state stays stable for at least <strong>1.0 s</strong>.</li>
+          <li><strong>Stage-Weighted Progress Score (PS, 0–100)</strong>: Every verifiable stage <em>i</em> carries difficulty <em>dᵢ</em> and criticality <em>kᵢ</em>, giving normalized weight <code>wᵢ = dᵢkᵢ / Σ dⱼkⱼ</code> and <code>PS = 100 · Σ wᵢ cᵢ</code>.</li>
+          <li><strong>Standard Evaluation Budget</strong>: <strong>20 episodes per task</strong> over frozen initial-state slots under fixed SONIC WBC (or IK+WBC for agentic pipelines). Browse interactive per-stage rubrics and 6-model videos on the <a href="../evaluation/#task-browser">Interactive Task Rubric Explorer →</a>.</li>
         </ul>
       </section>
 
-      <section class="docs-section" id="tasks-apartment">
-        <div class="docs-part-label">Simulation Tasks · HumanoidDojo-Main</div>
-        <h2>Apartment (H01–H10)</h2>
-        <p>10 household tasks in the Apartment environment with Unitree G1 + Dex3-1.</p>
+      <!-- SUITE 1: HUMANOIDDOJO-MAIN -->
+      <section class="docs-section" id="benchmark-main">
+        <div class="docs-part-label">Benchmark Suite 1 · Simulation</div>
+        <h2>HumanoidDojo-Main (40 Tasks · 129 Stages)</h2>
+        <p>
+          Core whole-body loco-manipulation suite evaluated on <strong>Unitree G1 + Dex3-1</strong> across four indoor and
+          industrial environments (2,000 expert demonstrations, 800 frozen initial-state slots, scene archive
+          <code>full40-render-control-assets.tar.gz</code>). View results on the
+          <a href="../leaderboard/#main">HumanoidDojo-Main Leaderboard →</a>.
+        </p>
+
+        <h3 id="tasks-apartment">Apartment (H01–H10)</h3>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1160,12 +1190,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
             </tbody>
           </table>
         </div>
-      </section>
 
-      <section class="docs-section" id="tasks-office">
-        <div class="docs-part-label">Simulation Tasks · HumanoidDojo-Main</div>
-        <h2>Office (O01–O10)</h2>
-        <p>10 workplace tasks in the Office environment with Unitree G1 + Dex3-1.</p>
+        <h3 id="tasks-office">Office (O01–O10)</h3>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1185,12 +1211,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
             </tbody>
           </table>
         </div>
-      </section>
 
-      <section class="docs-section" id="tasks-retail">
-        <div class="docs-part-label">Simulation Tasks · HumanoidDojo-Main</div>
-        <h2>Retail (R01–R10)</h2>
-        <p>10 supermarket and shelf-restocking tasks in the Retail environment with Unitree G1 + Dex3-1.</p>
+        <h3 id="tasks-retail">Retail (R01–R10)</h3>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1210,12 +1232,8 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
             </tbody>
           </table>
         </div>
-      </section>
 
-      <section class="docs-section" id="tasks-industry">
-        <div class="docs-part-label">Simulation Tasks · HumanoidDojo-Main</div>
-        <h2>Industry (I01–I10)</h2>
-        <p>10 warehouse and workshop tasks in the Factory / Industry environment with Unitree G1 + Dex3-1.</p>
+        <h3 id="tasks-industry">Industry (I01–I10)</h3>
         <div class="docs-table-wrap">
           <table class="docs-table">
             <thead>
@@ -1237,13 +1255,16 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
         </div>
       </section>
 
-      <section class="docs-section" id="tasks-dex-tac">
-        <div class="docs-part-label">Simulation Tasks · Dexterous &amp; Tactile</div>
-        <h2>Dex &amp; Tac Suites</h2>
-        <h3>HumanoidDojo-Dex (4 Tasks · 12 Stages · 20-DoF Wuji Hand v1)</h3>
+      <!-- SUITE 2: HUMANOIDDOJO-DEX -->
+      <section class="docs-section" id="benchmark-dex">
+        <span class="docs-anchor-alias" id="tasks-dex-tac"></span>
+        <div class="docs-part-label">Benchmark Suite 2 · Simulation</div>
+        <h2>HumanoidDojo-Dex (4 Tasks · 12 Stages)</h2>
         <p>
-          Dexterous five-finger manipulation in the convenience store scene (<code>Store_Right80</code>, 80 frozen
-          initial-state slots across <code>fivefinger-cpu</code> and <code>fivefinger-render-control</code>):
+          High-DoF dexterous five-finger loco-manipulation suite evaluated on <strong>Unitree G1 + 20-DoF Wuji Hand v1</strong>
+          in the convenience store scene (<code>Store_Right80</code>, 200 demonstrations, 80 frozen initial-state slots across
+          <code>fivefinger-cpu-assets.tar.gz</code> and <code>fivefinger-render-control-assets.tar.gz</code>). View results on
+          the <a href="../leaderboard/#dex">HumanoidDojo-Dex Leaderboard →</a>.
         </p>
         <div class="docs-table-wrap">
           <table class="docs-table">
@@ -1258,15 +1279,65 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
             </tbody>
           </table>
         </div>
+      </section>
 
-        <h3>HumanoidDojo-Tac (8 Tasks · 23 Stages · Tactile Sensing)</h3>
+      <!-- SUITE 3: HUMANOIDDOJO-TAC -->
+      <section class="docs-section" id="benchmark-tac">
+        <div class="docs-part-label">Benchmark Suite 3 · Simulation</div>
+        <h2>HumanoidDojo-Tac (8 Tasks · 23 Stages)</h2>
         <p>
-          Evaluates vision-plus-tactile policy performance across 8 contact-rich tasks spanning both
-          <strong>Unitree G1 + Dex3-1</strong> (<code>3 × 11</code> taxel arrays) and
-          <strong>Unitree G1 + Wuji Hand v1</strong> (<code>24 × 32</code> high-resolution contact-depth
-          <code>TacMaps</code>). Compare vision-only vs. tactile-augmented results on the
-          <a href="../leaderboard/#tac">HumanoidDojo-Tac Leaderboard →</a>.
+          Tactile-augmented manipulation suite comparing vision-only vs. vision-plus-tactile policies across 8 contact-rich
+          tasks (400 demonstrations): 4 tasks with <strong>Dex3-1</strong> (<code>3 × 11</code> = 33 taxels) and 4 tasks with
+          <strong>Wuji Hand v1</strong> (<code>24 × 32</code> = 643 contact-depth points, <code>TacMaps</code>). View results
+          on the <a href="../leaderboard/#tac">HumanoidDojo-Tac Leaderboard →</a>.
         </p>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Code</th><th>Tactile Sensor</th><th>Stages</th><th>Task Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>H05</code></td><td>Dex3-1 (3×11 taxels)</td><td>3</td><td>Set a fallen soap bottle upright.</td></tr>
+              <tr><td><code>O03</code></td><td>Dex3-1 (3×11 taxels)</td><td>1</td><td>Pick up and hold the tabletop marker.</td></tr>
+              <tr><td><code>R06</code></td><td>Dex3-1 (3×11 taxels)</td><td>4</td><td>Return a drink from the counter to a reserved shelf slot behind the robot.</td></tr>
+              <tr><td><code>I01</code></td><td>Dex3-1 (3×11 taxels)</td><td>3</td><td>Transfer a hubbed sprocket to the receiving bin on the adjacent cart.</td></tr>
+              <tr><td><code>S01</code></td><td>Wuji Hand (24×32 TacMaps)</td><td>3</td><td>Transfer the designated beef meatball skewer from the oden cooker to the red paper cup.</td></tr>
+              <tr><td><code>S02</code></td><td>Wuji Hand (24×32 TacMaps)</td><td>3</td><td>Transfer the rightmost sausage skewer, as seen from the operating side of the grill, to the foil tray.</td></tr>
+              <tr><td><code>S03</code></td><td>Wuji Hand (24×32 TacMaps)</td><td>3</td><td>Use a hand broom and dustpan to sweep the crumpled paper ball from the white tabletop into the dustpan.</td></tr>
+              <tr><td><code>S04</code></td><td>Wuji Hand (24×32 TacMaps)</td><td>3</td><td>Transfer the sugar cube from the bowl into the coffee mug.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== SUITE 4: REAL ROBOT BENCHMARK ==================== -->
+      <section class="docs-section" id="benchmark-real">
+        <div class="docs-part-label">Benchmark Suite 4 · Real Robot</div>
+        <h2>HumanoidDojo-Real (4 Tasks · Unitree G1)</h2>
+        <p>
+          Real-world validation suite on the physical <strong>Unitree G1</strong> humanoid robot equipped with a
+          <strong>ZED Mini</strong> stereo RGB camera and <strong>SONIC WBC</strong>, comprising 4 loco-manipulation tasks
+          with 50 expert teleoperation demonstrations per task (200 real episodes total). View baseline results on the
+          <a href="../leaderboard/#real">HumanoidDojo-Real Leaderboard →</a>.
+        </p>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr><th>Task</th><th>Category</th><th>Task Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Drawer Toy Retrieval</strong></td><td>Articulated</td><td>Open the drawer and retrieve a toy.</td></tr>
+              <tr><td><strong>Cushion to Chair</strong></td><td>Transfer</td><td>Pick up a cushion from the table and place it on the chair.</td></tr>
+              <tr><td><strong>Pedal Waste Disposal</strong></td><td>Whole-Body</td><td>Pick up a bottle and discard it into the pedal trash bin.</td></tr>
+              <tr><td><strong>Kneel &amp; Basket Lift</strong></td><td>Multi-Stage</td><td>Kneel to retrieve a toy, place it in the basket, and lift it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="docs-callout">
+          <strong>Benchmark Scope Note:</strong> Real-world demonstrations are included in <code>HumanoidLab/HumanoidDojo</code>
+          for training and sim-to-real research; external official leaderboard submissions currently cover the three reproducible
+          simulation suites (<strong>Main</strong>, <strong>Dex</strong>, and <strong>Tac</strong>).
+        </div>
       </section>
 
       <!-- ==================== COMPLIANCE ==================== -->
@@ -1285,7 +1356,7 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-bottom">
-        <span>HumanoidDojo Documentation · 56 Tasks · 164 Verifiable Stages · 2,800 Demonstrations</span>
+        <span>HumanoidDojo Documentation · 4 Suites (Main · Dex · Tac · Real) · 56 Tasks · 164 Verifiable Stages</span>
         <span>© 2026 HumanoidDojo</span>
       </div>
     </div>
@@ -1322,11 +1393,13 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
       });
     });
 
-    // Sidebar scroll-spy
-    const sections = Array.from(document.querySelectorAll('.docs-section'));
+    // Sidebar scroll-spy (supports both section and sub-heading anchors)
     const tocLinks = Array.from(document.querySelectorAll('#docs-toc .docs-nav-list a:not(.docs-external-nav)'));
+    const targets = tocLinks
+      .map(link => ({ link, id: link.getAttribute('href').slice(1), el: document.getElementById(link.getAttribute('href').slice(1)) }))
+      .filter(t => t.el);
     let navigationTarget = null;
-    const setCurrentSection = id => {
+    const setCurrentTarget = id => {
       tocLinks.forEach(link => {
         const active = link.getAttribute('href') === '#' + id;
         link.classList.toggle('active', active);
@@ -1345,26 +1418,31 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
     };
     const onScroll = () => {
       if (navigationTarget) {
-        setCurrentSection(navigationTarget);
+        setCurrentTarget(navigationTarget);
         return;
       }
-      let current = sections[0]?.id;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= 130) current = sec.id;
+      let current = targets[0]?.id;
+      for (const t of targets) {
+        if (t.el.getBoundingClientRect().top <= 135) current = t.id;
       }
       if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) {
-        current = sections[sections.length - 1]?.id;
+        current = targets[targets.length - 1]?.id;
       }
-      setCurrentSection(current);
+      setCurrentTarget(current);
     };
     tocLinks.forEach(link => link.addEventListener('click', () => {
       navigationTarget = link.hash.slice(1);
-      setCurrentSection(navigationTarget);
+      setCurrentTarget(navigationTarget);
     }));
     const onHashChange = () => {
       const rawHash = decodeURIComponent(window.location.hash.slice(1));
-      const target = rawHash ? document.getElementById(rawHash) : null;
-      navigationTarget = target?.closest('.docs-section')?.id || null;
+      const direct = targets.find(t => t.id === rawHash);
+      if (direct) {
+        navigationTarget = direct.id;
+      } else {
+        const el = rawHash ? document.getElementById(rawHash) : null;
+        navigationTarget = el?.closest('.docs-section')?.id || null;
+      }
       onScroll();
     };
     const onManualScroll = () => {
