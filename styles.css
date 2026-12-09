@@ -4241,7 +4241,7 @@ section[id] {
 
 @media (max-width: 980px) {
   .lb-page-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .lb-toc {
@@ -4627,4 +4627,240 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
 .lb-table tbody tr.is-locked {
   background: rgba(245, 185, 76, 0.14);
   box-shadow: inset 3px 0 0 #f6ce7a;
+}
+
+/* ==========================================================================
+   Leaderboard Submission News Timeline Card (Above Leaderboard)
+   ========================================================================== */
+.lb-news-card {
+  margin-top: 0;
+  padding: 16px 20px 14px;
+  border-radius: 16px;
+  background: rgba(10, 17, 32, 0.70);
+  border: 1px solid rgba(164, 190, 232, 0.18);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.lb-submit-banner {
+  padding: 20px 22px;
+  border-left: 3px solid #f6ce7a !important;
+}
+.lb-submit-steps .spec-tile {
+  padding: 12px 14px;
+}
+.lb-news-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 175, 220, 0.14);
+}
+.lb-news-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+}
+.lb-news-submit-link {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #f6ce7a;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+.lb-news-submit-link:hover {
+  opacity: 0.82;
+  text-decoration: underline;
+}
+.lb-news-scroll {
+  max-height: 156px;
+  overflow-y: auto;
+  padding-right: 10px;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(246, 206, 128, 0.45) transparent;
+}
+.lb-news-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.lb-news-scroll::-webkit-scrollbar-thumb {
+  background: rgba(246, 206, 128, 0.42);
+  border-radius: 999px;
+}
+.lb-news-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px 86px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.lb-news-row::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(148, 175, 220, 0.22);
+}
+.lb-news-row:first-child::before { top: 12px; }
+.lb-news-row:last-child::before { bottom: calc(100% - 12px); }
+.lb-news-dot {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-left: 1px;
+  align-self: center;
+  background: #0c1527;
+  border: 1.5px solid rgba(148, 175, 220, 0.52);
+}
+.lb-news-row.is-latest .lb-news-dot {
+  background: #f6ce7a;
+  border-color: #fde6a8;
+  box-shadow: 0 0 0 3px rgba(246, 206, 128, 0.22), 0 0 12px rgba(246, 206, 128, 0.55);
+}
+.lb-news-date {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+.lb-news-row.is-latest .lb-news-date {
+  color: #f6ce7a;
+}
+.lb-news-text a {
+  color: #93c5fd;
+  font-weight: 600;
+  text-decoration: none;
+}
+.lb-news-text a:hover {
+  color: #fde6a8;
+  text-decoration: underline;
+}
+.lb-news-text strong {
+  color: #f8fafc;
+}
+
+/* ==========================================================================
+   Mobile Zero-Distortion Mountain Stage Framing & Overflow Guard (<= 980px / 700px)
+   ========================================================================== */
+@media (max-width: 980px) {
+  body.lb-daybreak-page .lb-toc-link {
+    background: rgba(12, 21, 39, 0.72);
+    border-color: rgba(164, 190, 232, 0.24);
+    color: #cbd5e1;
+  }
+  body.lb-daybreak-page .lb-toc-link.active {
+    background: rgba(246, 206, 128, 0.16);
+    border-color: rgba(246, 206, 128, 0.65);
+    color: #fde6a8;
+  }
+}
+
+@media (max-width: 700px) {
+  html,
+  body.lb-daybreak-page {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  .lb-wide-container {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .lb-main-col,
+  .lb-anchor-block,
+  .lb-multi-stack,
+  .mountain-card,
+  .lb-news-card,
+  .lb-board-card,
+  .leaderboard-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .lb-table-wrap,
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lb-submit-banner {
+    padding: 14px 14px;
+  }
+  .specs-grid-4 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .lb-frontier-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mountain-meta {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ink-lum-pill {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .lb-news-card {
+    padding: 13px 14px 11px;
+  }
+  .lb-news-row {
+    grid-template-columns: 12px 76px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 12px;
+  }
+  .solar-stage {
+    aspect-ratio: auto;
+    height: 410px;
+    min-height: 380px;
+  }
+  .db-masthead {
+    top: 3.2%;
+    left: 3.5%;
+  }
+  .db-mh-title {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+  .db-mh-eyebrow,
+  .db-mh-sub {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+  .db-status-top {
+    top: 3.2%;
+    right: 3.5%;
+  }
+  .db-score-big {
+    font-size: 18px;
+  }
+  .db-phase-txt {
+    display: none;
+  }
+  .db-ridge-lbl .db-lbl-rank { font-size: 9px; }
+  .db-ridge-lbl .db-lbl-nm { font-size: 10.5px; }
+  .db-ridge-lbl.is-leader .db-lbl-nm { font-size: 11.5px; }
+  .db-ridge-lbl .db-lbl-val { font-size: 9.5px; }
+  .db-ridge-lbl .db-lbl-logo { width: 12px; height: 12px; }
+  .db-ridge-lbl.is-leader .db-lbl-logo { width: 14px; height: 14px; }
+  body.lb-daybreak-page #floating-dojo-bot {
+    display: none;
+  }
 }

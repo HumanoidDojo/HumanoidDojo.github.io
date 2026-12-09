@@ -85,6 +85,34 @@ window.HUMANOIDDOJO_DATA = {
     }
   ],
 
+  leaderboardNews: [
+    {
+      date: '2026/12/08',
+      latest: true,
+      en: 'Updated <a href="https://robotics.xiaomi.com/robot-static-resource/xiaomi-robotics-1/" target="_blank" rel="noopener">Xiaomi-Robotics-1</a> (30.8% SR / 44.0 PS on Main), <a href="https://www.physicalintelligence.company/blog/pi05" target="_blank" rel="noopener">π0.5</a> (21.5% / 36.0 on Main · 27.5% / 39.9 on Dex · 21.3% / 41.0 on Tac Wuji), and <a href="https://yuantianyuan01.github.io/FastWAM/" target="_blank" rel="noopener">Fast-WAM</a> (27.0% / 38.1 on Main) across all four suites.'
+    },
+    {
+      date: '2026/12/04',
+      latest: false,
+      en: 'Official release of <strong>HumanoidDojo v1.0</strong> benchmark across Main (40 tasks), Dex (4 tasks), Tac (8 tasks), and Real (4 physical Unitree G1 tasks) with 2,800 demonstrations.'
+    },
+    {
+      date: '2026/12/01',
+      latest: false,
+      en: 'Add <a href="https://openai.com/" target="_blank" rel="noopener">GPT-6-Astra</a> (4.8% SR / 15.0 PS, agentic IK + decoupled WBC policy) to the HumanoidDojo-Main leaderboard.'
+    },
+    {
+      date: '2026/11/28',
+      latest: false,
+      en: 'Add <a href="https://github.com/Open-X-Humanoid/XR-1" target="_blank" rel="noopener">XR-1</a> (#1 on Dex at 31.3% SR / 45.6 PS · 18.5% / 28.5 on Main), <a href="https://psi-lab.ai/Psi0/" target="_blank" rel="noopener">Ψ0</a> (#1 on Tac Dex3-1 at 20.0% / 34.8 · 12.0% / 23.0 on Main), and <a href="https://www.nvidia.com/en-us/industries/robotics/isaac-groot/" target="_blank" rel="noopener">GR00T N1.7</a> (1.9% / 7.6) to the simulation leaderboards.'
+    },
+    {
+      date: '2026/11/20',
+      latest: false,
+      en: 'Add physical Unitree G1 evaluations to <strong>HumanoidDojo-Real</strong>: <a href="https://robotics.xiaomi.com/robot-static-resource/xiaomi-robotics-1/" target="_blank" rel="noopener">Xiaomi-Robotics-1</a>, <a href="https://www.physicalintelligence.company/blog/pi05" target="_blank" rel="noopener">π0.5</a>, and <a href="https://github.com/Open-X-Humanoid/XR-1" target="_blank" rel="noopener">XR-1</a> tie at 20.0% avg SR, followed by <a href="https://psi-lab.ai/Psi0/" target="_blank" rel="noopener">Ψ0</a> (10.0%).'
+    }
+  ],
+
   arenaSpecs: [
     { label: 'HumanoidDojo-Main', val: '40 Tasks · 129 Stages', sub: 'Apartment (33), Office (28), Retail (34), Industry (34) · BLM / ELM / CLM' },
     { label: 'HumanoidDojo-Dex', val: '4 Tasks · 12 Stages', sub: 'Store environment with 20-DoF five-finger Wuji Hand v1 (200 demos)' },
@@ -673,7 +701,7 @@ window.HUMANOIDDOJO_DATA = {
   bibtex: `@article{guo2026humanoiddojo,
   title   = {HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks},
   author  = {Guo, Erxin and Kang, Jiaxu and Huang, Yucheng and Pei, Jiangbo and Wen, Feifan and Chen, Senrong and Sun, Maosheng and Wei, Yujie and Guan, Zerong and Li, Kaiyang and Song, Xuhua and Zheng, Wenxun and Zhou, Shangchen and Cao, Guiping and Guan, Weili and Zhang, Ruiheng and Su, Xiu and Long, Xiaoxiao and Zhang, Qiang and Zhao, Sicheng and Xia, Xiaobo and Yang, Jufeng and Zhao, Bo and Liu, Tongliang and Lin, Liang and Lu, Cewu and Gong, Yihong and Wang, Tianmiao and Yang, Shuo},
-  journal = {arXiv preprint arXiv:2612.11989},
+  journal = {arXiv preprint arXiv:2612.xxxxx},
   year    = {2026},
   url     = {https://humanoiddojo.github.io/}
 }`

@@ -287,13 +287,16 @@
       this.POLE_X = 800;
       this.POLE_Y = -180;
 
-      // Setup main 16:9 HD canvas
+      // Setup main 16:9 HD canvas (+ lazy offscreen scene canvas for zero-distortion mobile camera crop)
       if (this.canvasEl) {
         this.canvasEl.width = CW;
         this.canvasEl.height = CH;
         this.canvasEl.style.display = 'block';
-        this.ctx = this.canvasEl.getContext('2d');
+        this.displayCtx = this.canvasEl.getContext('2d');
+        this.ctx = this.displayCtx;
       }
+      this.sceneCanvas = null;
+      this.sceneCtx = null;
 
       // Offscreen starfield canvas (logical 1600x900)
       this.starCanvas = document.createElement('canvas');
@@ -385,6 +388,11 @@
       }
     }
 
+    _nowSec() {
+      if (new URLSearchParams(window.location.search).get('static') === '1') return 2.2;
+      return performance.now() * 0.001;
+    }
+
     _loadAssets() {
       const ver = '20261208b';
       const loaders = [
@@ -403,7 +411,7 @@
       Promise.all(loaders).then(() => {
         this.assetsReady = true;
         this.displayScore = this.targetScore;
-        this._drawFrame(2.2, 0.016);
+        this._drawFrame(this._nowSec(), 0.016);
       });
     }
 
@@ -462,7 +470,7 @@
       this._renderOverlayDom();
       if (this.assetsReady) {
         this.displayScore = this.targetScore;
-        this._drawFrame(2.2, 0.016);
+        this._drawFrame(this._nowSec(), 0.016);
       } else if (this.opts.onScoreFrame) {
         this.opts.onScoreFrame(this.targetScore);
       }
@@ -584,6 +592,7 @@
         hit.setAttribute('aria-label', `#${it.rank} ${it.row.model} — ${it.val.toFixed(1)} ${unitShort}`);
         this._wireModelInteractive(hit, it);
         this.pinsEl.appendChild(hit);
+        it._hitEl = hit;
 
         const lbl = document.createElement('button');
         lbl.type = 'button';
@@ -600,20 +609,45 @@
       this._solveAndPlaceOverlay();
     }
 
+    _getCamera() {
+      const stageW = (this.stageEl && this.stageEl.clientWidth) || 1000;
+      const stageH = (this.stageEl && this.stageEl.clientHeight) || 562;
+      if (stageW >= 680) {
+        return { vx: 0, vw: W, stageW, stageH, isMobileCrop: false };
+      }
+      // Mobile compact/portrait: preserve TRUE undistorted 1:1 mountain aspect by framing the active flank + summit!
+      const vw = Math.min(W, Math.max(780, Math.round(H * (stageW / Math.max(200, stageH)))));
+      let vx = 0;
+      if (this.track === 'sim') {
+        vx = 0; // Main: show left mountain slope + summit on upper-right
+      } else if (this.track === 'real') {
+        vx = W - vw; // Real: show right mountain slope + summit on upper-left
+      } else if (this.track === 'dex') {
+        vx = Math.round(Math.max(0, Math.min(W - vw, 610 - vw * 0.42)));
+      } else {
+        vx = Math.round(Math.max(0, Math.min(W - vw, 960 - vw * 0.56)));
+      }
+      return { vx, vw, stageW, stageH, isMobileCrop: vw < W - 4 };
+    }
+
     _solveAndPlaceOverlay() {
       if (!this.svgEl || !this.pinsEl) return;
       const routeMeta = ROUTES[this.track] || ROUTES.sim;
       const items = this.nodes;
       const n = items.length;
 
-      // Measure actual rendered stage size to convert CSS pixels -> 1600x900 logical units accurately!
-      const stageW = (this.stageEl && this.stageEl.clientWidth) || 1000;
-      const stageH = (this.stageEl && this.stageEl.clientHeight) || 562;
-      const pxToX = W / Math.max(320, stageW);
+      // Measure actual rendered stage size & mobile camera crop to keep 100% undistorted sub-pixel alignment!
+      const cam = this._getCamera();
+      const { vx, vw, stageW, stageH, isMobileCrop } = cam;
+      const vxMin = vx + 16;
+      const vxMax = vx + vw - 16;
+      this.svgEl.setAttribute('viewBox', `${vx} 0 ${vw} ${H}`);
+
+      const pxToX = vw / Math.max(240, stageW);
       const pxToY = H / Math.max(180, stageH);
 
       if (n > 0) {
-        // 1. Measure TRUE rendered width & height of every label in logical 1600x900 units
+        // 1. Measure TRUE rendered width & height of every label in logical camera units
         items.forEach((it, idx) => {
           const el = it._lblEl;
           const wPx = el && el.offsetWidth > 10 ? el.offsetWidth : estLabelW(it.row.model, it.rank === 1) / pxToX;
@@ -621,14 +655,18 @@
           it.lw = wPx * pxToX + 10;
           it.lh = hPx * pxToY + 5;
 
-          // Smart side assignment using TRUE measured width so wide labels NEVER clip viewport edges
+          // Smart side assignment using TRUE measured width inside visible camera window [vxMin, vxMax]
+          const pad = isMobileCrop ? 24 : 38;
           if (this.track === 'real') {
             it.side = 'left';
+          } else if (isMobileCrop && this.track === 'sim') {
+            it.side = 'right';
           } else {
-            const canLeft = (it.bx - 38 - it.lw) >= 18;
-            const canRight = (it.bx + 38 + it.lw) <= (W - 18);
-            // Keep bottom-center '▶ Dawn 0→100' dock (x in [655, 945], y > 785) unobstructed!
-            const hitsDockRight = it.by > 785 && (it.bx + 38) < 945 && (it.bx + 38 + it.lw) > 655;
+            const canLeft = (it.bx - pad - it.lw) >= vxMin;
+            const canRight = (it.bx + pad + it.lw) <= vxMax;
+            // Keep bottom-center '▶ Dawn 0→100' dock unobstructed!
+            const dockMid = vx + vw * 0.5;
+            const hitsDockRight = it.by > 785 && (it.bx + pad) < (dockMid + 145) && (it.bx + pad + it.lw) > (dockMid - 145);
             const pref = idx % 2 === 0 ? 'left' : 'right';
             if (hitsDockRight && canLeft) it.side = 'left';
             else if (pref === 'left' && canLeft) it.side = 'left';
@@ -652,12 +690,12 @@
         // - Softly anchors #01 near its true score altitude (so 30% never looks like 80%)
         // - HARD-GUARANTEES #01 >= hardTop (225) AND last model (GR00T) <= botLimit (838)
         //   so NO model can EVER clip off the top or bottom on ANY screen size!
-        const hardTop = 225;
-        const botLimit = 838;
+        const hardTop = isMobileCrop ? 255 : 225;
+        const botLimit = isMobileCrop ? 812 : 838;
         const ly = items.map(it => Math.max(hardTop, Math.min(botLimit, it.by)));
 
-        const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + 3;
-        const globGap = (a, b) => this.track === 'real'
+        const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + (isMobileCrop ? 2 : 3);
+        const globGap = (a, b) => (this.track === 'real' || (isMobileCrop && this.track === 'sim'))
           ? sameGap(a, b)
           : Math.max(15, (items[a].lh + items[b].lh) * 0.34);
 
@@ -692,7 +730,9 @@
           }
         }
 
-        // Helper: compute slope-hugging X with full-label-height ridge clearance
+        // Helper: compute slope-hugging X with full-label-height ridge clearance inside camera [vxMin, vxMax]
+        const xPad = isMobileCrop ? 22 : 36;
+        const rPad = isMobileCrop ? 20 : 32;
         const assignX = () => {
           items.forEach((it, i) => {
             it.ly = ly[i];
@@ -702,12 +742,12 @@
             const rxBot = ridgeXAtY(this.track, it.ly + halfH);
             if (it.side === 'left') {
               const rxGuard = Math.min(rxMid, rxTop, rxBot);
-              const targetX = Math.min(it.bx - 36, rxGuard - 32);
-              it.lx = Math.max(it.lw + 18, targetX);
+              const targetX = Math.min(it.bx - xPad, rxGuard - rPad);
+              it.lx = Math.max(vxMin + it.lw, targetX);
             } else {
               const rxGuard = Math.max(rxMid, rxTop, rxBot);
-              const targetX = Math.max(it.bx + 36, rxGuard + 32);
-              it.lx = Math.min(W - it.lw - 18, targetX);
+              const targetX = Math.max(it.bx + xPad, rxGuard + rPad);
+              it.lx = Math.min(vxMax - it.lw, targetX);
             }
           });
         };
@@ -725,18 +765,16 @@
                 const x1j = items[j].side === 'left' ? items[j].lx : items[j].lx + items[j].lw;
                 const x0i = items[i].side === 'left' ? items[i].lx - items[i].lw : items[i].lx;
                 const x1i = items[i].side === 'left' ? items[i].lx : items[i].lx + items[i].lw;
-                if (x0j < x1i + 14 && x0i < x1j + 14) {
+                if (x0j < x1i + 12 && x0i < x1j + 12) {
                   req = Math.max(req, ly[j] + sameGap(j, i));
                 }
               }
             }
             if (ly[i] < req) ly[i] = req;
           }
-          // If bottom overflows botLimit, shift ENTIRE stack upward so last model (GR00T) is ALWAYS 100% visible!
           if (ly[n - 1] > botLimit) {
             const shift = ly[n - 1] - botLimit;
             for (let i = 0; i < n; i++) ly[i] -= shift;
-            // Only if stack is literally taller than [hardTop, botLimit], compress gently inside [hardTop, botLimit]
             if (ly[0] < hardTop) {
               const span = Math.max(1, ly[n - 1] - ly[0]);
               const avail = botLimit - hardTop;
@@ -749,24 +787,28 @@
 
         enforceVerticalHard(false);
         assignX();
-        // Final exact 2D AABB pass (guarantees ZERO overlap between ANY two labels on screen!)
         enforceVerticalHard(true);
         assignX();
 
-        // Apply final positions to DOM label elements
+        // Apply final camera-mapped positions to BOTH beacons and labels
         items.forEach(it => {
+          if (it._hitEl) {
+            it._hitEl.style.left = `${((it.bx - vx) / vw) * 100}%`;
+            it._hitEl.style.top = `${(it.by / H) * 100}%`;
+          }
           if (it._lblEl) {
-            it._lblEl.style.left = `${(it.lx / W) * 100}%`;
+            it._lblEl.style.left = `${((it.lx - vx) / vw) * 100}%`;
             it._lblEl.style.top = `${(it.ly / H) * 100}%`;
           }
         });
       }
 
       // 3. Render SVG Summit marker + Base Camp + altitude ticks + crisp chamfered leader elbows
+      const summitLabelX = Math.max(vx + 96, Math.min(vx + vw - 96, APEX_X));
       let svgHtml = `
         <polygon points="${(APEX_X - 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${(APEX_X + 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${APEX_X.toFixed(1)},${(APEX_Y - 51).toFixed(1)}"
           fill="rgba(255,224,142,0.94)" stroke="rgba(255,248,220,0.96)" stroke-width="0.9"/>
-        <text x="${APEX_X.toFixed(1)}" y="${(APEX_Y - 74).toFixed(1)}" fill="rgba(255,244,210,0.98)" font-family="Consolas,var(--font-mono),monospace" font-size="11.5" font-weight="600" letter-spacing="0.28em" text-anchor="middle">100 · FIRST LIGHT</text>
+        <text x="${summitLabelX.toFixed(1)}" y="${(APEX_Y - 74).toFixed(1)}" fill="rgba(255,244,210,0.98)" font-family="Consolas,var(--font-mono),monospace" font-size="11.5" font-weight="600" letter-spacing="0.28em" text-anchor="middle">100 · FIRST LIGHT</text>
       `;
 
       const [bx0, by0] = routePoint(this.track, 0);
@@ -1269,7 +1311,7 @@
     }
 
     _drawFrame(tSec, dt) {
-      if (!this.ctx) return;
+      if (!this.displayCtx) return;
 
       // Update live or preview score smoothly
       if (this.previewPlaying) {
@@ -1298,6 +1340,20 @@
       if (this.opts.onScoreFrame && Math.abs(s - this._lastNotifiedScore) >= 0.12) {
         this._lastNotifiedScore = s;
         this.opts.onScoreFrame(s);
+      }
+
+      // On mobile narrow viewports, render full HD mountain offscreen and crop-blit active flank with ZERO aspect distortion!
+      const cam = this._getCamera();
+      if (cam.isMobileCrop) {
+        if (!this.sceneCanvas) {
+          this.sceneCanvas = document.createElement('canvas');
+          this.sceneCanvas.width = CW;
+          this.sceneCanvas.height = CH;
+          this.sceneCtx = this.sceneCanvas.getContext('2d');
+        }
+        this.ctx = this.sceneCtx;
+      } else {
+        this.ctx = this.displayCtx;
       }
       const ctx = this.ctx;
 
@@ -1337,7 +1393,8 @@
           sctx.clearRect(0, 0, W, H);
           sctx.globalCompositeOperation = 'source-over';
           sctx.globalAlpha = 1.0;
-          const rot = tSec * 0.018 + (s / 100.0) * 0.24;
+          // Pure constant-speed celestial drift decoupled from score s (zero starfield jitter when hovering/selecting models!)
+          const rot = tSec * 0.012;
           if (this.mwImg) {
             sctx.save();
             sctx.globalAlpha = mwVis * 0.80;
@@ -1422,6 +1479,18 @@
         this._draw3DHorizontalRings(APEX_X, APEX_Y, 44, tSec, ((s - 92) / 8.0) * 0.95);
       }
       this._drawBeacon(APEX_X, APEX_Y, nearSummit ? 3.8 : 2.35, stw, tSec * 0.35 + 0.5, true, nearSummit ? 1.15 : 0.82);
+
+      // Blit undistorted cropped mobile camera region to visible canvas
+      if (cam.isMobileCrop && this.sceneCanvas) {
+        this.displayCtx.globalCompositeOperation = 'source-over';
+        this.displayCtx.globalAlpha = 1.0;
+        this.displayCtx.clearRect(0, 0, CW, CH);
+        this.displayCtx.drawImage(
+          this.sceneCanvas,
+          cam.vx * SX, 0, cam.vw * SX, CH,
+          0, 0, CW, CH
+        );
+      }
     }
 
     _startLoop() {

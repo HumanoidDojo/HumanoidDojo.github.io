@@ -411,6 +411,17 @@
         .join('');
     }
 
+    if ($('#lb-news-list') && Array.isArray(DATA.leaderboardNews)) {
+      $('#lb-news-list').innerHTML = DATA.leaderboardNews
+        .map(item => `
+          <div class="lb-news-row${item.latest ? ' is-latest' : ''}">
+            <span class="lb-news-dot" aria-hidden="true"></span>
+            <span class="lb-news-date">${item.date}</span>
+            <span class="lb-news-text">${item.en}</span>
+          </div>`)
+        .join('');
+    }
+
     if ($('#arena-specs')) {
       $('#arena-specs').innerHTML = DATA.arenaSpecs
         .map(sp => `

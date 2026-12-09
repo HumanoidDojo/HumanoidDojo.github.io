@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261208n" />
+  <link rel="stylesheet" href="../styles.css?v=20261209a" />
 </head>
 <body class="lb-daybreak-page" data-lb-theme="night">
   <canvas id="lb-cosmos-canvas" aria-hidden="true"></canvas>
@@ -60,50 +60,80 @@
             </p>
           </div>
           <div class="subpage-actions">
-            <a class="outline-cta" href="./protocol/">Evaluation Protocol →</a>
             <a class="outline-cta" href="../evaluation/#apply-eval">Apply for Evaluation →</a>
             <a class="outline-cta" href="../evaluation/#task-browser">Stage Rubrics →</a>
           </div>
         </div>
 
-        <!-- Two-Column RoboDojo Layout: Sticky Left TOC + 4 Separate Stacked Leaderboards -->
+        <!-- Two-Column Layout: Sticky Left TOC + Submit, News, Before Daybreak & 4 Stacked Leaderboards -->
         <div class="lb-page-layout">
           <aside class="lb-toc" aria-label="On this page">
             <div class="lb-toc-inner">
               <div class="lb-toc-title">ON THIS PAGE</div>
               <nav class="lb-toc-nav" id="lb-toc-nav">
-                <a class="lb-toc-link active" href="#protocol" data-toc-id="protocol"><span class="toc-num">01</span><span>Evaluation Protocol<br><small>Integrity &amp; Rules</small></span></a>
-                <a class="lb-toc-link" href="#frontier" data-toc-id="frontier"><span class="toc-num">02</span><span>Before Daybreak</span></a>
-                <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">03</span><span>HumanoidDojo-Main<br><small>40 Tasks · 7 Models</small></span></a>
-                <a class="lb-toc-link" href="#dex" data-toc-id="dex"><span class="toc-num">04</span><span>HumanoidDojo-Dex<br><small>Wuji Hand · 6 Models</small></span></a>
-                <a class="lb-toc-link" href="#tac" data-toc-id="tac"><span class="toc-num">05</span><span>HumanoidDojo-Tac<br><small>Tactile · 6 Models</small></span></a>
-                <a class="lb-toc-link" href="#real" data-toc-id="real"><span class="toc-num">06</span><span>HumanoidDojo-Real<br><small>Unitree G1 · 5 Models</small></span></a>
-                <a class="lb-toc-link" href="#submit-model" data-toc-id="submit-model"><span class="toc-num">07</span><span>Submit Policy</span></a>
+                <a class="lb-toc-link active" href="#submit-model" data-toc-id="submit-model"><span class="toc-num">01</span><span>Submit Policy</span></a>
+                <a class="lb-toc-link" href="#lb-news" data-toc-id="lb-news"><span class="toc-num">02</span><span>News</span></a>
+                <a class="lb-toc-link" href="#frontier" data-toc-id="frontier"><span class="toc-num">03</span><span>Before Daybreak</span></a>
+                <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">04</span><span>HumanoidDojo-Main<br><small>40 Tasks · 7 Models</small></span></a>
+                <a class="lb-toc-link" href="#dex" data-toc-id="dex"><span class="toc-num">05</span><span>HumanoidDojo-Dex<br><small>Wuji Hand · 6 Models</small></span></a>
+                <a class="lb-toc-link" href="#tac" data-toc-id="tac"><span class="toc-num">06</span><span>HumanoidDojo-Tac<br><small>Tactile · 6 Models</small></span></a>
+                <a class="lb-toc-link" href="#real" data-toc-id="real"><span class="toc-num">07</span><span>HumanoidDojo-Real<br><small>Unitree G1 · 5 Models</small></span></a>
               </nav>
             </div>
           </aside>
 
           <div class="lb-main-col">
-            <!-- 01. RoboDojo-Style Evaluation Integrity & Anti-Gaming Protocol Entry Card -->
-            <div id="protocol" class="lb-anchor-block">
-              <div class="leaderboard-card" style="padding:18px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
-                <div style="min-width:240px;flex:1;">
-                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
-                    <span class="ink-lum-pill" style="padding:2px 9px;font-size:10.5px;">Protocol</span>
-                    <span style="color:var(--soft);">2026.12.09</span>
+            <!-- 01. Open Submissions (Top Priority Banner) -->
+            <div id="submit-model" class="lb-anchor-block">
+              <div class="leaderboard-card lb-submit-banner">
+                <div class="subpage-head" style="margin-bottom:14px;">
+                  <div>
+                    <div class="eyebrow">OPEN SUBMISSIONS · REPRODUCIBLE EVALUATION</div>
+                    <h2 class="section-title" style="font-size:21px;margin-bottom:4px;">Submit Your Policy to HumanoidDojo</h2>
+                    <p class="section-subtitle" style="max-width:74ch;font-size:13.5px;">
+                      We welcome VLA, World-Action Model (WAM), and Agentic policy submissions evaluated under the unified HumanoidDojo protocol (20 episodes/task with verifiable stage scoring).
+                    </p>
                   </div>
-                  <div style="font-size:17.5px;font-weight:700;color:var(--text);letter-spacing:-0.01em;margin-bottom:3px;">
-                    <a href="./protocol/" style="color:inherit;text-decoration:none;">Evaluation Integrity and Anti-Gaming Protocols</a>
+                  <a class="primary-cta" href="../evaluation/#apply-eval">Apply for Evaluation →</a>
+                </div>
+
+                <div class="specs-grid-4 lb-submit-steps">
+                  <div class="spec-tile">
+                    <div class="spec-tile-label">STEP 01 · EVALUATE</div>
+                    <div class="spec-tile-val">Run 20 Ep / Task</div>
+                    <div class="spec-tile-sub">Train &amp; evaluate with SONIC WBC (or IK+WBC for agents) across Main, Dex, Tac, or Real.</div>
                   </div>
-                  <div style="font-size:13.25px;color:var(--muted);line-height:1.5;">
-                    How submissions are evaluated, verified, audited, and published on the official HumanoidDojo leaderboard (including Agent Track rules).
+                  <div class="spec-tile">
+                    <div class="spec-tile-label">STEP 02 · EXPORT</div>
+                    <div class="spec-tile-val">Stage JSON &amp; MP4</div>
+                    <div class="spec-tile-sub">Log per-stage completion flags, weighted Progress Scores, and representative rollout clips.</div>
+                  </div>
+                  <div class="spec-tile">
+                    <div class="spec-tile-label">STEP 03 · APPLY</div>
+                    <div class="spec-tile-val">Eval Application</div>
+                    <div class="spec-tile-sub">Submit your team details via our Evaluation Portal or open a Pull Request in the repo.</div>
+                  </div>
+                  <div class="spec-tile">
+                    <div class="spec-tile-label">STEP 04 · VERIFY</div>
+                    <div class="spec-tile-val">Official Listing</div>
+                    <div class="spec-tile-sub">Our team validates reproducibility and publishes your model with logo &amp; stage funnels.</div>
                   </div>
                 </div>
-                <a class="outline-cta" href="./protocol/" style="white-space:nowrap;font-weight:600;">Read the protocol →</a>
               </div>
             </div>
 
-            <!-- 02. Interactive Escape-the-Black-Hole 2D Frontier Visual -->
+            <!-- 02. Recent Evaluation & Submission News Timeline -->
+            <div id="lb-news" class="lb-anchor-block">
+              <section class="lb-news-card" aria-label="Leaderboard News">
+                <div class="lb-news-head">
+                  <h2 class="lb-news-title">News</h2>
+                  <a class="lb-news-submit-link" href="../evaluation/#apply-eval">Submit evaluation →</a>
+                </div>
+                <div class="lb-news-scroll" id="lb-news-list"></div>
+              </section>
+            </div>
+
+            <!-- 03. Interactive Before Daybreak 4-Ridge Frontier Visual -->
             <div id="frontier" class="lb-anchor-block">
               <div class="lb-frontier-bar">
                 <div class="track-tabs" role="tablist" style="margin:0;">
@@ -139,50 +169,8 @@
               </div>
             </div>
 
-            <!-- 02–05. Four Separate Stacked Leaderboard Cards (rendered by app.js) -->
+            <!-- 04–07. Four Separate Stacked Leaderboard Cards (rendered by app.js) -->
             <div id="lb-multi-root" class="lb-multi-stack"></div>
-
-            <!-- 06. Open Submissions -->
-            <div id="submit-model" class="lb-anchor-block">
-              <div class="leaderboard-card" style="padding:26px 28px;">
-                <div class="subpage-head" style="margin-bottom:18px;">
-                  <div>
-                    <div class="eyebrow">OPEN SUBMISSIONS · REPRODUCIBLE EVALUATION</div>
-                    <h2 class="section-title" style="font-size:24px;margin-bottom:6px;">Submit Your Policy to HumanoidDojo</h2>
-                    <p class="section-subtitle" style="max-width:68ch;">
-                      We welcome VLA, World-Action Model (WAM), and Agentic policy submissions evaluated under the unified HumanoidDojo protocol (20 episodes/task with verifiable stage scoring).
-                    </p>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                    <a class="outline-cta" href="./protocol/">Read Protocol →</a>
-                    <a class="primary-cta" href="../evaluation/#apply-eval">Apply for Evaluation →</a>
-                  </div>
-                </div>
-
-                <div class="specs-grid-4">
-                  <div class="spec-tile">
-                    <div class="spec-tile-label">STEP 01 · EVALUATE</div>
-                    <div class="spec-tile-val">Run 20 Ep / Task</div>
-                    <div class="spec-tile-sub">Train &amp; evaluate in simulation with SONIC WBC (or IK+WBC for agents) across Main, Dex, or Tac.</div>
-                  </div>
-                  <div class="spec-tile">
-                    <div class="spec-tile-label">STEP 02 · EXPORT</div>
-                    <div class="spec-tile-val">Stage JSON &amp; MP4</div>
-                    <div class="spec-tile-sub">Log per-stage completion flags, weighted Progress Scores, and representative rollout clips.</div>
-                  </div>
-                  <div class="spec-tile">
-                    <div class="spec-tile-label">STEP 03 · APPLY</div>
-                    <div class="spec-tile-val">Eval Application</div>
-                    <div class="spec-tile-sub">Submit your team details via our Evaluation Portal or open a Pull Request in the repo.</div>
-                  </div>
-                  <div class="spec-tile">
-                    <div class="spec-tile-label">STEP 04 · VERIFY</div>
-                    <div class="spec-tile-val">Official Listing</div>
-                    <div class="spec-tile-sub">Our team validates reproducibility and publishes your model with logo &amp; stage funnels.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -203,7 +191,7 @@
         <div>
           <h4>Benchmark</h4>
           <a href="../#home-paper">Overview</a>
-          <a href="./protocol/">Integrity Protocol</a>
+          <a href="../#benchmark">Task Suite</a>
           <a href="../evaluation/">Evaluation &amp; Apply</a>
           <a href="./#main">Main Leaderboard</a>
         </div>
@@ -251,10 +239,10 @@
   <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 4 leaderboards ✨"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261208k"></script>
-  <script src="../data.js?v=20261208k"></script>
-  <script src="../daybreak-2d.js?v=20261208n"></script>
-  <script src="../app.js?v=20261208k"></script>
-  <script src="../scroll-fx.js?v=20261208k"></script>
+  <script src="../dojo-bot.js?v=20261209a"></script>
+  <script src="../data.js?v=20261209a"></script>
+  <script src="../daybreak-2d.js?v=20261209a"></script>
+  <script src="../app.js?v=20261209a"></script>
+  <script src="../scroll-fx.js?v=20261209a"></script>
 </body>
 </html>
