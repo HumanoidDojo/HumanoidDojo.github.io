@@ -429,7 +429,7 @@
       const routeMeta = ROUTES[this.track] || ROUTES.sim;
       const handTag = this.track === 'tac' ? (this.tacHand === 'wuji' ? ' · WUJI HAND' : ' · DEX3-1') : '';
       if (this.elEyebrow) this.elEyebrow.textContent = `BEFORE DAYBREAK · ${routeMeta.ridgeName}${handTag}`;
-      if (this.elTitle) this.elTitle.textContent = routeMeta.suiteName.toUpperCase();
+      if (this.elTitle) this.elTitle.textContent = routeMeta.suiteName.replace('HumanoidDojo-', 'HUMANOID DOJO · ').toUpperCase();
       if (this.elSub) {
         const rem = Math.max(0, 100 - val).toFixed(1);
         this.elSub.textContent = val >= 99.5
@@ -615,13 +615,13 @@
       if (stageW >= 680) {
         return { vx: 0, vw: W, stageW, stageH, isMobileCrop: false };
       }
-      // Mobile compact/portrait: preserve TRUE undistorted 1:1 mountain aspect by framing the active flank + summit!
-      const vw = Math.min(W, Math.max(780, Math.round(H * (stageW / Math.max(200, stageH)))));
+      // Mobile compact/portrait: preserve TRUE undistorted 1:1 mountain aspect while ALWAYS keeping the 794.6 summit peak fully inside frame!
+      const vw = Math.min(W, Math.max(920, Math.round(H * (stageW / Math.max(200, stageH)))));
       let vx = 0;
       if (this.track === 'sim') {
-        vx = 0; // Main: show left mountain slope + summit on upper-right
+        vx = 0; // Main: x in [0 .. >=920] -> full West Arête + entire summit peak at 794.6!
       } else if (this.track === 'real') {
-        vx = W - vw; // Real: show right mountain slope + summit on upper-left
+        vx = W - vw; // Real: x in [<=680 .. 1600] -> entire summit peak at 794.6 + full East Ridge!
       } else if (this.track === 'dex') {
         vx = Math.round(Math.max(0, Math.min(W - vw, 610 - vw * 0.42)));
       } else {
@@ -691,7 +691,7 @@
         // - HARD-GUARANTEES #01 >= hardTop (225) AND last model (GR00T) <= botLimit (838)
         //   so NO model can EVER clip off the top or bottom on ANY screen size!
         const hardTop = isMobileCrop ? 255 : 225;
-        const botLimit = isMobileCrop ? 812 : 838;
+        const botLimit = isMobileCrop ? 768 : 838;
         const ly = items.map(it => Math.max(hardTop, Math.min(botLimit, it.by)));
 
         const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + (isMobileCrop ? 2 : 3);
