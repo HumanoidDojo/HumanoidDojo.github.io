@@ -480,11 +480,11 @@
     // Wire RoboDojo-style Evaluation Application Form (#eval-apply-form)
     const form = $('#eval-apply-form');
     if (form) {
-      let selectedMode = 'Simulation (Main / Dex / Tac)';
       $$('[data-eval-mode]', form).forEach(btn => {
         btn.addEventListener('click', () => {
-          selectedMode = btn.dataset.evalMode;
-          $$('[data-eval-mode]', form).forEach(b => b.classList.toggle('active', b === btn));
+          const active = $$('[data-eval-mode].active', form);
+          if (btn.classList.contains('active') && active.length === 1) return;
+          btn.classList.toggle('active');
         });
       });
       $$('[data-eval-ptype]', form).forEach(btn => {
@@ -498,12 +498,13 @@
         const email = ($('#ea-email') && $('#ea-email').value.trim()) || '';
         const repo = ($('#ea-repo') && $('#ea-repo').value.trim()) || 'N/A';
         const channel = ($('#ea-channel') && $('#ea-channel').value.trim()) || 'N/A';
+        const tracks = $$('[data-eval-mode].active', form).map(b => b.dataset.evalMode).join(', ') || 'HumanoidDojo-Main';
         const ptypes = $$('[data-eval-ptype].active', form).map(b => b.dataset.evalPtype).join(', ') || 'VLA';
 
         const title = `[Eval Application] ${policy} (${team} / ${org})`;
         const body = [
           '### HumanoidDojo Official Evaluation Application',
-          `- **Evaluation Track**: ${selectedMode}`,
+          `- **Evaluation Track**: Simulation (${tracks})`,
           `- **Team**: ${team}`,
           `- **Organization**: ${org}`,
           `- **Policy Name**: ${policy}`,
