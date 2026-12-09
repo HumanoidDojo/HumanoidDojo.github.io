@@ -836,7 +836,7 @@
     {
       track: 'sim', anchor: 'main', badge: '40 TASKS · 4 ENVIRONMENTS',
       title: 'HumanoidDojo-Main',
-      sub: 'General whole-body loco-manipulation across Apartment, Office, Retail, and Industry (20 episodes/task; SONIC WBC for learned policies, IK + decoupled WBC for GPT-6-Astra).',
+      sub: 'General whole-body loco-manipulation across Apartment, Office, Retail, and Industry (20 episodes/task; SONIC WBC for learned policies, IK + unified decoupled GR00T WBC for GPT-6-Astra).',
       footnote: 'Learned policies trained for 40k steps (BS 128; BS 64 for Xiaomi-Robotics-1). Click any row to inspect 40-task rollouts & stage funnels.'
     },
     {

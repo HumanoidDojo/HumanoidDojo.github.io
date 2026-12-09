@@ -2465,7 +2465,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           plan recording, and tool-based execution loop.
         </p>
         <ul>
-          <li><strong>Shared Simulation Pipeline</strong>: Uses the identical <code>HumanoidDojo-Main</code> integration pipeline as learned policies — <strong>MuJoCo 3.3.1</strong> for physics simulation and <strong>NVIDIA Isaac Sim 5.1</strong> for RTX PathTracing visual observations.</li>
+          <li><strong>Simulation &amp; Visual Pipeline</strong>: Uses <strong>MuJoCo 3.3.1</strong> for physics simulation synchronized with <strong>NVIDIA Isaac Sim 5.1 RTX real-time rendering (<code>640 × 360</code>)</strong> for visual observations.</li>
           <li><strong>High-Reasoning Multimodal Decisions</strong>: Runs with <strong>high reasoning effort</strong>, making step-by-step decisions from ego RGB observations, robot proprioception, and structured execution feedback.</li>
           <li><strong>2-Demo Experience Bank &amp; Online Distillation</strong>: Each task's experience bank is initialized from <strong>two expert demonstrations</strong>, from which GPT distills phase observations and operation outcomes into conditional lessons for on-demand retrieval during execution. After each valid rollout, its experience and generated lessons are appended to the task-specific bank before the next rollout begins.</li>
           <li><strong>Strict Evaluation Integrity</strong>: <strong>No model weights are updated</strong>, and <strong>no human action intervention</strong> is introduced during evaluation.</li>
@@ -2535,8 +2535,8 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           <code>middle_0, middle_1</code> (indices 3–4) <em>before</em> <code>index_0, index_1</code> (indices 5–6),
           whereas right hand places <code>index_0, index_1</code> (indices 10–11) <em>before</em>
           <code>middle_0, middle_1</code> (indices 12–13). Waist entries (28–30) serve as nominal references, while the
-          decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T WBC</a>
-          policy generates the executed waist and leg joint targets.
+          unified decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T WBC</a>
+          controller generates the executed waist and leg joint targets across all tasks.
         </div>
 
         <h2 id="gpt-protocol">Execution Budget</h2>
@@ -2546,9 +2546,10 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
               <tr><th>Setting</th><th>Specification</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Control Frequency</strong></td><td><code>50 Hz</code> executed in short action segments, followed by feedback-based replanning.</td></tr>
+              <tr><td><strong>Visual Rendering</strong></td><td><strong>NVIDIA Isaac Sim 5.1 RTX real-time rendering</strong> at <code>640 × 360</code>.</td></tr>
+              <tr><td><strong>Whole-Body Controller</strong></td><td>Unified decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GR00T WBC</a> across all tasks at <code>50 Hz</code>, executed in short action segments followed by feedback-based replanning.</td></tr>
               <tr><td><strong>Physics Stepping</strong></td><td>Paused during model inference so reasoning latency does not corrupt physical stability.</td></tr>
-              <tr><td><strong>Initial State</strong></td><td>Default initial state in a fresh environment for every rollout.</td></tr>
+              <tr><td><strong>Evaluation Rollouts</strong></td><td><strong>20 episodes per task</strong>, starting from the default initial state in a fresh environment for every rollout.</td></tr>
               <tr><td><strong>Rollout Limits</strong></td><td>Maximum <strong>250 model calls</strong> and <strong>180 seconds</strong> of simulated execution per rollout.</td></tr>
               <tr><td><strong>Experience Update</strong></td><td>Task-specific bank initialized from 2 expert demos; valid rollout experience &amp; lessons appended sequentially before the next rollout.</td></tr>
               <tr><td><strong>Parallel Evaluation</strong></td><td>Independent workers run tasks in parallel, retaining model requests, token usage, action audit logs, scores, and trajectories for rendering.</td></tr>

@@ -521,7 +521,7 @@
                         <td><div class="pcell-main">HumanoidDojo-Main</div></td>
                         <td><div class="pcell-main">40 tasks &middot; 129 stages</div><div class="pcell-sub">800 rollouts (20 / task)</div></td>
                         <td><div class="pcell-main">MuJoCo 500 Hz &middot; 50 Hz</div><div class="pcell-sub">Isaac Sim PathTracing</div></td>
-                        <td>Unitree G1 + 7-DoF Dex3-1 (46-D state &rarr; 78-D action via GEAR-SONIC, or 36-D IK for Agents); 640&times;480 ego RGB.</td>
+                        <td>Unitree G1 + 7-DoF Dex3-1 (46-D state &rarr; 78-D action via GEAR-SONIC at 640&times;480 PathTracing RGB, or 36-D IK + unified GR00T WBC at 640&times;360 RTX real-time RGB for Agents).</td>
                       </tr>
                       <tr>
                         <td><div class="pcell-main">HumanoidDojo-Dex</div></td>
@@ -627,7 +627,7 @@
               <div class="protocol-subsection" id="agent-control-contract">
                 <h3>2. 36-D Control Contract, Decoupled WBC &amp; Paused Physics</h3>
                 <p>
-                  Agent deployments must interact with the same MuJoCo physics + Isaac Sim RTX visual rendering pipeline as end-to-end policies, making decisions strictly from rendered visual observations, allowed proprioception, and execution feedback. Arm and hand motions are generated via explicit inverse kinematics and submitted through the standardized zero-indexed <strong>36-dimensional command vector (<code>command36</code>)</strong>:
+                  Agent deployments run on MuJoCo physics synchronized with <strong>NVIDIA Isaac Sim RTX real-time rendering (<code>640&times;360</code>)</strong>, making decisions strictly from rendered visual observations, allowed proprioception, and execution feedback. Arm and hand motions are generated via explicit inverse kinematics and submitted through the standardized zero-indexed <strong>36-dimensional command vector (<code>command36</code>)</strong>:
                 </p>
                 <ul class="protocol-list">
                   <li><strong>Indices 0–6 &amp; 7–13:</strong> Continuous left-hand and right-hand Dex3-1 joint targets (rad), preserving the canonical asymmetric index/middle finger ordering (left: thumb, middle, index; right: thumb, index, middle);</li>
@@ -636,7 +636,7 @@
                   <li><strong>Indices 31–35:</strong> Base and navigation commands <code>[base_height, forward_velocity, lateral_velocity, turning_flag, target_yaw]</code>.</li>
                 </ul>
                 <p>
-                  Waist and locomotion commands are tracked at 50 Hz in short action segments by the frozen decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener" style="color:var(--accent);">GR00T WBC</a> whole-body controller. Physics stepping is paused during model inference, and <strong>zero human action intervention</strong> or manual replanning override is permitted.
+                  Waist and locomotion commands are tracked at 50 Hz in short action segments uniformly across all tasks by the frozen decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener" style="color:var(--accent);">GR00T WBC</a> whole-body controller. Physics stepping is paused during model inference, and <strong>zero human action intervention</strong> or manual replanning override is permitted.
                 </p>
               </div>
 

@@ -621,8 +621,8 @@ window.HUMANOIDDOJO_DATA = {
     },
     'gpt6-astra': {
       citation: 'OpenAI (2026) · Agentic Policy',
-      summary: 'Agentic policy using IK + decoupled WBC with conditional experience graphs extracted from 2 expert trajectories per task (4.8% SR / 15.0 PS overall), with standout wins on O07 (60.0% SR / 71.4 PS) and I04 (20.0% / 80.0).',
-      blm: 'Agentic (2-Demo Exp.)', elm: 'IK + Decoupled WBC', clm: 'Table 11 Per-Task',
+      summary: 'Agentic policy using IK + unified decoupled GR00T WBC with Isaac Sim RTX real-time rendering (640×360) and conditional experience graphs extracted from 2 expert trajectories per task over 20 episodes/task (4.8% SR / 15.0 PS overall), with standout wins on O07 (60.0% SR / 71.4 PS) and I04 (20.0% / 80.0).',
+      blm: 'Agentic (2-Demo Exp.)', elm: 'IK + GR00T WBC', clm: 'Table 11 Per-Task',
       rollouts: [
         { env: 'Apartment', score: '11.0% SR · 23.9 PS', video: 'assets/videos/h07.mp4', poster: 'assets/tasks/h07.jpg', task: 'H07 · Transfer cup to side table' },
         { env: 'Office', score: '6.0% SR · 17.0 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o06.jpg', task: 'O06 · Open drawer & stapler' },
