@@ -50,7 +50,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Whole-Page Darkness-to-Dawn (Daybreak) Sky + Background Starfield Engine
+     1. Whole-Page Darkness-to-Dawn (破晓) Sky + Background Starfield Engine
         Drives the ENTIRE /leaderboard/ page luminance & starry backdrop
         directly from active SOTA score (e.g. 44.0) or click-locked model (e.g. 23.0).
      ------------------------------------------------------------------------ */
@@ -933,7 +933,6 @@
         <div class="lb-board-head">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <h2 class="lb-board-title">${meta.title}</h2>
-            <span class="lb-board-badge">${meta.badge}</span>
           </div>
           <button class="outline-cta lb-sync-frontier-btn" data-sync-frontier="${t}" type="button" style="padding:5px 12px;font-size:11.5px;white-space:nowrap;">
             ${state.track === t ? '● On Frontier' : 'Show on Frontier ↑'}
