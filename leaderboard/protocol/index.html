@@ -479,13 +479,13 @@
             <section class="protocol-section" id="what-to-submit">
               <h2>What to Submit for Evaluation</h2>
               <p>
-                Official submissions follow a two-step workflow on the <a href="../../evaluation/#apply-eval" style="color:var(--accent);font-weight:600;">Evaluation Portal</a>: <strong>(1)</strong> register your team and contact details privately via the <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Official Evaluation Application Form ↗</a>, and <strong>(2)</strong> open a machine-validated <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">GitHub Pull Request ↗</a> containing:
+                Official submissions follow two steps (for technical packaging commands and JSON schemas, see <a href="../../docs/#submission" style="color:var(--accent);font-weight:600;">Docs &rarr; HumanoidDojo Submission</a>): first open a validated <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">GitHub Pull Request ↗</a> (or prepare a private repository link for double-blind review), and then submit the private <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">Official Evaluation Application ↗</a> via the <a href="../../evaluation/#apply-eval" style="color:var(--accent);font-weight:600;">Evaluation Portal</a>. A complete submission comprises:
               </p>
               <ul class="protocol-list">
-                <li><strong>Deployable Policy Adapter &amp; Self-Hosted Checkpoints:</strong> Inference adapter code implementing one of HumanoidDojo's standardized IPC interfaces (<code>/exchange/policy.sock</code> Unix socket, <code>g1-policy-v1</code> ZeroMQ server, or <code>/policy-ipc/</code> bridge), paired with self-hosted fine-tuned checkpoint URLs and exact <code>SHA256SUMS</code>. For closed-source foundation models accessed via API, provide callable evaluation instructions and the API disclosures specified under <a href="#open-source-artifacts" style="color:var(--accent);">Open-Source Artifacts</a> instead of proprietary weights.</li>
-                <li><strong>Machine-Validated Leaderboard JSONs &amp; Rollout MP4s:</strong> Per-episode and per-task metrics entries reporting binary <strong>Success Rate (SR)</strong> and stage-weighted <strong>Progress Score (PS)</strong> (rounded to at most 1 decimal place), accompanied by compliant rollout clips (H.264 <code>yuv420p</code>, 640&times;480 at 20 fps, silent single video stream, faststart atom order, &le; 1.5 MB each) verified in the leaderboard data repository (<code>HumanoidDojo/HumanoidDojo.github.io</code>) via <code>python3 eval_data/validate.py --require-ffprobe</code>.</li>
-                <li><strong>Raw 50 Hz Trajectory Archives:</strong> Episode <code>states.npz</code> and <code>outcome.json</code> outputs enabling deterministic offline re-scoring (<code>extensions/scoring/score.py</code>) and MuJoCo kinematic replay verification.</li>
-                <li><strong>Approach Taxonomy &amp; Three-Day Release Commitment:</strong> A concise technical summary classifying the policy under <strong>VLA</strong>, <strong>WAM</strong>, <strong>IL</strong>, or <strong>Agent</strong> (combinations permitted) and confirming public release of all required artifacts within three days of leaderboard listing. Unverified pending entries whose artifacts remain unreleased past the deadline may be removed.</li>
+                <li><strong>Reproducible Policy Adapter &amp; Self-Hosted Checkpoints:</strong> Inference adapter code compatible with HumanoidDojo's standard policy interfaces, paired with self-hosted fine-tuned checkpoints and SHA-256 checksums. For third-party closed-source models accessed via API, provide callable evaluation instructions and the API disclosures required under <a href="#open-source-artifacts" style="color:var(--accent);">Open-Source Artifacts</a> instead of proprietary weights.</li>
+                <li><strong>Complete Per-Task &amp; Per-Episode Evaluation Records:</strong> Full 20-episode evaluation metrics reporting binary <strong>Success Rate (SR)</strong> and stage-weighted <strong>Progress Score (PS)</strong> across the target suite, accompanied by one deterministically selected representative rollout video per task.</li>
+                <li><strong>Raw 50 Hz Trajectory Archives:</strong> Recorded simulation trajectories and episode outcome logs enabling deterministic offline re-scoring and physical plausibility review by the committee.</li>
+                <li><strong>Approach Taxonomy &amp; Three-Day Release Commitment:</strong> Classification under <strong>VLA</strong>, <strong>WAM</strong>, <strong>IL</strong>, or <strong>Agent</strong> (combinations permitted) and confirmation that all required open-source artifacts will be publicly released within three days of leaderboard listing.</li>
               </ul>
             </section>
 
@@ -569,7 +569,7 @@
               <div class="protocol-subsection" id="trajectory-verification">
                 <h3>Trajectory Re-Scoring &amp; Perturbation Audit Rights</h3>
                 <p>
-                  Reported scores on the official leaderboard are verified machine-computed outputs, never unverified self-reports. During review, the HumanoidDojo team deterministically re-scores submitted <code>states.npz</code> trajectories using <code>extensions/scoring/score.py</code> and audits physical plausibility via kinematic replay and submitted rollout videos.
+                  Reported scores on the official leaderboard are verified machine-computed outputs, never unverified self-reports. During review, the HumanoidDojo team deterministically re-scores submitted <code>states.npz</code> trajectories using the official deterministic stage-scoring engine and audits physical plausibility via kinematic replay and submitted rollout videos.
                 </p>
                 <p>
                   To safeguard against slot memorization, layout hand-tuning, or open-loop trajectory scripting on released initial states, the HumanoidDojo committee <strong>reserves the right</strong> to execute held-out perturbation verification (bounded initial pose, object placement, and lighting variations within task tolerances) on submitted deployable containers or policy servers, particularly for top-ranked or flagged submissions. Entries exhibiting anomalous performance collapse under held-out perturbations relative to public slots will not be granted verified status.
@@ -683,10 +683,10 @@
             <div class="protocol-footer-cta">
               <div>
                 <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:var(--accent);text-transform:uppercase;">Ready to Benchmark Your Policy?</div>
-                <strong style="font-size:15.5px;color:var(--text);">Validate locally with <code>eval_data/validate.py --require-ffprobe</code> or apply for official verification.</strong>
+                <strong style="font-size:15.5px;color:var(--text);">Follow the technical packaging guide in Docs or submit an official evaluation application.</strong>
               </div>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <a class="outline-cta" href="../">← Back to Leaderboard</a>
+                <a class="outline-cta" href="../../docs/#submission">Submission Guide →</a>
                 <a class="primary-cta" href="../../evaluation/#apply-eval">Apply for Evaluation →</a>
               </div>
             </div>

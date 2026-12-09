@@ -2567,28 +2567,29 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
         <div class="docs-breadcrumb">Usage · Submission</div>
         <h1>HumanoidDojo Submission</h1>
         <p class="docs-lead">
-          Official community leaderboard submissions are open for all three reproducible simulation suites —
-          <strong>HumanoidDojo-Main</strong> (<code>sim</code>), <strong>HumanoidDojo-Dex</strong> (<code>dex</code>),
-          and <strong>HumanoidDojo-Tac</strong> (<code>tac</code>) — across <code>VLA</code>, <code>WAM</code>,
-          <code>IL</code>, and <code>Agent</code> policies.
+          Package your evaluation outputs, open a validated Pull Request, and submit the official evaluation application across <strong>HumanoidDojo-Main</strong> (<code>sim</code>), <strong>HumanoidDojo-Dex</strong> (<code>dex</code>), or <strong>HumanoidDojo-Tac</strong> (<code>tac</code>).
         </p>
 
         <div class="docs-callout docs-callout-tip">
-          <strong>Two-Step Official Submission Workflow:</strong>
-          <strong>Step 1 (Private Registration):</strong> Submit the <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Official Evaluation Application Form ↗</a> (no login required; visible only to the committee) so we can coordinate verification privately via your preferred channel.
-          <strong>Step 2 (Validated GitHub PR):</strong> Self-validate your metrics JSONs and faststart H.264 MP4s with <code>python3 eval_data/validate.py --require-ffprobe</code>, review the <a href="../leaderboard/protocol/">Integrity Protocol</a>, and open a Pull Request on <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener">HumanoidDojo.github.io ↗</a> (verified automatically by GitHub Actions CI) linking your policy adapter and self-hosted checkpoint / trajectory <code>SHA256SUMS</code>.
+          <strong>Required Order — Pull Request First, Application Second:</strong>
+          Open your Pull Request first so automated CI checks your package and gives you a PR URL, then register privately via the <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Official Evaluation Application ↗</a>. <em>(Double-blind or closed-source API teams may submit the private application first with a private artifact link.)</em> For eligibility, anti-gaming, and 3-day release rules, read the <a href="../leaderboard/protocol/">Integrity Protocol →</a>.
         </div>
 
-        <h2 id="sub-governance">Protocol &amp; Rules</h2>
-        <p>All submissions must comply with the official <a href="../leaderboard/protocol/">Evaluation Integrity and Anti-Gaming Protocols</a> (20 evaluation rollouts/task, strict ego-RGB/proprioception/TacMap sensory boundaries, zero rollout-feedback tuning, and 3-day open-source artifact verification).</p>
+        <h2 id="sub-before">Before You Submit</h2>
+        <ul>
+          <li>Your policy adapter runs cleanly against Contract A (<code>/exchange/policy.sock</code>) or Contract B (<code>g1-policy-v1</code>) in <a href="#policy-hub" data-page="policy-hub">Policy Hub</a>.</li>
+          <li>Raw 50 Hz trajectories (<code>states.npz</code> + <code>outcome.json</code>) and self-hosted fine-tuned checkpoints with <code>SHA256SUMS</code> are uploaded to an accessible URL (e.g., Hugging Face).</li>
+          <li>One representative clip per task (the episode whose PS is nearest to the unrounded 20-episode task mean PS; ties broken by shortest duration, then lowest episode index) is encoded to compliant faststart H.264 MP4.</li>
+          <li><code>python3 eval_data/validate.py --require-ffprobe</code> passes locally with zero errors.</li>
+        </ul>
 
-        <h2 id="sub-schemas">Package &amp; JSON</h2>
+        <h2 id="sub-pr">1. Open a Pull Request</h2>
         <p>
-          Submit your leaderboard Pull Request against <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener"><code>HumanoidDojo/HumanoidDojo.github.io</code> ↗</a> updating <code>eval_data/{models,per_episode_metrics,per_task_metrics,rollouts}.json</code> and adding representative clips under <code>eval_data/rollouts/&lt;model_slug&gt;/&lt;TASK_ID&gt;.mp4</code>. Every PR is automatically checked by GitHub Actions running <code>eval_data/validate.py --require-ffprobe</code> (scores in <code>[0.0, 100.0]</code> rounded to at most <strong>1 decimal place</strong>):
+          Fork <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io" target="_blank" rel="noopener"><code>HumanoidDojo/HumanoidDojo.github.io</code> ↗</a>, add your lowercase model slug (e.g., <code>my-policy-v1</code>) to <code>eval_data/{models,per_episode_metrics,per_task_metrics,rollouts}.json</code>, place clips under <code>eval_data/rollouts/&lt;model_slug&gt;/&lt;TASK_ID&gt;.mp4</code>, and open a Pull Request (scores in <code>[0.0, 100.0]</code> rounded to at most <strong>1 decimal place</strong>):
         </p>
         <div class="code-card">
-          <div class="code-card-head"><span>json · per_episode_metrics.json &amp; per_task_metrics.json schema</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>// 1. tracks.&lt;sim|dex|tac&gt;.&lt;model_slug&gt;.&lt;TASK_ID&gt; in per_episode_metrics.json (20 unique episodes)
+          <div class="code-card-head"><span>json · per_episode_metrics.json &amp; per_task_metrics.json entries</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>// 1. tracks.&lt;sim|dex|tac&gt;.&lt;model_slug&gt;.&lt;TASK_ID&gt; in eval_data/per_episode_metrics.json
 [
   {
     "episode": "01",
@@ -2602,7 +2603,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
   }
 ]
 
-// 2. tracks.&lt;sim|dex|tac&gt;.&lt;model_slug&gt;.&lt;TASK_ID&gt; in per_task_metrics.json
+// 2. tracks.&lt;sim|dex|tac&gt;.&lt;model_slug&gt;.&lt;TASK_ID&gt; in eval_data/per_task_metrics.json
 {
   "sr": 40.0,
   "ps": 62.2,
@@ -2612,19 +2613,30 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
 }</code></pre>
         </div>
 
-        <h2 id="sub-mp4">Video &amp; Validation</h2>
-        <ul>
-          <li><strong>Deterministic Clip Selection (No Cherry-Picking)</strong>: Select the episode whose Progress Score is <strong>nearest to the unrounded task mean PS</strong> (tie-breaking by shortest duration, then lowest episode index).</li>
-          <li><strong>Strict FFprobe Constraints</strong>: File size <strong><code>&lt;= 1,500,000</code> bytes (1.5 MB)</strong>, web-streaming atom order (<code>moov</code> before <code>mdat</code> via <code>-movflags +faststart</code>), <strong>single video stream only</strong> (strip audio with <code>-an</code>), codec <code>h264</code>, pixel format <code>yuv420p</code>, width <code>640</code> (even height, e.g. <code>640×480</code>), frame rate <code>20 fps</code>.</li>
-        </ul>
         <div class="code-card">
-          <div class="code-card-head"><span>bash · Encode compliant faststart MP4 &amp; run local validator</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># Re-encode single-view 640x480 rollout clip to compliant &lt;=1.5 MB faststart H.264
-ffmpeg -y -i raw_ego_20fps.mp4 -an -c:v libx264 -pix_fmt yuv420p   -vf "scale=640:480" -r 20 -crf 28 -movflags +faststart H01.mp4
+          <div class="code-card-head"><span>bash · Encode compliant faststart MP4 (&le; 1.5 MB, 640&times;480, 20 fps, silent H.264 yuv420p) &amp; run validator</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code># 1. Encode representative clip with moov-before-mdat (+faststart) and no audio (-an)
+ffmpeg -y -i raw_ego_20fps.mp4 -an -c:v libx264 -pix_fmt yuv420p \
+  -vf "scale=640:480" -r 20 -crf 28 -movflags +faststart H01.mp4
 
-# Validate all JSON invariants, SHA-256s, moov-before-mdat, and FFprobe stream metadata
+# 2. Validate JSON schemas, SHA-256s, faststart atom order, and FFprobe stream metadata
 python3 eval_data/validate.py --require-ffprobe</code></pre>
         </div>
+
+        <h2 id="sub-apply">2. Submit the Evaluation Application</h2>
+        <p>
+          Once your Pull Request passes the automated GitHub Actions check, submit the private <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener"><strong>Official Evaluation Application Form ↗</strong></a> with:
+        </p>
+        <ul>
+          <li>Your GitHub Pull Request URL and exact commit SHA (or private repository link during double-blind review);</li>
+          <li>Download URLs and <code>SHA256SUMS</code> for your fine-tuned checkpoints, policy adapter, and raw 50 Hz <code>states.npz</code> trajectory archive;</li>
+          <li>Your team, organization, target suites, and preferred contact handle (WeChat / Feishu / Discord / Email).</li>
+        </ul>
+
+        <h2 id="sub-review">3. Review &amp; Leaderboard Entry</h2>
+        <p>
+          Maintainers re-score submitted <code>states.npz</code> trajectories offline, audit rollout videos and adapter reproducibility, and merge the verified entry onto the <a href="../leaderboard/">HumanoidDojo Leaderboard</a> in accordance with the <a href="../leaderboard/protocol/">Integrity Protocol</a>.
+        </p>
         <div class="docs-pager" data-pager></div>
       </article>
 

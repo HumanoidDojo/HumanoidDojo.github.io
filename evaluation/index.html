@@ -168,51 +168,48 @@
 
           <div class="eval-apply-card" id="eval-apply-portal">
             <div style="margin-bottom:18px;">
-              <div class="eyebrow" style="margin-bottom:4px;">HUMANOIDDOJO EVAL SUBMISSION · TWO-STEP WORKFLOW</div>
+              <div class="eyebrow" style="margin-bottom:4px;">HUMANOIDDOJO EVAL · PULL REQUEST FIRST, APPLICATION SECOND</div>
               <h2 style="margin:0 0 6px;font-size:21px;color:var(--text);">Apply for Official Evaluation</h2>
               <p style="margin:0;font-size:13.75px;line-height:1.65;color:var(--muted);max-width:76ch;">
-                Official leaderboard verification combines <strong>private team registration</strong> with a <strong>machine-validated GitHub Pull Request</strong>—protecting your contact details and double-blind manuscripts while ensuring reproducible community verification.
+                Prepare and validate your package via a <strong>GitHub Pull Request</strong>, then register your PR link and team contact details privately via the <strong>Evaluation Application</strong>.
               </p>
             </div>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
               <div style="padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
                 <div>
-                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;">STEP 01 · PRIVATE REGISTRATION</div>
-                  <h3 style="margin:0 0 8px;font-size:17px;color:var(--text);">1. Fill Private Application Form</h3>
+                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;">STEP 01 · VALIDATED GITHUB PR</div>
+                  <h3 style="margin:0 0 8px;font-size:17px;color:var(--text);">1. Open a Pull Request</h3>
                   <p style="margin:0;font-size:13.25px;line-height:1.65;color:var(--muted);">
-                    Register your team, organization, policy name, target suites (<strong>Main</strong>, <strong>Dex</strong>, or <strong>Tac</strong>), and preferred contact channel (WeChat / Feishu / Discord / Email). Responses are visible only to the committee—no login required.
+                    Follow <a href="../docs/#submission" style="color:var(--accent);font-weight:600;">Docs &rarr; Submission</a> to package your metrics JSONs and rollout MP4s, self-check locally, and open a Pull Request (verified automatically by GitHub Actions CI).
                   </p>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                  <a class="primary-cta" href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">1. Fill Application Form ↗</a>
+                  <a class="outline-cta" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener" style="background:#fff;font-weight:600;">1. Open Leaderboard PR ↗</a>
+                  <a class="outline-cta" href="../docs/#submission" style="background:#fff;">Packaging Guide →</a>
                 </div>
               </div>
 
               <div style="padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
                 <div>
-                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;">STEP 02 · VALIDATED GITHUB PR</div>
-                  <h3 style="margin:0 0 8px;font-size:17px;color:var(--text);">2. Open a GitHub Pull Request</h3>
+                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;">STEP 02 · PRIVATE APPLICATION</div>
+                  <h3 style="margin:0 0 8px;font-size:17px;color:var(--text);">2. Submit Evaluation Application</h3>
                   <p style="margin:0;font-size:13.25px;line-height:1.65;color:var(--muted);">
-                    Validate your metrics JSONs and rollout MP4s locally with <code>python3 eval_data/validate.py --require-ffprobe</code>, then open a Pull Request (automatically checked by GitHub Actions CI) linking your policy adapter and checkpoint <code>SHA256SUMS</code>.
+                    Submit your PR URL (or private artifact link), trajectory/checkpoint URLs, and preferred contact handle (WeChat / Feishu / Discord / Email). Visible only to the committee—no login required.
                   </p>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                  <a class="outline-cta" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener" style="background:#fff;font-weight:600;">2. Open Leaderboard PR ↗</a>
-                  <a class="outline-cta" href="../docs/#submission" style="background:#fff;">Submission Guide →</a>
+                  <a class="primary-cta" href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">2. Fill Application Form ↗</a>
                 </div>
               </div>
             </div>
 
             <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:12.75px;line-height:1.6;color:var(--muted);">
-              <strong>Double-Blind &amp; Closed-Source API Submissions:</strong> Complete <strong>Step 1</strong> first—our maintainers will coordinate private trajectory re-scoring (<code>extensions/scoring/score.py</code>) and adapter verification directly via your preferred contact channel.
+              <strong>Double-Blind &amp; Closed-Source API Submissions:</strong> If you cannot open a public PR yet, submit <strong>Step 2</strong> directly with your private repository or API details—maintainers will coordinate verification via your preferred channel.
             </div>
           </div>
-
         </div>
-
       </div>
-
     </section>
 
 
