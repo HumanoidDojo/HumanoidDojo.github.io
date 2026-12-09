@@ -1711,10 +1711,8 @@
 
         <h3>Host Pre-Flight Verification</h3>
         <div class="code-card">
-          <div class="code-card-head"><span>bash · Check driver, GLIBC, Vulkan, FFmpeg, and dpkg-deb</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>nvidia-smi &amp;&amp; ldd --version | head -n 1
-sudo apt-get update &amp;&amp; sudo apt-get install -y libvulkan1 vulkan-tools libegl1 libgl1 ffmpeg zstd dpkg
-vulkaninfo | head -n 25 &amp;&amp; ffmpeg -version | head -n 1</code></pre>
+          <div class="code-card-head"><span>bash · Single-line check: driver, GLIBC, Vulkan, FFmpeg, and dpkg-deb</span><button class="code-copy-btn" type="button">Copy</button></div>
+          <pre><code>nvidia-smi &amp;&amp; ldd --version | head -n 1 &amp;&amp; sudo apt-get update &amp;&amp; sudo apt-get install -y libvulkan1 vulkan-tools libegl1 libgl1 ffmpeg zstd dpkg &amp;&amp; vulkaninfo | head -n 25 &amp;&amp; ffmpeg -version | head -n 1</code></pre>
         </div>
 
         <h2 id="install-cli">1. Install CLI</h2>
