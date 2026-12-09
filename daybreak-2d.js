@@ -660,12 +660,17 @@
         return;
       }
 
-      // Compute raw ridge coordinates & detect exact/near ties (e.g. Real 20/20/20)
+      // Compute raw ridge coordinates & standard competition tie ranking (e.g. Real 20/20/20 -> #01/#01/#01, #04, #05)
+      let prevTieVal = null;
+      let prevTieRank = 1;
       const items = this.rows.map((row, idx) => {
         const val = Math.max(0, Math.min(100, Number(row[this.metric]) || 0));
+        const rank = (prevTieVal !== null && Math.abs(val - prevTieVal) < 1e-6) ? prevTieRank : (idx + 1);
+        prevTieVal = val;
+        prevTieRank = rank;
         return {
           row,
-          rank: idx + 1,
+          rank,
           val,
           hlAlpha: idx === 0 ? 1.0 : 0.0,
           side: this.track === 'real' ? 'left' : (idx % 2 === 0 ? 'left' : 'right'),

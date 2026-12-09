@@ -885,9 +885,17 @@
     const allRows = isTac ? getTacRowsForHand(hand) : (DATA.leaderboard[t] || []);
     const rankMetric = isReal ? 'score' : (st.sortKey || st.rankBy);
     const trueRankMap = new Map();
+    let prevRankVal = null;
+    let prevRankNum = 1;
     [...allRows]
       .sort((a, b) => (b[rankMetric] ?? -1) - (a[rankMetric] ?? -1))
-      .forEach((row, idx) => trueRankMap.set(row.id, idx + 1));
+      .forEach((row, idx) => {
+        const v = Number(row[rankMetric] ?? -1);
+        const rk = (prevRankVal !== null && Math.abs(v - prevRankVal) < 1e-6) ? prevRankNum : (idx + 1);
+        prevRankVal = v;
+        prevRankNum = rk;
+        trueRankMap.set(row.id, rk);
+      });
 
     const filtered = allRows.filter(r => {
       if (st.typeFilter !== 'ALL' && r.type !== st.typeFilter) return false;
@@ -1428,9 +1436,17 @@
     const fullTrackRows = DATA.leaderboard[state.track] || rows;
     const singleRankKey = isReal ? 'score' : (state.sortKey || 'score');
     const singleRankMap = new Map();
+    let sPrevVal = null;
+    let sPrevRank = 1;
     [...fullTrackRows]
       .sort((a, b) => (b[singleRankKey] ?? -1) - (a[singleRankKey] ?? -1))
-      .forEach((row, idx) => singleRankMap.set(row.id, idx + 1));
+      .forEach((row, idx) => {
+        const v = Number(row[singleRankKey] ?? -1);
+        const rk = (sPrevVal !== null && Math.abs(v - sPrevVal) < 1e-6) ? sPrevRank : (idx + 1);
+        sPrevVal = v;
+        sPrevRank = rk;
+        singleRankMap.set(row.id, rk);
+      });
 
     $('#lb-tbody').innerHTML = rows.length
       ? rows
