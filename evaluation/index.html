@@ -10,6 +10,195 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261210a" />
+  <style>
+    .eval-portal-section {
+      padding: 64px 0 92px;
+      min-height: calc(100vh - 260px);
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.045) 0%, rgba(255, 255, 255, 0) 56%);
+    }
+    .eval-portal-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .eval-portal-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+    .eval-portal-head .eyebrow {
+      margin-bottom: 10px;
+    }
+    .eval-portal-title {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 3.8vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text);
+    }
+    .eval-portal-lead {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .eval-steps-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: 18px;
+    }
+    .eval-step-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      align-self: center;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--soft);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .eval-step-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+      box-shadow: 0 12px 32px -22px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .eval-step-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(37, 99, 235, 0.28);
+      box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.22);
+    }
+    .eval-step-card.is-primary {
+      border-color: rgba(15, 23, 42, 0.16);
+      box-shadow: 0 16px 38px -22px rgba(15, 23, 42, 0.22), inset 0 3px 0 #0f172a;
+    }
+    .eval-step-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .eval-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .eval-step-card.is-primary .eval-step-num {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .eval-step-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--soft);
+      text-transform: uppercase;
+    }
+    .eval-step-card h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .eval-step-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+    .eval-step-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .eval-text-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .eval-text-link:hover {
+      color: var(--accent);
+    }
+    .eval-protocol-strip {
+      margin-top: 22px;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .eval-protocol-strip-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .eval-protocol-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .eval-footnote {
+      margin: 18px auto 0;
+      max-width: 78ch;
+      text-align: center;
+      font-size: 12.75px;
+      line-height: 1.65;
+      color: var(--soft);
+    }
+    .eval-footnote strong {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    @media (max-width: 820px) {
+      .eval-portal-section { padding: 40px 0 64px; }
+      .eval-portal-head { margin-bottom: 28px; }
+      .eval-steps-row { grid-template-columns: 1fr; gap: 14px; }
+      .eval-step-arrow { display: none; }
+      .eval-step-card { padding: 24px 22px; }
+      .eval-protocol-strip { padding: 16px 18px; }
+      .eval-footnote { text-align: left; }
+    }
+  </style>
 </head>
 <body>
 
@@ -49,64 +238,70 @@
   </div>
 
   <main>
-    <section class="section subpage-hero-section" style="padding-top:38px;padding-bottom:76px;min-height:calc(100vh - 280px);">
-      <div class="container" style="max-width:1040px;">
-        <!-- Official Evaluation Application Portal (#apply-eval) -->
-        <div id="apply-eval" style="scroll-margin-top:104px;">
-          <div class="eval-protocol-banner">
-            <div>
-              <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:var(--accent);">OFFICIAL EVALUATION PROTOCOL</div>
-              <strong style="font-size:15px;color:var(--text);">Evaluation Integrity and Anti-Gaming Protocols</strong>
-              <div style="font-size:13px;color:var(--muted);">20 episodes/task · Verification lifecycle · Anti-overfitting &amp; Agent Track rules.</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <a class="outline-cta" href="../leaderboard/protocol/" style="padding:6px 14px;font-size:12px;">Read the protocol →</a>
-            </div>
-          </div>
+    <section class="eval-portal-section" id="apply-eval" style="scroll-margin-top:88px;">
+      <div class="eval-portal-wrap">
+        <header class="eval-portal-head">
+          <div class="eyebrow">OFFICIAL EVALUATION · TWO-STEP SUBMISSION</div>
+          <h1 class="eval-portal-title">Apply for Official Evaluation</h1>
+          <p class="eval-portal-lead">
+            Validate your results package via a <strong>GitHub Pull Request</strong>, then register your PR link and team contact privately with the evaluation committee.
+          </p>
+        </header>
 
-          <div class="eval-apply-card" id="eval-apply-portal">
-            <div style="margin-bottom:18px;">
-              <div class="eyebrow" style="margin-bottom:4px;">HUMANOIDDOJO EVAL · PULL REQUEST FIRST, APPLICATION SECOND</div>
-              <h1 style="margin:0 0 6px;font-size:22px;color:var(--text);letter-spacing:-0.015em;">Apply for Official Evaluation</h1>
-              <p style="margin:0;font-size:13.75px;line-height:1.65;color:var(--muted);max-width:76ch;">
-                Prepare and validate your package via a <strong>GitHub Pull Request</strong>, then register your PR link and team contact details privately via the <strong>Evaluation Application</strong>.
+        <div class="eval-steps-row" id="eval-apply-portal">
+          <!-- Step 01 -->
+          <article class="eval-step-card">
+            <div>
+              <div class="eval-step-top">
+                <span class="eval-step-num">01</span>
+                <span class="eval-step-kicker">Validated GitHub PR</span>
+              </div>
+              <h2>Open a Pull Request</h2>
+              <p>
+                Follow <a href="../docs/#submission" style="color:var(--accent);font-weight:600;">Docs &rarr; Submission</a> to package your metrics JSONs and rollout MP4s, self-check locally, and open a Pull Request verified automatically by GitHub Actions CI.
               </p>
             </div>
-
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
-              <div style="padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
-                <div>
-                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;">STEP 01 · VALIDATED GITHUB PR</div>
-                  <h2 style="margin:0 0 8px;font-size:17px;color:var(--text);">1. Open a Pull Request</h2>
-                  <p style="margin:0;font-size:13.25px;line-height:1.65;color:var(--muted);">
-                    Follow <a href="../docs/#submission" style="color:var(--accent);font-weight:600;">Docs &rarr; Submission</a> to package your metrics JSONs and rollout MP4s, self-check locally, and open a Pull Request (verified automatically by GitHub Actions CI).
-                  </p>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                  <a class="outline-cta" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener" style="background:#fff;font-weight:600;">1. Open Leaderboard PR ↗</a>
-                  <a class="outline-cta" href="../docs/#submission" style="background:#fff;">Packaging Guide →</a>
-                </div>
-              </div>
-
-              <div style="padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
-                <div>
-                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:6px;">STEP 02 · PRIVATE APPLICATION</div>
-                  <h2 style="margin:0 0 8px;font-size:17px;color:var(--text);">2. Submit Evaluation Application</h2>
-                  <p style="margin:0;font-size:13.25px;line-height:1.65;color:var(--muted);">
-                    Submit your PR URL (or private artifact link), trajectory/checkpoint URLs, and preferred contact handle (WeChat / Feishu / Discord / Email). Visible only to the committee—no login required.
-                  </p>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                  <a class="primary-cta" href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">2. Fill Application Form ↗</a>
-                </div>
-              </div>
+            <div class="eval-step-actions">
+              <a class="outline-cta" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener" style="background:#fff;font-weight:600;">Open Leaderboard PR ↗</a>
+              <a class="eval-text-link" href="../docs/#submission">Packaging Guide →</a>
             </div>
+          </article>
 
-            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:12.75px;line-height:1.6;color:var(--muted);">
-              <strong>Double-Blind &amp; Closed-Source API Submissions:</strong> If you cannot open a public PR yet, submit <strong>Step 2</strong> directly with your private repository or API details—maintainers will coordinate verification via your preferred channel.
+          <div class="eval-step-arrow" aria-hidden="true">→</div>
+
+          <!-- Step 02 -->
+          <article class="eval-step-card is-primary">
+            <div>
+              <div class="eval-step-top">
+                <span class="eval-step-num">02</span>
+                <span class="eval-step-kicker">Private Application</span>
+              </div>
+              <h2>Submit Evaluation Application</h2>
+              <p>
+                Register your PR URL (or private artifact link), trajectory/checkpoint URLs, and preferred contact handle (WeChat / Feishu / Discord / Email). Visible only to the committee—no login required.
+              </p>
             </div>
-          </div>
+            <div class="eval-step-actions">
+              <a class="primary-cta" href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Fill Application Form ↗</a>
+            </div>
+          </article>
         </div>
+
+        <!-- Protocol Reference Bar -->
+        <div class="eval-protocol-strip">
+          <div>
+            <div class="eval-protocol-strip-title">
+              <span class="eval-protocol-pill">Protocol</span>
+              <strong style="font-size:15px;color:var(--text);">Evaluation Integrity and Anti-Gaming Protocols</strong>
+            </div>
+            <div style="font-size:13px;color:var(--muted);">20 episodes/task · Verification lifecycle · Anti-overfitting &amp; Agent Track rules.</div>
+          </div>
+          <a class="outline-cta" href="../leaderboard/protocol/" style="background:#fff;padding:7px 16px;font-size:12.5px;font-weight:600;">Read the protocol →</a>
+        </div>
+
+        <p class="eval-footnote">
+          <strong>Double-Blind &amp; Closed-Source API Submissions:</strong> If you cannot open a public PR yet, skip Step 01 and submit <strong>Step 02</strong> directly with your private repository or API details—maintainers will coordinate verification via your preferred channel.
+        </p>
       </div>
     </section>
   </main>
