@@ -24,82 +24,71 @@
   <link rel="stylesheet" href="../styles.css?v=20261210e" />
   <style>
     /* ========================================================================
-       PHANES-STYLE PURE OBSIDIAN BLACK -> SCROLL-DRIVEN PURE WHITE TRANSITION
+       APPLE ML-HALO / PHANES-STYLE FULL-BLEED BLACK HERO -> SCROLL-SHRINK CARD
+       Base canvas is ALWAYS pure white (#ffffff); the top obsidian hero frame
+       fills 100% viewport on entrance and shrinks smoothly into a rounded card
+       on scroll, revealing the pure white page & academic leaderboards below.
        ======================================================================== */
     body.lb-daybreak-page {
-      background-color: #09090b;
+      background: #ffffff !important;
+      color: #0f172a;
+      overflow-x: clip;
     }
     #lb-cosmos-canvas {
       display: none !important;
     }
 
-    /* Dual light/dark logo toggle for smooth header theme handoff */
+    /* Dual dark/light brand logo toggle inside fixed navbar */
     .brand-logo-light { display: none !important; }
     .brand-logo-dark { display: block; }
     body.lb-scroll-light .site-header .brand-logo-dark { display: none !important; }
     body.lb-scroll-light .site-header .brand-logo-light { display: block !important; }
 
-    /* Top Dark Cinema Zone: Pure neutral obsidian black (zero muddy navy tint) */
+    /* Fixed Navbar: matches Home geometry (1660x96 -> 1280x74 pill on scroll),
+       overlays the full-bleed obsidian hero cleanly at y=0 and flips to Home's
+       frosted white floating pill once the black hero starts shrinking */
     body.lb-daybreak-page .site-header {
-      background: rgba(9, 9, 11, 0.80);
-      border-bottom-color: rgba(255, 255, 255, 0.08);
-      transition: background-color 0.32s ease, border-color 0.32s ease;
-    }
-    body.lb-daybreak-page .site-header.scrolled {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
       background: transparent;
-      border-bottom-color: transparent;
-    }
-    body.lb-daybreak-page .site-header.scrolled .nav-bar {
-      background: rgba(16, 16, 20, 0.90);
-      border-color: rgba(255, 255, 255, 0.12);
-      transition: background-color 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
-    }
-    body.lb-daybreak-page .nav-link {
-      transition: color 0.25s ease;
-    }
-    body.lb-daybreak-page #protocol .leaderboard-card,
-    body.lb-daybreak-page #lb-news .lb-news-card,
-    body.lb-daybreak-page #dawn-mountain-card {
-      background: #111114;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      border-bottom: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
+      transition: padding 0.25s ease;
     }
-    body.lb-daybreak-page #lb-news .lb-news-head {
-      border-bottom-color: rgba(255, 255, 255, 0.08);
+    body.lb-daybreak-page .site-header:not(.scrolled) .nav-bar {
+      background: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
-    body.lb-daybreak-page #frontier .track-tab,
-    body.lb-daybreak-page #protocol .outline-cta,
-    body.lb-daybreak-page #frontier .lb-seg {
-      background: #141418;
-      border-color: rgba(255, 255, 255, 0.13);
-      backdrop-filter: none;
+    body.lb-daybreak-page .site-header.scrolled .nav-bar {
+      background: rgba(16, 16, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    body.lb-daybreak-page #frontier .track-tab.active,
-    body.lb-daybreak-page #frontier .lb-seg button.active {
-      background: rgba(246, 206, 128, 0.15);
-      border-color: rgba(246, 206, 128, 0.52);
-      color: #fde6a8;
+    body.lb-daybreak-page .nav-link {
+      color: rgba(241, 245, 249, 0.76);
+      transition: color 0.22s ease;
     }
-    body.lb-daybreak-page .lb-toc-title,
-    body.lb-daybreak-page .lb-toc-nav,
-    body.lb-daybreak-page .lb-toc-link {
-      transition: color 0.28s ease, border-color 0.28s ease;
+    body.lb-daybreak-page .nav-link:hover,
+    body.lb-daybreak-page .nav-link.active {
+      color: #ffffff;
+    }
+    body.lb-daybreak-page .mobile-menu-btn {
+      color: #f8fafc;
     }
 
-    /* Scrolled Light Mode Header, Mobile Drawer & Sticky TOC */
-    body.lb-daybreak-page.lb-scroll-light .site-header {
-      background: rgba(255, 255, 255, 0.88);
-      border-bottom-color: rgba(15, 23, 42, 0.08);
-    }
-    body.lb-daybreak-page.lb-scroll-light .site-header.scrolled {
-      background: transparent;
-      border-bottom-color: transparent;
+    /* Scrolled Light Navbar (exact Home white floating pill) */
+    body.lb-daybreak-page.lb-scroll-light .site-header:not(.scrolled) .nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #eef2f6;
     }
     body.lb-daybreak-page.lb-scroll-light .site-header.scrolled .nav-bar {
       background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(15, 23, 42, 0.10);
+      border: 1px solid rgba(15, 23, 42, 0.09);
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
     body.lb-daybreak-page.lb-scroll-light .nav-link {
@@ -110,10 +99,17 @@
       color: #0f172a;
     }
     body.lb-daybreak-page.lb-scroll-light .nav-link.active::after {
-      background: linear-gradient(90deg, #b7791f, #d99b38);
+      background: var(--accent, #2563eb);
     }
     body.lb-daybreak-page.lb-scroll-light .mobile-menu-btn {
       color: #0f172a;
+    }
+    body.lb-daybreak-page .mobile-drawer {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      z-index: 115;
     }
     body.lb-daybreak-page.lb-scroll-light .mobile-drawer {
       background: rgba(255, 255, 255, 0.97);
@@ -123,22 +119,209 @@
       color: #0f172a;
     }
 
-    body.lb-daybreak-page.lb-scroll-light .lb-toc-title { color: #64748b; }
-    body.lb-daybreak-page.lb-scroll-light .lb-toc-nav { border-left-color: rgba(15, 23, 42, 0.12); }
-    body.lb-daybreak-page.lb-scroll-light .lb-toc-link { color: #64748b; }
-    body.lb-daybreak-page.lb-scroll-light .lb-toc-link:hover { color: #0f172a; }
-    body.lb-daybreak-page.lb-scroll-light .lb-toc-link.active {
+    /* ========================================================================
+       01. FULL-BLEED OBSIDIAN HERO STAGE THAT SHRINKS ON SCROLL
+       ======================================================================== */
+    .lb-hero-stage {
+      width: 100%;
+      background: #ffffff;
+      position: relative;
+      z-index: 2;
+    }
+    .lb-hero-frame {
+      width: 100%;
+      min-height: 100svh;
+      background: #09090b;
+      padding: 108px 36px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transform-origin: center top;
+      will-change: transform, border-radius;
+      position: relative;
+    }
+    .lb-hero-inner {
+      width: 100%;
+      max-width: 1220px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lb-hero-frame .lb-frontier-bar {
+      margin: 0;
+      padding: 0 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+    .lb-hero-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    body.lb-daybreak-page .lb-hero-frame .track-tab,
+    body.lb-daybreak-page .lb-hero-frame .lb-seg {
+      background: #141418;
+      border-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: none;
+    }
+    body.lb-daybreak-page .lb-hero-frame .track-tab {
+      color: #cbd5e1;
+    }
+    body.lb-daybreak-page .lb-hero-frame .track-tab:hover {
+      color: #ffffff;
+      border-color: rgba(246, 206, 128, 0.45);
+    }
+    body.lb-daybreak-page .lb-hero-frame .track-tab.active,
+    body.lb-daybreak-page .lb-hero-frame .lb-seg button.active {
+      background: rgba(246, 206, 128, 0.16);
+      border-color: rgba(246, 206, 128, 0.56);
+      color: #fde6a8;
+    }
+    body.lb-daybreak-page .lb-hero-frame .lb-seg button {
+      color: #cbd5e1;
+    }
+    body.lb-daybreak-page .lb-hero-frame #dawn-mountain-card {
+      background: #0e0e11;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 12px;
+      margin: 0;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body.lb-daybreak-page .lb-hero-frame .lb-card-clock-bar {
+      padding: 2px 6px 10px;
+    }
+    body.lb-daybreak-page .lb-hero-frame .solar-stage {
+      width: 100%;
+      aspect-ratio: auto;
+      height: clamp(430px, calc(100svh - 236px), 690px);
+      min-height: 410px;
+    }
+    .lb-hero-scroll-cue {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.54);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .lb-hero-scroll-cue:hover {
+      color: #fde6a8;
+    }
+    .lb-hero-scroll-arrow {
+      display: inline-block;
+      animation: lbCueBob 2.2s ease-in-out infinite;
+    }
+    @keyframes lbCueBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* ========================================================================
+       02. CRISP PURE-WHITE ACADEMIC CONTENT ZONE BELOW THE SHRINKING HERO
+       ======================================================================== */
+    .lb-white-section {
+      background: #ffffff;
+      padding: 48px 0 72px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Light Sticky Left TOC */
+    body.lb-daybreak-page .lb-toc-title { color: #64748b; }
+    body.lb-daybreak-page .lb-toc-nav { border-left-color: rgba(15, 23, 42, 0.12); }
+    body.lb-daybreak-page .lb-toc-link { color: #64748b; }
+    body.lb-daybreak-page .lb-toc-link:hover { color: #0f172a; }
+    body.lb-daybreak-page .lb-toc-link.active {
       color: #9a5b0c;
       border-left-color: #c28222;
     }
-    body.lb-daybreak-page.lb-scroll-light .lb-toc-link.active .toc-num {
+    body.lb-daybreak-page .lb-toc-link.active .toc-num {
       color: #b7791f;
     }
 
-    /* Crisp Pure-White Academic Leaderboard Tables (#lb-multi-root) */
-    body.lb-daybreak-page #lb-multi-root {
-      margin-top: 44px;
+    /* Light Protocol Banner Card */
+    body.lb-daybreak-page #protocol .leaderboard-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #d97706 !important;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
+    body.lb-daybreak-page #protocol .ink-lum-pill {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    body.lb-daybreak-page #protocol .lb-protocol-title {
+      color: #0f172a;
+    }
+    body.lb-daybreak-page #protocol .outline-cta {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #dbe3ee;
+      backdrop-filter: none;
+    }
+    body.lb-daybreak-page #protocol .outline-cta:hover {
+      background: #fffbeb;
+      border-color: #d99b38;
+      color: #92400e;
+    }
+
+    /* Light News Card */
+    body.lb-daybreak-page #lb-news .lb-news-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body.lb-daybreak-page #lb-news .lb-news-head {
+      border-bottom-color: #eef2f6;
+    }
+    body.lb-daybreak-page #lb-news .lb-news-title {
+      color: #0f172a;
+    }
+    body.lb-daybreak-page #lb-news .lb-news-row {
+      color: #334155;
+    }
+    body.lb-daybreak-page #lb-news .lb-news-date {
+      color: #64748b;
+    }
+    body.lb-daybreak-page #lb-news .lb-news-row.is-latest .lb-news-date {
+      color: #b45309;
+    }
+    body.lb-daybreak-page #lb-news .lb-news-dot {
+      background: #cbd5e1;
+      box-shadow: none;
+    }
+    body.lb-daybreak-page #lb-news .lb-news-row.is-latest .lb-news-dot {
+      background: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+    }
+    body.lb-daybreak-page #lb-news .lb-news-text strong,
+    body.lb-daybreak-page #lb-news .lb-news-text a {
+      color: #0f172a;
+    }
+    body.lb-daybreak-page #lb-news .lb-news-text a:hover {
+      color: #b45309;
+    }
+
+    /* Light Academic Leaderboard Tables (#lb-multi-root) */
     body.lb-daybreak-page #lb-multi-root .lb-board-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -245,7 +428,7 @@
       background: #fffbeb; color: #b45309; border: 1px solid #fde68a;
     }
 
-    /* Unified Home Light 3-Column Footer at the bottom of the white table zone */
+    /* Unified Home Light 3-Column Footer */
     body.lb-daybreak-page .site-footer {
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
@@ -269,25 +452,54 @@
     body.lb-daybreak-page .site-footer .footer-bottom {
       color: #64748b;
     }
+
+    /* Back-to-top contrast */
     body.lb-daybreak-page .back-to-top {
-      background: #18181b;
-      color: #f8fafc;
-      border-color: rgba(255, 255, 255, 0.16);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: opacity 0.2s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-    }
-    body.lb-daybreak-page.lb-scroll-light .back-to-top {
       background: #ffffff;
       color: #0f172a;
       border-color: #e2e8f0;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    }
+
+    /* Mobile TOC pill contrast on white section + hero spacing */
+    @media (max-width: 980px) {
+      .lb-hero-frame {
+        min-height: auto;
+        padding: 96px 14px 24px;
+      }
+      body.lb-daybreak-page .lb-hero-frame .solar-stage {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+      }
+      body.lb-daybreak-page .lb-toc-link {
+        background: #f8fafc;
+        border-color: #e2e8f0;
+        color: #475569;
+      }
+      body.lb-daybreak-page .lb-toc-link.active {
+        background: #fffbeb;
+        border-color: #d99b38;
+        color: #92400e;
+      }
+    }
+    @media (max-width: 700px) {
+      body.lb-daybreak-page .lb-hero-frame .solar-stage {
+        aspect-ratio: 1 / 1;
+      }
+      .lb-white-section {
+        padding: 32px 0 56px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lb-hero-scroll-arrow { animation: none; }
     }
   </style>
 </head>
 <body class="lb-daybreak-page" data-lb-theme="night">
   <canvas id="lb-cosmos-canvas" aria-hidden="true"></canvas>
 
-  <!-- Shared Navbar with automatic Dark -> Light Logo swap on scroll -->
+  <!-- Unified Home Navbar (Dark over full-bleed black hero -> Home white pill on scroll) -->
   <header class="site-header" id="site-header">
     <nav class="nav-bar" aria-label="Site">
       <a class="brand-logo" href="../" aria-label="HumanoidDojo Home">
@@ -327,17 +539,62 @@
   </div>
 
   <main>
-    <section class="section subpage-hero-section" style="padding-top:26px;padding-bottom:64px;">
+    <!-- 01. Full-Bleed Obsidian Black Entrance Hero -> Shrinks smoothly into rounded card on scroll -->
+    <section id="frontier" class="lb-hero-stage" aria-label="Before Daybreak Frontier">
+      <div class="lb-hero-frame" id="lb-hero-frame">
+        <div class="lb-hero-inner">
+          <div class="lb-frontier-bar">
+            <div class="track-tabs" role="tablist" style="margin:0;">
+              <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main</button>
+              <button class="track-tab" data-track="dex" role="tab" aria-selected="false" type="button">Dex</button>
+              <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac</button>
+              <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real</button>
+            </div>
+            <div class="lb-hero-bar-right">
+              <div class="lb-seg" id="frontier-tac-hand" aria-label="Tac hand embodiment" hidden>
+                <button class="active" data-frontier-hand="dex3" type="button">Dex3-1</button>
+                <button data-frontier-hand="wuji" type="button">Wuji Hand</button>
+              </div>
+              <div class="lb-seg" aria-label="Frontier visualization metric">
+                <button class="active" data-rankby="sr" type="button">SR (%)</button>
+                <button data-rankby="score" type="button">Score (PS)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
+            <div class="lb-card-clock-bar">
+              <div class="lb-live-clock" id="lb-live-clock" aria-live="off">
+                <span class="lb-live-dot" aria-hidden="true"></span>
+                <span id="lb-live-clock-text">December 9, 2026 (UTC+8)</span>
+              </div>
+            </div>
+            <div class="solar-stage solar-3d-stage" id="view-mountain">
+              <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
+              <div id="mountain-pins"></div>
+              <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
+            </div>
+          </div>
+        </div>
+
+        <a class="lb-hero-scroll-cue" id="lb-hero-scroll-cue" href="#main">
+          <span>Leaderboards &amp; Protocol</span>
+          <span class="lb-hero-scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 02–07. Pure White Academic Content Zone: Sticky TOC + Protocol, News & 4 Stacked Leaderboards -->
+    <section class="lb-white-section">
       <div class="container lb-wide-container">
-        <!-- Two-Column Layout: Sticky Left TOC + Protocol, News, Before Daybreak & 4 Stacked Leaderboards -->
         <div class="lb-page-layout" style="margin-top:0;">
           <aside class="lb-toc" aria-label="On this page">
             <div class="lb-toc-inner">
               <div class="lb-toc-title">ON THIS PAGE</div>
               <nav class="lb-toc-nav" id="lb-toc-nav">
-                <a class="lb-toc-link active" href="#protocol" data-toc-id="protocol"><span class="toc-num">01</span><span>Evaluation Protocol</span></a>
-                <a class="lb-toc-link" href="#lb-news" data-toc-id="lb-news"><span class="toc-num">02</span><span>News</span></a>
-                <a class="lb-toc-link" href="#frontier" data-toc-id="frontier"><span class="toc-num">03</span><span>Before Daybreak</span></a>
+                <a class="lb-toc-link active" href="#frontier" data-toc-id="frontier"><span class="toc-num">01</span><span>Before Daybreak</span></a>
+                <a class="lb-toc-link" href="#protocol" data-toc-id="protocol"><span class="toc-num">02</span><span>Evaluation Protocol</span></a>
+                <a class="lb-toc-link" href="#lb-news" data-toc-id="lb-news"><span class="toc-num">03</span><span>News</span></a>
                 <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">04</span><span>HumanoidDojo-Main</span></a>
                 <a class="lb-toc-link" href="#dex" data-toc-id="dex"><span class="toc-num">05</span><span>HumanoidDojo-Dex</span></a>
                 <a class="lb-toc-link" href="#tac" data-toc-id="tac"><span class="toc-num">06</span><span>HumanoidDojo-Tac</span></a>
@@ -347,18 +604,18 @@
           </aside>
 
           <div class="lb-main-col">
-            <!-- 01. Evaluation Integrity & Anti-Gaming Protocol Entry Card -->
+            <!-- 02. Evaluation Integrity & Anti-Gaming Protocol Entry Card -->
             <div id="protocol" class="lb-anchor-block">
               <div class="leaderboard-card lb-submit-banner" style="padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
                 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                   <span class="ink-lum-pill" style="padding:2px 9px;font-size:10.5px;font-family:var(--font-mono);font-weight:700;text-transform:uppercase;">Protocol</span>
-                  <a href="./protocol/" style="font-size:17px;font-weight:700;color:var(--text);letter-spacing:-0.01em;text-decoration:none;">Evaluation Integrity and Anti-Gaming Protocols</a>
+                  <a class="lb-protocol-title" href="./protocol/" style="font-size:17px;font-weight:700;letter-spacing:-0.01em;text-decoration:none;">Evaluation Integrity and Anti-Gaming Protocols</a>
                 </div>
                 <a class="outline-cta" href="./protocol/" style="white-space:nowrap;font-weight:600;">Read the protocol →</a>
               </div>
             </div>
 
-            <!-- 02. Recent Evaluation & Submission News Timeline -->
+            <!-- 03. Recent Evaluation & Submission News Timeline -->
             <div id="lb-news" class="lb-anchor-block">
               <section class="lb-news-card" aria-label="Leaderboard News">
                 <div class="lb-news-head">
@@ -366,42 +623,6 @@
                 </div>
                 <div class="lb-news-scroll" id="lb-news-list"></div>
               </section>
-            </div>
-
-            <!-- 03. Interactive Before Daybreak 4-Ridge Frontier Visual -->
-            <div id="frontier" class="lb-anchor-block">
-              <div class="lb-frontier-bar">
-                <div class="track-tabs" role="tablist" style="margin:0;">
-                  <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main</button>
-                  <button class="track-tab" data-track="dex" role="tab" aria-selected="false" type="button">Dex</button>
-                  <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac</button>
-                  <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real</button>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <div class="lb-seg" id="frontier-tac-hand" aria-label="Tac hand embodiment" hidden>
-                    <button class="active" data-frontier-hand="dex3" type="button">Dex3-1</button>
-                    <button data-frontier-hand="wuji" type="button">Wuji Hand</button>
-                  </div>
-                  <div class="lb-seg" aria-label="Frontier visualization metric">
-                    <button class="active" data-rankby="sr" type="button">SR (%)</button>
-                    <button data-rankby="score" type="button">Score (PS)</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
-                <div class="lb-card-clock-bar">
-                  <div class="lb-live-clock" id="lb-live-clock" aria-live="off">
-                    <span class="lb-live-dot" aria-hidden="true"></span>
-                    <span id="lb-live-clock-text">December 9, 2026 (UTC+8)</span>
-                  </div>
-                </div>
-                <div class="solar-stage solar-3d-stage" id="view-mountain">
-                  <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
-                  <div id="mountain-pins"></div>
-                  <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
-                </div>
-              </div>
             </div>
 
             <!-- 04–07. Four Separate Stacked Leaderboard Cards (rendered by app.js) -->
@@ -463,12 +684,12 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
         <div>
           <div class="eyebrow" id="rollout-eyebrow" style="margin-bottom:4px;">MODEL ROLLOUTS &amp; DIAGNOSTICS</div>
-          <h3 id="rollout-title" style="margin:0;font-size:21px;color:var(--text);"></h3>
+          <h3 id="rollout-title" style="margin:0;font-size:21px;color:#0f172a;"></h3>
         </div>
         <button class="outline-cta" id="rollout-close-btn" style="padding:6px 14px;font-size:12px;" type="button">Close</button>
       </div>
       <div class="rollout-model-switch" id="rollout-model-switch"></div>
-      <p id="rollout-summary" style="margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6;"></p>
+      <p id="rollout-summary" style="margin:10px 0 0;font-size:13.5px;color:#475569;line-height:1.6;"></p>
       <div class="diff-strip" id="rollout-diff"></div>
       <div id="rollout-explorer"></div>
       <div class="rollout-grid" id="rollout-videos"></div>
@@ -488,44 +709,61 @@
   <script>
     (function () {
       const body = document.body;
-      const DARK = [9, 9, 11];       // #09090b pure cinema obsidian black
-      const LIGHT = [255, 255, 255]; // #ffffff crisp pure white
+      const stage = document.getElementById('frontier');
+      const frame = document.getElementById('lb-hero-frame');
+      const cue = document.getElementById('lb-hero-scroll-cue');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let rafPending = false;
 
-      function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
-
-      function updateDawnScrollSurface() {
+      function updateHeroShrink() {
         rafPending = false;
-        const tables = document.getElementById('lb-multi-root');
         const sy = window.scrollY || window.pageYOffset || 0;
-        let p = 0;
-        if (tables) {
-          const vh = window.innerHeight || 800;
-          const tableTopDoc = tables.getBoundingClientRect().top + sy;
-          const startY = Math.max(90, tableTopDoc - vh * 0.72);
-          const endY = Math.max(startY + 260, tableTopDoc - Math.min(260, vh * 0.24));
-          p = Math.max(0, Math.min(1, (sy - startY) / Math.max(120, endY - startY)));
-        }
-        // Smoothstep easing for silky Phanes-AI-style black -> white transition
+        const vh = window.innerHeight || 800;
+        const stageH = stage ? stage.offsetHeight : vh;
+        const range = Math.max(260, Math.min(stageH * 0.62, 620));
+        const p = Math.max(0, Math.min(1, sy / range));
+        // Smoothstep easing for silky Apple-style shrink-to-card motion
         const e = p * p * (3 - 2 * p);
-        const r = lerp(DARK[0], LIGHT[0], e);
-        const g = lerp(DARK[1], LIGHT[1], e);
-        const b = lerp(DARK[2], LIGHT[2], e);
-        body.style.backgroundColor = `rgb(${r},${g},${b})`;
-        body.classList.toggle('lb-scroll-light', e > 0.45);
+
+        if (frame && !reducedMotion) {
+          if (e < 0.001) {
+            frame.style.transform = 'none';
+            frame.style.borderRadius = '0px';
+            frame.style.boxShadow = 'none';
+          } else {
+            const isMobile = window.innerWidth <= 700;
+            const shrinkAmt = isMobile ? 0.06 : 0.105;
+            const maxRadius = isMobile ? 22 : 32;
+            const scale = 1 - shrinkAmt * e;
+            const ty = (isMobile ? 10 : 20) * e;
+            const radius = maxRadius * e;
+            frame.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+            frame.style.borderRadius = `${radius.toFixed(1)}px`;
+            frame.style.boxShadow = `0 ${Math.round(28 * e)}px ${Math.round(72 * e)}px rgba(15, 23, 42, ${(0.16 * e).toFixed(3)})`;
+          }
+        }
+
+        if (cue) {
+          cue.style.opacity = String(Math.max(0, 1 - p * 3.2).toFixed(3));
+          cue.style.pointerEvents = p > 0.3 ? 'none' : 'auto';
+        }
+
+        // Flip fixed navbar to Home's light white pill once hero shrinks away from the top
+        const heroBottom = stage ? stage.getBoundingClientRect().bottom : (vh - sy);
+        body.classList.toggle('lb-scroll-light', e > 0.32 || heroBottom < 120);
       }
 
       function scheduleUpdate() {
         if (rafPending) return;
         rafPending = true;
-        requestAnimationFrame(updateDawnScrollSurface);
+        requestAnimationFrame(updateHeroShrink);
       }
 
       window.addEventListener('scroll', scheduleUpdate, { passive: true });
       window.addEventListener('resize', scheduleUpdate, { passive: true });
       window.addEventListener('hashchange', scheduleUpdate);
-      window.addEventListener('load', updateDawnScrollSurface);
-      updateDawnScrollSurface();
+      window.addEventListener('load', updateHeroShrink);
+      updateHeroShrink();
     })();
   </script>
 </body>
