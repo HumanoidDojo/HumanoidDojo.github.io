@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — HumanoidDojo</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Official HumanoidDojo Documentation: overview, hardware & LeRobot dataset install, Policy Hub & custom policy socket/ZMQ APIs, configurations, quick evaluation, GPT-6-Astra Codex guide, leaderboard submission schemas, troubleshooting runbooks, and all 4 benchmarks (Main, Dex, Tac, Real)." />
+  <meta name="description" content="Official HumanoidDojo Documentation: overview, hardware & LeRobot dataset install, Policy Hub & custom policy adapters, configurations, quick evaluation, GPT-6-Astra Codex guide, leaderboard submission schemas, troubleshooting runbooks, and all 4 benchmarks (Main, Dex, Tac, Real)." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HumanoidDojo" />
   <meta property="og:title" content="Documentation — HumanoidDojo" />
@@ -1628,7 +1628,7 @@
             </thead>
             <tbody>
               <tr><td><a href="#install-download" data-page="install-download">Install &amp; Download</a></td><td>Hardware requirements, CLI &amp; Isaac Sim 5.1 setup, LeRobot v2.1 dataset schema, and <code>scenes/v1.0/</code> assembly.</td></tr>
-              <tr><td><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></td><td>Upstream base model URLs, socket/ZMQ policy adapters, Dex3-1 joint orderings, and training recipes.</td></tr>
+              <tr><td><a href="#policy-hub" data-page="policy-hub">Policy Hub</a></td><td>Implemented model loaders, custom policy configuration, action layout, and training entry points.</td></tr>
               <tr><td><a href="#configurations" data-page="configurations">Configurations</a></td><td>Physics/camera/renderer settings, observation/action/TacMap shapes, and workspace directory layout.</td></tr>
               <tr><td><a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a></td><td>Zero-GPU preflight, single-task &amp; 20-slot closed-loop runs, deterministic <code>score.py</code>, and MP4 replay.</td></tr>
               <tr><td><a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a></td><td>Agentic LLM evaluation via <code>RoboExperience</code>, explicit IK, <code>command36</code>, and decoupled GR00T WBC.</td></tr>
@@ -1928,218 +1928,76 @@ python3 -I -B tools/prepare_scene_bundle.py prepare   --delivery /absolute/works
       <article class="docs-page" id="page-policy-hub" data-page-id="policy-hub" data-title="Policy Hub" data-group="Usage">
         <div class="docs-breadcrumb">Usage · Policy Hub</div>
         <h1>Policy Hub</h1>
-        <p class="docs-lead">
-          Official upstream base model sources, 9-model baseline configuration matrix, custom policy socket/ZMQ
-          integration contracts, Dex3-1 joint-ordering rules, and isolated training/conversion pipelines.
-        </p>
+        <p class="docs-lead">Model loaders, custom policy integration, and training entry points provided by HumanoidDojo-Benchmark.</p>
+        <p>The unified evaluation launcher, <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/evaluate.py" target="_blank" rel="noopener">evaluate.py</a>, runs model inference in an isolated worker, MuJoCo physics in the simulator, and Isaac Sim camera rendering on the host. This launcher supports the <strong>40 Main tasks</strong>. Its current model interface targets G1 with Dex3 hands.</p>
 
-        <div class="docs-callout">
-          <strong>External Base Weights Policy:</strong> HumanoidDojo does <strong>not</strong> mirror or redistribute
-          third-party pre-trained or fine-tuned policy checkpoints. Fetch base weights directly from their official
-          upstream repositories below,
-          then fine-tune on <code>HumanoidLab/HumanoidDojo</code>.
-        </div>
+        <h2 id="policy-catalog">Built-in Evaluation Loaders</h2>
+        <p>Choose a preset with <code>--model</code>, or supply a custom configuration with <code>--model-config</code>. Each loader requires compatible trained weights and its documented auxiliary resources. The effective settings are in <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/models.json" target="_blank" rel="noopener">models.json</a>.</p>
+        <div class="docs-table-wrap"><table class="docs-table">
+          <thead><tr><th>Preset</th><th>Implementation</th><th>State dimensions</th><th>Adapter output rate / horizon</th><th>Additional resource bindings</th></tr></thead>
+          <tbody><tr><td><code>XR1</code></td><td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/adapters/xr1.py" target="_blank" rel="noopener">xr1.py</a></td><td>46</td><td>50 Hz / 30</td><td>See checkpoint setup</td></tr>
+<tr><td><code>pi05</code></td><td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/adapters/pi05.py" target="_blank" rel="noopener">pi05.py</a></td><td>43</td><td>50 Hz / 16</td><td>See checkpoint setup</td></tr>
+<tr><td><code>Psi0</code></td><td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/adapters/psi0.py" target="_blank" rel="noopener">psi0.py</a></td><td>43</td><td>30 Hz / 30</td><td><code>qwen</code>, <code>clip</code></td></tr>
+<tr><td><code>GR00T</code></td><td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/adapters/groot.py" target="_blank" rel="noopener">groot.py</a></td><td>46</td><td>50 Hz / 40</td><td><code>cosmos</code></td></tr>
+<tr><td><code>XiaomiXR1</code></td><td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/adapters/xiaomi.py" target="_blank" rel="noopener">xiaomi.py</a></td><td>43</td><td>30 Hz / 30</td><td><code>qwen</code></td></tr>
+<tr><td><code>FastWAM</code></td><td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/adapters/fastwam_adapter.py" target="_blank" rel="noopener">fastwam_adapter.py</a></td><td>43</td><td>50 Hz / 160</td><td><code>wan</code>, <code>text_cache</code></td></tr></tbody>
+        </table></div>
+        <p>FastWAM converts its native 10 Hz, 32-step prediction to the 50 Hz, 160-step adapter output shown above. State joint order is specified by <code>state_joint_names</code> for each preset. Model checkpoints, tokenizers, normalization assets, and auxiliary weights must be supplied locally; the evaluation worker runs without network access.</p>
+        <p>The published <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/VALIDATION.md" target="_blank" rel="noopener">validation record</a> documents a full-horizon XR1 execution and short real-weight pi05/FastWAM executions. Psi0, GR00T, and XiaomiXR1 have import checks but have not completed real-weight closed-loop acceptance in that record. These checks establish the stated execution scope, not task success for every model.</p>
+        <p>GPT-6-Astra uses the separate <a href="https://github.com/zhanxch/RoboExperience/tree/benchmark/humanoid-dojo" target="_blank" rel="noopener">RoboExperience adaptation</a>; its setup is described in the <a href="#gpt-evaluation" data-page="gpt-evaluation">GPT evaluation guide</a>.</p>
 
-        <h2 id="policy-catalog">Baseline Models</h2>
-        <p>
-          Standard learned baselines are fine-tuned for <strong>40,000 steps</strong> on 8 GPUs using fixed <strong>GEAR-SONIC</strong> whole-body control (per-model recipes and Docker runners live under <code>policies/</code> and <code>portable/</code>):
-        </p>
-        <div class="docs-table-wrap">
-          <table class="docs-table fixed-cols">
-            <colgroup>
-              <col style="width: 36%;" />
-              <col style="width: 18%;" />
-              <col style="width: 46%;" />
-            </colgroup>
-            <thead>
-              <tr><th>Policy</th><th>Type</th><th>Official Upstream Source</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Isaac-GR00T<span class="cli-tag">GR00T</span></td>
-                <td><span class="type-pill">VLA</span></td>
-                <td><a href="https://huggingface.co/nvidia/GR00T-N1.7-3B" target="_blank" rel="noopener">nvidia/GR00T-N1.7-3B ↗</a></td>
-              </tr>
-              <tr>
-                <td>&Psi;0<span class="cli-tag">Psi0</span></td>
-                <td><span class="type-pill">VLA</span></td>
-                <td><a href="https://huggingface.co/USC-PSI-Lab/psi-model" target="_blank" rel="noopener">USC-PSI-Lab/psi-model ↗</a></td>
-              </tr>
-              <tr>
-                <td>XR-1<span class="cli-tag">XR1</span></td>
-                <td><span class="type-pill">VLA</span></td>
-                <td>
-                  <a href="https://modelscope.cn/models/X-Humanoid/XR-1-Stage1-UVMC" target="_blank" rel="noopener">XR-1-Stage1 ↗</a> &middot;
-                  <a href="https://modelscope.cn/models/X-Humanoid/XR-1-Stage2" target="_blank" rel="noopener">Stage2 ↗</a>
-                </td>
-              </tr>
-              <tr>
-                <td>Xiaomi-Robotics-1<span class="cli-tag">XiaomiXR1</span></td>
-                <td><span class="type-pill">VLA</span></td>
-                <td><a href="https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-5B" target="_blank" rel="noopener">Xiaomi-Robotics-1-5B ↗</a></td>
-              </tr>
-              <tr>
-                <td>&pi;0.5 (OpenPI)<span class="cli-tag">pi05</span></td>
-                <td><span class="type-pill">VLA</span></td>
-                <td><a href="https://github.com/Physical-Intelligence/openpi" target="_blank" rel="noopener">Physical-Intelligence/openpi ↗</a></td>
-              </tr>
-              <tr>
-                <td>Fast-WAM<span class="cli-tag">FastWAM</span></td>
-                <td><span class="type-pill is-wam">WAM</span></td>
-                <td>
-                  <a href="https://huggingface.co/yuanty/fastwam" target="_blank" rel="noopener">yuanty/fastwam ↗</a> &middot;
-                  <a href="https://github.com/yuantianyuan01/FastWAM" target="_blank" rel="noopener">GitHub ↗</a>
-                </td>
-              </tr>
-              <tr>
-                <td>OpenWAM<span class="cli-tag">OpenWAM</span></td>
-                <td><span class="type-pill is-wam">WAM</span></td>
-                <td><a href="https://huggingface.co/OpenWAM/OpenWAM-Alpha-Pretrain-Foundation-Model" target="_blank" rel="noopener">OpenWAM-Alpha-Pretrain ↗</a></td>
-              </tr>
-              <tr>
-                <td>StarVLA<span class="cli-tag">StarVLA</span></td>
-                <td><span class="type-pill">VLA</span></td>
-                <td>
-                  <a href="https://huggingface.co/StarVLA" target="_blank" rel="noopener">StarVLA (HF) ↗</a> &middot;
-                  <a href="https://github.com/starVLA/starVLA" target="_blank" rel="noopener">GitHub ↗</a>
-                </td>
-              </tr>
-              <tr>
-                <td>GPT-6-Astra</td>
-                <td><span class="type-pill is-agent">Agent</span></td>
-                <td>
-                  <a href="https://github.com/zhanxch/RoboExperience/tree/benchmark/humanoid-dojo" target="_blank" rel="noopener">zhanxch/RoboExperience ↗</a> &middot;
-                  <a href="#gpt-evaluation" data-page="gpt-evaluation">Guide &rarr;</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <h2 id="policy-custom">Configure and Run a Policy</h2>
+        <p>First complete the <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/README.md#1-install-the-evaluation-runtime" target="_blank" rel="noopener">evaluation runtime installation</a>: scene/controller resources, the selected inference image, and a host Isaac Sim environment. Run the following commands from the Benchmark repository root, replacing the resource paths with your installation.</p>
+        <div class="code-card"><div class="code-card-head"><span>bash · Unified evaluation</span><button class="code-copy-btn" type="button">Copy</button></div><pre><code>python3 -I -B evaluate.py models
+python3 -I -B evaluate.py configure \
+  --reference-runtime /absolute/evaluation/xr1-runtime \
+  --scene-bundle /absolute/evaluation/full40 \
+  --workspace /absolute/runs/evaluation \
+  --isaac-python /absolute/evaluation/isaac-env/bin/python --gpu 0
 
-        <h2 id="policy-custom">Policy Adapters</h2>
-        <p>
-          External teams can connect any custom VLA, WAM, or IL checkpoint (in any Python/C++/CUDA environment) using
-          either the zero-dependency <strong>Binary Unix Socket Protocol</strong> or the <strong>Python Plugin + ZMQ
-          Bridge (<code>g1-policy-v1</code>)</strong>:
-        </p>
+python3 -I -B evaluate.py prepare --tasks H01
+python3 -I -B evaluate.py run --model XR1 \
+  --checkpoint /absolute/models/xr1-checkpoint --task H01 --episodes 1
+python3 -I -B evaluate.py summarize</code></pre></div>
+        <p>Use <code>--tasks H01 R01</code> for several tasks and <code>--episodes N</code> for N fresh starts per task. Prepare all selected tasks before running. This launcher samples a valid random initial state for each episode and records local results as non-formal; official submission settings follow the <a href="../leaderboard/protocol/">Integrity Protocol</a>. The configuration is saved to <code>runs/evaluation-config.json</code>; <code>--config</code> selects another file.</p>
 
-        <h3>Contract A — Binary Unix Domain Socket (<code>/exchange/policy.sock</code>)</h3>
-        <div class="code-card">
-          <div class="code-card-head"><span>text · Air-gapped closed-loop IPC lifecycle (physics paused during inference)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>[Policy Server Container]                        [MuJoCo Sim Client + Host Isaac Renderer]
-  1. Bind /exchange/policy.sock &amp; load GPU
-  2. Write /exchange/policy-ready.json   ─────►   Host unblocks &amp; starts sim client
-  3. Read &lt;H (uint16) + UTF-8 prompt     ◄─────   Sends canonical task instruction once
-  4. Loop until EOF:
-     Read &lt;Q seed (8B) + &lt;f4 state + RGB ◄─────   Sends 8B seed + 184B state46 (+tac) + 921,600B RGB
-     Predict unnormalized (H, D_act)
-     Send raw &lt;f4 float32 action bytes   ─────►   Executes 10 control ticks (0.20 s @ 50 Hz) via SONIC
-  5. Write /exchange/policy-complete.json ◄────   Closes socket on SUCCESS / safety stop / 180 s</code></pre>
-        </div>
+        <h3>Custom Model Configuration</h3>
+        <p>For a checkpoint compatible with a built-in architecture, generate a configuration using its implemented loader:</p>
+        <div class="code-card"><div class="code-card-head"><span>bash · Use a compatible loader</span><button class="code-copy-btn" type="button">Copy</button></div><pre><code>python3 -I -B evaluate.py init-adapter \
+  --from-model XR1 --name MyPolicy --output /absolute/adapters/my-policy
 
-        <details class="docs-details">
-          <summary>Copyable Minimal Custom Policy Server Template (<code>demo_policy_server.py</code>)</summary>
-          <div class="code-card">
-            <div class="code-card-head"><span>python · Standalone /exchange/policy.sock server for Main (46-D state → 30×78 action)</span><button class="code-copy-btn" type="button">Copy</button></div>
-            <pre><code>import json, socket, struct
-from pathlib import Path
-import numpy as np
+python3 -I -B evaluate.py run \
+  --model-config /absolute/adapters/my-policy/model.json \
+  --checkpoint /absolute/models/my-checkpoint --task H01 --episodes 1</code></pre></div>
+        <p>For a new architecture, omit <code>--from-model</code>. The generator creates <code>model.json</code> and <code>new_model.py</code>. Implement the loader and predictor before running; the generated skeleton raises <code>NotImplementedError</code>. Set the dependency image, factory, state ordering, action rate, horizon, and parameters in the model configuration.</p>
+        <p>The worker loads <code>create_policy(config)</code>, passing <code>checkpoint</code>, <code>parameters</code>, and <code>model</code>. The returned object implements:</p>
+        <div class="docs-table-wrap"><table class="docs-table">
+          <thead><tr><th>Method</th><th>Input / behavior</th></tr></thead>
+          <tbody>
+            <tr><td><code>reset(episode)</code></td><td>Read <code>episode["instruction"]</code> and clear per-episode model state.</td></tr>
+            <tr><td><code>predict(observation)</code></td><td>Consume <code>rgb</code> (uint8, 480×640×3), <code>state</code> in the configured physical joint order, and an integer <code>seed</code>; return a finite action array of shape <code>[action_horizon, 78]</code>.</td></tr>
+            <tr><td><code>close()</code></td><td>Release model resources.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Implementation: <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/policy_worker.py" target="_blank" rel="noopener">policy_worker.py</a> and <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/policy_api.py" target="_blank" rel="noopener">policy_api.py</a>. Adapter files are mounted at <code>/plugin</code>, weights at <code>/checkpoint</code>, and <code>--resource NAME=/absolute/path</code> at <code>/resources/NAME</code>, all read-only. See the <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/README.md#3-connect-your-own-model" target="_blank" rel="noopener">custom model guide</a> for packaging details.</p>
 
-STATE_DIM, ACT_HORIZON, ACT_DIM = 46, 30, 78   # Use 72 &amp; 104 for Wuji Dex (S01–S04)
+        <h2 id="policy-joints">Action Layout and Joint Ordering</h2>
+        <p>The unified learned-policy worker accepts physical float32 actions with 78 columns:</p>
+        <div class="code-card"><div class="code-card-head"><span>text · Action columns</span><button class="code-copy-btn" type="button">Copy</button></div><pre><code>actions[:,  0:64]  # GEAR-SONIC motion tokens
+actions[:, 64:71]  # Left Dex3 joint targets (radians)
+actions[:, 71:78]  # Right Dex3 joint targets (radians)
 
-def main():
-    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    srv.bind("/exchange/policy.sock")
-    srv.listen(1)
-    Path("/exchange/policy-ready.json").write_text(json.dumps({"status": "ready"}) + "
-")
+# Each hand: thumb_0, thumb_1, thumb_2, index_0, index_1, middle_0, middle_1</code></pre></div>
+        <p>The adapter handles preprocessing, inverse normalization, and conversion from its model's native action representation. Observation joint order is model-specific and must be read from <code>state_joint_names</code>; it is separate from the output hand order above. Low-level control runs at 50 Hz, with replanning every ten control ticks.</p>
 
-    conn, _ = srv.accept()
-    stream = conn.makefile("rb")
-    plen, = struct.unpack("&lt;H", stream.read(2))
-    prompt = stream.read(plen).decode("utf-8")
+        <h2 id="policy-training">Training Entry Points</h2>
+        <p><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/tools/setup_training.py" target="_blank" rel="noopener">tools/setup_training.py</a> installs an independent Conda environment for each of the six models. <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/tools/train.py" target="_blank" rel="noopener">tools/train.py</a> launches the selected model's training environment. Required data, weights, configuration, and GPU counts are documented in <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/CONDA-TRAINING.md" target="_blank" rel="noopener">Conda Training</a>.</p>
+        <div class="code-card"><div class="code-card-head"><span>bash · Training setup and command help</span><button class="code-copy-btn" type="button">Copy</button></div><pre><code>python3 tools/setup_training.py XR1 --help
+python3 tools/train.py XR1 --help
 
-    calls = 0
-    while hdr := stream.read(8):
-        seed, = struct.unpack("&lt;Q", hdr)
-        payload = stream.read(STATE_DIM * 4 + 480 * 640 * 3)
-        state = np.frombuffer(payload[:STATE_DIM * 4], dtype="&lt;f4").copy()
-        rgb = np.frombuffer(payload[STATE_DIM * 4:], dtype=np.uint8).reshape(480, 640, 3).copy()
-
-        # Replace with your model inference -> float32 (ACT_HORIZON, ACT_DIM)
-        # Note: action[:, :64] are SONIC latents (|x| &lt;= 1.25); action[:, 64:] are hand rad targets
-        actions = np.zeros((ACT_HORIZON, ACT_DIM), dtype="&lt;f4")
-        conn.sendall(actions.tobytes())
-        calls += 1
-
-    Path("/exchange/policy-complete.json").write_text(json.dumps({"calls": calls, "prompt": prompt}) + "
-")
-    stream.close(); conn.close(); srv.close()
-
-if __name__ == "__main__":
-    main()</code></pre>
-          </div>
-        </details>
-
-        <h3>Contract B — Python Plugin + ZMQ Streaming API (<code>g1-policy-v1</code>)</h3>
-        <p>Defined in <code>g1_policy_api.py</code> (reference adapter: <code>policy_adapters/groot_sonic.py</code>). Implement three methods:</p>
-        <ul>
-          <li><code>reset(episode: Episode) -&gt; dict</code>: Initialize per-episode policy buffers and language prompt state.</li>
-          <li><code>predict(observation: Observation) -&gt; ActionChunk</code>: Return <code>sonic_latent_v1</code> chunks at 50 Hz (<code>motion_token: float32[T, 64]</code> clipped to <code>|x| &le; 1.25</code> plus <code>left/right_hand_joints: float32[T, 7]</code>).</li>
-          <li><code>close()</code> (and optional <code>predict_rtc</code> for real-time action chunking).</li>
-        </ul>
-
-        <h2 id="policy-joints">Dex3-1 Joint Order</h2>
-        <p>Three interfaces use distinct 7-DoF Dex3-1 finger joint permutations — always permute explicitly by <code>meta/info.json</code> joint names rather than slicing raw indices:</p>
-        <div class="docs-table-wrap">
-          <table class="docs-table">
-            <thead>
-              <tr><th>Interface</th><th>Left Hand (7 DoF)</th><th>Right Hand (7 DoF)</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>SonicAdapter &amp; Psi0<div class="cell-sub">Low-level hand targets</div></td>
-                <td><code>thumb_0..2, index_0..1, middle_0..1</code></td>
-                <td><code>thumb_0..2, index_0..1, middle_0..1</code></td>
-              </tr>
-              <tr>
-                <td>XR-1 State Modality<div class="cell-sub">Dataset input mapping</div></td>
-                <td><code>index_0..1, middle_0..1, thumb_0..2</code></td>
-                <td><code>index_0..1, middle_0..1, thumb_0..2</code></td>
-              </tr>
-              <tr>
-                <td>GPT-6-Astra Agent<div class="cell-sub"><code>command36[0:14]</code> (asymmetric)</div></td>
-                <td><code>thumb_0..2, middle_0..1, index_0..1</code></td>
-                <td><code>thumb_0..2, index_0..1, middle_0..1</code></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="policy-training">Training &amp; Reload</h2>
-        <p>
-          Note that <code>humanoiddojo infer &lt;MODEL&gt;</code> performs <strong>offline open-loop checkpoint reload
-          and 2–3 sample predictions</strong> inside a <code>--network none</code> container to verify weight integrity
-          before launching full closed-loop simulation:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · Verified isolated conversion, training &amp; open-loop reload examples</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>cd /absolute/HumanoidDojo-Benchmark
-
-# Inspect registered models and status
-humanoiddojo --repo "$(pwd)" models
-
-# Psi0 isolated CPU LeRobot conversion -> preflight -> training -> open-loop reload
-humanoiddojo --repo "$(pwd)" conversion-deps download --output /absolute/psi0/cpu-deps
-humanoiddojo --repo "$(pwd)" convert --model psi0   --source /absolute/datasets/humanoiddojo-v1/Humanoid-Main%20/Apartment/H01/30hz   --dependencies /absolute/psi0/cpu-deps --output /absolute/psi0/h01-view   --task-id H01 --numbering-version user-reordered-20261128-v2
-humanoiddojo --repo "$(pwd)" train Psi0 -- --help
-humanoiddojo --repo "$(pwd)" infer Psi0 -- --help
-
-# XR-1 &amp; pi05 portable runners (require python3 -I -B and 8 idle GPUs for full training)
-python3 -I -B portable/xr1/fetch_inputs.py --bundle stage2 --output /absolute/xr1/inputs
-python3 -I -B portable/xr1/run.py --help
-python3 -I -B portable/pi05/run.py --help</code></pre>
-        </div>
+# Preview installation commands without creating an environment.
+python3 tools/setup_training.py XR1 --dry-run</code></pre></div>
+        <p>The training launcher supports short runs of 1–50 updates; the published validation covers two-update H10 runs with checkpoint saving. Complete training and fresh-machine installation require the validation described in the training guide.</p>
         <div class="docs-pager" data-pager></div>
       </article>
 
