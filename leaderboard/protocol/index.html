@@ -416,7 +416,7 @@
               <a class="protocol-toc-link" href="#agent-track-rules" data-ptoc="agent-track-rules">Agent Track Rules</a>
               <a class="protocol-toc-link is-sub" href="#agent-instructions" data-ptoc="agent-instructions">1. Task Prompts</a>
               <a class="protocol-toc-link is-sub" href="#agent-control-contract" data-ptoc="agent-control-contract">2. Control Contract</a>
-              <a class="protocol-toc-link is-sub" href="#agent-budget-experience" data-ptoc="agent-budget-experience">3. Experience &amp; Caps</a>
+              <a class="protocol-toc-link is-sub" href="#agent-budget-experience" data-ptoc="agent-budget-experience">3. Episode Limits</a>
               <a class="protocol-toc-link is-sub" href="#agent-no-replay" data-ptoc="agent-no-replay">4. No Action Replay</a>
               <a class="protocol-toc-link is-sub" href="#agent-api-logs" data-ptoc="agent-api-logs">5. API &amp; Audit Logs</a>
               <a class="protocol-toc-link is-sub" href="#agent-star-marker" data-ptoc="agent-star-marker">6. Deviation Marker (*)</a>
@@ -461,8 +461,8 @@
                 Researchers may freely use HumanoidDojo for private local development without releasing code or checkpoints. Once a team applies for official leaderboard listing, verification is granted only after all five requirements below are met:
               </p>
               <ol class="protocol-list">
-                <li><strong>Complete 20-Episode Suite Evaluation:</strong> Learned policies (<strong>VLA / WAM / IL</strong>) must be evaluated independently across all <strong>20 held-out frozen randomized initial-state slots</strong> per task in the target suite (with 2.0 s standing settle and 180 s episode horizon). <strong>Agent Track</strong> submissions follow the sequential default-initial-state rollout protocol defined in <a href="#agent-track-rules" style="color:var(--accent);">Agent Track Rules</a>.</li>
-                <li><strong>Standardized Physics &amp; Rendering Runtime (Open Whole-Body Control):</strong> Rollouts must execute on the canonical MuJoCo 3.3.1 + Isaac Sim 5.1 dual-engine runtime under unmodified scene physics and robot hardware actuator limits. While <strong>NVIDIA GEAR-SONIC</strong> (and explicit IK + <code>command36</code> + decoupled <strong>GR00T WBC</strong> for Agents) serve as standard reference whole-body controllers, low-level whole-body control is <strong>not restricted</strong>&mdash;teams may optimize, fine-tune, or replace the low-level controller (including custom RL WBCs or end-to-end whole-body policies), provided the controller architecture is disclosed.</li>
+                <li><strong>Complete 20-Episode Suite Evaluation:</strong> Learned policies (<strong>VLA / WAM / IL</strong>) must be evaluated independently across all <strong>20 held-out frozen randomized initial-state slots</strong> per task in the target suite (with 2.0 s standing settle and 180 s episode horizon). <strong>Agent Track</strong> submissions follow the default-initial-state rollout protocol defined in <a href="#agent-track-rules" style="color:var(--accent);">Agent Track Rules</a>.</li>
+                <li><strong>Standardized Physics &amp; Rendering Runtime (Open Whole-Body Control):</strong> Rollouts must execute on the canonical MuJoCo 3.3.1 + Isaac Sim 5.1 dual-engine runtime under unmodified scene physics and robot hardware actuator limits. Learned-policy submissions may use the reference <strong>NVIDIA GEAR-SONIC</strong> controller or disclose a custom low-level controller within these limits. <strong>Agent Track</strong> submissions select <strong>GR00T WBC</strong> or <strong>GEAR-SONIC</strong> and use the corresponding output interface defined below.</li>
                 <li><strong>Deterministic Trajectory Audit:</strong> Raw 50 Hz kinematic trajectories must deterministically reproduce reported stage completions under the official scoring engine, and deployable systems remain subject to auxiliary perturbation verification upon committee request.</li>
                 <li><strong>Three-Day Open-Source Artifact Release:</strong> Within <strong>three (3) days</strong> of leaderboard listing, the team must publicly release deployment/training code, exact configurations, and self-hosted fine-tuned checkpoint URLs with <code>SHA256SUMS</code> (subject only to the third-party closed-source API exception below).</li>
                 <li><strong>Public Rollout Video Inspection:</strong> Representative rollout clips (one deterministically selected clip per task) must pass automated stream validation and be published for community inspection.</li>
@@ -516,7 +516,7 @@
                         <td><div class="pcell-main">HumanoidDojo-Main</div></td>
                         <td><div class="pcell-main">40 tasks &middot; 129 stages</div><div class="pcell-sub">800 rollouts (20 / task)</div></td>
                         <td><div class="pcell-main">MuJoCo 500 Hz &middot; 50 Hz</div><div class="pcell-sub">Isaac Sim PathTracing</div></td>
-                        <td>Unitree G1 + 7-DoF Dex3-1 (default 46-D state &rarr; 78-D action via GEAR-SONIC, or custom WBC within physical actuator limits, at 640&times;480 PathTracing RGB; Agents: default 36-D IK + GR00T WBC at 640&times;360 RTX real-time RGB).</td>
+                        <td>Unitree G1 + 7-DoF Dex3-1 (default 46-D state &rarr; 78-D action via GEAR-SONIC, or custom WBC within physical actuator limits, at 640&times;480 PathTracing RGB; Agents: GR00T WBC or GEAR-SONIC with the corresponding output interface).</td>
                       </tr>
                       <tr>
                         <td><div class="pcell-main">HumanoidDojo-Dex</div></td>
@@ -553,7 +553,7 @@
                   <strong>Strict Ban on Iterative Optimization over Evaluation Rollouts.</strong> Across all tracks—including VLA, WAM, IL, and the Agent Track—rollout rewards, stage scores, failure traces, or execution records obtained from evaluation runs must <strong>never</strong> be used for reinforcement learning, hyperparameter tuning, checkpoint selection, prompt engineering, or tool/skill-library refinement.
                 </div>
                 <p>
-                  Training or fine-tuning policies on the published 50-episode demonstration dataset (<code>HumanoidLab/HumanoidDojo</code>) prior to evaluation is standard and permitted; however, reading, retrieving, or replaying demonstration action trajectories at test time (including via interpolation, time-scaling, or coordinate transformation) is strictly prohibited across all tracks. Episode-local replanning and bounded within-task experience accumulation expressly permitted under Section 3 of the <a href="#agent-track-rules" style="color:var(--accent);">Agent Track Rules</a> do not constitute prohibited cross-run tuning, provided the underlying model weights, system prompts, and tools remain completely frozen.
+                  Training or fine-tuning policies on the published 50-episode demonstration dataset (<code>HumanoidLab/HumanoidDojo</code>) prior to evaluation is standard and permitted; however, reading, retrieving, or replaying demonstration action trajectories at test time (including via interpolation, time-scaling, or coordinate transformation) is strictly prohibited across all tracks. Online replanning from the current episode's permitted observations is allowed; model weights, system prompts, and tools remain fixed during evaluation.
                 </p>
                 <p>
                   <strong>Deterministic Video Selection (No Cherry-Picking):</strong> Each task's published rollout clip must correspond to the recorded evaluation episode whose Progress Score is closest to that task's unrounded 20-episode mean PS (breaking ties first by shortest episode duration, and then by lowest zero-based episode index <code>00</code>–<code>19</code>), rather than cherry-picking isolated outlier rollouts.
@@ -609,7 +609,7 @@
             <section class="protocol-section" id="agent-track-rules">
               <h2>Agent Track Rules</h2>
               <p>
-                Agentic foundation-model deployments (such as GPT-6-Astra built on <a href="https://github.com/zhanxch/RoboExperience/tree/benchmark/humanoid-dojo" target="_blank" rel="noopener" style="color:var(--accent);">RoboExperience</a>) operate under a paused-physics tool-and-IK loop distinct from 50 Hz end-to-end neural policies. To guarantee apples-to-apples comparability on <strong>HumanoidDojo-Main</strong>, all Agent Track submissions must comply with the six provisions below.
+                Agent Track submissions use a reasoning model to generate action decisions from permitted observations. The following rules apply to <strong>HumanoidDojo-Main</strong>.
               </p>
 
               <div class="protocol-subsection" id="agent-instructions">
@@ -620,32 +620,18 @@
               </div>
 
               <div class="protocol-subsection" id="agent-control-contract">
-                <h3>2. 36-D Control Contract, Decoupled WBC &amp; Paused Physics</h3>
-                <p>
-                  Agent deployments run on MuJoCo physics synchronized with <strong>NVIDIA Isaac Sim RTX real-time rendering (<code>640&times;360</code>)</strong>, making decisions strictly from rendered visual observations, allowed proprioception, and execution feedback. Arm and hand motions are generated via explicit inverse kinematics and submitted through the standardized zero-indexed <strong>36-dimensional command vector (<code>command36</code>)</strong>:
-                </p>
+                <h3>2. Action Output and Controller</h3>
+                <p>Select one controller and use its matching action interface consistently across all evaluated tasks:</p>
                 <ul class="protocol-list">
-                  <li><strong>Indices 0–6 &amp; 7–13:</strong> Continuous left-hand and right-hand Dex3-1 joint targets (rad), preserving the canonical asymmetric index/middle finger ordering (left: thumb, middle, index; right: thumb, index, middle);</li>
-                  <li><strong>Indices 14–20 &amp; 21–27:</strong> Left-arm and right-arm 7-DoF joint targets (rad);</li>
-                  <li><strong>Indices 28–30:</strong> Nominal waist roll, pitch, and yaw joint references (rad);</li>
-                  <li><strong>Indices 31–35:</strong> Base and navigation commands <code>[base_height, forward_velocity, lateral_velocity, turning_flag, target_yaw]</code>.</li>
+                  <li><strong>GR00T WBC:</strong> Submit <code>command36</code> commands comprising hand and arm joint targets, waist references, body height, and navigation commands.</li>
+                  <li><strong>GEAR-SONIC:</strong> Submit 78-dimensional actions comprising 64 motion tokens and 14 Dex3 hand-joint targets.</li>
                 </ul>
-                <p>
-                  In the standard reference harness, waist and locomotion commands are tracked at 50 Hz in short action segments uniformly across all tasks by the decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener" style="color:var(--accent);">GR00T WBC</a> whole-body controller; teams deploying an optimized or custom task-agnostic low-level WBC within physical robot actuator limits must apply the same fixed controller uniformly across all 40 tasks and disclose it in their submission. Physics stepping is paused during model inference, and <strong>zero human action intervention</strong> or manual replanning override is permitted.
-                </p>
+                <p>Declare the controller, action layout, joint order, units, and action horizon in the submission. Commands must respect the interface bounds and robot actuator limits. The controller executes at 50 Hz; all action decisions must be generated autonomously, without human intervention.</p>
               </div>
 
               <div class="protocol-subsection" id="agent-budget-experience">
-                <h3>3. Default Initial State, Experience Bank &amp; Call Budgets</h3>
-                <p>
-                  Unlike end-to-end policies evaluated independently across randomized slots, Agent Track rollouts evaluate sequential autonomous experience accumulation under strict per-episode caps:
-                </p>
-                <ul class="protocol-list">
-                  <li><strong>Default Initial State:</strong> Each rollout starts from the canonical <strong>default initial state in a fresh environment</strong> (20 sequential evaluation rollouts per task);</li>
-                  <li><strong>Inference Call &amp; Horizon Caps:</strong> Limited to at most <strong>250 model calls</strong> and <strong>180 seconds</strong> of simulated execution time per rollout;</li>
-                  <li><strong>Two-Demonstration Experience Bank:</strong> Each task's experience bank is initialized from <strong>at most two (&le; 2) official expert demonstrations</strong>, from which phase observations and operation outcomes are distilled into conditional lessons for retrieval;</li>
-                  <li><strong>Sequential Bank Appending &amp; Frozen Weights:</strong> After each valid rollout completes, its autonomous execution experience and generated lessons may be appended to that task's bank before the next rollout begins, while <strong>no model weights are updated</strong> and no privileged simulator ground-truth predicates are read.</li>
-                </ul>
+                <h3>3. Initial State and Episode Limits</h3>
+                <p>Run 20 episodes per task, each starting from the benchmark's default initial state in a fresh environment. Each episode permits at most <strong>250 model calls</strong> and <strong>180 seconds</strong> of simulated execution. Pause physics during model inference, and record model calls, simulated time, and wall-clock time.</p>
               </div>
 
               <div class="protocol-subsection" id="agent-no-replay">
@@ -655,21 +641,21 @@
                 </p>
                 <ul class="protocol-list">
                   <li><strong>No Per-Task Script Routing or Hardcoded Waypoints:</strong> Routing by <code>task_id</code>, task name, or scene layout to pre-authored single-task control programs, finite-state machines, fitted grasp heights, or hardcoded waypoint sequences inside the Agent, harness, or skill library is prohibited;</li>
-                  <li><strong>Strict Ban on Demonstration Trajectory Replay:</strong> Directly reading, retrieving, or replaying joint/WBC action sequences from <code>HumanoidLab/HumanoidDojo</code> demonstrations—including via interpolation, time-scaling, or coordinate/pose transformation—as an episode's executed motion is strictly prohibited. Demonstration priors permitted under Section 3 may serve only as reference evidence for distilling conditional lessons; all executed <code>command36</code> motions must be planned online from current visual and proprioceptive observations.</li>
+                  <li><strong>Strict Ban on Demonstration Trajectory Replay:</strong> Directly reading, retrieving, or replaying joint/WBC action sequences from <code>HumanoidLab/HumanoidDojo</code> demonstrations—including via interpolation, time-scaling, or coordinate/pose transformation—as an episode's executed motion is strictly prohibited. Executed actions must be generated online from current permitted observations.</li>
                 </ul>
               </div>
 
               <div class="protocol-subsection" id="agent-api-logs">
                 <h3>5. API Snapshot Disclosures &amp; Complete Audit Logs</h3>
                 <p>
-                  Independent task workers may run tasks in parallel (while keeping rollouts within each task sequential when bank appending is enabled) and must retain complete, unaltered audit artifacts for every rollout: raw model requests and responses, response model-version strings, token usage, reasoning-effort settings, tool/IK action audit logs, deterministic scores, and trajectory data for subsequent rendering and committee verification.
+                  Parallel workers must use isolated environments and retain per-episode model requests and responses, model-version metadata, token usage, inference settings, action logs, scores, and trajectory data for verification.
                 </p>
               </div>
 
               <div class="protocol-subsection" id="agent-star-marker">
                 <h3>6. Rule-Deviation Disclosure Marker (<code>*</code>)</h3>
                 <p>
-                  Because agentic reasoning, skill-library, and experience-retrieval architectures are rapidly evolving, submissions that explore non-standard call budgets, alternative initial-state schedules, or &gt;2 demonstration priors may still be considered for reference listing. The HumanoidDojo committee reserves the right to annotate any submission—including previously listed entries—with an explicit <strong><code>*</code></strong> marker and a public compliance note documenting its exact rule deviations. A <code>*</code> annotation is a transparent comparability disclosure, not a negative judgment on scientific merit.
+                  Disclose deviations from the standard initial states, episode budgets, or control interfaces. The committee may mark reference listings with <strong><code>*</code></strong> and a note describing the differences from the standard protocol.
                 </p>
               </div>
             </section>
