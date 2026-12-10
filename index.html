@@ -631,7 +631,7 @@
 
     <!-- ====================================================================
 
-         7. Real Stage-Wise Diagnostics & Policy Rollout Inspector
+         7. Ecosystem Support & Interactive DojoBot (Stage Rollout Inspector disabled)
 
          ==================================================================== -->
 
@@ -639,131 +639,7 @@
 
       <div class="container">
 
-        <div class="subpage-head" style="margin-bottom:24px;">
-
-          <div>
-
-            <div class="eyebrow">STAGE-WISE DIAGNOSTICS · REAL ROLLOUT INSPECTOR</div>
-
-            <h2 class="section-title" style="margin-bottom:8px;">Beyond binary success: inspect every stage.</h2>
-
-            <p class="section-subtitle" style="max-width:72ch;">
-
-              Inspect real 20-episode policy rollouts across models, paired directly with exact verifiable completion criteria, stage weights (<strong>dᵢ, kᵢ</strong>), and empirical pass rates.
-
-            </p>
-
-          </div>
-
-          <div class="halo-clip-switch" role="group" aria-label="Select task to inspect">
-
-            <button class="domain-pill active" data-hclip="R07" type="button">R07 · Basket</button>
-
-            <button class="domain-pill" data-hclip="H08" type="button">H08 · Fridge</button>
-
-            <button class="domain-pill" data-hclip="H10" type="button">H10 · Pack Box</button>
-
-            <button class="domain-pill" data-hclip="I09" type="button">I09 · Cart</button>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="halo-stack-card" id="halo-stack-card">
-
-          <div class="halo-grid">
-
-            <!-- Left: Real Policy Rollout Video + Policy Switcher -->
-
-            <div class="halo-col-left">
-
-              <div class="halo-col-head">
-
-                <div class="halo-col-title">Evaluation video</div>
-
-                <div class="halo-lane-pills" id="halo-policy-pills" role="group" aria-label="Select policy rollout"></div>
-
-              </div>
-
-              <div class="halo-vid-wrap">
-
-                <video id="halo-demo-vid" autoplay loop muted playsinline poster="assets/tasks/r07.jpg">
-
-                  <source src="eval_data/rollouts/xiaomi-r1/R07.mp4" type="video/mp4" />
-
-                </video>
-
-                <div class="halo-status-pill"><span class="halo-live-dot"></span> <span id="halo-status-text">Xiaomi-R1 · 85.2 PS · 70.0% SR</span></div>
-
-                <div class="halo-time-pill" id="halo-time-pill">0:00 / 0:49</div>
-
-                <div class="halo-prog-track" id="halo-prog-track" title="Click to seek"><div class="halo-prog-fill" id="halo-prog-fill"></div></div>
-
-              </div>
-
-              <div class="halo-prompt-row">
-
-                <span class="halo-prompt-badge" id="halo-task-badge">R07 · CLM</span>
-
-                <span id="halo-prompt-text">Bend down to lift a shopping basket from the floor and place it on the checkout counter.</span>
-
-              </div>
-
-            </div>
-
-
-
-            <!-- Right: Exact Table 6 Stage Rubric + Real 20-Episode Pass Rates -->
-
-            <div class="halo-col-right">
-
-              <div class="halo-col-head">
-
-                <div class="halo-col-title">Verifiable Stage Rubric</div>
-
-                <div class="halo-kpi-badge" id="halo-kpi-badge">PS 85.2 / 100 · SR 70.0% (20 ep)</div>
-
-              </div>
-
-              <div class="halo-weight-bar" id="halo-weight-bar"></div>
-
-              <div class="halo-stage-list" id="halo-stage-list"></div>
-
-            </div>
-
-          </div>
-
-
-
-          <div class="halo-footer">
-
-            <div class="halo-controls">
-
-              <button class="halo-play-btn" id="halo-play-btn" type="button" aria-label="Pause video">❚❚</button>
-
-              <div class="halo-speed-seg" role="group" aria-label="Playback speed">
-
-                <button data-hspeed="1" type="button">1×</button>
-
-                <button class="active" data-hspeed="2" type="button">2×</button>
-
-                <button data-hspeed="4" type="button">4×</button>
-
-              </div>
-
-            </div>
-
-            <a class="halo-eval-link" href="evaluation/#task-browser">Inspect all 44 tasks &amp; 141 stage rubrics →</a>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="two-col" style="margin-top:34px;">
+        <div class="two-col" style="margin-top:0;">
 
           <div>
 
