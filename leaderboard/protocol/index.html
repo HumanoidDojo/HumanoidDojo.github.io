@@ -391,7 +391,7 @@
 
         <div class="protocol-meta">
           <span class="protocol-kicker">Protocol</span>
-          <span>Updated 2026.12.09</span>
+          <span>Updated 2026.12.10</span>
           <span>·</span>
           <span>Canonical Governance Specification</span>
         </div>
@@ -462,7 +462,7 @@
               </p>
               <ol class="protocol-list">
                 <li><strong>Complete 20-Episode Suite Evaluation:</strong> Learned policies (<strong>VLA / WAM / IL</strong>) must be evaluated independently across all <strong>20 held-out frozen randomized initial-state slots</strong> per task in the target suite (with 2.0 s standing settle and 180 s episode horizon). <strong>Agent Track</strong> submissions follow the sequential default-initial-state rollout protocol defined in <a href="#agent-track-rules" style="color:var(--accent);">Agent Track Rules</a>.</li>
-                <li><strong>Standardized Physics, Rendering &amp; Whole-Body Control:</strong> Rollouts must execute on the canonical MuJoCo 3.3.1 + Isaac Sim 5.1 dual-engine runtime using the frozen <strong>NVIDIA GEAR-SONIC</strong> whole-body controller (or explicit IK + <code>command36</code> + decoupled <strong>GR00T WBC</strong> for Agents).</li>
+                <li><strong>Standardized Physics &amp; Rendering Runtime (Open Whole-Body Control):</strong> Rollouts must execute on the canonical MuJoCo 3.3.1 + Isaac Sim 5.1 dual-engine runtime under unmodified scene physics and robot hardware actuator limits. While <strong>NVIDIA GEAR-SONIC</strong> (and explicit IK + <code>command36</code> + decoupled <strong>GR00T WBC</strong> for Agents) serve as standard reference whole-body controllers, low-level whole-body control is <strong>not restricted</strong>&mdash;teams may optimize, fine-tune, or replace the low-level controller (including custom RL WBCs or end-to-end whole-body policies), provided the controller architecture is disclosed.</li>
                 <li><strong>Deterministic Trajectory Audit:</strong> Raw 50 Hz kinematic trajectories must deterministically reproduce reported stage completions under the official scoring engine, and deployable systems remain subject to auxiliary perturbation verification upon committee request.</li>
                 <li><strong>Three-Day Open-Source Artifact Release:</strong> Within <strong>three (3) days</strong> of leaderboard listing, the team must publicly release deployment/training code, exact configurations, and self-hosted fine-tuned checkpoint URLs with <code>SHA256SUMS</code> (subject only to the third-party closed-source API exception below).</li>
                 <li><strong>Public Rollout Video Inspection:</strong> Representative rollout clips (one deterministically selected clip per task) must pass automated stream validation and be published for community inspection.</li>
@@ -493,7 +493,7 @@
               <div class="protocol-subsection" id="sim-slots-controllers">
                 <h3>Suites, Embodiments &amp; Dual Scoring Metrics</h3>
                 <p>
-                  Every simulation task provides <strong>50 teleoperation demonstrations</strong> for training (<code>HumanoidLab/HumanoidDojo</code>) and <strong>20 held-out frozen initial-state slots</strong> for learned-policy evaluation (sampled under master seed <code>20261201</code> on Main, and 80 collision-checked randomized counter/pot slots on Dex). Modifying scene USD/MJCF geometry, object masses, friction coefficients, lighting rigs, camera poses (640&times;480 torso ego RGB), or low-level controller gains is prohibited.
+                  Every simulation task provides <strong>50 teleoperation demonstrations</strong> for training (<code>HumanoidLab/HumanoidDojo</code>) and <strong>20 held-out frozen initial-state slots</strong> for learned-policy evaluation (sampled under master seed <code>20261201</code> on Main, and 80 collision-checked randomized counter/pot slots on Dex). Modifying scene USD/MJCF geometry, object masses, friction coefficients, lighting rigs, camera poses (640&times;480 torso ego RGB), or robot URDF/MJCF morphology, joint limits, and physical actuator torque/force limits is prohibited. Within these physical hardware limits, low-level whole-body control is open: teams may either adopt the official reference WBC or deploy custom/optimized low-level controllers.
                 </p>
                 <div class="protocol-table-wrap">
                   <table class="protocol-table">
@@ -516,13 +516,13 @@
                         <td><div class="pcell-main">HumanoidDojo-Main</div></td>
                         <td><div class="pcell-main">40 tasks &middot; 129 stages</div><div class="pcell-sub">800 rollouts (20 / task)</div></td>
                         <td><div class="pcell-main">MuJoCo 500 Hz &middot; 50 Hz</div><div class="pcell-sub">Isaac Sim PathTracing</div></td>
-                        <td>Unitree G1 + 7-DoF Dex3-1 (46-D state &rarr; 78-D action via GEAR-SONIC at 640&times;480 PathTracing RGB, or 36-D IK + unified GR00T WBC at 640&times;360 RTX real-time RGB for Agents).</td>
+                        <td>Unitree G1 + 7-DoF Dex3-1 (default 46-D state &rarr; 78-D action via GEAR-SONIC, or custom WBC within physical actuator limits, at 640&times;480 PathTracing RGB; Agents: default 36-D IK + GR00T WBC at 640&times;360 RTX real-time RGB).</td>
                       </tr>
                       <tr>
                         <td><div class="pcell-main">HumanoidDojo-Dex</div></td>
                         <td><div class="pcell-main">4 tasks &middot; 12 stages</div><div class="pcell-sub">80 rollouts (20 / task)</div></td>
                         <td><div class="pcell-main">MuJoCo 1,000 Hz &middot; 50 Hz</div><div class="pcell-sub">Isaac Sim RaytracedLighting</div></td>
-                        <td>Unitree G1 + 20-DoF Wuji Hand v1 (72-D state &rarr; 104-D action via GEAR-SONIC); 640&times;480 ego RGB.</td>
+                        <td>Unitree G1 + 20-DoF Wuji Hand v1 (default 72-D state &rarr; 104-D action via GEAR-SONIC, or custom WBC within physical actuator limits); 640&times;480 ego RGB.</td>
                       </tr>
                       <tr>
                         <td><div class="pcell-main">HumanoidDojo-Tac</div></td>
@@ -540,7 +540,7 @@
                   PS = [ &sum;<sub>i=1</sub><sup>K</sup> <em>s<sub>i</sub></em> &middot; (<em>d<sub>i</sub></em> &middot; <em>k<sub>i</sub></em>) &nbsp;/&nbsp; &sum;<sub>i=1</sub><sup>K</sup> (<em>d<sub>i</sub></em> &middot; <em>k<sub>i</sub></em>) ] &times; 100
                 </div>
                 <p>
-                  <strong>Single Fixed System Rule:</strong> Within each evaluated embodiment suite (<strong>Main</strong>, <strong>Dex</strong>, <strong>Tac-Dex3</strong>, or <strong>Tac-Wuji</strong>), one leaderboard entry must represent a single coherent, fixed system using identical inference code and a single unified checkpoint across all tasks in that embodiment. Per-task policy routers or oracle switches that dispatch different checkpoints or model families by task are prohibited. Because <strong>HumanoidDojo-Tac</strong> spans two distinct hand embodiments (43-DoF Dex3-1 and 69-DoF Wuji Hand, displayed as separate sub-leaderboards), teams may submit to either or both sub-tracks using one fixed checkpoint per embodiment, and are encouraged to report paired vision-only (<em>w/o Tac</em>) and tactile-enabled (<em>w/ Tac</em>) baselines under the same architecture.
+                  <strong>Single Fixed System Rule:</strong> Within each evaluated embodiment suite (<strong>Main</strong>, <strong>Dex</strong>, <strong>Tac-Dex3</strong>, or <strong>Tac-Wuji</strong>), one leaderboard entry must represent a single coherent, fixed system using identical inference code, a single unified policy checkpoint, and a single fixed low-level controller across all tasks in that embodiment. Per-task policy routers or oracle switches that dispatch different checkpoints or model families by task are prohibited. Because <strong>HumanoidDojo-Tac</strong> spans two distinct hand embodiments (43-DoF Dex3-1 and 69-DoF Wuji Hand, displayed as separate sub-leaderboards), teams may submit to either or both sub-tracks using one fixed checkpoint per embodiment, and are encouraged to report paired vision-only (<em>w/o Tac</em>) and tactile-enabled (<em>w/ Tac</em>) baselines under the same architecture.
                 </p>
               </div>
 
@@ -631,7 +631,7 @@
                   <li><strong>Indices 31–35:</strong> Base and navigation commands <code>[base_height, forward_velocity, lateral_velocity, turning_flag, target_yaw]</code>.</li>
                 </ul>
                 <p>
-                  Waist and locomotion commands are tracked at 50 Hz in short action segments uniformly across all tasks by the frozen decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener" style="color:var(--accent);">GR00T WBC</a> whole-body controller. Physics stepping is paused during model inference, and <strong>zero human action intervention</strong> or manual replanning override is permitted.
+                  In the standard reference harness, waist and locomotion commands are tracked at 50 Hz in short action segments uniformly across all tasks by the decoupled <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener" style="color:var(--accent);">GR00T WBC</a> whole-body controller; teams deploying an optimized or custom task-agnostic low-level WBC within physical robot actuator limits must apply the same fixed controller uniformly across all 40 tasks and disclose it in their submission. Physics stepping is paused during model inference, and <strong>zero human action intervention</strong> or manual replanning override is permitted.
                 </p>
               </div>
 
