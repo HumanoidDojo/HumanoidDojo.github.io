@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Evaluation — HumanoidDojo</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <meta name="description" content="Apply for official HumanoidDojo policy evaluation across Main, Dex, Tac, and Real via a CI-validated GitHub Pull Request and private application." />
+  <meta name="description" content="Apply for official HumanoidDojo policy evaluation across Main, Dex, Tac, and Real: review protocol, open a CI-validated PR, and submit your private application." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HumanoidDojo" />
   <meta property="og:title" content="Apply for Evaluation — HumanoidDojo" />
@@ -21,42 +21,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261210a" />
+  <link rel="stylesheet" href="../styles.css?v=20261210e" />
   <style>
     .eval-portal-section {
-      display: flex;
-      align-items: center;
-      padding: 56px 0 80px;
-      min-height: calc(100vh - 250px);
-      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.045) 0%, rgba(255, 255, 255, 0) 58%);
+      padding: 56px 0 84px;
+      background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.04) 0%, rgba(255, 255, 255, 0) 52%);
     }
     .eval-portal-wrap {
       width: 100%;
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
     .eval-portal-head {
       text-align: center;
-      max-width: 620px;
-      margin: 0 auto 38px;
+      max-width: 640px;
+      margin: 0 auto 40px;
     }
     .eval-portal-title {
-      margin: 0 0 10px;
-      font-size: clamp(30px, 3.8vw, 44px);
+      margin: 0 0 12px;
+      font-size: clamp(30px, 3.6vw, 42px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.12;
       color: var(--text);
     }
-    .eval-portal-lead {
-      margin: 0;
-      font-size: 15.5px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
     .eval-scope-line {
-      margin-top: 14px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -70,51 +60,43 @@
       font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.01em;
     }
-    .eval-steps-row {
+    .eval-steps-3 {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
       align-items: stretch;
-      gap: 18px;
+      gap: 14px;
     }
     .eval-step-arrow {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
+      width: 28px;
+      height: 28px;
       align-self: center;
       border-radius: 999px;
       background: #ffffff;
       border: 1px solid var(--line);
       color: var(--soft);
       font-family: var(--font-mono);
-      font-size: 14px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      font-size: 13px;
     }
     .eval-step-card {
       background: #ffffff;
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 28px 28px 24px;
+      border-radius: 18px;
+      padding: 26px 24px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
-      box-shadow: 0 12px 32px -22px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.04);
+      gap: 24px;
+      box-shadow: 0 10px 28px -22px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.04);
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .eval-step-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(37, 99, 235, 0.30);
-      box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.20);
-    }
-    .eval-step-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      border-color: rgba(37, 99, 235, 0.28);
+      box-shadow: 0 16px 36px -22px rgba(15, 23, 42, 0.20);
     }
     .eval-step-num {
       display: inline-flex;
@@ -122,67 +104,72 @@
       justify-content: center;
       width: 28px;
       height: 28px;
-      border-radius: 9px;
+      border-radius: 8px;
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
       background: var(--accent-soft);
       color: var(--accent);
+      margin-bottom: 14px;
     }
     .eval-step-card h2 {
-      margin: 0 0 10px;
-      font-size: 20px;
+      margin: 0 0 8px;
+      font-size: 18.5px;
       font-weight: 750;
       letter-spacing: -0.02em;
       color: var(--text);
     }
     .eval-step-card p {
       margin: 0;
-      font-size: 14px;
-      line-height: 1.66;
+      font-size: 13.75px;
+      line-height: 1.65;
       color: var(--muted);
-    }
-    .eval-step-note {
-      margin-top: 12px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--line-soft);
-      font-size: 12.25px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-    .eval-step-note strong {
-      color: var(--text);
-      font-weight: 600;
     }
     .eval-step-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--line-soft);
     }
-    .eval-protocol-strip {
-      margin-top: 20px;
-      padding: 16px 24px;
-      border-radius: 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+    .eval-step-actions .outline-cta {
+      background: #ffffff;
+      font-weight: 600;
+      padding: 8px 15px;
+      font-size: 13px;
     }
-    @media (max-width: 820px) {
-      .eval-portal-section { display: block; padding: 36px 0 60px; min-height: auto; }
-      .eval-portal-head { margin-bottom: 26px; }
-      .eval-steps-row { grid-template-columns: 1fr; gap: 14px; }
+    .eval-step-actions .primary-cta {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+    .eval-text-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .eval-text-link:hover {
+      color: var(--accent);
+    }
+    .eval-footnote {
+      margin: 26px auto 0;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--soft);
+    }
+    .eval-footnote strong {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    @media (max-width: 960px) {
+      .eval-portal-section { padding: 36px 0 60px; }
+      .eval-portal-head { margin-bottom: 28px; }
+      .eval-steps-3 { grid-template-columns: 1fr; gap: 14px; }
       .eval-step-arrow { display: none; }
-      .eval-step-card { padding: 24px 22px; }
-      .eval-protocol-strip { padding: 15px 18px; }
+      .eval-footnote { text-align: left; }
     }
   </style>
 </head>
@@ -228,45 +215,51 @@
       <div class="eval-portal-wrap">
         <header class="eval-portal-head">
           <h1 class="eval-portal-title">Apply for Evaluation</h1>
-          <p class="eval-portal-lead">
-            Open a validated <strong>GitHub Pull Request</strong>, then register it privately with the committee.
-          </p>
           <div class="eval-scope-line">Main · Dex · Tac · Real · 20 episodes / task</div>
         </header>
 
-        <div class="eval-steps-row" id="eval-apply-portal">
-          <!-- Step 01 -->
+        <div class="eval-steps-3" id="eval-apply-portal">
+          <!-- Step 01: Review Protocol -->
           <article class="eval-step-card">
             <div>
-              <div class="eval-step-top">
-                <span class="eval-step-num">01</span>
-              </div>
-              <h2>Package &amp; Open PR</h2>
+              <span class="eval-step-num">01</span>
+              <h2>Review Protocol</h2>
               <p>
-                Prepare your metrics JSONs and rollout MP4s using the submission guide, then open a CI-verified Pull Request.
+                Check the evaluation rules, anti-gaming policy, and verification requirements before submitting.
               </p>
             </div>
             <div class="eval-step-actions">
-              <a class="primary-cta" href="../docs/#submission">Packaging Guide →</a>
-              <a class="outline-cta" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener" style="background:#fff;font-weight:600;">Open PR ↗</a>
+              <a class="outline-cta" href="../leaderboard/protocol/">Read Protocol →</a>
             </div>
           </article>
 
           <div class="eval-step-arrow" aria-hidden="true">→</div>
 
-          <!-- Step 02 -->
+          <!-- Step 02: Package & Open PR -->
           <article class="eval-step-card">
             <div>
-              <div class="eval-step-top">
-                <span class="eval-step-num">02</span>
-              </div>
+              <span class="eval-step-num">02</span>
+              <h2>Open a Pull Request</h2>
+              <p>
+                Package metrics JSONs and rollout MP4s per the guide, then open a CI-verified GitHub Pull Request.
+              </p>
+            </div>
+            <div class="eval-step-actions">
+              <a class="outline-cta" href="../docs/#submission">Packaging Guide →</a>
+              <a class="eval-text-link" href="https://github.com/HumanoidDojo/HumanoidDojo.github.io/pulls" target="_blank" rel="noopener">Open PR ↗</a>
+            </div>
+          </article>
+
+          <div class="eval-step-arrow" aria-hidden="true">→</div>
+
+          <!-- Step 03: Submit Application -->
+          <article class="eval-step-card">
+            <div>
+              <span class="eval-step-num">03</span>
               <h2>Submit Application</h2>
               <p>
-                Share your PR link, checkpoints, and contact handle. Visible only to the committee—no login required.
+                Register your PR link, checkpoints, and contact handle privately with the committee—no login required.
               </p>
-              <div class="eval-step-note">
-                <strong>Double-blind or closed-source API?</strong> Skip Step 01 and submit here directly.
-              </div>
             </div>
             <div class="eval-step-actions">
               <a class="primary-cta" href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Fill Application Form ↗</a>
@@ -274,11 +267,9 @@
           </article>
         </div>
 
-        <!-- Protocol Reference Bar -->
-        <div class="eval-protocol-strip">
-          <strong style="font-size:14.5px;color:var(--text);">Evaluation Integrity &amp; Anti-Gaming Protocols</strong>
-          <a class="outline-cta" href="../leaderboard/protocol/" style="background:#fff;padding:6px 15px;font-size:12.5px;font-weight:600;">Read protocol →</a>
-        </div>
+        <p class="eval-footnote">
+          <strong>Double-blind or closed-source API?</strong> Skip Step 02 and go straight to Step 03.
+        </p>
       </div>
     </section>
   </main>
@@ -299,7 +290,7 @@
           <ul>
             <li><a href="../">Home</a></li>
             <li><a href="../docs/">Docs</a></li>
-            <li><a href="../evaluation/">Evaluation</a></li>
+            <li><a href="./">Evaluation</a></li>
             <li><a href="../leaderboard/protocol/">Protocol</a></li>
           </ul>
         </div>
@@ -335,6 +326,6 @@
   <script>window.ASSET_BASE = '../';</script>
   <script src="../dojo-bot.js?v=20261209e"></script>
   <script src="../data.js?v=20261209o"></script>
-  <script src="../app.js?v=20261209x"></script>
+  <script src="../app.js?v=20261210e"></script>
 </body>
 </html>
