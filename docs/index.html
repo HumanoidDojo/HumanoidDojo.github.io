@@ -2573,7 +2573,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
 
         <h2 id="sub-before">1. Prepare and Validate a Reproducible Policy</h2>
         <ul>
-          <li><strong>Implement the existing interface.</strong> Use Contract A (<code>/exchange/policy.sock</code>) or Contract B (<code>g1-policy-v1</code>) from <a href="#policy-hub" data-page="policy-hub">Policy Hub</a>. Agent submissions should document their harness and action interface under the <a href="../leaderboard/protocol/">Agent Track rules</a>.</li>
+          <li><strong>Document the policy interface.</strong> Describe the observations consumed by your policy, the actions it produces, and how it resets between episodes. Agent submissions should document their harness and action interface under the <a href="../leaderboard/protocol/">Agent Track rules</a>.</li>
           <li><strong>Provide deployment instructions.</strong> Include installation steps, dependencies, inference entry points, observation/action layouts, reset behavior, controller configuration, hardware requirements, and required environment-variable names. Provide a runnable checkpoint download script and <code>SHA256SUMS</code> for self-hosted weights. For proprietary API models, provide the required model/version disclosures and callable evaluation instructions instead of proprietary weights; never publish credentials.</li>
           <li><strong>Run a real closed-loop check.</strong> Follow <a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a>: verify assets and interfaces, then execute your policy with MuJoCo physics and Isaac Sim observations. Preflight/control smoke tests and a zero exit code alone are not policy evaluation evidence. Keep native outcomes and execution records.</li>
           <li><strong>Fix the evaluation protocol.</strong> Use the task scope, initial-state slots, episode counts, observation/action settings, and scoring rules required for your suite and track. The learned-policy Main protocol uses 40 tasks × 20 frozen slots; Agent Track settings follow the Integrity Protocol. Do not substitute a shortened local check for a complete submission.</li>
@@ -2586,14 +2586,14 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           Fork <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener"><code>HumanoidDojo/HumanoidDojo-Benchmark</code> ↗</a> and submit your adapter and deployment instructions. Use the title format <code>[policy] &lt;POLICY&gt;: &lt;short summary&gt;</code>, for example <code>[policy] MyPolicy: add HumanoidDojo adapter</code>.
         </p>
         <p>
-          Implement Contract A, Contract B, or the documented Agent harness. Follow the Benchmark contribution guide for file placement and applicable checks. Eval-only submissions must state their scope and release plan for maintainer review; verified-listing release obligations remain governed by the Integrity Protocol.
+          Follow the Benchmark contribution guide for file placement and applicable checks. Eval-only submissions must state their scope and release plan for maintainer review; verified-listing release obligations remain governed by the Integrity Protocol.
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>markdown · Policy PR description</span><button class="code-copy-btn" type="button">Copy</button></div>
           <pre><code>## Policy
 - Name / paper / upstream repository:
 - HumanoidDojo suite / tasks / robot-hand embodiment:
-- Interface (Contract A / Contract B / Agent harness), action space, controller:
+- Observation/action interface, action space, controller:
 - Training support: full | eval-only (scope and planned release date):
 
 ## Components
