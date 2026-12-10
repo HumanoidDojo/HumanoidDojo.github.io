@@ -488,7 +488,7 @@
     }
 
     _loadAssets() {
-      const ver = '20261210k';
+      const ver = '20261210m';
       const isCompact = (window.innerWidth || 1200) <= 820;
       const platePrefix = isCompact ? 'm_s' : 'full_s';
       const mwFile = isCompact ? 'm_milky_way.jpg' : 'milky_way_fractal_1600.png';

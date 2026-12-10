@@ -137,7 +137,6 @@
       display: block;
       overflow: hidden;
       transform-origin: center bottom;
-      will-change: transform, border-radius;
       position: relative;
     }
     /* Subtle top & bottom cinema vignettes so navbar + bottom HUD stay razor-sharp */
@@ -161,12 +160,14 @@
       background: linear-gradient(0deg, rgba(6, 8, 14, 0.68) 0%, rgba(6, 8, 14, 0) 100%);
     }
 
-    /* Full-bleed edge-to-edge mountain canvas (zero outer card frame or margins) */
+    /* Exact 16:9 cover framing: NEVER stretches or squashes the 2560x1440 canvas (1:1 crisp pixels!) */
     body.lb-daybreak-page .lb-hero-frame #dawn-mountain-card {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      left: 50%;
+      top: 50%;
+      width: max(100%, calc(100svh * 16 / 9));
+      height: max(100svh, calc(100vw * 9 / 16));
+      transform: translate(-50%, -50%);
       background: #06080f;
       border: none;
       border-radius: 0;
@@ -185,18 +186,18 @@
       border-radius: 0;
     }
 
-    /* Re-align daybreak-2d.js built-in HUD right below fixed 96px navbar */
+    /* Re-align daybreak-2d.js built-in HUD to stay pinned cleanly inside the visible viewport */
     body.lb-daybreak-page .lb-hero-frame .db-hud {
       z-index: 22;
     }
     body.lb-daybreak-page .lb-hero-frame .db-masthead {
-      top: 112px;
-      left: 3.2%;
+      top: calc(112px + max(0px, (100vw * 9 / 16 - 100svh) / 2));
+      left: calc(3.2vw + max(0px, (100svh * 16 / 9 - 100vw) / 2));
       z-index: 22;
     }
     body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
-      top: 112px;
-      right: 3.2%;
+      top: calc(112px + max(0px, (100vw * 9 / 16 - 100svh) / 2));
+      right: calc(3.2vw + max(0px, (100svh * 16 / 9 - 100vw) / 2));
       z-index: 22;
     }
     body.lb-daybreak-page .lb-hero-frame .db-summit-slogan {
@@ -600,6 +601,22 @@
         height: 82svh;
         min-height: 520px;
       }
+      body.lb-daybreak-page .lb-hero-frame #dawn-mountain-card {
+        inset: 0;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+      }
+      body.lb-daybreak-page .lb-hero-frame .db-masthead {
+        top: 162px;
+        left: 3.2%;
+      }
+      body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
+        top: 162px;
+        right: 3.2%;
+      }
       body.lb-daybreak-page .lb-toc-link {
         background: #f8fafc;
         border-color: #e2e8f0;
@@ -857,7 +874,7 @@
   <script>window.ASSET_BASE = '../';</script>
   <script src="../dojo-bot.js?v=20261209a"></script>
   <script src="../data.js?v=20261209o"></script>
-  <script src="../daybreak-2d.js?v=20261210k"></script>
+  <script src="../daybreak-2d.js?v=20261210m"></script>
   <script src="../app.js?v=20261210e"></script>
   <script src="../scroll-fx.js?v=20261209a"></script>
   <script>
