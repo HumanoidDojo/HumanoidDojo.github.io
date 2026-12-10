@@ -571,7 +571,9 @@
      5. Dynamic Per-Track Leaderboard + Dawn Mountain + Tooltips
      ------------------------------------------------------------------------ */
   function getFilteredRows() {
-    const raw = DATA.leaderboard[state.track] || [];
+    const raw = state.track === 'tac'
+      ? getTacRowsForHand((multiBoardStates && multiBoardStates.tac && multiBoardStates.tac.hand) || 'dex3')
+      : (DATA.leaderboard[state.track] || []);
     const q = state.searchQuery.trim().toLowerCase();
     return raw
       .filter(r => {
@@ -872,6 +874,13 @@
     }
 
     if (!$('#lb-tbody')) return;
+    const fTacHandSingle = $('#frontier-tac-hand');
+    if (fTacHandSingle) {
+      fTacHandSingle.hidden = state.track !== 'tac';
+      $$('[data-frontier-hand]', fTacHandSingle).forEach(b => {
+        b.classList.toggle('active', b.dataset.frontierHand === multiBoardStates.tac.hand);
+      });
+    }
     const rows = getFilteredRows();
     if ($('#mountain-count')) $('#mountain-count').textContent = `${rows.length} models`;
 
@@ -1629,7 +1638,7 @@
     // Leaderboard track tabs (reset stale sortKey & typeFilter on switch + sync URL hash)
     $$('.track-tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        selectTrack(tab.dataset.track, Boolean($('#solar-3d-canvas')));
+        selectTrack(tab.dataset.track, Boolean($('#lb-multi-root')));
         reactBot('curious', `Switched to ${DATA.trackSchemas[state.track].title.split(' (')[0]}`);
       });
     });

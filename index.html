@@ -51,6 +51,107 @@
     body.home-page #cite { padding: 44px 0 54px; }
     body.home-page .site-footer { padding: 38px 0 44px; }
     body.home-page .leaderboard-card { background: #ffffff; }
+    /* Home Interactive Before Daybreak Mountain Preview */
+    .home-mountain-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #06080f;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.14);
+      margin-bottom: 18px;
+    }
+    .home-mountain-wrap #dawn-mountain-card {
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      background: #06080f;
+      box-shadow: none;
+    }
+    .home-mountain-wrap .solar-stage,
+    .home-mountain-wrap .solar-3d-canvas {
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      border-radius: 0;
+    }
+    .home-mountain-wrap .db-masthead { top: 20px; left: 24px; z-index: 22; }
+    .home-mountain-wrap .db-mini-dock { top: 20px; right: 24px; z-index: 22; }
+    .home-mountain-wrap .db-summit-slogan { top: 18%; }
+    .home-frontier-bar {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 24;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 7px;
+      border-radius: 9999px;
+      background: rgba(9, 11, 18, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      max-width: calc(100% - 260px);
+    }
+    .home-frontier-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .home-frontier-bar .track-tabs { display: inline-flex; gap: 3px; margin: 0; }
+    .home-frontier-bar .track-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(226, 232, 240, 0.82);
+      padding: 4px 12px;
+      font-size: 12px;
+      border-radius: 9999px;
+    }
+    .home-frontier-bar .track-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .home-frontier-bar .track-tab.active {
+      background: rgba(246, 206, 128, 0.18);
+      border-color: rgba(246, 206, 128, 0.56);
+      color: #fde6a8;
+    }
+    .home-frontier-bar .lb-seg {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .home-frontier-bar .lb-seg button {
+      color: rgba(226, 232, 240, 0.82);
+      font-size: 11.5px;
+      padding: 3px 9px;
+    }
+    .home-frontier-bar .lb-seg button.active {
+      background: rgba(246, 206, 128, 0.18);
+      border-color: rgba(246, 206, 128, 0.52);
+      color: #fde6a8;
+    }
+    @media (max-width: 900px) {
+      .home-frontier-bar {
+        position: static;
+        transform: none;
+        max-width: 100%;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        background: #0b0d14;
+        padding: 8px 10px;
+        box-shadow: none;
+      }
+      .home-frontier-sep { display: none; }
+      .home-mountain-wrap .solar-stage { aspect-ratio: 1 / 1; }
+    }
     .home-suite-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -524,39 +625,43 @@
 
         </div>
 
+        <div class="home-mountain-wrap" id="frontier">
+          <div class="home-frontier-bar" aria-label="Leaderboard track and metric selector">
+            <div class="track-tabs" role="tablist">
+              <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main</button>
+              <button class="track-tab" data-track="dex" role="tab" aria-selected="false" type="button">Dex</button>
+              <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac</button>
+              <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real</button>
+            </div>
+            <span class="home-frontier-sep" aria-hidden="true"></span>
+            <div class="lb-seg" id="frontier-tac-hand" aria-label="Tac hand embodiment" hidden>
+              <button class="active" data-frontier-hand="dex3" type="button">Dex3-1</button>
+              <button data-frontier-hand="wuji" type="button">Wuji Hand</button>
+            </div>
+            <div class="lb-seg" aria-label="Visualization metric">
+              <button class="active" data-rankby="sr" type="button">SR (%)</button>
+              <button data-rankby="score" type="button">Score (PS)</button>
+            </div>
+          </div>
+
+          <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
+            <div class="solar-stage solar-3d-stage" id="view-mountain">
+              <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
+              <div id="mountain-pins"></div>
+              <div class="mountain-tooltip" id="mountain-tooltip" role="tooltip"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="leaderboard-card">
 
           <div class="table-scroll">
 
             <table class="lb-table">
 
-              <thead>
+              <thead id="lb-thead"></thead>
 
-                <tr>
-
-                  <th>Rank</th>
-
-                  <th>Model</th>
-
-                  <th>Type</th>
-
-                  <th>Avg SR ↓</th>
-
-                  <th>Avg PS</th>
-
-                  <th>Apartment (SR/PS)</th>
-
-                  <th>Office (SR/PS)</th>
-
-                  <th>Retail (SR/PS)</th>
-
-                  <th>Industry (SR/PS)</th>
-
-                </tr>
-
-              </thead>
-
-              <tbody id="home-lb-tbody"></tbody>
+              <tbody id="lb-tbody"></tbody>
 
             </table>
 
@@ -735,7 +840,9 @@
 
   <script src="evaluation/stage_rubrics.js?v=20261208a"></script>
 
-  <script src="app.js?v=20261210e"></script>
+  <script src="daybreak-2d.js?v=20261210s"></script>
+
+  <script src="app.js?v=20261210f"></script>
 
   <script src="scroll-fx.js?v=20261210a"></script>
 
