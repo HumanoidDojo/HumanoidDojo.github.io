@@ -320,61 +320,74 @@
 
     /* ========================================================================
        02. CRISP PURE-WHITE ACADEMIC CONTENT ZONE BELOW THE SHRINKING HERO
+       Re-declare light-mode CSS tokens here so ZERO dark tokens leak into
+       toolbars, controls, cards, or tables (matches Home / Docs / Evaluation).
        ======================================================================== */
     .lb-white-section {
+      --text: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --line: #e2e8f0;
+      --line-soft: #eef2f6;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
       background: #ffffff;
+      color: #0f172a;
       padding: 48px 0 72px;
       position: relative;
       z-index: 2;
     }
 
-    /* Light Sticky Left TOC */
-    body.lb-daybreak-page .lb-toc-title { color: #64748b; }
-    body.lb-daybreak-page .lb-toc-nav { border-left-color: rgba(15, 23, 42, 0.12); }
+    /* Light Sticky Left TOC (matches Docs & Home cobalt-blue accent) */
+    body.lb-daybreak-page .lb-toc-title { color: #94a3b8; }
+    body.lb-daybreak-page .lb-toc-nav { border-left-color: #e2e8f0; }
     body.lb-daybreak-page .lb-toc-link { color: #64748b; }
     body.lb-daybreak-page .lb-toc-link:hover { color: #0f172a; }
     body.lb-daybreak-page .lb-toc-link.active {
-      color: #9a5b0c;
-      border-left-color: #c28222;
+      color: #2563eb;
+      border-left-color: #2563eb;
+      font-weight: 600;
     }
     body.lb-daybreak-page .lb-toc-link.active .toc-num {
-      color: #b7791f;
+      color: #2563eb;
     }
 
     /* Light Protocol Banner Card */
     body.lb-daybreak-page #protocol .leaderboard-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-left: 3px solid #d97706 !important;
-      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
+      border-left: 3px solid #2563eb !important;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
     body.lb-daybreak-page #protocol .ink-lum-pill {
-      background: #fffbeb;
-      color: #92400e;
-      border: 1px solid #fde68a;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
     }
     body.lb-daybreak-page #protocol .lb-protocol-title {
       color: #0f172a;
     }
     body.lb-daybreak-page #protocol .outline-cta {
-      background: #f8fafc;
+      background: #ffffff;
       color: #0f172a;
-      border-color: #dbe3ee;
+      border-color: #cbd5e1;
       backdrop-filter: none;
     }
     body.lb-daybreak-page #protocol .outline-cta:hover {
-      background: #fffbeb;
-      border-color: #d99b38;
-      color: #92400e;
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
     }
 
     /* Light News Card */
     body.lb-daybreak-page #lb-news .lb-news-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
@@ -391,59 +404,63 @@
       color: #64748b;
     }
     body.lb-daybreak-page #lb-news .lb-news-row.is-latest .lb-news-date {
-      color: #b45309;
+      color: #2563eb;
     }
     body.lb-daybreak-page #lb-news .lb-news-dot {
       background: #cbd5e1;
       box-shadow: none;
     }
     body.lb-daybreak-page #lb-news .lb-news-row.is-latest .lb-news-dot {
-      background: #d97706;
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16);
+      background: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
     }
     body.lb-daybreak-page #lb-news .lb-news-text strong,
     body.lb-daybreak-page #lb-news .lb-news-text a {
       color: #0f172a;
     }
     body.lb-daybreak-page #lb-news .lb-news-text a:hover {
-      color: #b45309;
+      color: #2563eb;
     }
 
-    /* Light Academic Leaderboard Tables (#lb-multi-root) */
+    /* Light Academic Leaderboard Tables (#lb-multi-root) — crisp Home/Stripe palette */
     body.lb-daybreak-page #lb-multi-root .lb-board-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.025);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
+    }
+    body.lb-daybreak-page #lb-multi-root .lb-board-head {
+      background: #ffffff;
+      border-bottom-color: #eef2f6;
+    }
+    body.lb-daybreak-page #lb-multi-root .lb-toolbar {
+      background: #f8fafc !important;
+      border-bottom: 1px solid #eef2f6 !important;
     }
     body.lb-daybreak-page #lb-multi-root .lb-board-title { color: #0f172a; }
     body.lb-daybreak-page #lb-multi-root .lb-board-sub { color: #475569; }
     body.lb-daybreak-page #lb-multi-root .lb-board-badge {
-      background: #fffbeb;
-      color: #92400e;
-      border-color: #fde68a;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-board-head,
-    body.lb-daybreak-page #lb-multi-root .lb-toolbar {
-      border-bottom-color: #eef2f6;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #dbeafe;
     }
     body.lb-daybreak-page #lb-multi-root .lb-controls > span {
       color: #64748b !important;
     }
     body.lb-daybreak-page #lb-multi-root .outline-cta {
-      background: #f8fafc;
+      background: #ffffff;
       color: #0f172a;
-      border-color: #dbe3ee;
+      border-color: #cbd5e1;
       backdrop-filter: none;
     }
     body.lb-daybreak-page #lb-multi-root .outline-cta:hover {
-      background: #fffbeb;
-      border-color: #d99b38;
-      color: #92400e;
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
     }
     body.lb-daybreak-page #lb-multi-root .lb-seg {
-      background: #f1f5f9;
+      background: #eef2f6;
       border-color: #e2e8f0;
     }
     body.lb-daybreak-page #lb-multi-root .lb-seg button {
@@ -452,54 +469,69 @@
     body.lb-daybreak-page #lb-multi-root .lb-seg button.active {
       background: #ffffff;
       color: #0f172a;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), inset 0 0 0 1px rgba(183, 121, 31, 0.35);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), inset 0 0 0 1px rgba(15, 23, 42, 0.08);
     }
     body.lb-daybreak-page #lb-multi-root .lb-search,
     body.lb-daybreak-page #lb-multi-root .lb-select {
-      background: #f8fafc;
+      background: #ffffff;
       color: #0f172a;
-      border-color: #dbe3ee;
+      border-color: #cbd5e1;
+    }
+    body.lb-daybreak-page #lb-multi-root .lb-search:focus,
+    body.lb-daybreak-page #lb-multi-root .lb-select:focus {
+      border-color: #2563eb;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
     }
     body.lb-daybreak-page #lb-multi-root .lb-search::placeholder { color: #94a3b8; }
     body.lb-daybreak-page #lb-multi-root .lb-table th {
       color: #64748b;
+      background: #ffffff;
       border-bottom-color: #e2e8f0;
     }
-    body.lb-daybreak-page #lb-multi-root .lb-table th.sorted { color: #b45309; }
+    body.lb-daybreak-page #lb-multi-root .lb-table th.sorted { color: #2563eb; }
     body.lb-daybreak-page #lb-multi-root .lb-table td {
       border-bottom-color: #f1f5f9;
       color: #0f172a;
     }
     body.lb-daybreak-page #lb-multi-root .lb-table tbody tr:hover,
     body.lb-daybreak-page #lb-multi-root .lb-table tbody tr.row-stage-hover {
-      background: rgba(217, 155, 56, 0.06);
+      background: #f8fafc;
     }
     body.lb-daybreak-page #lb-multi-root .lb-table tbody tr.is-locked {
-      background: rgba(217, 155, 56, 0.11);
-      box-shadow: inset 3px 0 0 #c28222;
+      background: #eff6ff;
+      box-shadow: inset 3px 0 0 #2563eb;
     }
     body.lb-daybreak-page #lb-multi-root .rank-cell { color: #64748b; }
     body.lb-daybreak-page #lb-multi-root .model-cell,
     body.lb-daybreak-page #lb-multi-root .model-ext-link {
       color: #0f172a !important;
     }
+    body.lb-daybreak-page #lb-multi-root .model-ext-link:hover {
+      color: #2563eb !important;
+    }
     body.lb-daybreak-page #lb-multi-root .model-ext-link .ext-arrow {
       color: #94a3b8;
     }
     body.lb-daybreak-page #lb-multi-root .score-cell {
-      color: #b45309;
+      color: #0f172a;
       font-weight: 700;
+    }
+    body.lb-daybreak-page #lb-multi-root .lb-table tbody tr:first-child .score-cell {
+      color: #2563eb;
     }
     body.lb-daybreak-page #lb-multi-root .metric-cell {
       color: #1e293b;
     }
     body.lb-daybreak-page #lb-multi-root .metric-cell .ps-val {
-      color: #b45309;
+      color: #0f172a;
       font-weight: 600;
     }
-    body.lb-daybreak-page #lb-multi-root .metric-cell .sr-val,
-    body.lb-daybreak-page #lb-multi-root .metric-cell .sr-ps-sep {
+    body.lb-daybreak-page #lb-multi-root .metric-cell .sr-val {
       color: #64748b;
+    }
+    body.lb-daybreak-page #lb-multi-root .metric-cell .sr-ps-sep {
+      color: #cbd5e1;
     }
     body.lb-daybreak-page #lb-multi-root .table-model-logo {
       background: #ffffff;
@@ -513,7 +545,7 @@
       background: #f0fdfa; color: #0f766e; border: 1px solid #ccfbf1;
     }
     body.lb-daybreak-page #lb-multi-root .type-Agent {
-      background: #fffbeb; color: #b45309; border: 1px solid #fde68a;
+      background: #f5f3ff; color: #6d28d9; border: 1px solid #ede9fe;
     }
 
     /* Unified Home Light 3-Column Footer */
@@ -574,9 +606,9 @@
         color: #475569;
       }
       body.lb-daybreak-page .lb-toc-link.active {
-        background: #fffbeb;
-        border-color: #d99b38;
-        color: #92400e;
+        background: #eff6ff;
+        border-color: #2563eb;
+        color: #1d4ed8;
       }
     }
     @media (max-width: 700px) {
@@ -825,7 +857,7 @@
   <script>window.ASSET_BASE = '../';</script>
   <script src="../dojo-bot.js?v=20261209a"></script>
   <script src="../data.js?v=20261209o"></script>
-  <script src="../daybreak-2d.js?v=20261209x"></script>
+  <script src="../daybreak-2d.js?v=20261210k"></script>
   <script src="../app.js?v=20261210e"></script>
   <script src="../scroll-fx.js?v=20261209a"></script>
   <script>

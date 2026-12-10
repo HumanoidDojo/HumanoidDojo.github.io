@@ -19,8 +19,9 @@
 (function () {
   const W = 1600;
   const H = 900;
-  const CW = 1920;
-  const CH = 1080;
+  const IS_COMPACT_VP = (typeof window !== 'undefined' && (window.innerWidth || 1200) <= 820);
+  const CW = IS_COMPACT_VP ? 1280 : 2560;
+  const CH = IS_COMPACT_VP ? 720 : 1440;
   const SX = CW / W;
   const SY = CH / H;
   const APEX_X = 794.6;
@@ -487,7 +488,7 @@
     }
 
     _loadAssets() {
-      const ver = '20261209q';
+      const ver = '20261210k';
       const isCompact = (window.innerWidth || 1200) <= 820;
       const platePrefix = isCompact ? 'm_s' : 'full_s';
       const mwFile = isCompact ? 'm_milky_way.jpg' : 'milky_way_fractal_1600.png';
