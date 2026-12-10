@@ -35,9 +35,13 @@
   <link rel="stylesheet" href="styles.css?v=20261210a" />
 
   <style>
-    /* Homepage editorial width & vertical rhythm (eliminates sparse gaps) */
-    body.home-page .narrow { max-width: 960px; }
-    body.home-page .container { max-width: 1180px; }
+    /* Homepage pixel-aligned grid axis matching .hero-main-card (min(82vw, 1080px)) */
+    body.home-page .narrow,
+    body.home-page .container {
+      max-width: calc(min(82vw, 1080px) + 48px);
+      padding-left: 24px;
+      padding-right: 24px;
+    }
     body.home-page .hero-section { padding: 8px 0 24px; }
     body.home-page .paper-section { padding: 24px 0 28px; }
     body.home-page .section { padding: 44px 0 48px; }
@@ -47,6 +51,23 @@
     body.home-page #cite { padding: 44px 0 54px; }
     body.home-page .site-footer { padding: 38px 0 44px; }
     body.home-page .leaderboard-card { background: #ffffff; }
+    .home-suite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0 8px;
+    }
+    @media (max-width: 900px) {
+      body.home-page .narrow,
+      body.home-page .container {
+        max-width: 100%;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+    @media (max-width: 640px) {
+      .home-suite-grid { grid-template-columns: 1fr; }
+    }
   </style>
 
 </head>
@@ -351,37 +372,37 @@
 
           <p>To address this gap, we introduce <strong>HumanoidDojo</strong>, comprising <strong>56 tasks</strong>, <strong>164 verifiable simulation stages</strong>, and <strong>2,800 whole-body teleoperation demonstrations</strong> (50 episodes/task) across four evaluation suites:</p>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 6px;">
+          <div class="home-suite-grid">
 
-            <a href="docs/#benchmark-main" style="display:block;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+            <a href="docs/#benchmark-main" style="display:block;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
 
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;"><strong style="color:var(--text);font-size:14.5px;">HumanoidDojo-Main</strong><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:600;">40 Tasks &middot; 129 Stages</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;"><strong style="color:var(--text);font-size:15px;white-space:nowrap;">HumanoidDojo-Main</strong><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;white-space:nowrap;">40 Tasks &middot; 129 Stages</span></div>
 
-              <div style="font-size:13px;line-height:1.5;color:var(--muted);">Whole-body loco-manipulation across Apartment, Office, Retail, and Industry.</div>
-
-            </a>
-
-            <a href="docs/#benchmark-dex" style="display:block;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
-
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;"><strong style="color:var(--text);font-size:14.5px;">HumanoidDojo-Dex</strong><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:600;">4 Tasks &middot; 12 Stages</span></div>
-
-              <div style="font-size:13px;line-height:1.5;color:var(--muted);">High-DoF convenience store manipulation with the 20-DoF Wuji Hand v1.</div>
+              <div style="font-size:13.25px;line-height:1.55;color:var(--muted);">Whole-body loco-manipulation across Apartment, Office, Retail, and Industry.</div>
 
             </a>
 
-            <a href="docs/#benchmark-tac" style="display:block;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+            <a href="docs/#benchmark-dex" style="display:block;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
 
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;"><strong style="color:var(--text);font-size:14.5px;">HumanoidDojo-Tac</strong><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:600;">8 Tasks &middot; 23 Stages</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;"><strong style="color:var(--text);font-size:15px;white-space:nowrap;">HumanoidDojo-Dex</strong><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;white-space:nowrap;">4 Tasks &middot; 12 Stages</span></div>
 
-              <div style="font-size:13px;line-height:1.5;color:var(--muted);">Contact-rich manipulation with simulated 3&times;11 and 24&times;32 TacMaps.</div>
+              <div style="font-size:13.25px;line-height:1.55;color:var(--muted);">High-DoF convenience store manipulation with the 20-DoF Wuji Hand v1.</div>
 
             </a>
 
-            <a href="docs/#benchmark-real" style="display:block;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+            <a href="docs/#benchmark-tac" style="display:block;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
 
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;"><strong style="color:var(--text);font-size:14.5px;">HumanoidDojo-Real</strong><span style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:600;">4 Tasks &middot; Unitree G1</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;"><strong style="color:var(--text);font-size:15px;white-space:nowrap;">HumanoidDojo-Tac</strong><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;white-space:nowrap;">8 Tasks &middot; 23 Stages</span></div>
 
-              <div style="font-size:13px;line-height:1.5;color:var(--muted);">Physical Unitree G1 deployment with ZED Mini RGB and SONIC WBC.</div>
+              <div style="font-size:13.25px;line-height:1.55;color:var(--muted);">Contact-rich manipulation with simulated 3&times;11 and 24&times;32 TacMaps.</div>
+
+            </a>
+
+            <a href="docs/#benchmark-real" style="display:block;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:inherit;">
+
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;"><strong style="color:var(--text);font-size:15px;white-space:nowrap;">HumanoidDojo-Real</strong><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--accent);font-weight:600;white-space:nowrap;">4 Tasks &middot; Unitree G1</span></div>
+
+              <div style="font-size:13.25px;line-height:1.55;color:var(--muted);">Physical Unitree G1 deployment with ZED Mini RGB and SONIC WBC.</div>
 
             </a>
 
