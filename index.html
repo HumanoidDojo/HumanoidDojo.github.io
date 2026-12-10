@@ -34,9 +34,24 @@
 
   <link rel="stylesheet" href="styles.css?v=20261210a" />
 
+  <style>
+    /* Homepage editorial width & vertical rhythm (eliminates sparse gaps) */
+    body.home-page .narrow { max-width: 960px; }
+    body.home-page .container { max-width: 1180px; }
+    body.home-page .hero-section { padding: 8px 0 24px; }
+    body.home-page .paper-section { padding: 24px 0 28px; }
+    body.home-page .section { padding: 44px 0 48px; }
+    body.home-page #news { padding: 6px 0 38px; }
+    body.home-page #benchmark { padding: 40px 0 48px; }
+    body.home-page #leaderboard { padding: 48px 0 52px; }
+    body.home-page #cite { padding: 44px 0 54px; }
+    body.home-page .site-footer { padding: 38px 0 44px; }
+    body.home-page .leaderboard-card { background: #ffffff; }
+  </style>
+
 </head>
 
-<body>
+<body class="home-page">
 
 
 
@@ -472,7 +487,7 @@
 
          ==================================================================== -->
 
-    <section class="section" id="leaderboard" data-reveal>
+    <section class="section section-alt" id="leaderboard" data-reveal>
 
       <div class="container">
 
@@ -536,83 +551,7 @@
 
     <!-- ====================================================================
 
-         7. Supported Platform Stack (Clean 3-Column Spec Grid)
-
-         ==================================================================== -->
-
-    <section class="section section-alt" id="architecture" data-reveal style="padding:40px 0 44px;">
-
-      <div class="container">
-
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
-
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--soft);font-family:var(--font-mono);">PLATFORM STACK</div>
-
-          <a class="outline-cta" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener" style="padding:6px 14px;font-size:12.5px;background:#fff;white-space:nowrap;">Explore on GitHub ↗</a>
-
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
-
-          <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;">
-
-            <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:10px;">EMBODIMENT &amp; HANDS</div>
-
-            <div style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--text);font-weight:500;">
-
-              <span>Unitree G1 <span style="color:var(--soft);font-weight:400;">(29-DoF)</span></span>
-
-              <span>Dex3-1 Hand <span style="color:var(--soft);font-weight:400;">(7-DoF / hand)</span></span>
-
-              <span>Wuji Hand v1 <span style="color:var(--soft);font-weight:400;">(20-DoF / hand)</span></span>
-
-            </div>
-
-          </div>
-
-          <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;">
-
-            <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:10px;">SIMULATION &amp; CONTROL</div>
-
-            <div style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--text);font-weight:500;">
-
-              <span>MuJoCo Physics <span style="color:var(--soft);font-weight:400;">+ Blender Assets</span></span>
-
-              <span>NVIDIA Isaac Sim <span style="color:var(--soft);font-weight:400;">RTX Rendering</span></span>
-
-              <span>SONIC &amp; GR00T <span style="color:var(--soft);font-weight:400;">Whole-Body Control</span></span>
-
-            </div>
-
-          </div>
-
-          <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;">
-
-            <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:var(--accent);margin-bottom:10px;">SENSING &amp; TELEOP</div>
-
-            <div style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--text);font-weight:500;">
-
-              <span>TacMaps <span style="color:var(--soft);font-weight:400;">(3×11 &amp; 24×32 Contact Depth)</span></span>
-
-              <span>RealSense D435i <span style="color:var(--soft);font-weight:400;">/ ZED Mini RGB</span></span>
-
-              <span>PICO VR <span style="color:var(--soft);font-weight:400;">Whole-Body Teleop</span></span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- ====================================================================
-
-         8. RoboDojo Citations (BibTeX)
+         7. RoboDojo Citations (BibTeX)
 
          ==================================================================== -->
 
