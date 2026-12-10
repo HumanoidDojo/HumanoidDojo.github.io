@@ -304,27 +304,6 @@
 
           </div>
 
-
-
-          <div class="meta-row">
-
-            <div class="meta-label">SUB-PAGES</div>
-
-            <div class="meta-val">
-
-              <a class="meta-link" href="docs/">Official Documentation →</a>
-
-              <a class="meta-link" href="leaderboard/">Official Leaderboard (4 Suites) →</a>
-
-              <a class="meta-link" href="docs/#tasks-overview">56 Tasks &amp; Protocol →</a>
-
-              <a class="meta-link" href="evaluation/">Apply for Evaluation →</a>
-              <a class="meta-link" href="community/">Community (WeChat) →</a>
-
-            </div>
-
-          </div>
-
         </div>
 
 
@@ -339,9 +318,9 @@
 
         <div id="promo-video" class="promo-video-wrap" style="margin: 28px 0 32px; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 36px rgba(32, 34, 36, 0.12); border: 1px solid rgba(32, 34, 36, 0.08); background: #0f172a;">
 
-          <video id="promo-video-el" controls playsinline preload="metadata" poster="assets/overview-figure1.jpg?v=20261208d" onplay="document.querySelectorAll('video').forEach(v=>{if(v!==this)v.pause()})" style="width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover;">
+          <video id="promo-video-el" controls playsinline preload="metadata" poster="assets/promo-poster.jpg?v=20261210c" onplay="document.querySelectorAll('video').forEach(v=>{if(v!==this)v.pause()})" style="width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover;">
 
-            <source src="assets/promo.mp4?v=20261208b" type="video/mp4" />
+            <source src="assets/promo.mp4?v=20261210c" type="video/mp4" />
 
             Your browser does not support HTML5 video.
 
@@ -483,14 +462,6 @@
 
       <div class="task-filtered-grid" id="task-filtered-grid" hidden></div>
 
-
-
-      <p class="task-footnote">
-
-        <strong>56 tasks</strong> (across 4 settings) &amp; <strong>164 verifiable stages</strong> · <strong>2,800 demonstrations</strong>. Hover any video clip to pause and inspect in spotlight zoom; click to open full stage rubric.
-
-      </p>
-
     </section>
 
 
@@ -515,8 +486,6 @@
 
           <div class="eval-copy">
 
-            <div class="eyebrow">DEX · TAC · REAL-WORLD</div>
-
             <h2 class="section-title eval-title">Beyond Core Workflows: Dexterity, Touch &amp; Real Robots.</h2>
 
             <p class="section-subtitle">Extending evaluation from 40 core workflow tasks to 20-DoF five-finger Wuji Hand v1 dexterity, 3×11 &amp; 24×32 contact-depth TacMap tactile feedback, and physical Unitree G1 whole-body loco-manipulation.</p>
@@ -530,8 +499,6 @@
           </div>
 
         </div>
-
-        <div class="specs-grid-4" id="arena-specs"></div>
 
       </div>
 
@@ -549,21 +516,9 @@
 
       <div class="container">
 
-        <div class="subpage-head">
+        <div class="subpage-head" style="margin-bottom:20px;">
 
-          <div>
-
-            <div class="eyebrow">OFFICIAL BENCHMARK RESULTS</div>
-
-            <h2 class="section-title" style="margin-bottom:8px;">HumanoidDojo Leaderboard</h2>
-
-            <p class="section-subtitle" style="max-width:68ch;">
-
-              Summary of HumanoidDojo-Main (40 tasks). Open the dedicated Leaderboard page for the Escape-to-Daybreak visualization and all four benchmark suites (Main, Dex, Tac, Real).
-
-            </p>
-
-          </div>
+          <h2 class="section-title" style="margin-bottom:0;">HumanoidDojo Leaderboard</h2>
 
           <div class="subpage-actions">
 
@@ -572,22 +527,6 @@
           </div>
 
         </div>
-
-
-
-        <div class="track-tabs" style="margin-top:20px;">
-
-          <a class="track-tab active" href="leaderboard/#main">Main →</a>
-
-          <a class="track-tab" href="leaderboard/#dex">Dex →</a>
-
-          <a class="track-tab" href="leaderboard/#tac">Tac →</a>
-
-          <a class="track-tab" href="leaderboard/#real">Real →</a>
-
-        </div>
-
-
 
         <div class="leaderboard-card">
 
@@ -627,14 +566,6 @@
 
           </div>
 
-          <div class="lb-footnote">
-
-            <span>Click any model row to visit its official project page ↗</span>
-
-            <a href="leaderboard/#main" style="color:var(--accent);font-weight:600;">Explore all 4 suites ↗</a>
-
-          </div>
-
         </div>
 
       </div>
@@ -645,33 +576,25 @@
 
     <!-- ====================================================================
 
-         7. Ecosystem Support & Interactive DojoBot (Stage Rollout Inspector disabled)
+         7. Ecosystem Support
 
          ==================================================================== -->
 
-    <section class="section section-alt" id="architecture" data-reveal style="padding:36px 0 42px;">
+    <section class="section section-alt" id="architecture" data-reveal style="padding:36px 0 40px;">
 
       <div class="container">
 
-        <div class="two-col" style="margin-top:0;align-items:center;gap:28px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;">
 
-          <div>
+          <div style="flex:1;min-width:260px;">
 
             <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--soft);">CURRENTLY WE SUPPORT</div>
 
-            <div class="pill-wall" id="pill-wall" style="margin:12px 0 18px;"></div>
-
-            <a class="outline-cta" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener">Explore HumanoidDojo on GitHub ↗</a>
+            <div class="pill-wall" id="pill-wall" style="margin:12px 0 0;"></div>
 
           </div>
 
-          <div class="bot-stage-card" style="padding:18px 20px;">
-
-            <dojo-bot id="inline-dojo-bot" size="138" expression="idle" track-mouse="true" interactive="true" bubble="true"></dojo-bot>
-
-            <div style="font-size:11.5px;color:var(--soft);font-family:var(--font-mono);margin-top:4px;">DojoBot · Move mouse or click to interact</div>
-
-          </div>
+          <a class="outline-cta" href="https://github.com/HumanoidDojo" target="_blank" rel="noopener" style="white-space:nowrap;">Explore on GitHub ↗</a>
 
         </div>
 
@@ -690,8 +613,6 @@
     <section class="section" id="cite">
 
       <div class="narrow">
-
-        <div class="eyebrow">CITATIONS</div>
 
         <h2 class="section-title">Cite our work</h2>
 
