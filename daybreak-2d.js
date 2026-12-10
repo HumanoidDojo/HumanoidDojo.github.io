@@ -241,24 +241,67 @@
 
   function buildOrbitStars() {
     const arr = [];
-    let sd = 20261208;
+    let sd = 20261210;
     const rnd = () => {
       sd = (sd * 16807) % 2147483647;
       return (sd - 1) / 2147483646;
     };
-    for (let i = 0; i < 460; i++) {
-      // Area-uniform disc around centered summit pole (800, -180) so left, center & right sky have identical star density
-      const rad = Math.sqrt(80 * 80 + rnd() * (1460 * 1460 - 80 * 80));
-      const ang = rnd() * Math.PI * 2;
-      const bright = i < 18;
-      const size = bright ? 1.2 + rnd() * 0.45 : 0.45 + Math.pow(rnd(), 3.2) * 1.05;
-      const baseA = bright ? 0.72 + rnd() * 0.22 : 0.24 + Math.pow(rnd(), 2.0) * 0.58;
-      const fadeOut = 48 + baseA * 26;
-      const spd = 0.9 + rnd() * 2.1;
+    const gauss = () => (rnd() + rnd() + rnd() - 1.5) * 0.85;
+    // Diagonal Milky Way galactic axis angle (upper-left -> right-mid behind the summit)
+    const MW_ANG = 0.42;
+    const cosM = Math.cos(MW_ANG);
+    const sinM = Math.sin(MW_ANG);
+
+    // 760 astronomical power-law stars: 40% organically clustered along the Milky Way arch, 60% uniform deep field
+    for (let i = 0; i < 760; i++) {
+      let x, y;
+      const inBand = i >= 30 && i < 330;
+      if (inBand) {
+        // Sample along diagonal Milky Way band centered around (760, 290)
+        const along = (rnd() - 0.5) * 1950;
+        const perp = gauss() * 175;
+        x = 760 + along * cosM - perp * sinM;
+        y = 290 + along * sinM + perp * cosM;
+      } else {
+        // Area-uniform deep-field disc around celestial pole (800, -180)
+        const rad0 = Math.sqrt(70 * 70 + rnd() * (1480 * 1480 - 70 * 70));
+        const ang0 = rnd() * Math.PI * 2;
+        x = 800 + Math.cos(ang0) * rad0;
+        y = -180 + Math.sin(ang0) * rad0;
+      }
+      const dx = x - 800;
+      const dy = y - (-180);
+      const rad = Math.hypot(dx, dy);
+      const ang = Math.atan2(dy, dx);
+
+      const isHero = i < 24;
+      const isSpiked = i < 9;
+      // Power-law stellar magnitude distribution (crisp pinpoints at 2K, never bloated dots!)
+      const size = isHero
+        ? 0.95 + rnd() * 0.42
+        : inBand
+          ? 0.28 + Math.pow(rnd(), 3.6) * 0.62
+          : 0.30 + Math.pow(rnd(), 3.4) * 0.72;
+      const baseA = isHero
+        ? 0.78 + rnd() * 0.20
+        : inBand
+          ? 0.22 + Math.pow(rnd(), 2.2) * 0.62
+          : 0.20 + Math.pow(rnd(), 2.3) * 0.60;
+      const fadeOut = 46 + baseA * 28;
+      const spd = 0.65 + rnd() * 1.75;
       const ph = rnd() * Math.PI * 2;
+
+      // Realistic blackbody stellar spectral classes (O/B ice-blue, A/F diamond-white, G/K warm gold, M pale amber)
       const tc = rnd();
-      const col = tc < 0.36 ? '192,216,255' : tc < 0.8 ? '246,246,252' : '255,230,188';
-      arr.push({ rad, ang, size, baseA, fadeOut, spd, ph, col, bright });
+      const col = tc < 0.28
+        ? '186,216,255'
+        : tc < 0.72
+          ? '244,248,255'
+          : tc < 0.91
+            ? '255,234,196'
+            : '255,208,168';
+
+      arr.push({ rad, ang, size, baseA, fadeOut, spd, ph, col, isHero, isSpiked });
     }
     return arr;
   }
@@ -488,7 +531,7 @@
     }
 
     _loadAssets() {
-      const ver = '20261210q';
+      const ver = '20261210r';
       const isCompact = (window.innerWidth || 1200) <= 820;
       const platePrefix = isCompact ? 'm_s' : 'full_s';
       const mwFile = isCompact ? 'm_milky_way.jpg' : 'milky_way_fractal_1600.png';
@@ -1764,20 +1807,43 @@
           sctx.fillRect(0, 0, W, H);
         }
 
-        // Rotating fractal Milky Way + 460 twinkling stars screened onto the smooth GPU sky
+        // Native-2K deep-space Milky Way dust veil + 760 pinpoint astronomical stars (zero blurry upscaled bitmap dots!)
         if (this.skyMode === 'stars') {
           const mwVis = s <= 0 ? 1.0 : s >= 68 ? 0.0 : Math.pow(1.0 - s / 68.0, 1.35);
           if (mwVis > 0.008) {
-            const rot = tSec * 0.012;
-            if (this.mwImg) {
-              sctx.save();
-              sctx.globalCompositeOperation = 'screen';
-              sctx.globalAlpha = mwVis * 0.80;
-              sctx.translate(this.POLE_X, this.POLE_Y);
-              sctx.rotate(rot);
-              sctx.drawImage(this.mwImg, -1080, -680, 2160, 2160);
-              sctx.restore();
-            }
+            const rot = tSec * 0.0085;
+
+            // Subtle, silky procedural Milky Way cosmic dust arch (no pixelated bitmap blobs)
+            sctx.save();
+            sctx.globalCompositeOperation = 'screen';
+            sctx.translate(this.POLE_X, this.POLE_Y);
+            sctx.rotate(rot);
+            sctx.translate(-this.POLE_X, -this.POLE_Y);
+            sctx.translate(760, 290);
+            sctx.rotate(0.42);
+            sctx.scale(1.0, 0.28);
+            const mwOuter = sctx.createRadialGradient(0, 0, 40, 0, 0, 920);
+            mwOuter.addColorStop(0.0, `rgba(118, 148, 212, ${(mwVis * 0.14).toFixed(3)})`);
+            mwOuter.addColorStop(0.38, `rgba(74, 102, 168, ${(mwVis * 0.085).toFixed(3)})`);
+            mwOuter.addColorStop(0.75, `rgba(38, 56, 104, ${(mwVis * 0.032).toFixed(3)})`);
+            mwOuter.addColorStop(1.0, 'rgba(10, 18, 38, 0)');
+            sctx.fillStyle = mwOuter;
+            sctx.beginPath();
+            sctx.arc(0, 0, 920, 0, Math.PI * 2);
+            sctx.fill();
+
+            // Faint warm galactic core nebula dust behind peak
+            const mwCore = sctx.createRadialGradient(-90, 10, 10, -90, 10, 420);
+            mwCore.addColorStop(0.0, `rgba(196, 174, 154, ${(mwVis * 0.075).toFixed(3)})`);
+            mwCore.addColorStop(0.45, `rgba(124, 138, 186, ${(mwVis * 0.045).toFixed(3)})`);
+            mwCore.addColorStop(1.0, 'rgba(20, 30, 56, 0)');
+            sctx.fillStyle = mwCore;
+            sctx.beginPath();
+            sctx.arc(-90, 10, 420, 0, Math.PI * 2);
+            sctx.fill();
+            sctx.restore();
+
+            // Crisp native-2K pinpoint stars with natural horizon atmospheric extinction & delicate hero halos
             sctx.save();
             sctx.globalCompositeOperation = 'screen';
             for (let i = 0; i < this.orbitStars.length; i++) {
@@ -1787,10 +1853,46 @@
               const aCur = st.ang + rot;
               const sx = this.POLE_X + Math.cos(aCur) * st.rad;
               const sy = this.POLE_Y + Math.sin(aCur) * st.rad;
-              if (sx < -16 || sx > W + 16 || sy < -16 || sy > H * 0.78) continue;
-              const tw = 0.72 + 0.28 * Math.sin(tSec * st.spd + st.ph);
-              const alpha = st.baseA * vis * tw * Math.min(1.0, mwVis * 1.2);
-              sctx.fillStyle = `rgba(${st.col},${alpha.toFixed(3)})`;
+              if (sx < -16 || sx > W + 16 || sy < -16 || sy > H * 0.76) continue;
+
+              // Natural atmospheric horizon extinction (crisp near zenith, gently attenuated near low horizon)
+              const hFade = sy > H * 0.48
+                ? Math.max(0.18, 1.0 - ((sy - H * 0.48) / (H * 0.32)) * 0.82)
+                : 1.0;
+
+              // Multi-harmonic organic scintillation (subtler at zenith, slightly livelier on bright stars)
+              const twAmt = st.isHero ? 0.24 : 0.18;
+              const tw = (1.0 - twAmt) + twAmt * (0.65 * Math.sin(tSec * st.spd + st.ph) + 0.35 * Math.sin(tSec * st.spd * 1.73 + st.ph * 2.1));
+              const alpha = st.baseA * vis * tw * hFade * Math.min(1.0, mwVis * 1.18);
+              if (alpha <= 0.015) continue;
+
+              // Optical halo + ultra-fine 4-point diffraction cross on 1st-magnitude hero stars
+              if (st.isHero) {
+                const haloR = st.size * 5.2;
+                const hg = sctx.createRadialGradient(sx, sy, 0, sx, sy, haloR);
+                hg.addColorStop(0.0, `rgba(${st.col},${(alpha * 0.34).toFixed(3)})`);
+                hg.addColorStop(0.45, `rgba(${st.col},${(alpha * 0.10).toFixed(3)})`);
+                hg.addColorStop(1.0, `rgba(${st.col},0)`);
+                sctx.fillStyle = hg;
+                sctx.beginPath();
+                sctx.arc(sx, sy, haloR, 0, Math.PI * 2);
+                sctx.fill();
+
+                if (st.isSpiked && alpha > 0.35) {
+                  const spLen = st.size * 4.8;
+                  sctx.strokeStyle = `rgba(${st.col},${(alpha * 0.26).toFixed(3)})`;
+                  sctx.lineWidth = 0.45;
+                  sctx.beginPath();
+                  sctx.moveTo(sx - spLen, sy);
+                  sctx.lineTo(sx + spLen, sy);
+                  sctx.moveTo(sx, sy - spLen);
+                  sctx.lineTo(sx, sy + spLen);
+                  sctx.stroke();
+                }
+              }
+
+              // Razor-sharp pinpoint stellar core
+              sctx.fillStyle = `rgba(${st.col},${Math.min(1, alpha).toFixed(3)})`;
               sctx.beginPath();
               sctx.arc(sx, sy, st.size, 0, Math.PI * 2);
               sctx.fill();
