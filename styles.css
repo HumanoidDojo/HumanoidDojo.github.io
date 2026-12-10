@@ -4924,7 +4924,7 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
   display: grid;
   grid-template-columns: 14px 86px minmax(0, 1fr);
   gap: 10px;
-  align-items: baseline;
+  align-items: start;
   padding: 5px 0;
   font-size: 13px;
   line-height: 1.55;
@@ -4939,8 +4939,9 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
   width: 1px;
   background: rgba(148, 175, 220, 0.22);
 }
-.lb-news-row:first-child::before { top: 12px; }
-.lb-news-row:last-child::before { bottom: calc(100% - 12px); }
+.lb-news-row:first-child::before { top: 15px; }
+.lb-news-row:last-child::before { bottom: calc(100% - 15px); }
+.lb-news-row:only-child::before { display: none; }
 .lb-news-dot {
   position: relative;
   z-index: 1;
@@ -4948,7 +4949,8 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
   height: 9px;
   border-radius: 50%;
   margin-left: 1px;
-  align-self: center;
+  margin-top: 6px;
+  align-self: start;
   background: #0c1527;
   border: 1.5px solid rgba(148, 175, 220, 0.52);
 }
@@ -4959,7 +4961,8 @@ body.lb-daybreak-page .footer-bottom { color: #94a3b8; }
 }
 .lb-news-date {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
+  line-height: 20px;
   font-weight: 600;
   color: #94a3b8;
   white-space: nowrap;
