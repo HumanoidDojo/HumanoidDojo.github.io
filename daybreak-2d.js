@@ -335,10 +335,10 @@
       this.sceneCanvas = null;
       this.sceneCtx = null;
 
-      // Offscreen starfield canvas (logical 1600x900)
+      // Offscreen starfield & sky mask canvas at native CW x CH (prevents silhouette edge blur & soft stars on 2K!)
       this.starCanvas = document.createElement('canvas');
-      this.starCanvas.width = W;
-      this.starCanvas.height = H;
+      this.starCanvas.width = CW;
+      this.starCanvas.height = CH;
       this.sctx = this.starCanvas.getContext('2d');
 
       // Remove legacy static img if present
@@ -488,7 +488,7 @@
     }
 
     _loadAssets() {
-      const ver = '20261210p';
+      const ver = '20261210q';
       const isCompact = (window.innerWidth || 1200) <= 820;
       const platePrefix = isCompact ? 'm_s' : 'full_s';
       const mwFile = isCompact ? 'm_milky_way.jpg' : 'milky_way_fractal_1600.png';
@@ -1738,7 +1738,9 @@
           `rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`;
 
         const sctx = this.sctx;
-        sctx.clearRect(0, 0, W, H);
+        sctx.setTransform(1, 0, 0, 1, 0, 0);
+        sctx.clearRect(0, 0, CW, CH);
+        sctx.setTransform(SX, 0, 0, SY, 0, 0);
         sctx.globalCompositeOperation = 'source-over';
         sctx.globalAlpha = 1.0;
 
@@ -1797,11 +1799,12 @@
           }
         }
 
-        // Mask the entire GPU sky + stars cleanly to the sky silhouette and composite over mountain rock
+        // Mask the entire GPU sky + stars at native CW x CH for razor-sharp zero-halo ridge silhouette
         sctx.save();
+        sctx.setTransform(1, 0, 0, 1, 0, 0);
         sctx.globalCompositeOperation = 'destination-in';
         sctx.globalAlpha = 1.0;
-        sctx.drawImage(this.skyMaskImg, 0, 0, W, H);
+        sctx.drawImage(this.skyMaskImg, 0, 0, CW, CH);
         sctx.restore();
 
         ctx.save();
