@@ -400,13 +400,21 @@
      3. Paper Metadata, 15 Affiliations, News, Real-Eval & Key Findings
      ------------------------------------------------------------------------ */
   function renderStaticSections() {
-    if ($('#authors-list')) $('#authors-list').innerHTML = DATA.authors.join(', &nbsp;');
+    if ($('#authors-list')) {
+      $('#authors-list').innerHTML = DATA.authors
+        .map((a, i) => `<span class="author-token">${a}${i < DATA.authors.length - 1 ? ',' : ''}</span>`)
+        .join('');
+    }
     if ($('#uni-grid')) {
       $('#uni-grid').innerHTML = DATA.universities
         .map((f, i) => `<img class="uni-logo" src="${asset('assets/universities/' + f)}" alt="${DATA.affiliations[i] || 'Institution'}" title="${DATA.affiliations[i] || ''}" loading="lazy" />`)
         .join('');
     }
-    if ($('#affil-text')) $('#affil-text').innerHTML = DATA.affiliations.join(' &nbsp;·&nbsp; ');
+    if ($('#affil-text')) {
+      $('#affil-text').innerHTML = DATA.affiliations
+        .map(a => `<span class="affil-token">${a}</span>`)
+        .join('');
+    }
 
     if ($('#news-list')) {
       $('#news-list').innerHTML = DATA.news
