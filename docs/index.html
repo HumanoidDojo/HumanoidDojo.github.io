@@ -2586,7 +2586,7 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
           Fork <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener"><code>HumanoidDojo/HumanoidDojo-Benchmark</code> ↗</a> and submit your adapter and deployment instructions. Use the title format <code>[policy] &lt;POLICY&gt;: &lt;short summary&gt;</code>, for example <code>[policy] MyPolicy: add HumanoidDojo adapter</code>.
         </p>
         <p>
-          Keep the current Contract A / Contract B or documented Agent harness. Follow the Benchmark contribution guide for file placement and applicable checks. Eval-only submissions must state their scope and release plan for maintainer review; verified-listing release obligations remain governed by the Integrity Protocol.
+          Implement Contract A, Contract B, or the documented Agent harness. Follow the Benchmark contribution guide for file placement and applicable checks. Eval-only submissions must state their scope and release plan for maintainer review; verified-listing release obligations remain governed by the Integrity Protocol.
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>markdown · Policy PR description</span><button class="code-copy-btn" type="button">Copy</button></div>
@@ -2622,9 +2622,6 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
         <p>
           For checkpoint-based policies, include a working download script in the PR description (Hugging Face or ModelScope preferred), not only a local filesystem path. API-based policies use the disclosed callable setup instead. Attach actual commands and test logs; report failed or incomplete checks explicitly. A successful preflight is not evidence of task success.
         </p>
-        <div class="docs-callout">
-          <strong>No manually authored leaderboard JSON is required from policy submitters.</strong> Do not open a second website PR solely to fill scores into <code>eval_data/</code>. Maintainers publish verified results using the existing website data format and validator after review. Native trajectories, outcomes, and scoring evidence are still required for verification; removing the JSON example does not remove those records.
-        </div>
 
         <h2 id="sub-apply">3. Submit the Official Evaluation Application</h2>
         <p>
