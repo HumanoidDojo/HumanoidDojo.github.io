@@ -9,30 +9,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261209i" />
+  <link rel="stylesheet" href="../styles.css?v=20261210e" />
   <style>
-    .site-header,
-    .site-header.scrolled {
-      top: 0 !important;
-      padding: 0 !important;
-      background: rgba(255, 255, 255, 0.94) !important;
-      backdrop-filter: blur(14px) !important;
-      -webkit-backdrop-filter: blur(14px) !important;
-      border-bottom: 1px solid var(--line-soft) !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .site-header .nav-bar,
-    .site-header.scrolled .nav-bar {
-      max-width: 1240px !important;
-      margin: 0 auto !important;
-      border-radius: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-      background: transparent !important;
-      padding: 10px 24px !important;
+    main {
+      flex: 1 0 auto;
+    }
+    .site-footer {
+      flex-shrink: 0;
+      padding: 38px 0 44px;
     }
     .community-hero {
-      padding-top: 104px;
+      padding-top: 64px;
       padding-bottom: 76px;
     }
     .community-shell {
@@ -302,9 +294,11 @@
           drawer.classList.toggle('open');
         });
       }
+      var header = document.getElementById('site-header');
       var btt = document.getElementById('back-to-top');
       window.addEventListener('scroll', function () {
         var y = window.scrollY || 0;
+        if (header) header.classList.toggle('scrolled', y > 16);
         if (btt) btt.classList.toggle('visible', y > 420);
       }, { passive: true });
       if (btt) {
