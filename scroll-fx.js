@@ -78,12 +78,43 @@
     { id: 'psi0', label: 'Ψ0', full: 'Ψ0' },
     { id: 'groot17', label: 'GR00T N1.7', full: 'GR00T N1.7' },
   ];
-  const DEMO_MAP = {
-    H08: { video: 'assets/videos/h08.mp4', poster: 'assets/tasks/h08.jpg' },
-    R07: { video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg' },
-    H10: { video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg' },
-    I09: { video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg' },
+  const POSTER_MAP = {
+    R07: 'assets/tasks/r07.jpg',
+    H08: 'assets/tasks/h08.jpg',
+    H10: 'assets/tasks/h10.jpg',
+    I09: 'assets/tasks/i09.jpg',
   };
+
+  // Verified per-stage playback windows (seconds) from real Isaac Sim rollout videos
+  const VERIFIED_STAGE_CUES = {
+    'R07:xiaomi-r1': [
+      { start: 0, end: 15 },
+      { start: 15, end: 22 },
+      { start: 22, end: 37 },
+      { start: 37, end: 49.5 },
+    ],
+    'H08:fastwam': [
+      { start: 0, end: 36 },
+      { start: 36, end: 180.5 },
+    ],
+    'H10:pi05': [
+      { start: 0, end: 38 },
+      { start: 38, end: 76 },
+      { start: 76, end: 144 },
+      { start: 144, end: 180.5 },
+    ],
+    'I09:fastwam': [
+      { start: 0, end: 108 },
+      { start: 108, end: 180.5 },
+    ],
+  };
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
 
   function rateColor(pct) {
     if (pct >= 60) return '#22c55e';
@@ -100,10 +131,12 @@
 
     const policyPills = $('#halo-policy-pills');
     const statusText = $('#halo-status-text');
+    const timePill = $('#halo-time-pill');
     const taskBadge = $('#halo-task-badge');
     const promptText = $('#halo-prompt-text');
     const kpiBadge = $('#halo-kpi-badge');
     const weightBar = $('#halo-weight-bar');
+    const progTrack = $('#halo-prog-track') || $('.halo-prog-track', card);
     const progFill = $('#halo-prog-fill');
     const playBtn = $('#halo-play-btn');
 
@@ -111,28 +144,65 @@
     if (Array.isArray(window.HUMANOIDDOJO_RUBRICS)) {
       window.HUMANOIDDOJO_RUBRICS.forEach(item => { rubricsByCode[item.code] = item; });
     }
-    let evalSim = {};
+    // Instant seed for default R07 Xiaomi-R1 so initial paint matches real rollout before JSON arrives
+    let evalSim = {
+      'xiaomi-r1': {
+        R07: {
+          sr: 70.0,
+          ps: 85.2,
+          episodes: 20,
+          stage_rates: [100.0, 95.0, 90.0, 70.0],
+          video: 'eval_data/rollouts/xiaomi-r1/R07.mp4',
+        },
+      },
+    };
 
-    let activeTask = 'H08';
-    let activeSource = 'demo';
+    let activeTask = 'R07';
+    let activeSource = 'xiaomi-r1';
     let paused = false;
-    let speed = 1.0;
+    let speed = 2.0;
+    let activeCues = null;
+
+    function syncStageHighlight() {
+      const t = vid.currentTime || 0;
+      const dur = vid.duration && isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 0;
+      if (progFill && dur > 0) {
+        progFill.style.width = `${Math.min(100, (t / dur) * 100).toFixed(2)}%`;
+      }
+      if (timePill) {
+        timePill.textContent = dur > 0 ? `${fmtTime(t)} / ${fmtTime(dur)}` : fmtTime(t);
+      }
+      if (!activeCues || !activeCues.length) return;
+
+      let activeIdx = -1;
+      for (let i = 0; i < activeCues.length; i++) {
+        if (t >= activeCues[i].start && t < activeCues[i].end) {
+          activeIdx = i;
+          break;
+        }
+      }
+      if (activeIdx < 0 && t >= activeCues[activeCues.length - 1].start) {
+        activeIdx = activeCues.length - 1;
+      }
+
+      const rows = $$('.halo-stage-row', stageList);
+      rows.forEach((row, i) => {
+        const isCur = i === activeIdx;
+        const isDone = activeIdx > 0 && i < activeIdx;
+        row.classList.toggle('is-active', isCur);
+        row.classList.toggle('is-done', isDone);
+      });
+      if (weightBar) {
+        $$('.halo-weight-seg', weightBar).forEach((seg, i) => {
+          seg.classList.toggle('is-active', i === activeIdx);
+          seg.classList.toggle('is-dim', activeIdx >= 0 && i > activeIdx);
+        });
+      }
+    }
 
     function renderInspector() {
       const rubric = rubricsByCode[activeTask];
       if (!rubric) return;
-
-      const demo = DEMO_MAP[activeTask] || {};
-      const opts = [];
-      if (demo.video) {
-        opts.push({
-          id: 'demo',
-          label: 'Demo',
-          full: 'Reference Teleop Demonstration',
-          video: demo.video,
-          isDemo: true,
-        });
-      }
 
       const polOpts = [];
       MODEL_ORDER.forEach(m => {
@@ -151,19 +221,18 @@
         }
       });
       polOpts.sort((a, b) => (b.ps - a.ps) || (b.sr - a.sr));
-      opts.push(...polOpts);
 
-      const cur = opts.find(o => o.id === activeSource) || opts[0];
+      const cur = polOpts.find(o => o.id === activeSource) || polOpts[0];
       if (!cur) return;
+      activeSource = cur.id;
+      activeCues = VERIFIED_STAGE_CUES[`${activeTask}:${cur.id}`] || null;
 
       $$('[data-hclip]').forEach(b => b.classList.toggle('active', b.dataset.hclip === activeTask));
 
       if (policyPills) {
-        policyPills.innerHTML = opts
+        policyPills.innerHTML = polOpts
           .map(
-            o => `<button class="halo-lane-btn ${o.id === cur.id ? 'active' : ''}" data-hpol="${o.id}" type="button">${o.label}${
-              o.isDemo ? '' : ` · ${o.ps.toFixed(1)}`
-            }</button>`
+            o => `<button class="halo-lane-btn ${o.id === cur.id ? 'active' : ''}" data-hpol="${o.id}" type="button">${o.label} · ${o.ps.toFixed(1)}</button>`
           )
           .join('');
         $$('[data-hpol]', policyPills).forEach(btn => {
@@ -177,23 +246,20 @@
       const nextSrc = asset(cur.video);
       if (vid.dataset.loadedSrc !== nextSrc) {
         vid.dataset.loadedSrc = nextSrc;
-        vid.poster = asset(demo.poster || '');
+        vid.poster = asset(POSTER_MAP[activeTask] || '');
         vid.src = nextSrc;
         vid.playbackRate = speed;
         vid.load();
         if (!paused) vid.play().catch(() => {});
+      } else {
+        vid.playbackRate = speed;
       }
 
       if (taskBadge) taskBadge.textContent = `${rubric.code} · ${rubric.diff}`;
       if (promptText) promptText.textContent = rubric.desc;
 
-      if (cur.isDemo) {
-        if (statusText) statusText.textContent = 'Reference Demo · Full Trajectory';
-        if (kpiBadge) kpiBadge.textContent = `Reference Rubric · ${rubric.stages.length} Stages · 100.0 pts`;
-      } else {
-        if (statusText) statusText.textContent = `${cur.label} · ${cur.ps.toFixed(1)} PS · ${cur.sr.toFixed(1)}% SR`;
-        if (kpiBadge) kpiBadge.textContent = `PS ${cur.ps.toFixed(1)} / 100 · SR ${cur.sr.toFixed(1)}% (${cur.episodes} ep)`;
-      }
+      if (statusText) statusText.textContent = `${cur.label} · ${cur.ps.toFixed(1)} PS · ${cur.sr.toFixed(1)}% SR`;
+      if (kpiBadge) kpiBadge.textContent = `PS ${cur.ps.toFixed(1)} / 100 · SR ${cur.sr.toFixed(1)}% (${cur.episodes} ep)`;
 
       if (weightBar) {
         weightBar.innerHTML = rubric.stages
@@ -207,34 +273,55 @@
       stageList.innerHTML = rubric.stages
         .map((st, i) => {
           const color = STAGE_COLORS[i % STAGE_COLORS.length];
-          const hasRate = !cur.isDemo && Array.isArray(cur.stage_rates) && typeof cur.stage_rates[i] === 'number';
-          const rate = hasRate ? cur.stage_rates[i] : null;
-          const rCol = hasRate ? rateColor(rate) : color;
+          const hasRate = Array.isArray(cur.stage_rates) && typeof cur.stage_rates[i] === 'number';
+          const rate = hasRate ? cur.stage_rates[i] : 0;
+          const rCol = rateColor(rate);
+          const cue = activeCues && activeCues[i];
+          const isZero = hasRate && rate <= 0;
           return `
-            <div class="halo-stage-row">
+            <div class="halo-stage-row${cue ? ' is-seekable' : ''}${isZero ? ' is-zero' : ''}" data-stage-idx="${i}"${
+              cue ? ` data-seek-sec="${cue.start}" title="Click to jump video to Stage ${st.s} (${fmtTime(cue.start)})"` : ''
+            }>
               <div class="halo-st-tag"><span class="halo-st-dot" style="background:${color};"></span>S${st.s}</div>
               <div class="halo-st-body">
-                <div class="halo-st-crit">${st.criterion}</div>
-                <div class="halo-st-meta">dᵢ = ${st.d} · kᵢ = ${st.k} · Weight ${st.pts.toFixed(2)} pts</div>
+                <div class="halo-st-crit">${st.criterion}${
+                  cue ? ` <span class="halo-live-chip">LIVE</span>` : ''
+                }</div>
+                <div class="halo-st-meta">dᵢ = ${st.d} · kᵢ = ${st.k} · Weight ${st.pts.toFixed(2)} pts${
+                  cue ? ` · ${fmtTime(cue.start)}–${fmtTime(cue.end)}` : ''
+                }</div>
               </div>
               <div class="halo-st-rate">
-                ${
-                  hasRate
-                    ? `<span style="color:${rCol};">${rate.toFixed(0)}% pass</span>
-                       <div class="halo-st-bar-track"><div class="halo-st-bar-fill" style="width:${rate}%;background:${rCol};"></div></div>`
-                    : `<span style="color:#7de0ff;">+${st.pts.toFixed(1)} pts</span>
-                       <div class="halo-st-bar-track"><div class="halo-st-bar-fill" style="width:${st.pts}%;background:${color};"></div></div>`
-                }
+                <span style="color:${rCol};">${rate.toFixed(0)}% pass</span>
+                <div class="halo-st-bar-track"><div class="halo-st-bar-fill" style="width:${rate}%;background:${rCol};"></div></div>
               </div>
             </div>`;
         })
         .join('');
+
+      // Allow clicking any synced stage row to seek directly to that stage in the video!
+      $$('.halo-stage-row.is-seekable', stageList).forEach(row => {
+        row.addEventListener('click', () => {
+          const sec = Number(row.dataset.seekSec);
+          if (isFinite(sec)) {
+            vid.currentTime = sec;
+            if (paused) {
+              paused = false;
+              if (playBtn) playBtn.textContent = '❚❚';
+            }
+            vid.play().catch(() => {});
+            syncStageHighlight();
+          }
+        });
+      });
+
+      syncStageHighlight();
     }
 
     $$('[data-hclip]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeTask = btn.dataset.hclip;
-        activeSource = 'demo';
+        activeSource = null; // auto-pick highest-PS real rollout for this task
         renderInspector();
       });
     });
@@ -251,17 +338,28 @@
 
     $$('[data-hspeed]', card).forEach(btn => {
       btn.addEventListener('click', () => {
-        speed = Number(btn.dataset.hspeed) || 1;
+        speed = Number(btn.dataset.hspeed) || 2;
         vid.playbackRate = speed;
         $$('[data-hspeed]', card).forEach(b => b.classList.toggle('active', b === btn));
       });
     });
 
-    vid.addEventListener('timeupdate', () => {
-      if (progFill && vid.duration && isFinite(vid.duration) && vid.duration > 0) {
-        progFill.style.width = `${((vid.currentTime / vid.duration) * 100).toFixed(1)}%`;
-      }
+    if (progTrack) {
+      progTrack.addEventListener('click', e => {
+        if (!vid.duration || !isFinite(vid.duration) || vid.duration <= 0) return;
+        const rect = progTrack.getBoundingClientRect();
+        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        vid.currentTime = frac * vid.duration;
+        syncStageHighlight();
+      });
+    }
+
+    vid.addEventListener('loadedmetadata', () => {
+      vid.playbackRate = speed;
+      syncStageHighlight();
     });
+    vid.addEventListener('timeupdate', syncStageHighlight);
+    vid.addEventListener('seeked', syncStageHighlight);
 
     // 1. Instant render from synchronous rubrics
     if (Object.keys(rubricsByCode).length) {

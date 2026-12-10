@@ -20,7 +20,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261209i" />
+  <link rel="stylesheet" href="styles.css?v=20261210a" />
 
 </head>
 
@@ -649,7 +649,7 @@
 
             <p class="section-subtitle" style="max-width:72ch;">
 
-              Switch between reference demonstrations and real 20-episode policy rollouts, paired directly with exact verifiable completion criteria, stage weights (<strong>dᵢ, kᵢ</strong>), and empirical pass rates.
+              Inspect real 20-episode policy rollouts across models, paired directly with exact verifiable completion criteria, stage weights (<strong>dᵢ, kᵢ</strong>), and empirical pass rates.
 
             </p>
 
@@ -657,11 +657,11 @@
 
           <div class="halo-clip-switch" role="group" aria-label="Select task to inspect">
 
-            <button class="domain-pill active" data-hclip="H08" type="button">H08 · Fridge</button>
+            <button class="domain-pill active" data-hclip="R07" type="button">R07 · Basket</button>
 
-            <button class="domain-pill" data-hclip="R07" type="button">R07 · Basket</button>
+            <button class="domain-pill" data-hclip="H08" type="button">H08 · Fridge</button>
 
-            <button class="domain-pill" data-hclip="H10" type="button">H10 · Bin</button>
+            <button class="domain-pill" data-hclip="H10" type="button">H10 · Pack Box</button>
 
             <button class="domain-pill" data-hclip="I09" type="button">I09 · Cart</button>
 
@@ -675,7 +675,7 @@
 
           <div class="halo-grid">
 
-            <!-- Left: Real Rollout / Demo Video + Policy Switcher -->
+            <!-- Left: Real Policy Rollout Video + Policy Switcher -->
 
             <div class="halo-col-left">
 
@@ -683,29 +683,31 @@
 
                 <div class="halo-col-title">Evaluation video</div>
 
-                <div class="halo-lane-pills" id="halo-policy-pills" role="group" aria-label="Select policy rollout or reference demo"></div>
+                <div class="halo-lane-pills" id="halo-policy-pills" role="group" aria-label="Select policy rollout"></div>
 
               </div>
 
               <div class="halo-vid-wrap">
 
-                <video id="halo-demo-vid" autoplay loop muted playsinline poster="assets/tasks/h08.jpg">
+                <video id="halo-demo-vid" autoplay loop muted playsinline poster="assets/tasks/r07.jpg">
 
-                  <source src="assets/videos/h08.mp4" type="video/mp4" />
+                  <source src="eval_data/rollouts/xiaomi-r1/R07.mp4" type="video/mp4" />
 
                 </video>
 
-                <div class="halo-status-pill"><span class="halo-live-dot"></span> <span id="halo-status-text">Reference Demo · Full Trajectory</span></div>
+                <div class="halo-status-pill"><span class="halo-live-dot"></span> <span id="halo-status-text">Xiaomi-R1 · 85.2 PS · 70.0% SR</span></div>
 
-                <div class="halo-prog-track"><div class="halo-prog-fill" id="halo-prog-fill"></div></div>
+                <div class="halo-time-pill" id="halo-time-pill">0:00 / 0:49</div>
+
+                <div class="halo-prog-track" id="halo-prog-track" title="Click to seek"><div class="halo-prog-fill" id="halo-prog-fill"></div></div>
 
               </div>
 
               <div class="halo-prompt-row">
 
-                <span class="halo-prompt-badge" id="halo-task-badge">H08 · CLM</span>
+                <span class="halo-prompt-badge" id="halo-task-badge">R07 · CLM</span>
 
-                <span id="halo-prompt-text">Open the refrigerator and transfer the apple to the sink.</span>
+                <span id="halo-prompt-text">Bend down to lift a shopping basket from the floor and place it on the checkout counter.</span>
 
               </div>
 
@@ -743,9 +745,11 @@
 
               <div class="halo-speed-seg" role="group" aria-label="Playback speed">
 
-                <button class="active" data-hspeed="1" type="button">1×</button>
+                <button data-hspeed="1" type="button">1×</button>
 
-                <button data-hspeed="0.5" type="button">½×</button>
+                <button class="active" data-hspeed="2" type="button">2×</button>
+
+                <button data-hspeed="4" type="button">4×</button>
 
               </div>
 
@@ -1001,7 +1005,7 @@
 
   <script src="app.js?v=20261208g"></script>
 
-  <script src="scroll-fx.js?v=20261208a"></script>
+  <script src="scroll-fx.js?v=20261210a"></script>
 
 </body>
 
