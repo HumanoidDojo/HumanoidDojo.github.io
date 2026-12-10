@@ -911,127 +911,6 @@
     }
   ];
 
-  function escapeLatexModel(name) {
-    return String(name || '')
-      .replace(/π0\.5/g, '$\\pi_{0.5}$')
-      .replace(/Ψ0/g, '$\\Psi_0$')
-      .replace(/([_%&#])/g, '\\$1');
-  }
-
-  function getBoardExportData(t) {
-    const meta = MULTI_BOARD_META.find(m => m.track === t) || MULTI_BOARD_META[0];
-    const st = multiBoardStates[t];
-    const isTac = t === 'tac';
-    const hand = isTac ? (st.hand || 'dex3') : 'dex3';
-    const isReal = t === 'real';
-    const schema = getActiveSchema(t);
-    const allRows = isTac ? getTacRowsForHand(hand) : (DATA.leaderboard[t] || []);
-    const rankMetric = isReal ? 'score' : (st.sortKey || st.rankBy);
-    const trueRankMap = buildTrueRankMap(allRows, rankMetric, isReal);
-    const rows = allRows.filter(r => {
-      if (st.typeFilter !== 'ALL' && r.type !== st.typeFilter) return false;
-      if (st.search.trim()) {
-        const q = st.search.trim().toLowerCase();
-        if (!`${r.model} ${r.type}`.toLowerCase().includes(q)) return false;
-      }
-      return true;
-    }).sort((a, b) => {
-      const cmp = compareRowsDesc(a, b, rankMetric, isReal);
-      return st.sortDir === 'desc' ? cmp : -cmp;
-    });
-    const subKeys = ['c1', 'c2', 'c3', 'c4'].filter(k => schema[k]);
-    const labelTitle = isTac ? `${meta.title} (${hand === 'wuji' ? 'Wuji Hand' : 'Dex3-1'})` : meta.title;
-    const slug = isTac ? `humanoiddojo-tac-${hand}` : `humanoiddojo-${meta.anchor}`;
-    return { meta, st, isTac, hand, isReal, schema, rows, trueRankMap, subKeys, labelTitle, slug };
-  }
-
-  function buildBoardLatex(t) {
-    const { isReal, schema, rows, trueRankMap, subKeys, labelTitle, slug } = getBoardExportData(t);
-    const maxSr = rows.length ? Math.max(...rows.map(r => (isReal ? r.score : r.sr) ?? -1)) : -1;
-    const maxPs = !isReal && rows.length ? Math.max(...rows.map(r => r.score ?? -1)) : -1;
-
-    const colSpec = isReal
-      ? `cl${'c'.repeat(1 + subKeys.length)}`
-      : `cl${'c'.repeat(2 + subKeys.length)}`;
-    const headers = isReal
-      ? ['Rank', 'Model', 'Avg SR (\\%)', ...subKeys.map(k => `${schema[k]} (SR)`)]
-      : ['Rank', 'Model', 'Avg SR (\\%)', 'Avg PS', ...subKeys.map(k => `${schema[k]} (SR / PS)`)];
-
-    const bodyLines = rows.map((r, i) => {
-      const rk = trueRankMap.get(r.id) ?? (i + 1);
-      const mName = escapeLatexModel(r.model);
-      if (isReal) {
-        const avgStr = r.score === maxSr ? `\\textbf{${r.score.toFixed(1)}}` : r.score.toFixed(1);
-        const cells = subKeys.map(k => (r[k] != null ? r[k].toFixed(1) : '--'));
-        return `  ${rk} & ${mName} & ${avgStr} & ${cells.join(' & ')} \\\\`;
-      }
-      const srStr = r.sr === maxSr ? `\\textbf{${r.sr.toFixed(1)}}` : r.sr.toFixed(1);
-      const psStr = r.score === maxPs ? `\\textbf{${r.score.toFixed(1)}}` : r.score.toFixed(1);
-      const cells = subKeys.map(k => {
-        const psVal = r[k], srVal = r[k + 'sr'];
-        if (psVal == null && srVal == null) return '--';
-        return `${srVal != null ? srVal.toFixed(1) : '--'} / ${psVal != null ? psVal.toFixed(1) : '--'}`;
-      });
-      return `  ${rk} & ${mName} & ${srStr} & ${psStr} & ${cells.join(' & ')} \\\\`;
-    });
-
-    return [
-      '% Requires \\usepackage{booktabs}',
-      '\\begin{table}[t]',
-      '  \\centering',
-      `  \\caption{${labelTitle} Leaderboard (HumanoidDojo).}`,
-      `  \\label{tab:${slug}}`,
-      `  \\begin{tabular}{${colSpec}}`,
-      '    \\toprule',
-      `    ${headers.join(' & ')} \\\\`,
-      '    \\midrule',
-      ...bodyLines.map(l => '  ' + l),
-      '    \\bottomrule',
-      '  \\end{tabular}',
-      '\\end{table}'
-    ].join('\n');
-  }
-
-  function buildBoardCsv(t) {
-    const { isReal, schema, rows, trueRankMap, subKeys } = getBoardExportData(t);
-    const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const headers = isReal
-      ? ['Rank', 'Model', 'Type', 'Avg_SR', ...subKeys.map(k => `${schema[k]}_SR`)]
-      : ['Rank', 'Model', 'Type', 'Avg_SR', 'Avg_PS', ...subKeys.flatMap(k => [`${schema[k]}_SR`, `${schema[k]}_PS`])];
-    const lines = [headers.map(esc).join(',')];
-    rows.forEach((r, i) => {
-      const rk = trueRankMap.get(r.id) ?? (i + 1);
-      if (isReal) {
-        lines.push([rk, r.model, r.type, r.score.toFixed(1), ...subKeys.map(k => (r[k] != null ? r[k].toFixed(1) : ''))].map(esc).join(','));
-      } else {
-        lines.push([
-          rk, r.model, r.type, r.sr.toFixed(1), r.score.toFixed(1),
-          ...subKeys.flatMap(k => [r[k + 'sr'] != null ? r[k + 'sr'].toFixed(1) : '', r[k] != null ? r[k].toFixed(1) : ''])
-        ].map(esc).join(','));
-      }
-    });
-    return lines.join('\n');
-  }
-
-  async function copyTextWithFallback(text) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch {}
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch {}
-    document.body.removeChild(ta);
-    return ok;
-  }
-
   function renderSingleBoardCard(meta) {
     const t = meta.track;
     const st = multiBoardStates[t];
@@ -1109,13 +988,9 @@
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <h2 class="lb-board-title">${meta.title}</h2>
           </div>
-          <div class="lb-board-head-actions">
-            <button class="lb-export-btn" data-export-latex="${t}" type="button" title="Copy booktabs LaTeX table">LaTeX</button>
-            <button class="lb-export-btn" data-export-csv="${t}" type="button" title="Download CSV">CSV</button>
-            <button class="outline-cta lb-sync-frontier-btn" data-sync-frontier="${t}" type="button" style="padding:5px 12px;font-size:11.5px;white-space:nowrap;">
-              ${state.track === t ? '● On Frontier' : 'Show on Frontier ↑'}
-            </button>
-          </div>
+          <button class="outline-cta lb-sync-frontier-btn" data-sync-frontier="${t}" type="button" style="padding:5px 12px;font-size:11.5px;white-space:nowrap;">
+            ${state.track === t ? '● On Frontier' : 'Show on Frontier ↑'}
+          </button>
         </div>
 
         <div class="lb-toolbar">
@@ -1166,34 +1041,6 @@
     root.innerHTML = MULTI_BOARD_META.map(renderSingleBoardCard).join('');
 
     // Wire per-board controls
-    $$('[data-export-latex]', root).forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const t = btn.dataset.exportLatex;
-        const { labelTitle } = getBoardExportData(t);
-        const tex = buildBoardLatex(t);
-        const ok = await copyTextWithFallback(tex);
-        showToast(ok ? `Copied ${labelTitle} LaTeX table` : 'Clipboard copy blocked by browser');
-      });
-    });
-
-    $$('[data-export-csv]', root).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const t = btn.dataset.exportCsv;
-        const { labelTitle, slug } = getBoardExportData(t);
-        const csv = buildBoardCsv(t);
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${slug}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`Downloaded ${slug}.csv (${labelTitle})`);
-      });
-    });
-
     $$('[data-sync-frontier]', root).forEach(btn => {
       btn.addEventListener('click', () => {
         selectTrack(btn.dataset.syncFrontier, false);

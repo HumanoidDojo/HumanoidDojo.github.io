@@ -4734,40 +4734,6 @@ body.lb-daybreak-page .outline-cta:hover {
   border-color: rgba(246, 206, 128, 0.55);
   color: #fff8ea;
 }
-.lb-board-head-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-.lb-export-btn {
-  padding: 5px 10px;
-  border-radius: 9999px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid var(--line);
-  cursor: pointer;
-  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
-}
-.lb-export-btn:hover {
-  color: var(--text);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-body.lb-daybreak-page .lb-export-btn {
-  color: #cbd5e1;
-  background: rgba(12, 21, 39, 0.58);
-  border-color: rgba(164, 190, 232, 0.22);
-}
-body.lb-daybreak-page .lb-export-btn:hover {
-  color: #fde6a8;
-  border-color: rgba(246, 206, 128, 0.55);
-  background: rgba(246, 206, 128, 0.14);
-}
 body.lb-daybreak-page .track-tab.active {
   background: rgba(246, 206, 128, 0.16);
   color: #fde6a8;
