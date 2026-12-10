@@ -2551,25 +2551,43 @@ python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute
         <div class="docs-breadcrumb">Usage · Submission</div>
         <h1>HumanoidDojo Submission</h1>
         <p class="docs-lead">
-          Package your evaluation outputs, open a validated Pull Request, and submit the official evaluation application across <strong>HumanoidDojo-Main</strong> (<code>sim</code>), <strong>HumanoidDojo-Dex</strong> (<code>dex</code>), or <strong>HumanoidDojo-Tac</strong> (<code>tac</code>).
+          Prepare a reproducible policy adapter, submit your evaluation package through a Pull Request, and register an official evaluation application for <strong>HumanoidDojo-Main</strong> (<code>sim</code>), <strong>HumanoidDojo-Dex</strong> (<code>dex</code>), or <strong>HumanoidDojo-Tac</strong> (<code>tac</code>). Official verification, rather than a self-reported score or a merged code PR, determines leaderboard eligibility.
         </p>
 
         <div class="docs-callout docs-callout-tip">
-          <strong>Required Order — Pull Request First, Application Second:</strong>
-          Open your Pull Request first so automated CI checks your package and gives you a PR URL, then register privately via the <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Official Evaluation Application ↗</a>. <em>(Double-blind or closed-source API teams may submit the private application first with a private artifact link.)</em> For eligibility, anti-gaming, and 3-day release rules, read the <a href="../leaderboard/protocol/">Integrity Protocol →</a>.
+          <strong>Two Required Channels — Submission PR + Evaluation Application:</strong>
+          Open the evaluation-package PR first, validate it, and submit its URL and exact commit through the <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Official Evaluation Application ↗</a>. A PR alone does not register an evaluation request, and passing CI confirms package format, not policy performance. <em>Double-blind or closed-source API teams may apply first with a private artifact link.</em> Verification and release requirements follow the <a href="../leaderboard/protocol/">Integrity Protocol →</a>.
         </div>
 
-        <h2 id="sub-before">Before You Submit</h2>
+        <h2 id="sub-entry-points">Submission Entry Points</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>Purpose</th><th>Destination</th><th>What to provide</th></tr></thead>
+            <tbody>
+              <tr><td>Policy integration / runtime changes</td><td><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">HumanoidDojo-Benchmark</a></td><td>Adapter code and reproducible setup. Follow its <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">contribution guide</a> when contributing runtime changes; otherwise link the deployable adapter repository and commit.</td></tr>
+              <tr><td>Evaluation-package PR</td><td><a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io" target="_blank" rel="noopener">HumanoidDojo.github.io</a></td><td>The existing <code>eval_data/</code> JSON entries, representative clips, and reproducibility links.</td></tr>
+              <tr><td>Official evaluation request</td><td><a href="../evaluation/#apply-eval">Evaluation Portal</a></td><td>The private application form, submission PR, exact adapter commit, model/checkpoint identity, and contact details.</td></tr>
+              <tr><td>Verification and publication rules</td><td><a href="../leaderboard/protocol/">Integrity Protocol</a> · <a href="../leaderboard/">Leaderboard</a></td><td>Eligibility, trajectory audit, auxiliary verification, and artifact release obligations.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="sub-before">1. Prepare and Validate a Reproducible Policy</h2>
         <ul>
-          <li>Your policy adapter runs cleanly against Contract A (<code>/exchange/policy.sock</code>) or Contract B (<code>g1-policy-v1</code>) in <a href="#policy-hub" data-page="policy-hub">Policy Hub</a>.</li>
-          <li>Raw 50 Hz trajectories (<code>states.npz</code> + <code>outcome.json</code>) and self-hosted fine-tuned checkpoints with <code>SHA256SUMS</code> are uploaded to an accessible URL (e.g., Hugging Face).</li>
-          <li>One representative clip per task (the episode whose PS is nearest to the unrounded 20-episode task mean PS; ties broken by shortest duration, then lowest episode index) is encoded to compliant faststart H.264 MP4.</li>
-          <li><code>python3 eval_data/validate.py --require-ffprobe</code> passes locally with zero errors.</li>
+          <li><strong>Implement the existing interface.</strong> Use Contract A (<code>/exchange/policy.sock</code>) or Contract B (<code>g1-policy-v1</code>) from <a href="#policy-hub" data-page="policy-hub">Policy Hub</a>. Agent submissions should document their harness and action interface under the <a href="../leaderboard/protocol/">Agent Track rules</a>.</li>
+          <li><strong>Provide deployment instructions.</strong> Include installation steps, dependencies, inference entry points, observation/action layouts, reset behavior, controller configuration, hardware requirements, and required environment-variable names. Provide checkpoint download instructions and <code>SHA256SUMS</code> for self-hosted weights. For proprietary API models, provide the required model/version disclosures and callable evaluation instructions instead of proprietary weights; never publish credentials.</li>
+          <li><strong>Run a real closed-loop check.</strong> Follow <a href="#quick-evaluation" data-page="quick-evaluation">Quick Evaluation</a>: verify assets and interfaces, then execute your policy with MuJoCo physics and Isaac Sim observations. Preflight/control smoke tests and a zero exit code alone are not policy evaluation evidence. Keep native outcomes and execution records.</li>
+          <li><strong>Fix the evaluation protocol.</strong> Use the task scope, initial-state slots, episode counts, observation/action settings, and scoring rules required for your suite and track. The learned-policy Main protocol uses 40 tasks × 20 frozen slots; Agent Track settings follow the Integrity Protocol. Do not substitute a shortened local check for a complete submission.</li>
+          <li><strong>Make evidence accessible.</strong> Upload raw 50 Hz trajectories (<code>states.npz</code> + <code>outcome.json</code>), scoring evidence, and the exact adapter/configuration needed to reproduce the run. Report local results as local results until official verification is complete.</li>
+          <li>Encode one representative clip per task: choose the episode whose PS is nearest to the unrounded task mean PS (20 episodes under the standard submission protocol), breaking ties by shortest duration, then lowest episode index. Keep the existing faststart H.264 MP4 requirements below.</li>
         </ul>
 
-        <h2 id="sub-pr">1. Open a Pull Request</h2>
+        <h2 id="sub-pr">2. Open the Evaluation-Package Pull Request</h2>
         <p>
           Fork <a href="https://github.com/HumanoidDojo/HumanoidDojo.github.io" target="_blank" rel="noopener"><code>HumanoidDojo/HumanoidDojo.github.io</code> ↗</a>, add your lowercase model slug (e.g., <code>my-policy-v1</code>) to <code>eval_data/{models,per_episode_metrics,per_task_metrics,rollouts}.json</code>, place clips under <code>eval_data/rollouts/&lt;model_slug&gt;/&lt;TASK_ID&gt;.mp4</code>, and open a Pull Request (scores in <code>[0.0, 100.0]</code> rounded to at most <strong>1 decimal place</strong>):
+        </p>
+        <p>
+          In the PR description, link the exact policy adapter commit (and any Benchmark integration PR), installation/inference instructions, downloadable checkpoints or API disclosures, and local test evidence. Run <code>python3 eval_data/validate.py --require-ffprobe</code> before submission. This website PR packages evidence for review; it does not add policy execution code to the Benchmark or automatically certify the reported scores.
         </p>
         <div class="code-card">
           <div class="code-card-head"><span>json · per_episode_metrics.json &amp; per_task_metrics.json entries</span><button class="code-copy-btn" type="button">Copy</button></div>
@@ -2607,20 +2625,30 @@ ffmpeg -y -i raw_ego_20fps.mp4 -an -c:v libx264 -pix_fmt yuv420p \
 python3 eval_data/validate.py --require-ffprobe</code></pre>
         </div>
 
-        <h2 id="sub-apply">2. Submit the Evaluation Application</h2>
+        <h2 id="sub-apply">3. Submit the Official Evaluation Application</h2>
         <p>
-          Once your Pull Request passes the automated GitHub Actions check, submit the private <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener"><strong>Official Evaluation Application Form ↗</strong></a> with:
+          After opening your submission PR and passing its automated package checks, complete the private <a href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener"><strong>Official Evaluation Application Form ↗</strong></a>. Include:
         </p>
         <ul>
-          <li>Your GitHub Pull Request URL and exact commit SHA (or private repository link during double-blind review);</li>
-          <li>Download URLs and <code>SHA256SUMS</code> for your fine-tuned checkpoints, policy adapter, and raw 50 Hz <code>states.npz</code> trajectory archive;</li>
-          <li>Your team, organization, target suites, and preferred contact handle (WeChat / Feishu / Discord / Email).</li>
+          <li>The evaluation-package PR URL and commit, plus the exact adapter repository/commit and any integration PR (or accessible private artifacts during double-blind review);</li>
+          <li>The policy name, checkpoint download URL and checksum, or the API provider/model/version and inference settings required by the Integrity Protocol;</li>
+          <li>Target suites and tasks, robot/hand configuration, action space, low-level controller, and the frozen evaluation configuration;</li>
+          <li>Setup and inference commands, environment-variable names, hardware needs, artifact access instructions, and raw 50 Hz trajectory/scoring evidence URLs;</li>
+          <li>Your team, organization, and contact handle (WeChat / Feishu / Discord / Email).</li>
         </ul>
-
-        <h2 id="sub-review">3. Review &amp; Leaderboard Entry</h2>
         <p>
-          Maintainers re-score submitted <code>states.npz</code> trajectories offline, audit rollout videos and adapter reproducibility, and merge the verified entry onto the <a href="../leaderboard/">HumanoidDojo Leaderboard</a> in accordance with the <a href="../leaderboard/protocol/">Integrity Protocol</a>.
+          Each request must identify a fixed system for each submitted embodiment, including its code, checkpoint or API model, and configuration. If these change during review, notify maintainers and update the referenced artifacts before evaluation proceeds; do not mix results from different versions.
         </p>
+
+        <h2 id="sub-review">4. Official Verification and Leaderboard Publication</h2>
+        <ol>
+          <li><strong>Reproducibility review:</strong> maintainers check artifact access, policy interfaces, deployment instructions, and compliance with the submitted configuration. Package CI is only the first check.</li>
+          <li><strong>Official scoring and audit:</strong> maintainers re-score submitted <code>states.npz</code> trajectories with the official scoring engine and audit rollout videos and execution evidence. The committee may run the submitted container or policy server for auxiliary held-out perturbation verification, as specified in the Integrity Protocol.</li>
+          <li><strong>Publication:</strong> only entries satisfying the applicable verification requirements are published as verified on the <a href="../leaderboard/">HumanoidDojo Leaderboard</a>. Unreproducible or unverified self-reports are not verified results. Complete the required artifact release within three days of listing, including the documented exception for third-party proprietary API weights.</li>
+        </ol>
+        <div class="docs-callout">
+          <strong>Before requesting review:</strong> confirm that the application has been submitted, maintainers can obtain the exact weights or call the disclosed API, the adapter is deployable, and the reported task/episode scope matches the selected protocol. A code PR, an application containing only a score, or a successful smoke-test exit is not a complete leaderboard submission.
+        </div>
         <div class="docs-pager" data-pager></div>
       </article>
 
