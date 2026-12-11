@@ -1425,16 +1425,6 @@
         </ul>
       </div>
 
-      <div class="docs-nav-group">
-        <button class="docs-nav-group-btn" type="button" aria-expanded="true">
-          <span>Common Issues</span><span class="docs-nav-chevron">▾</span>
-        </button>
-        <ul class="docs-nav-list">
-          <li><a href="#issues-overview" data-page="issues-overview">Overview</a></li>
-          <li><a href="#issues-install" data-page="issues-install">Installation Issues</a></li>
-          <li><a href="#issues-eval" data-page="issues-eval">Evaluation Issues</a></li>
-        </ul>
-      </div>
 
       <div class="docs-nav-group">
         <button class="docs-nav-group-btn" type="button" aria-expanded="true">
@@ -2337,182 +2327,6 @@ python3 tools/score.py --suite main \
         <div class="docs-pager" data-pager></div>
       </article>
 
-      <!-- =================================================================
-           PAGE 8: COMMON ISSUES OVERVIEW
-           ================================================================= -->
-      <article class="docs-page" id="page-issues-overview" data-page-id="issues-overview" data-title="Common Issues Overview" data-group="Common Issues">
-        <div class="docs-breadcrumb">Common Issues · Overview</div>
-        <h1>Troubleshooting Overview</h1>
-        <p class="docs-lead">
-          Isolate setup vs. runtime issues systematically using the built-in diagnostic chain below (note that
-          <code>--repo</code> must always be an <strong>absolute path</strong>).
-        </p>
-
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · Four-step diagnostic chain</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>cd /absolute/HumanoidDojo-Benchmark
-/absolute/workspaces/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" doctor
-/absolute/workspaces/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" check
-python3 -I -B tools/prepare_scene_bundle.py verify --delivery /absolute/workspaces/full40-delivery
-python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 --preflight-only</code></pre>
-        </div>
-
-        <div class="docs-table-wrap">
-          <table class="docs-table">
-            <thead>
-              <tr><th>Runbook Category</th><th>When to Use It</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a href="#issues-install" data-page="issues-install"><strong>Installation Issues →</strong></a></td>
-                <td><code>GLIBC &gt;= 2.35</code> / Python 3.11 errors, first-run Isaac Sim shader compilation hangs, asset-only tarballs, <code>FileExistsError</code> / HPC symlinks / commas in paths, <code>'Humanoid-Main '</code> trailing space, HF tokens &amp; Xet stalls.</td>
-              </tr>
-              <tr>
-                <td><a href="#issues-eval" data-page="issues-eval"><strong>Evaluation Issues →</strong></a></td>
-                <td><code>Checkpoint file mismatch</code>, Docker <code>48g</code>/<code>480g</code> host RAM OOM, strict GPU idle checks (<code>&gt;1024 MiB</code>), <code>--read-only</code> UID/GID permissions, stale <code>render.sock</code> <code>Errno 98</code>, EGL replay traps, and EGL replay flags.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="docs-pager" data-pager></div>
-      </article>
-
-      <!-- =================================================================
-           PAGE 9: INSTALLATION ISSUES (9 STRUCTURED RUNBOOKS)
-           ================================================================= -->
-      <article class="docs-page" id="page-issues-install" data-page-id="issues-install" data-title="Installation Issues" data-group="Common Issues">
-        <div class="docs-breadcrumb">Common Issues · Installation</div>
-        <h1>Installation Issues</h1>
-        <p class="docs-lead">Structured runbooks (<em>Symptoms → Cause → Fix</em>) for host setup, asset assembly, and dataset acquisition.</p>
-
-        <div class="runbook-card">
-          <h3 id="ii-glibc" data-toc="1. Isaac Sim & GLIBC">1. <code>pip install isaacsim==5.1.0.0</code> fails with “No matching distribution” or <code>python3.11: not found</code></h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: NVIDIA Isaac Sim 5.1 wheels require Linux <code>x86_64</code>, <strong>Python 3.11</strong>, and <strong><code>GLIBC &gt;= 2.35</code></strong> (Ubuntu 22.04 / 24.04). Running inside Python 3.10/3.12 or Ubuntu 20.04 fails wheel resolution.</li>
-            <li><strong>Fix</strong>: Check <code>ldd --version</code> (<code>&gt;= 2.35</code>), create a dedicated Python 3.11 environment via <code>conda create --prefix /absolute/isaac-env python=3.11 pip -y</code>, and pass <code>--extra-index-url https://pypi.nvidia.com</code>.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ii-shader" data-toc="2. Shader Cache">2. First Isaac Sim rollout hangs or hits <code>TimeoutError('Worker startup')</code> at 600 s</h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: Every newly installed <code>--workspace</code> isolates its own empty shader cache under <code>&lt;workspace&gt;/runtime/xr1-741/active/cache/isaac*</code> (ignoring <code>~/.cache/ov</code>). First launch compiles OptiX/MDL shaders + runs 16 PathTracing (or 32 RaytracedLighting) warmup frames against a <code>600 s</code> startup deadline.</li>
-            <li><strong>Fix</strong>: Do not kill high-CPU compilation early; monitor <code>&lt;run&gt;/renderer.log</code> and <code>&lt;run&gt;/renderer/kit.log</code>. If <code>600 s</code> expires mid-compile on a slower CPU, simply re-run <code>run.py</code> against the <strong>same <code>--workspace</code></strong> — compiled shaders are cached and subsequent startups finish rapidly.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ii-assets" data-toc="3. Scene Assembly">3. Extracted <code>scenes/v1.0/</code> archive missing scripts, or <code>prepare</code> fails with missing flags</h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: <code>scenes/v1.0/</code> tarballs are asset-only, and <code>prepare_scene_bundle.py</code> is strictly offline (requiring pre-fetched <code>--dependencies</code> and a new <code>--output</code> directory).</li>
-            <li><strong>Fix</strong>: Run <code>tools/assemble_scene_bundle.py</code> first, then run <code>python3 -I -B tools/fetch_scene_dependencies.py --bundle &lt;bundle&gt; --output /abs/deps</code> (requires <code>dpkg-deb</code> on Ubuntu/Debian for <code>full40</code>), then <code>prepare_scene_bundle.py prepare --delivery ... --dependencies /abs/deps --output /abs/runtime</code>.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ii-path" data-toc="4. Workspace Paths">4. <code>FileExistsError</code>, <code>Symlink input is not supported</code>, or comma path rejection</h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: Scene assemblers and portable runners reject pre-created target directories (<code>mkdir -p</code> beforehand fails!), reject any symlink component in input/parent paths (common on HPC <code>/scratch</code> or <code>/home</code> links), reject commas in Docker mount paths, and reject relative <code>--repo .</code>.</li>
-            <li><strong>Fix</strong>: Pass canonical real paths (<code>realpath /your/dir</code>) to a <strong>non-existing</strong> target leaf directory outside the Git checkout with no commas in path names.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ii-space" data-toc="5. Dataset & LFS">5. <code>"Humanoid-Main "</code> trailing space, GitHub ZIP missing LFS files, or Windows path errors</h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: Upstream HF Dataset v1.0 has a root folder literally named <code>"Humanoid-Main "</code> (with a trailing space); GitHub's web “Download ZIP” omits Git LFS payloads; Windows defaults to a 260-char path limit.</li>
-            <li><strong>Fix</strong>: Use <code>tools/dataset.py download</code> (which reversibly escapes the folder to <code>Humanoid-Main%20</code> on disk) or quote paths carefully; always clone via <code>git clone</code>; on Windows run <code>git config --global core.longpaths true</code>.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ii-hf" data-toc="6. HF Downloads">6. Hugging Face private auth or <code>hf download</code> stuck at 0%</h3>
-          <ul class="runbook-meta">
-            <li><strong>Fix</strong>: Pass a read-only token file via <code>--token-file /absolute/private/hf-token</code> while repositories are private, and export <code>HF_HUB_DISABLE_XET=1</code> if Xet chunked transfers stall on your network.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ii-eula" data-toc="7. EULA & Python">7. Isaac Sim EULA prompt or wrong Python interpreter selected</h3>
-          <ul class="runbook-meta">
-            <li><strong>Fix</strong>: Benchmark launchers set <code>OMNI_KIT_ACCEPT_EULA=YES</code> automatically. Always pass <code>/absolute/isaac-env/bin/python</code> as-is — resolving its symlink points to system Python without Isaac packages!</li>
-          </ul>
-        </div>
-        <div class="docs-pager" data-pager></div>
-      </article>
-
-      <!-- =================================================================
-           PAGE 10: EVALUATION ISSUES (10 STRUCTURED RUNBOOKS)
-           ================================================================= -->
-      <article class="docs-page" id="page-issues-eval" data-page-id="issues-eval" data-title="Evaluation Issues" data-group="Common Issues">
-        <div class="docs-breadcrumb">Common Issues · Evaluation</div>
-        <h1>Evaluation Issues</h1>
-        <p class="docs-lead">Operational runbooks for Docker memory/GPU guards, socket recovery, offline EGL replay, and scoring.</p>
-
-        <div class="runbook-card">
-          <h3 id="ei-ckpt" data-toc="1. Custom Checkpoints">1. <code>Checkpoint file mismatch</code> in <code>portable/xr1_h01/run.py</code></h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: Default reference mode checks the exact SHA-256 of the undistributed <code>checkpoint-40000</code>.</li>
-            <li><strong>Fix</strong>: Add <code>--allow-custom-checkpoint</code> when evaluating your own fine-tuned XR-1 checkpoint, or pass <code>--preflight-only</code> to verify physics without weights.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ei-oom" data-toc="2. Memory & VRAM">2. Container killed (`SIGKILL` / exit `137`) or GPU VRAM OOM during rollout/training</h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: <code>xr1_h01/run.py</code> allocates up to <code>--memory 48g</code> (policy, CUDA batch padded to 8) + <code>16g</code> (sim) alongside host Isaac Sim PathTracing on GPU 0 (requiring <code>&gt;= 64 GB</code> host RAM and <code>&gt;= 24 GB</code> RTX VRAM). Portable 8-GPU training scripts request <code>128g–480g</code> host RAM.</li>
-            <li><strong>Fix</strong>: Close competing GPU/desktop processes on 24 GB cards (or raise WSL2/host swap &amp; memory limits to <code>&gt;= 64 GB</code>).</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ei-idle" data-toc="3. GPU Lock Check">3. Portable runner aborts with <code>RuntimeError: Selected GPU occupied or unavailable</code></h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: Training/reload launchers (<code>portable/{xr1,pi05,native}/run.py</code>, <code>psi0/infer.py</code>) run a strict pre-check aborting if any target GPU has <strong><code>&gt; 1024 MiB</code> used VRAM</strong>, <strong><code>&gt; 10%</code> utilization</strong>, or any active compute PID in <code>nvidia-smi</code>.</li>
-            <li><strong>Fix</strong>: Inspect <code>nvidia-smi</code> and stop leftover containers, Jupyter kernels, or Xorg sessions occupying target GPUs before launching.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ei-sandbox" data-toc="4. Read-Only Runtime">4. <code>PermissionError</code> in <code>--read-only</code> container, <code>Use python -I -B</code>, or <code>Immutable image identity required</code></h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: Containers run with <code>--network none --read-only --user UID:GID</code>. Installing a workspace under <code>sudo</code> / another UID or root-squashed NFS blocks writes to <code>runs/</code>. Portable runners also enforce <code>python3 -I -B</code> and immutable <code>sha256:&lt;64-hex&gt;</code> image digests.</li>
-            <li><strong>Fix</strong>: Install and run workspaces under the same non-root local filesystem UID/GID, always invoke <code>python3 -I -B</code>, and pass <code>docker image inspect --format '{{.Id}}' &lt;tag&gt;</code> where immutable image IDs are required.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ei-driver" data-toc="5. Driver & EGL">5. <code>--driver-bundle</code> version mismatch or fails during EGL video replay</h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: <code>--driver-bundle</code> requires a sealed <code>humanoiddojo-driver-bundle-v1</code> directory matching the exact active kernel driver in <code>nvidia-smi</code>, and exposes CUDA compute only (no OpenGL/EGL graphics libraries).</li>
-            <li><strong>Fix</strong>: Install <strong>NVIDIA Container Toolkit</strong> with <code>-e NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics</code> for Dockerized EGL video replay.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ei-sock" data-toc="6. Render Socket">6. <code>OSError: [Errno 98] Address already in use</code> on <code>training_render_server.py</code> restart</h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: Unlike per-run timestamped <code>exchange/figure.sock</code> paths, the persistent five-finger render server binds a user-specified <code>--socket /abs/ipc/render.sock</code> and does not unlink stale socket files after an unclean kill.</li>
-            <li><strong>Fix</strong>: Stop orphaned workers (<code>docker ps -a --filter name=dojo-h01</code>) and run <code>rm -f /abs/ipc/render.sock</code> before restarting.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ei-replay" data-toc="7. MuJoCo Replay">7. Offline <code>mujoco_replay.py</code> dumps binary garbage to terminal, rejects MuJoCo version,</h3>
-          <ul class="runbook-meta">
-            <li><strong>Cause</strong>: (1) Omitting <code>--video</code> streams raw <code>1280×480×3</code> <code>rgb24</code> binary frames directly to <code>stdout</code>; (2) replay enforces exact <code>mujoco==3.3.1</code>, <code>--fps &lt;= 50</code>, hardware NVIDIA EGL (rejecting Mesa/llvmpipe), and a non-existing <code>--output</code> folder.</li>
-            <li><strong>Fix</strong>: Always pass <code>--video</code> (produces silent <code>-an</code> 20 fps H.264 MP4), point <code>__EGL_VENDOR_LIBRARY_FILENAMES</code> to NVIDIA's EGL JSON on multi-vendor hosts.</li>
-          </ul>
-        </div>
-
-        <div class="runbook-card">
-          <h3 id="ei-benign" data-toc="8. Headless Logs">8. Benign headless <code>kit.log</code> warnings, <code>low_contrast_frames</code>, and reading episode success</h3>
-          <ul class="runbook-meta">
-            <li><strong>Note</strong>: Headless Omniverse UI property/GTK warnings in <code>kit.log</code> and occasional <code>low_contrast_frames</code> counts in <code>renderer/stats.json</code> during close object occlusion are non-fatal. Always check <code>result.json</code> (<code>result.status == "SUCCESS"</code>) rather than process exit code <code>0</code> alone.</li>
-          </ul>
-        </div>
-        <div class="docs-pager" data-pager></div>
-      </article>
 
       <!-- =================================================================
            PAGE 11: SIMULATION BENCHMARKS OVERVIEW & PROTOCOL
@@ -2961,7 +2775,6 @@ python3 -I -B portable/xr1_h01/run.py --workspace /absolute/workspaces/xr1-h01 -
       'policies': { page: 'policy-hub', anchor: null },
       'configuration': { page: 'configurations', anchor: null },
       'xr1-reproduction': { page: 'quick-evaluation', anchor: 'qe-smoke' },
-      'faq': { page: 'issues-overview', anchor: null },
       'tasks-protocol': { page: 'tasks-overview', anchor: 'tp-metrics' },
       'tasks-apartment': { page: 'benchmark-main', anchor: 'tasks-apartment' },
       'tasks-office': { page: 'benchmark-main', anchor: 'tasks-office' },
