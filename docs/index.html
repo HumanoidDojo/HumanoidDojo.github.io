@@ -2119,169 +2119,218 @@ python3 tools/setup_training.py XR1 --dry-run</code></pre></div>
         <div class="docs-breadcrumb">Usage · Quick Evaluation</div>
         <h1>Quick Evaluation</h1>
         <p class="docs-lead">
-          HumanoidDojo evaluation progresses from zero-GPU CLI checks to single-episode turnkey closed-loop smoke tests,
-          full-suite 20-episode scene bundle collection, offline stage scoring, and NVIDIA EGL video replay.
+          Clone the repository, install a policy environment, connect data, prepare initial model weights, train, and evaluate on Main.
         </p>
 
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · Primary evaluation entry points</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># 1. Turnkey single-episode closed-loop runner (Apartment H01/01)
-python3 -I -B portable/xr1_h01/run.py --workspace &lt;WORKSPACE&gt; [options]
+<h2 id="qe-stage1">1. Clone the repository and define the three directories</h2>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>git clone https://github.com/HumanoidDojo/HumanoidDojo-Benchmark.git
+cd HumanoidDojo-Benchmark
+export PROJECT="$PWD"
+export DOJO_EVAL_HOME="$HOME/humanoiddojo-evaluation"
+export DOJO_DATA_HOME="$PROJECT/data"</code></pre>
+</div>
+<p>Run subsequent commands from the repository root. <code>PROJECT</code> contains the code, <code>DOJO_DATA_HOME</code> contains existing or downloaded data, and <code>DOJO_EVAL_HOME</code> contains scenes and shared runtime resources. Set these variables again in a new terminal. Replace example paths such as <code>/absolute/path/...</code> with real paths.</p>
+<h2 id="qe-install">2. Install only the policies you need</h2>
+<p>Start with XR1:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python3 tools/setup_training.py XR1
+conda activate "$PROJECT/envs/xr1"
+python --version</code></pre>
+</div>
+<p>The first installation downloads dependencies and compiles extensions; duration depends on network and CPU performance. Successful installation prints <code>Installed XR1</code>. Retain an existing environment; add <code>--resume</code> if this installer created it but installation did not finish.</p>
+<p>For other methods, run the corresponding command below. Each method has its own environment:</p>
+<div class="docs-table-wrap">
+<table class="docs-table">
+<thead>
+<tr>
+<th>Method</th>
+<th>Installation command</th>
+<th>Environment path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XR1</td>
+<td><code>python3 tools/setup_training.py XR1</code></td>
+<td><code>envs/xr1</code></td>
+</tr>
+<tr>
+<td>Psi0</td>
+<td><code>python3 tools/setup_training.py Psi0</code></td>
+<td><code>envs/psi0</code></td>
+</tr>
+<tr>
+<td>π0.5</td>
+<td><code>python3 tools/setup_training.py pi05</code></td>
+<td><code>envs/pi05</code></td>
+</tr>
+<tr>
+<td>GR00T</td>
+<td><code>python3 tools/setup_training.py GR00T</code></td>
+<td><code>envs/gr00t</code></td>
+</tr>
+<tr>
+<td>FastWAM</td>
+<td><code>python3 tools/setup_training.py FastWAM</code></td>
+<td><code>envs/fastwam</code></td>
+</tr>
+<tr>
+<td>XiaomiXR1</td>
+<td><code>python3 tools/setup_training.py XiaomiXR1</code></td>
+<td><code>envs/xiaomixr1</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For an environment installed elsewhere, add <code>--env-prefix /absolute/path/to/environment</code> to training commands. Use <code>--dry-run</code> to preview installation commands; a preview is not installation acceptance.</p>
+<h2 id="qe-data">3. Connect prepared data</h2>
+<p><strong>Use existing 30 Hz / 50 Hz data directly, without resampling or changing the training/validation split.</strong> Main Psi0 uses the existing 30 Hz view; the other five methods use 50 Hz views.</p>
+<p>If data is not available locally, download the frozen full dataset:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python3 -I -B tools/dataset.py download --bundle full --output "$DOJO_DATA_HOME"
+python3 -I -B tools/dataset.py verify --bundle full --output "$DOJO_DATA_HOME"</code></pre>
+</div>
+<p>For HTTP 401/403 errors, first confirm that your Hugging Face account can access the <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">dataset repository</a>, then append <code>--token-file /private/path/hf-token</code> to the download command. Keep the token file outside the checkout; the downloader does not write it into data or reports. Public resources do not require this argument.</p>
+<p>Example downloaded paths:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>text</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>data/dataset/Humanoid-Main%20/Apartment/H10/30hz/
+data/dataset/Humanoid-Main%20/Apartment/H10/50hz/</code></pre>
+</div>
+<p><code>%20</code> is part of the actual directory name. The <code>h01-episode0</code> download is an incomplete example and cannot replace the training dataset.</p>
+<p>Data stored elsewhere does not need to be copied into the checkout. Add its path directly to the training command:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>--data "/path/to/data/Apartment/H10/50hz"</code></pre>
+</div>
+<p>The data root must contain <code>meta/info.json</code>, episode parquet files, and corresponding videos. Official manifest hashes are checked by default. For your own data following the same contract, use <code>--data-verification structure</code>; the report explicitly records structural verification only. This option does not make incompatible state, action, tactile, or task fields acceptable.</p>
+<h2 id="qe-weights">4. Prepare initial model weights</h2>
+<p>First download the two pinned XR1 inputs:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python portable/xr1/fetch_inputs.py --repo "$PROJECT" --bundle stage2 \
+  --output "$PROJECT/models/xr1/stage2" \
+  --receipt "$PROJECT/models/xr1/stage2-receipt.json"
+python portable/xr1/fetch_inputs.py --repo "$PROJECT" --bundle tokenizer \
+  --output "$PROJECT/models/xr1/tokenizer" \
+  --receipt "$PROJECT/models/xr1/tokenizer-receipt.json"</code></pre>
+</div>
+<p>Psi0 and π0.5 also provide pinned download entry points:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python -I -B portable/psi0/weights/manage.py download --output "$PROJECT/models/psi0"
+python portable/pi05/fetch_inputs.py --repo "$PROJECT" --bundle weights \
+  --output "$PROJECT/models/pi05/params" --receipt "$PROJECT/models/pi05/params-receipt.json"
+python portable/pi05/fetch_inputs.py --repo "$PROJECT" --bundle tokenizer \
+  --output "$PROJECT/models/pi05/tokenizer" --receipt "$PROJECT/models/pi05/tokenizer-receipt.json"</code></pre>
+</div>
+<p>Pinned GR00T weights and the original Cosmos backbone have download entry points. Request access on the <a href="https://huggingface.co/nvidia/Cosmos-Reason2-2B" target="_blank" rel="noopener">Cosmos model page</a> using your own account. When authentication is required, save an <a href="https://huggingface.co/docs/hub/security-tokens" target="_blank" rel="noopener">HF access token</a> with read access in a private file outside the checkout, then append <code>--token-file /private/path/hf-token</code>. Omit authentication arguments for public files.</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python3 tools/fetch_model_inputs.py download gr00t \
+  --output "$PROJECT/models/gr00t/weights" \
+  --receipt "$PROJECT/models/gr00t/weights-receipt.json"
+python3 tools/fetch_model_inputs.py download cosmos \
+  --output "$PROJECT/models/gr00t/Cosmos-Reason2-2B" \
+  --hub-cache "$PROJECT/models/hub" \
+  --receipt "$PROJECT/models/gr00t/cosmos-receipt.json" \
+  --token-file /private/path/hf-token</code></pre>
+</div>
+<p>These commands check the pinned revision, file sizes, and SHA values. <code>--hub-cache</code> also creates the original native-v4 offline cache layout for later use with <code>--resource hub=&quot;$PROJECT/models/hub&quot;</code>. Downloads do not execute model code or use a GPU. To check existing resources, replace <code>download</code> with <code>verify</code> and choose a new receipt path.</p>
+<p>For FastWAM and XiaomiXR1, follow the <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/MODEL-INPUTS.md" target="_blank" rel="noopener">initial weights guide</a> to download the pinned Wan/Xiaomi base/Qwen inputs and invoke the original converters to produce ActionDiT or SONIC80. The guide includes copyable download and conversion commands; private converted files from the old training server are not prerequisites. FastWAM conversion uses one free GPU; Xiaomi conversion uses the CPU. Neither starts training.</p>
+<p>Reuse weights of the same version by binding each named configuration resource with <code>--resource NAME=/local/path</code>; XR1 uses <code>weights</code> and <code>tokenizer</code>, for example. Missing resources produce an explicit error. See the <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/docs/CONDA-TRAINING.md#2-download-data-and-provide-model-inputs" target="_blank" rel="noopener">environment and resource guide</a> for method-specific paths.</p>
+<h2 id="qe-training">5. Select data and a training configuration</h2>
+<p>Check the environment, then select a configuration and existing data. For XR1 Main/H10:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python tools/train.py XR1 --check-env
+python tools/train.py XR1 --config configs/train/XR1.json --task H10 \
+  --data "$DOJO_DATA_HOME/dataset/Humanoid-Main%20/Apartment/H10/50hz" \
+  --gpus 0,1,2,3,4,5,6,7 --output "$PROJECT/runs/xr1-h10-train"</code></pre>
+</div>
+<p>Replace the directory after <code>--data</code> with your own path. Official data uses the frozen manifest by default; your own compatible data uses <code>--data-verification structure</code>. Choose a new <code>--output</code> directory for each run. The public launcher invokes the selected method's own Conda Python automatically.</p>
+<p>Select the corresponding configuration for other methods. Replace <code>/path/to/data/...</code> below with a real path. Psi0 uses existing 30 Hz data; the remaining methods use 50 Hz:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python tools/train.py Psi0 --config configs/train/Psi0.json --task H10 \
+  --data /path/to/data/H10/30hz --gpus 0,1,2,3,4,5,6,7 --output "$PROJECT/runs/psi0-h10-train"
+python tools/train.py pi05 --config configs/train/pi05.json --task H10 \
+  --data /path/to/data/H10/50hz --gpus 0,1,2,3,4,5,6,7 --output "$PROJECT/runs/pi05-h10-train"
+python tools/train.py GR00T --config configs/train/GR00T.json --task H10 \
+  --data /path/to/data/H10/50hz --gpus 0 --output "$PROJECT/runs/gr00t-h10-train"
+python tools/train.py FastWAM --config configs/train/FastWAM.json --task H10 \
+  --data /path/to/data/H10/50hz --gpus 0,1,2,3,4,5,6,7 --output "$PROJECT/runs/fastwam-h10-train"
+python tools/train.py XiaomiXR1 --config configs/train/XiaomiXR1.json --task H10 \
+  --data /path/to/data/H10/50hz --gpus 0,1,2,3,4,5,6,7 --output "$PROJECT/runs/xiaomixr1-h10-train"</code></pre>
+</div>
+<p>Run methods sequentially when sharing GPUs. The launcher rejects occupied GPUs. After a successful run, inspect <code>exit.json</code>, <code>training.json</code>, <code>checkpoint-manifest.json</code>, and <code>train.log</code> in the output directory. <code>training.json</code> points to the actual saved native weights.</p>
+<p>The 40,000-update defaults in <code>configs/train/</code> extend the existing H10 adapters; they do not establish reproduction of the paper's multitask recipes or convergence. To change update count, batch size, or other parameters, copy the corresponding JSON and pass it with <code>--config</code>. Original scene and specialized-suite recipes remain in <code>benchmark/recipes/</code>. Directory names alone do not establish matching batches, seeds, or schedulers. Main supports public tasks H01–H10, O01–O10, R01–R10, and I01–I10; the registry resolves their numbering.</p>
+<p>Checkpoint resume has not been accepted for the unified training entry point; it explicitly rejects <code>--resume</code>. See the <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/conda_training/README.md" target="_blank" rel="noopener">training entry guide</a> for full usage.</p>
+<h2 id="qe-smoke">6. Evaluate training results on Main</h2>
+<p>Evaluation runs three local processes: <strong>policy inference → simulation and control → Isaac camera rendering</strong>. Each uses its own Python and communicates locally. One launcher command manages their lifecycles; three separate terminals are unnecessary.</p>
+<p>Download this project's <a href="https://github.com/GuoErXing/Humanoid_clear/releases/tag/conda-runtime-v1" target="_blank" rel="noopener">pinned runtime distribution</a>, then install the shared evaluation environments:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>mkdir -p "$PROJECT/downloads"
+curl -fL --retry 3 \
+  -o "$PROJECT/downloads/humanoiddojo-sim-cp311-linux-x86_64-v1.zip" \
+  https://github.com/GuoErXing/Humanoid_clear/releases/download/conda-runtime-v1/humanoiddojo-sim-cp311-linux-x86_64-v1.zip
+export SIM_RUNTIME_ZIP="$PROJECT/downloads/humanoiddojo-sim-cp311-linux-x86_64-v1.zip"
+python3 tools/setup_evaluation.py sim --sim-runtime "$SIM_RUNTIME_ZIP"
+python3 tools/setup_evaluation.py isaac</code></pre>
+</div>
+<p>The pinned original <code>sim</code> build uses Python 3.11.18. <strong>Do not substitute Python 3.12 or another ONNX Runtime version.</strong> The ZIP is a project-derived wheelhouse with explicit provenance. The installer verifies the ZIP, all 17 wheels, and the installed original files/build identity before installing into a new Conda environment. It is not a prepackaged container. See <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/environments/conda/sim/runtime-lock.json" target="_blank" rel="noopener">runtime-lock.json</a>.</p>
+<p>Prepare the shared scenes, SONIC controller, and reference runtime. For private or gated resources, append <code>--token-file /private/path/hf-token</code> to the corresponding download command:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>mkdir -p "$DOJO_EVAL_HOME"
+python3 -I -B portable/xr1_h01/fetch.py \
+  --output "$DOJO_EVAL_HOME/downloads/xr1"
+python3 -I -B portable/xr1_h01/install.py \
+  --archive "$DOJO_EVAL_HOME/downloads/xr1/xr1-h01-741-v1-assets.tar.gz" \
+  --workspace "$DOJO_EVAL_HOME/xr1-runtime"
+python3 -I -B tools/scenes.py download --bundle full40-render-control \
+  --output "$DOJO_EVAL_HOME/downloads/scenes"
+python3 -I -B tools/assemble_scene_bundle.py --bundle full40-render-control \
+  --archive "$DOJO_EVAL_HOME/downloads/scenes/full40-render-control-assets.tar.gz" \
+  --output "$DOJO_EVAL_HOME/full40"
+python3 -I -B tools/prepare_scene_bundle.py verify --delivery "$DOJO_EVAL_HOME/full40"</code></pre>
+</div>
+<p>These commands prepare pinned resources. Later commands select the task and model. Output directories must be new. Original dependencies and versions are listed in the <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/portable/evaluation/README.md#1-install-the-evaluation-runtime" target="_blank" rel="noopener">Conda evaluation installation guide</a>.</p>
+<p>Once the resources are ready:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python3 -I -B evaluate.py configure --backend conda \
+  --reference-runtime "$DOJO_EVAL_HOME/xr1-runtime" \
+  --scene-bundle "$DOJO_EVAL_HOME/full40" \
+  --workspace "$PROJECT/runs/evaluation" \
+  --sim-python "$PROJECT/envs/eval-sim/bin/python" \
+  --isaac-python "$PROJECT/envs/eval-isaac/bin/python" --gpu 0
+python3 -I -B evaluate.py prepare --tasks H10
+python3 -I -B evaluate.py export --model XR1 \
+  --checkpoint "$PROJECT/runs/xr1-h10-train" \
+  --output "$PROJECT/runs/xr1-h10-export"
+python3 -I -B evaluate.py run --task H10 --episodes 1 \
+  --model-config "$PROJECT/runs/xr1-h10-export/model.json" \
+  --checkpoint "$PROJECT/runs/xr1-h10-export/checkpoint"
+python3 -I -B evaluate.py summarize</code></pre>
+</div>
+<p>Export preserves the actual training normalization, FPS, and horizon. Use the exported <code>model.json</code> and <code>checkpoint</code> together. Do not overwrite a checkpoint's action clock with an older preset, especially FastWAM stride1/stride5 or Xiaomi 30/50 Hz presets.</p>
+<p>Episodes retain the original random initialization, action processing, physics parameters, and terminal verdict. The original terminal outcome determines success rate. An independent stage observer writes <code>simulation/stage-score.json</code>; its protocol is reported separately from terminal SR. Short smoke tests, short-training checkpoints, and individual episodes are not formal aggregate benchmark results.</p>
+<p>Inspect tasks and run offline scoring:</p>
+<div class="code-card">
+  <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
+  <pre><code>python3 tools/tasks.py --suite main
+python3 tools/score.py --suite main --check
+python3 tools/score.py --suite main \
+  --input /path/to/physical-observer-evidence --output /path/to/new-scoring-output</code></pre>
+</div>
+<p>The <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/blob/main/extensions/scoring/README.md" target="_blank" rel="noopener">scoring guide</a> describes the physical evidence required by each protocol. Model action files alone are insufficient for complete task scoring.</p>
 
-# 2. Full-suite bundle smoke &amp; trial collectors (assembled full40 / fivefinger workspaces)
-python3 -I -B run.py --mode assets|control|isaac --scenes &lt;SCENES_DIR&gt; --output &lt;OUT_DIR&gt;
-python3 -I -B extensions/scoring/score.py --suite full40|fivefinger --input &lt;IN_DIR&gt; --output &lt;SCORE_DIR&gt;</code></pre>
-        </div>
-
-        <p>
-          Finish <a href="#install-download" data-page="install-download">Install &amp; Download</a> and review
-          <a href="#configurations" data-page="configurations">Configurations</a> first. For agentic LLM evaluation
-          with RoboExperience and Codex, see <a href="#gpt-evaluation" data-page="gpt-evaluation">GPT-6-Astra (Codex)</a>.
-        </p>
-
-        <h2 id="qe-stage1">1. CLI Smoke Check</h2>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>cd /absolute/HumanoidDojo-Benchmark
-/absolute/workspaces/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" doctor
-/absolute/workspaces/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" check
-/absolute/workspaces/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" tasks
-/absolute/workspaces/cli-env/bin/python -I -B -m humanoiddojo.cli --repo "$(pwd)" scenes list</code></pre>
-        </div>
-
-        <h2 id="qe-smoke">2. Single-Task Eval</h2>
-        <p>
-          Build the two isolated containers and install the <code>xr1-h01-741-v1</code> workspace (note:
-          <code>fetch.py</code> automatically downloads and verifies NVIDIA <code>GEAR-SONIC</code>
-          <code>model_encoder.onnx</code> and <code>model_decoder.onnx</code>):
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>cd /absolute/HumanoidDojo-Benchmark/portable/xr1_h01
-
-docker build -f Dockerfile.sim -t humanoiddojo-xr1-h01-sim:741-v1 . &amp;&amp;
-docker build -f Dockerfile.policy -t humanoiddojo-xr1-h01-policy:741-v1 .
-
-# Add --token-file /absolute/private/hf-token if the HF scene repo is private
-python3 -I -B fetch.py --output /absolute/downloads/xr1-h01
-python3 -I -B install.py   --archive /absolute/downloads/xr1-h01/xr1-h01-741-v1-assets.tar.gz   --workspace /absolute/workspaces/xr1-h01</code></pre>
-        </div>
-
-        <h3>Preflight Smoke Test (No Checkpoint or Isaac Sim Required)</h3>
-        <p>
-          Runs the 2.0-second SONIC standing settle in MuJoCo 3.3.1 and passes only when
-          <code>preflight/check.json</code> reports zero model diffs and zero max error in <code>qpos</code> /
-          <code>qvel</code>:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --preflight-only</code></pre>
-        </div>
-
-        <h3>Single-Episode Closed-Loop Rollout</h3>
-        <div class="code-card">
-          <div class="code-card-head"><span>text · Worker orchestration</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>portable/xr1_h01/run.py
-  ├── Host Isaac Sim 5.1 renderer  (/exchange/figure.sock · 640×480 4 spp PathTracing, 16-frame warmup)
-  ├── Docker policy container      (/exchange/policy.sock · --memory 48g --network none --read-only)
-  └── Docker MuJoCo 3.3.1 sim      (500 Hz physics + SONIC WBC · --memory 16g · max 180 s scoring)</code></pre>
-        </div>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>python3 -I -B run.py   --workspace /absolute/workspaces/xr1-h01   --checkpoint /absolute/models/xr1-h01   --isaac-python /absolute/isaac-env/bin/python   --allow-custom-checkpoint</code></pre>
-        </div>
-
-        <h3><code>portable/xr1_h01/run.py</code> Arguments</h3>
-        <div class="docs-table-wrap">
-          <table class="docs-table">
-            <thead>
-              <tr><th>Argument</th><th>Default</th><th>Meaning</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>--workspace</code></td><td><em>required</em></td><td>Installed workspace directory created by <code>install.py</code> (outside Git repo).</td></tr>
-              <tr><td><code>--checkpoint</code></td><td><em>required*</em></td><td>Directory containing <code>data_features.json</code> and <code>pretrained_model/</code> (*optional with <code>--preflight-only</code>).</td></tr>
-              <tr><td><code>--isaac-python</code></td><td><em>required*</em></td><td>Host Python 3.11 venv binary with Isaac Sim 5.1.0.0 (*optional with <code>--preflight-only</code>).</td></tr>
-              <tr><td><code>--allow-custom-checkpoint</code></td><td><code>false</code></td><td>Allow user-trained XR-1 weights without matching the archived reference <code>checkpoint-40000</code> SHA-256.</td></tr>
-              <tr><td><code>--preflight-only</code></td><td><code>false</code></td><td>Verify frozen H01/01 MuJoCo start and exit without launching policy or Isaac Sim.</td></tr>
-              <tr><td><code>--policy-image</code></td><td><code>*:741-v1</code></td><td>Policy container image tag (default <code>humanoiddojo-xr1-h01-policy:741-v1</code>) or <code>sha256:</code> ID.</td></tr>
-              <tr><td><code>--sim-image</code></td><td><code>*:741-v1</code></td><td>Simulator container image tag (default <code>humanoiddojo-xr1-h01-sim:741-v1</code>) or <code>sha256:</code> ID.</td></tr>
-              <tr><td><code>--driver-bundle</code></td><td><code>None</code></td><td>Verified CUDA compute driver snapshot (exact kernel version match) when NVIDIA Container Toolkit is absent.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="qe-fullsuite">3. Full-Suite Eval</h2>
-        <p>
-          After preparing <code>full40-runtime</code> or <code>fivefinger-runtime</code> via
-          <a href="#install-download" data-page="install-download" data-anchor="download-scenes">Install &amp; Download Step 4</a>,
-          validate all 40 Main tasks (800 initial-state slots) or 4 Five-Finger tasks (80 slots) and run closed-loop
-          trials against your custom policy socket (<code>/exchange/policy.sock</code> or <code>g1-policy-v1</code>):
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · HumanoidDojo-Main (full40-render-control: 40 tasks × 20 frozen slots)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>cd /absolute/workspaces/full40-runtime/bundle
-
-# 1. Materialize 40 MJB physics models + 800 .npz frozen initial states (~14.8 GB)
-python3 -I -B prepare_scenes.py --output /absolute/workspaces/full40-scenes
-
-# 2. Tiered bundle smoke tests (all 40 tasks, or subset via --tasks H01 O01)
-python3 -I -B run.py --mode assets  --scenes /absolute/workspaces/full40-scenes --output /absolute/workspaces/chk-assets
-python3 -I -B run.py --mode control --scenes /absolute/workspaces/full40-scenes --output /absolute/workspaces/chk-ctrl --gpu 0 --tasks H01 O01
-python3 -I -B run.py --mode isaac   --scenes /absolute/workspaces/full40-scenes --states /absolute/workspaces/chk-ctrl   --isaac-environment /absolute/isaac-env --output /absolute/workspaces/chk-isaac --gpu 0</code></pre>
-        </div>
-
-        <div class="code-card">
-          <div class="code-card-head"><span>bash · HumanoidDojo-Dex &amp; Tac-Wuji (fivefinger-cpu + fivefinger-render-control: S01–S04 × 20 slots)</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code># 1. Verify S01–S04 1000 Hz MuJoCo models, 80 slots, and [2,1,24,32] TacMap generator
-/usr/bin/python3 -I -B /absolute/workspaces/fivefinger-cpu-delivery/bundle/validate.py   --output /absolute/workspaces/fivefinger-cpu-check
-
-# 2. Launch persistent multi-rollout Isaac Sim RaytracedLighting server (32-frame dt=0 warmup)
-#    (Ensure /absolute/ipc/render.sock does not exist from a previous killed process)
-/absolute/isaac-env/bin/python -I -B   /absolute/workspaces/fivefinger-render-runtime/bundle/python/training_render_server.py   --runtime-root /absolute/workspaces/xr1-h01/runtime/xr1-741/active   --scene-root /absolute/workspaces/fivefinger-cpu-delivery/bundle   --socket /absolute/ipc/render.sock   --output /absolute/workspaces/fivefinger-render-log --gpu 0</code></pre>
-        </div>
-
-        <h2 id="qe-scoring">4. Stage Scoring</h2>
-        <p>
-          Compute deterministic stage completion flags and weighted Progress Scores (<code>PS</code>) offline with
-          <code>extensions/scoring/score.py</code>:
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>cd /absolute/HumanoidDojo-Benchmark
-
-# Main40 observer event scoring (requires numbering_version: "user-reordered-20261128-v2")
-python3 -I -B extensions/scoring/score.py   --suite full40 --input /absolute/workspaces/observer-events --output /absolute/workspaces/full40-scores
-
-# Five-Finger lossless trajectory scoring (S01–S04)
-python3 -I -B extensions/scoring/score.py   --suite fivefinger --input /absolute/workspaces/s02-rollout   --task S02 --trial 0 --checkpoint my_ckpt --output /absolute/workspaces/s02-score</code></pre>
-        </div>
-
-        <div class="docs-table-wrap">
-          <table class="docs-table">
-            <thead>
-              <tr><th>Artifact</th><th>Description</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>&lt;workspace&gt;/latest-run.json</code></td><td>Pointer to latest run folder, top-level status, and <code>workers_stopped</code> boolean.</td></tr>
-              <tr><td><code>result.json</code></td><td>Master receipt: <code>result.status</code> (<code>SUCCESS</code>/<code>FAILURE</code>), preflight diff, <code>checkpoint_mode</code>, SHA-256s, and container IDs.</td></tr>
-              <tr><td><code>simulation/outcome.json</code></td><td>Unified physical outcome status, binary SR, scored seconds, and terminal rule audit.</td></tr>
-              <tr><td><code>simulation/trajectory/states.npz</code></td><td>Complete 50 Hz integrated states, <code>policy-requests.npz</code>, <code>live-visibility.json</code>, and <code>scene.mjb</code>.</td></tr>
-              <tr><td><code>scores.jsonl</code> / <code>score.json</code></td><td>Per-stage completion flags, completion timestamps (<code>completed_at_s</code>), and weighted <code>PS</code>.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="qe-replay">5. Video Replay</h2>
-        <p>
-          Render a silent (<code>-an</code>) 20 fps side-by-side (<code>1280×480</code>) H.264 MP4 from any saved
-          trajectory without re-running policy inference (requires exact <code>mujoco==3.3.1</code>, hardware NVIDIA
-          EGL, and a <strong>new non-existing</strong> <code>--output</code> folder; always pass <code>--video</code>
-          unless piping raw binary RGB24 from <code>stdout</code>):
-        </p>
-        <div class="code-card">
-          <div class="code-card-head"><span>bash</span><button class="code-copy-btn" type="button">Copy</button></div>
-          <pre><code>/absolute/replay-env/bin/python -I -B   /absolute/HumanoidDojo-Benchmark/portable/xr1_h01/runtime-template/runtime/xr1-741/deployment/mujoco_replay.py   --input /absolute/workspaces/xr1-h01/runs/RUN_ID/simulation/trajectory   --output /absolute/workspaces/replay-run1   --video</code></pre>
-        </div>
         <div class="docs-pager" data-pager></div>
       </article>
 
