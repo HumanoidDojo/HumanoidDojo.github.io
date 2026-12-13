@@ -5386,7 +5386,7 @@ body.lb-daybreak-page .back-to-top {
    visual presence on 1080p/2K/4K wide displays.
    ========================================================================== */
 @media (min-width: 1560px) {
-  :root { --nav-height: 108px; }
+  :root { --nav-height: clamp(86px, 10vh, 106px); }
   .nav-bar .brand-logo-video { height: clamp(44px, 3.1vw, 54px); }
   .nav-link { font-size: 20px; padding: 12px 5px; }
 
@@ -5444,7 +5444,7 @@ body.lb-daybreak-page .back-to-top {
 }
 
 @media (min-width: 1840px) {
-  :root { --nav-height: 118px; }
+  :root { --nav-height: clamp(92px, 10.5vh, 114px); }
   .nav-bar .brand-logo-video { height: clamp(50px, 3.1vw, 62px); }
   .nav-link { font-size: 22.5px; padding: 14px 6px; }
 

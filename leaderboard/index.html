@@ -50,7 +50,8 @@
     .lb-hero-frame {
       width: 100%;
       height: 100svh;
-      min-height: 620px;
+      height: 100dvh;
+      min-height: 480px;
       background: #06080f;
       padding: 0;
       display: block;
@@ -87,7 +88,7 @@
     .lb-hero-frame {
       --lb-control-inset: clamp(12px, 2.6vw, 28px);
       --lb-hero-controls-top: calc(var(--nav-height) + var(--lb-control-inset));
-      --lb-canvas-crop-top: max(0px, (100vw * 9 / 16 - max(100svh, 620px)) / 2);
+      --lb-canvas-crop-top: max(0px, (100vw * 9 / 16 - max(100svh, 480px)) / 2);
     }
 
     .lb-hero-frame .lb-hero-track-controls {
