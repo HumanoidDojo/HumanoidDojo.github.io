@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261213-bot-align" />
+  <link rel="stylesheet" href="../styles.css?v=20261214scale" />
   <style>
     /* Sticky footer so 2K/4K monitors NEVER show a white void below the footer */
     body.eval-page {
@@ -175,6 +175,34 @@
     }
     .eval-text-link:hover {
       color: var(--accent);
+    }
+
+    @media (min-width: 1560px) {
+      .eval-editorial { padding: 76px 0 92px; }
+      .eval-split-grid { gap: 78px; }
+      .eval-intro h1 { font-size: 52px; margin-bottom: 18px; }
+      .eval-intro-lead { font-size: 18.5px; }
+      .eval-proto-row { font-size: 17.5px; }
+      .eval-proto-sub, .eval-blind-note { font-size: 15.5px; }
+      .eval-sheet { border-radius: 24px; }
+      .eval-sheet-row { grid-template-columns: 52px minmax(0, 1fr); gap: 22px; padding: 38px 42px; }
+      .eval-sheet-idx { width: 44px; height: 44px; font-size: 15.5px; border-radius: 12px; }
+      .eval-sheet-body h2 { font-size: 24px; margin-bottom: 10px; }
+      .eval-sheet-body p { font-size: 17px; margin-bottom: 24px; }
+      .eval-text-link { font-size: 16px; }
+    }
+    @media (min-width: 1840px) {
+      .eval-editorial { padding: 88px 0 108px; }
+      .eval-split-grid { gap: 92px; }
+      .eval-intro h1 { font-size: 60px; margin-bottom: 20px; }
+      .eval-intro-lead { font-size: 21px; }
+      .eval-proto-row { font-size: 20px; }
+      .eval-proto-sub, .eval-blind-note { font-size: 17.5px; }
+      .eval-sheet-row { grid-template-columns: 58px minmax(0, 1fr); gap: 26px; padding: 44px 48px; }
+      .eval-sheet-idx { width: 50px; height: 50px; font-size: 17.5px; border-radius: 13px; }
+      .eval-sheet-body h2 { font-size: 28px; margin-bottom: 12px; }
+      .eval-sheet-body p { font-size: 19px; margin-bottom: 28px; }
+      .eval-text-link { font-size: 18px; }
     }
 
     @media (max-width: 900px) {
