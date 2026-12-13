@@ -359,9 +359,9 @@
 
     $$('[data-dot]').forEach(dot => {
       dot.addEventListener('click', () => {
-        state.heroIndex = Number(dot.dataset.dot);
-        updateHeroActive();
-        resetHeroTimer();
+        const index = Number(dot.dataset.dot);
+        const nextIndex = (state.heroIndex + 1) % slides.length;
+        goToHero(index, index === nextIndex ? 1 : -1);
       });
     });
 
@@ -381,11 +381,114 @@
     $('#peek-right-img').src = asset(slides[nextIdx].image);
   }
 
+  function goToHero(index, direction) {
+    resetHeroTimer();
+    const card = $('.hero-main-card');
+    const wrapper = card.parentElement;
+    if (index === state.heroIndex || wrapper.classList.contains('hero-is-moving')) return;
+
+    const entrySide = $(direction > 0 ? '#hero-peek-right' : '#hero-peek-left');
+    if (!entrySide.offsetWidth || !wrapper.animate ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      state.heroIndex = index;
+      updateHeroActive();
+      return;
+    }
+
+    const exitSide = $(direction > 0 ? '#hero-peek-left' : '#hero-peek-right');
+    const origin = wrapper.getBoundingClientRect();
+    const slot = element => {
+      const rect = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return {
+        transform: `translate(${rect.left - origin.left}px, ${rect.top - origin.top}px)`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+        borderRadius: style.borderRadius,
+        boxShadow: style.boxShadow,
+        opacity: Number(style.opacity)
+      };
+    };
+    const center = slot(card);
+    const entry = slot(entrySide);
+    const exit = slot(exitSide);
+    const outside = (position, side) => {
+      const rect = side.getBoundingClientRect();
+      const offset = Math.sign(rect.left - card.getBoundingClientRect().left);
+      const gap = parseFloat(getComputedStyle(wrapper).columnGap) || 0;
+      const x = rect.left - origin.left + offset * (rect.width + gap);
+      return {
+        ...position,
+        transform: `translate(${x}px, ${rect.top - origin.top}px)`,
+        opacity: 0
+      };
+    };
+
+    const slides = $$('.hero-slide', card);
+    const previousPreview = (state.heroIndex - direction + slides.length) % slides.length;
+    const nextPreview = (index + direction + slides.length) % slides.length;
+    const timing = { duration: 680, easing: 'cubic-bezier(0.22, 0.72, 0.26, 1)', fill: 'both' };
+    const movingCards = [];
+
+    function moveSlide(slide, from, to, role) {
+      const movingCard = document.createElement('div');
+      movingCard.className = 'hero-moving-card';
+      movingCard.dataset.motionRole = role;
+      movingCard.inert = true;
+      const image = $('img', slide).cloneNode();
+      movingCard.append(image, $('.hero-scrim', slide).cloneNode());
+
+      const fromCenter = from === center;
+      const toCenter = to === center;
+      const shade = main => ({ filter: main ? 'brightness(0.76)' : 'brightness(0.8)' });
+      const scrim = main => ({ opacity: main ? 1 : 0 });
+      wrapper.append(movingCard);
+      movingCards.push(movingCard);
+      image.animate([shade(fromCenter), shade(toCenter)], timing);
+      $('.hero-scrim', movingCard).animate([scrim(fromCenter), scrim(toCenter)], timing);
+      return movingCard.animate([from, to], timing);
+    }
+
+    wrapper.classList.add('hero-is-moving');
+    moveSlide(slides[previousPreview], exit, outside(exit, exitSide), 'leaving');
+    moveSlide(slides[nextPreview], outside(entry, entrySide), entry, 'arriving');
+    moveSlide(slides[state.heroIndex], center, exit, 'shrinking');
+    const motion = moveSlide(slides[index], entry, center, 'expanding');
+
+    const copyLayer = document.createElement('div');
+    copyLayer.className = 'hero-moving-card hero-stationary-copy';
+    copyLayer.inert = true;
+    Object.assign(copyLayer.style, {
+      transform: center.transform,
+      width: center.width,
+      height: center.height,
+      borderRadius: center.borderRadius
+    });
+    wrapper.append(copyLayer);
+    const outgoingCopy = $('.hero-overlay-copy', slides[state.heroIndex]).cloneNode(true);
+    const incomingCopy = $('.hero-overlay-copy', slides[index]).cloneNode(true);
+    copyLayer.append(outgoingCopy, incomingCopy);
+    outgoingCopy.animate([{ opacity: 1 }, { opacity: 0, offset: 0.28 }, { opacity: 0 }], timing);
+    incomingCopy.animate([{ opacity: 0 }, { opacity: 0, offset: 0.42 }, { opacity: 1 }], timing);
+
+    const finishOnResize = () => motion.finish();
+    window.addEventListener('resize', finishOnResize);
+    const finish = () => {
+      window.removeEventListener('resize', finishOnResize);
+      state.heroIndex = index;
+      updateHeroActive();
+      movingCards.forEach(element => element.remove());
+      copyLayer.remove();
+      // Apply the new active slide with its crossfade disabled before revealing the cards.
+      void card.offsetWidth;
+      wrapper.classList.remove('hero-is-moving');
+    };
+    motion.finished.then(finish, finish);
+  }
+
   function stepHero(delta) {
     const len = DATA.hero.length;
-    state.heroIndex = (state.heroIndex + delta + len) % len;
-    updateHeroActive();
-    resetHeroTimer();
+    goToHero((state.heroIndex + delta + len) % len, delta);
   }
 
   function resetHeroTimer() {
@@ -486,13 +589,65 @@
   /* ------------------------------------------------------------------------
      4. 3-Row Video Task Marquee + Domain Filter + Safe Modal Video Lifecycle
      ------------------------------------------------------------------------ */
+  let taskVideoObserver = null;
+  let benchmarkSectionVisible = false;
+  let benchmarkSectionObserver = null;
+
+  function ensureBenchmarkObserver() {
+    const sec = $('#benchmark');
+    if (!sec || benchmarkSectionObserver || typeof IntersectionObserver === 'undefined') return;
+    benchmarkSectionObserver = new IntersectionObserver(entries => {
+      benchmarkSectionVisible = entries.some(e => e.isIntersecting);
+      $$('.marquee-track, .task-filtered-track', sec).forEach(tr => {
+        tr.style.animationPlayState = benchmarkSectionVisible ? '' : 'paused';
+      });
+      if (!benchmarkSectionVisible) {
+        $$('video.task-card-img', sec).forEach(v => {
+          if (!v.paused) v.pause();
+        });
+      }
+    }, { rootMargin: '220px 0px' });
+    benchmarkSectionObserver.observe(sec);
+  }
+
+  function observeTaskVideos(root) {
+    if (!root) return;
+    ensureBenchmarkObserver();
+    const vids = $$('video.task-card-img', root);
+    if (!vids.length) return;
+    const activateVideo = v => {
+      if (!v.getAttribute('src') && v.dataset.src) {
+        v.src = v.dataset.src;
+        v.load();
+      }
+      if (v.paused) v.play().catch(() => {});
+    };
+    if (typeof IntersectionObserver === 'undefined') {
+      vids.forEach(activateVideo);
+      return;
+    }
+    if (!taskVideoObserver) {
+      taskVideoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const v = entry.target;
+          if (entry.isIntersecting) {
+            activateVideo(v);
+          } else {
+            if (!v.paused) v.pause();
+          }
+        });
+      }, { rootMargin: '140px 180px' });
+    }
+    vids.forEach(v => taskVideoObserver.observe(v));
+  }
+
   function cardHTML(item) {
     const diffShort = item.diff ? item.diff.split(' ')[0] : '';
     return `
       <button class="task-card" data-task-id="${item.id}" type="button">
         ${
           item.video
-            ? `<video class="task-card-img" autoplay loop muted playsinline preload="metadata" poster="${asset(item.img)}"><source src="${asset(item.video)}" type="video/mp4" /></video>`
+            ? `<video class="task-card-img" loop muted playsinline preload="none" poster="${asset(item.img)}" data-src="${asset(item.video)}?v=20261213v2"></video>`
             : `<img class="task-card-img" src="${asset(item.img)}" alt="${item.id}" loading="lazy" />`
         }
         <div class="task-card-overlay">
@@ -513,6 +668,7 @@
         if (task) openTaskModal(task);
       });
     });
+    observeTaskVideos(root);
   }
 
   function renderTasks() {
@@ -547,7 +703,7 @@
   function openTaskModal(task) {
     $('#modal-title').textContent = task.id;
     $('#modal-img-wrap').innerHTML = task.video
-      ? `<video id="modal-video" autoplay loop muted playsinline controls poster="${asset(task.img)}" style="width:100%;display:block;background:#0f172a;"><source src="${asset(task.video)}" type="video/mp4" /></video>`
+      ? `<video id="modal-video" autoplay loop muted playsinline controls poster="${asset(task.img)}" style="width:100%;display:block;background:#0f172a;"><source src="${asset(task.video)}?v=20261213v2" type="video/mp4" /></video>`
       : `<img src="${asset(task.img)}" alt="${task.id}" style="width:100%;display:block;" />`;
     $('#modal-desc').textContent = task.en;
     $('#modal-meta').innerHTML = `
@@ -1152,25 +1308,44 @@
     const links = $$('.lb-toc-link', tocNav);
     const ids = links.map(a => a.dataset.tocId).filter(Boolean);
 
+    const setActive = current => {
+      links.forEach(link => {
+        const active = link.dataset.tocId === current;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
     const updateActive = () => {
-      const y = window.scrollY + 150;
       let current = ids[0];
       for (const id of ids) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = id;
+        if (el && el.getBoundingClientRect().top <= 150) current = id;
       }
-      links.forEach(a => a.classList.toggle('active', a.dataset.tocId === current));
+
+      const lastId = ids[ids.length - 1];
+      const lastSection = document.getElementById(lastId);
+      const atBottom = window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      if (atBottom && lastSection?.getBoundingClientRect().top < window.innerHeight) {
+        current = lastId;
+      }
+      setActive(current);
     };
 
     window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
     updateActive();
 
-    // Clicking a TOC track link also syncs the Frontier visualization seamlessly
     const tocTrackMap = { main: 'sim', dex: 'dex', tac: 'tac', real: 'real' };
-    links.forEach(a => {
-      a.addEventListener('click', () => {
-        const t = tocTrackMap[a.dataset.tocId];
-        if (t && state.track !== t) selectTrack(t, false);
+    links.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const id = link.dataset.tocId;
+        const track = tocTrackMap[id];
+        if (track && state.track !== track) selectTrack(track, false);
+        setActive(id);
       });
     });
   }
@@ -1411,9 +1586,9 @@
       const clips = detail
         ? detail.rollouts
         : [
-            { env: schema.c1, score: fmtN(row.c1), video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: `${schema.c1} sample clip` },
-            { env: schema.c2, score: fmtN(row.c2), video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o06.jpg', task: `${schema.c2} sample clip` },
-            { env: schema.c3, score: fmtN(row.c3), video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: `${schema.c3} sample clip` },
+            { env: schema.c1, score: fmtN(row.c1), video: 'assets/videos/h09.mp4', poster: 'assets/tasks/h09.jpg', task: `${schema.c1} sample clip` },
+            { env: schema.c2, score: fmtN(row.c2), video: 'assets/videos/o07.mp4', poster: 'assets/tasks/o07.jpg', task: `${schema.c2} sample clip` },
+            { env: schema.c3, score: fmtN(row.c3), video: 'assets/videos/r08.mp4', poster: 'assets/tasks/r08.jpg', task: `${schema.c3} sample clip` },
             { env: schema.c4, score: fmtN(row.c4), video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: `${schema.c4} sample clip` }
           ];
       $('#rollout-videos').innerHTML = clips
@@ -1516,10 +1691,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Scroll Morph Navbar + Scroll Spy + Keyboard
+     6. Scroll Spy + Keyboard
      ------------------------------------------------------------------------ */
   function setupScroll() {
-    const header = $('#site-header');
     const backBtn = $('#back-to-top');
     const isHomePage = Boolean($('#hero'));
     const navLinks = $$('.nav-center .nav-link');
@@ -1527,7 +1701,6 @@
 
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
-      if (header) header.classList.toggle('scrolled', y > 40);
       if (backBtn) backBtn.classList.toggle('visible', y > 420);
 
       if (!isHomePage) return;
@@ -1607,7 +1780,10 @@
       setupLeaderboardTocSpy();
       window.addEventListener('hashchange', () => {
         const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
-        if (h && ['main', 'robodojo', 'sim', 'dex', 'tac', 'real'].includes(h)) selectTrack(h, false);
+        const track = ['main', 'robodojo'].includes(h) ? 'sim' : h;
+        if (['sim', 'dex', 'tac', 'real'].includes(track) && state.track !== track) {
+          selectTrack(track, false);
+        }
       });
     }
 
@@ -1694,11 +1870,6 @@
       }
     });
 
-    const drawer = $('#mobile-drawer');
-    if (drawer && $('#mobile-menu-btn')) {
-      $('#mobile-menu-btn').addEventListener('click', () => drawer.classList.toggle('open'));
-      $$('a', drawer).forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
-    }
     initLeaderboardLiveClock();
   });
 })();

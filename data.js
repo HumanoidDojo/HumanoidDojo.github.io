@@ -64,9 +64,14 @@ window.HUMANOIDDOJO_DATA = {
 
   news: [
     {
-      date: '2026-12-09',
+      date: '2026-12-11',
       latest: true,
-      en: 'Official release of <strong>HumanoidDojo v1.0</strong> paper, dataset, and interactive leaderboard across <strong>15 partner institutions</strong> — featuring <strong>56 tasks</strong>, <strong>164 verifiable stages</strong>, <strong>2,800 demonstrations</strong>, and 7 initial baselines across Main, Dex, Tac, and Real.'
+      en: 'Released the official <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">benchmark codebase</a> and <a href="https://huggingface.co/datasets/HumanoidLab/" target="_blank" rel="noopener">Hugging Face</a> repository — including simulation environments, evaluation pipelines, and <strong>2,800 whole-body demonstrations</strong> across Main, Dex, Tac, and Real.'
+    },
+    {
+      date: '2026-12-09',
+      latest: false,
+      en: 'Released the <strong>HumanoidDojo</strong> technical report on <a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">arXiv (2612.11989)</a> alongside the interactive leaderboard across <strong>15 partner institutions</strong> — featuring <strong>56 tasks</strong>, <strong>164 verifiable stages</strong>, and 7 initial baselines.'
     }
   ],
 
@@ -104,27 +109,27 @@ window.HUMANOIDDOJO_DATA = {
   ],
 
   tasksRow1: [
-    { id: 'H10 · Pack toy and transport bin', cat: 'Apartment', diff: 'CLM (Coupled)', horizon: '4 Stages', img: 'assets/tasks/h10.jpg', video: 'assets/videos/h10.mp4', en: 'Place teddy bear into storage bin on stool, then bimanually carry bin onto study desk.', metrics: 'Teddy bear remains inside bin; bin supported on desk and released ≥1s.' },
-    { id: 'H08 · Open fridge and retrieve apple', cat: 'Apartment', diff: 'ELM (Extended)', horizon: '4 Stages', img: 'assets/tasks/h08.jpg', video: 'assets/videos/h08.mp4', en: 'Open refrigerator door, grasp apple inside, walk to sink and release stably.', metrics: 'Target apple retrieved from fridge and released stably inside sink.' },
-    { id: 'H07 · Transfer cup to side table', cat: 'Apartment', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/h07.jpg', video: 'assets/videos/h07.mp4', en: 'Grasp cup from dining table, walk to living room sofa side table, and release.', metrics: 'Cup supported stably on living side table ≥1s after release.' },
-    { id: 'H04 · Open washing machine', cat: 'Apartment', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/h04.jpg', video: 'assets/videos/h04.mp4', en: 'Bend down, grasp the washing machine door handle, and swing it open along its hinge.', metrics: 'Door opened ≥0.65 rad and held stably for 1s.' },
-    { id: 'O04 · Retrieve and transfer file box', cat: 'Office', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/o04.jpg', video: 'assets/videos/o04.mp4', en: 'Pull slanted file box out along its slot and place it cleanly on desk S01.', metrics: 'File box supported on desk S01 ≥1s without disturbing neighbors.' }
+    { id: 'H09 · Discard bottle using foot pedal', cat: 'Apartment', diff: 'CLM (Coupled)', horizon: '4 Stages', img: 'assets/tasks/h09.jpg', video: 'assets/videos/h09.mp4', en: 'Use the foot pedal to discard a bottle in the trash bin.', metrics: 'S4: Release the pedal, allow the mechanism to reset, and regain stability.' },
+    { id: 'H08 · Open fridge and retrieve apple', cat: 'Apartment', diff: 'ELM (Extended)', horizon: '4 Stages', img: 'assets/tasks/h08.jpg', video: 'assets/videos/h08.mp4', en: 'Open the refrigerator and transfer the apple to the sink.', metrics: 'S4: Release it inside the sink and let it settle.' },
+    { id: 'H05 · Set soap bottle upright', cat: 'Apartment', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/h05.jpg', video: 'assets/videos/h05.mp4', en: 'Set a fallen soap bottle upright.', metrics: 'S3: Set it on its base on the original surface and release it stably.' },
+    { id: 'H04 · Open washing machine', cat: 'Apartment', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/h04.jpg', video: 'assets/videos/h04.mp4', en: 'Bend down and open the washing-machine door.', metrics: 'S3: Reach and maintain the required opening.' },
+    { id: 'O03 · Pick up a marker', cat: 'Office', diff: 'BLM (Basic)', horizon: '1 Stage', img: 'assets/tasks/o03.jpg', video: 'assets/videos/o03.mp4', en: 'Pick up and hold the tabletop marker.', metrics: 'S1: Grasp the marker, lift it at least 3 cm clear of the table, and hold it unsupported by the environment for at least 0.5 s.' }
   ],
 
   tasksRow2: [
-    { id: 'R07 · Lift floor basket onto counter', cat: 'Retail', diff: 'ELM (Extended)', horizon: '4 Stages', img: 'assets/tasks/r07.jpg', video: 'assets/videos/r07.mp4', en: 'Squat to grasp floor shopping basket handle, lift, walk, and place onto checkout counter.', metrics: 'Basket base supported on checkout counter ≥1s after release.' },
-    { id: 'R08 · Open cooler and retrieve drink', cat: 'Retail', diff: 'ELM (Extended)', horizon: '4 Stages', img: 'assets/tasks/r08.jpg', video: 'assets/videos/r08.mp4', en: 'Grasp cooler handle, open door, retrieve target beverage bottle to checkout counter.', metrics: 'Handle contact door open + same bottle placed stably on counter ≥1s.' },
-    { id: 'R09 · Place bottom-shelf item in basket', cat: 'Retail', diff: 'CLM (Coupled)', horizon: '3 Stages', img: 'assets/tasks/r09.jpg', video: 'assets/videos/r09.mp4', en: 'Select boxed product from bottom shelf and carry it to the wall-side shopping basket.', metrics: 'Target box stably supported inside shopping basket ≥1s.' },
-    { id: 'R04 · Place bottled drink in basket', cat: 'Retail', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/r04.jpg', video: 'assets/videos/r04.mp4', en: 'Pick bottled drink from retail shelf and place stably inside the shopping basket.', metrics: 'Target bottle stably supported inside shopping basket ≥1s.' },
-    { id: 'O06 · Open drawer and retrieve stapler', cat: 'Office', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/o06.jpg', video: 'assets/videos/o06.mp4', en: 'Open the office desk drawer, grasp the stapler inside, and place it stably on the desk.', metrics: 'Stapler retrieved from drawer and supported on tabletop ≥1s.' }
+    { id: 'R08 · Open cooler and retrieve drink', cat: 'Retail', diff: 'ELM (Extended)', horizon: '4 Stages', img: 'assets/tasks/r08.jpg', video: 'assets/videos/r08.mp4', en: 'Open the cooler and transfer a bottled drink to the counter.', metrics: 'S4: Place and release it stably.' },
+    { id: 'R09 · Place bottom-shelf item in basket', cat: 'Retail', diff: 'CLM (Coupled)', horizon: '3 Stages', img: 'assets/tasks/r09.jpg', video: 'assets/videos/r09.mp4', en: 'Move a boxed product from the bottom shelf to the shopping basket by the wall.', metrics: 'S3: Release it inside the basket and let it settle.' },
+    { id: 'R05 · Transfer shelf item to counter', cat: 'Retail', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/r05.jpg', video: 'assets/videos/r05.mp4', en: 'Transfer a boxed product from the shelf near the checkout to the checkout counter.', metrics: 'S3: Place and release it stably on the counter.' },
+    { id: 'R01 · Scan package barcode', cat: 'Retail', diff: 'BLM (Basic)', horizon: '1 Stage', img: 'assets/tasks/r01.jpg', video: 'assets/videos/r01.mp4', en: 'Scan the barcode on top of the package.', metrics: 'S1: Obtain the first valid optical hit on the target barcode. The hit is latched for the episode.' },
+    { id: 'O04 · Retrieve and transfer file box', cat: 'Office', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/o04.jpg', video: 'assets/videos/o04.mp4', en: 'Extract a leaning file box and place it on desk S01.', metrics: 'S3: Place and release it stably on the desk.' }
   ],
 
   tasksRow3: [
-    { id: 'I09 · Pack parts and transport cart', cat: 'Industry', diff: 'CLM (Coupled)', horizon: '6 Stages', img: 'assets/tasks/i09.jpg', video: 'assets/videos/i09.mp4', en: 'Collect 3 parts into bin, place bin on upper cart tier, push cart to parts table.', metrics: 'All 3 parts in bin + bin on upper cart tier + cart within 20 cm of goal.' },
-    { id: 'I07 · Move palletized box to shelf', cat: 'Industry', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/i07.jpg', video: 'assets/videos/i07.mp4', en: 'Bimanually lift upper-tier palletized box without disturbing neighbors and place on shelf.', metrics: 'Target box stably placed on shelf with zero neighbor toppling.' },
-    { id: 'I06 · Move box from conveyor to shelf', cat: 'Industry', diff: 'ELM (Extended)', horizon: '4 Stages', img: 'assets/tasks/i06.jpg', video: 'assets/videos/i06.mp4', en: 'Lift medium carton from conveyor belt with both arms and place into second-tier rack slot.', metrics: 'Handle-free bimanual carry + box supported on target rack tier.' },
-    { id: 'H10 · Pack toy and transport bin', cat: 'Apartment', diff: 'CLM (Coupled)', horizon: '4 Stages', img: 'assets/tasks/h10.jpg', video: 'assets/videos/h10.mp4', en: 'Place teddy bear into storage bin on stool, then bimanually carry bin onto study desk.', metrics: 'Teddy bear remains inside bin; bin supported on desk ≥1s.' },
-    { id: 'R07 · Lift floor basket onto counter', cat: 'Retail', diff: 'ELM (Extended)', horizon: '4 Stages', img: 'assets/tasks/r07.jpg', video: 'assets/videos/r07.mp4', en: 'Deep whole-body squat to lift floor basket and transfer onto checkout counter.', metrics: 'Zero-fall squat lift + stable placement on counter ≥1s.' }
+    { id: 'I09 · Pack parts and transport cart', cat: 'Industry', diff: 'CLM (Coupled)', horizon: '6 Stages', img: 'assets/tasks/i09.jpg', video: 'assets/videos/i09.mp4', en: 'Load three parts into a basket and transport it on a two-tier cart.', metrics: 'S6: Stop beside the parts table with the basket and all three parts retained.' },
+    { id: 'I07 · Move palletized box to shelf', cat: 'Industry', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/i07.jpg', video: 'assets/videos/i07.mp4', en: 'Move a medium cardboard box from the upper pallet stack to the shelf.', metrics: 'S3: Place and release it stably.' },
+    { id: 'I04 · Open door and enter warehouse', cat: 'Industry', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/i04.jpg', video: 'assets/videos/i04.mp4', en: 'Open the door and enter the warehouse.', metrics: 'S3: Bring the whole body into the warehouse and stabilize.' },
+    { id: 'O07 · Push office chair', cat: 'Office', diff: 'ELM (Extended)', horizon: '3 Stages', img: 'assets/tasks/o07.jpg', video: 'assets/videos/o07.mp4', en: 'Push a wheeled office chair from the window-side workstation to another desk.', metrics: 'S3: Decelerate and bring it to a stable stop in the target area.' },
+    { id: 'H09 · Discard bottle using foot pedal', cat: 'Apartment', diff: 'CLM (Coupled)', horizon: '4 Stages', img: 'assets/tasks/h09.jpg', video: 'assets/videos/h09.mp4', en: 'Use the foot pedal to discard a bottle in the trash bin.', metrics: 'S4: Release the pedal, allow the mechanism to reset, and regain stability.' }
   ],
 
   allTasks: [
@@ -172,7 +177,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/h05.jpg",
       "en": "Set a fallen soap bottle upright.",
-      "metrics": "S3: Set it on its base on the original surface and release it stably."
+      "metrics": "S3: Set it on its base on the original surface and release it stably.",
+      "video": "assets/videos/h05.mp4"
     },
     {
       "id": "H06 · Move toy from bed to desk",
@@ -190,8 +196,7 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/h07.jpg",
       "en": "Carry the cup from the dining table to the sofa side table.",
-      "metrics": "S3: Place and release it on the side table and verify stability for at least 1 s.",
-      "video": "assets/videos/h07.mp4"
+      "metrics": "S3: Place and release it on the side table and verify stability for at least 1 s."
     },
     {
       "id": "H08 · Open fridge and retrieve apple",
@@ -210,7 +215,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "4 Stages",
       "img": "assets/tasks/h09.jpg",
       "en": "Use the foot pedal to discard a bottle in the trash bin.",
-      "metrics": "S4: Release the pedal, allow the mechanism to reset, and regain stability."
+      "metrics": "S4: Release the pedal, allow the mechanism to reset, and regain stability.",
+      "video": "assets/videos/h09.mp4"
     },
     {
       "id": "H10 · Pack toy and transport bin",
@@ -219,8 +225,7 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "4 Stages",
       "img": "assets/tasks/h10.jpg",
       "en": "Pack a teddy bear into a storage box and move the loaded box to the desk.",
-      "metrics": "S4: Set it down and release it, with the teddy bear retained and the box stable for at least 1 s.",
-      "video": "assets/videos/h10.mp4"
+      "metrics": "S4: Set it down and release it, with the teddy bear retained and the box stable for at least 1 s."
     },
     {
       "id": "O01 · Attach eraser to whiteboard",
@@ -247,7 +252,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "1 Stage",
       "img": "assets/tasks/o03.jpg",
       "en": "Pick up and hold the tabletop marker.",
-      "metrics": "S1: Grasp the marker, lift it at least 3 cm clear of the table, and hold it unsupported by the environment for at least 0.5 s."
+      "metrics": "S1: Grasp the marker, lift it at least 3 cm clear of the table, and hold it unsupported by the environment for at least 0.5 s.",
+      "video": "assets/videos/o03.mp4"
     },
     {
       "id": "O04 · Retrieve and transfer file box",
@@ -275,8 +281,7 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/o06.jpg",
       "en": "Open the right drawer of the printer cabinet and retrieve the large stapler.",
-      "metrics": "S3: Hold it steadily outside the drawer for at least 1 s without environmental support.",
-      "video": "assets/videos/o06.mp4"
+      "metrics": "S3: Hold it steadily outside the drawer for at least 1 s without environmental support."
     },
     {
       "id": "O07 · Push office chair",
@@ -285,7 +290,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/o07.jpg",
       "en": "Push a wheeled office chair from the window-side workstation to another desk.",
-      "metrics": "S3: Decelerate and bring it to a stable stop in the target area."
+      "metrics": "S3: Decelerate and bring it to a stable stop in the target area.",
+      "video": "assets/videos/o07.mp4"
     },
     {
       "id": "O08 · Open cabinet and retrieve file",
@@ -321,7 +327,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "1 Stage",
       "img": "assets/tasks/r01.jpg",
       "en": "Scan the barcode on top of the package.",
-      "metrics": "S1: Obtain the first valid optical hit on the target barcode. The hit is latched for the episode."
+      "metrics": "S1: Obtain the first valid optical hit on the target barcode. The hit is latched for the episode.",
+      "video": "assets/videos/r01.mp4"
     },
     {
       "id": "R02 · Lift basket from counter",
@@ -348,8 +355,7 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/r04.jpg",
       "en": "Place a bottled drink from the shelf in the adjacent shopping basket.",
-      "metrics": "S3: Release it inside the basket and let it settle.",
-      "video": "assets/videos/r04.mp4"
+      "metrics": "S3: Release it inside the basket and let it settle."
     },
     {
       "id": "R05 · Transfer shelf item to counter",
@@ -358,7 +364,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/r05.jpg",
       "en": "Transfer a boxed product from the shelf near the checkout to the checkout counter.",
-      "metrics": "S3: Place and release it stably on the counter."
+      "metrics": "S3: Place and release it stably on the counter.",
+      "video": "assets/videos/r05.mp4"
     },
     {
       "id": "R06 · Return drink to shelf",
@@ -376,8 +383,7 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "4 Stages",
       "img": "assets/tasks/r07.jpg",
       "en": "Bend down to lift a shopping basket from the floor and place it on the checkout counter.",
-      "metrics": "S4: Raise it to counter height, release it with the countertop supporting its base, and verify stability for at least 1 s.",
-      "video": "assets/videos/r07.mp4"
+      "metrics": "S4: Raise it to counter height, release it with the countertop supporting its base, and verify stability for at least 1 s."
     },
     {
       "id": "R08 · Open cooler and retrieve drink",
@@ -442,7 +448,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/i04.jpg",
       "en": "Open the door and enter the warehouse.",
-      "metrics": "S3: Bring the whole body into the warehouse and stabilize."
+      "metrics": "S3: Bring the whole body into the warehouse and stabilize.",
+      "video": "assets/videos/i04.mp4"
     },
     {
       "id": "I05 · Move box to conveyor",
@@ -460,8 +467,7 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "4 Stages",
       "img": "assets/tasks/i06.jpg",
       "en": "Move a medium cardboard box from the right side of the conveyor to a reserved shelf slot.",
-      "metrics": "S4: Release it and verify support by the shelf.",
-      "video": "assets/videos/i06.mp4"
+      "metrics": "S4: Release it and verify support by the shelf."
     },
     {
       "id": "I07 · Move palletized box to shelf",
@@ -569,9 +575,9 @@ window.HUMANOIDDOJO_DATA = {
       summary: 'Highest overall SR (30.8%) and PS (44.0) on HumanoidDojo-Main, with a standout +21 pp lead in Retail (43.5% SR / 54.9 PS).',
       blm: '46.3% / 53.2', elm: '31.0% / 47.0', clm: '6.9% / 22.8',
       rollouts: [
-        { env: 'Apartment', score: '30.0% SR · 37.6 PS', video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: 'H10 · Pack toy & transport bin' },
-        { env: 'Office', score: '21.5% SR · 35.1 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
-        { env: 'Retail', score: '43.5% SR · 54.9 PS', video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: 'R07 · Lift floor basket' },
+        { env: 'Apartment', score: '30.0% SR · 37.6 PS', video: 'assets/videos/h09.mp4', poster: 'assets/tasks/h09.jpg', task: 'H09 · Discard bottle using foot pedal' },
+        { env: 'Office', score: '21.5% SR · 35.1 PS', video: 'assets/videos/o07.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
+        { env: 'Retail', score: '43.5% SR · 54.9 PS', video: 'assets/videos/r08.mp4', poster: 'assets/tasks/r08.jpg', task: 'R08 · Open cooler & retrieve drink' },
         { env: 'Industry', score: '28.0% SR · 48.4 PS', video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: 'I09 · Pack parts & push cart' }
       ]
     },
@@ -581,7 +587,7 @@ window.HUMANOIDDOJO_DATA = {
       blm: '37.9% / 42.1', elm: '30.0% / 43.1', clm: '3.1% / 19.8',
       rollouts: [
         { env: 'Apartment', score: '34.5% SR · 41.9 PS', video: 'assets/videos/h08.mp4', poster: 'assets/tasks/h08.jpg', task: 'H08 · Open fridge & retrieve apple' },
-        { env: 'Office', score: '22.5% SR · 33.8 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o08.jpg', task: 'O04 · Retrieve slanted file box' },
+        { env: 'Office', score: '22.5% SR · 33.8 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o04.jpg', task: 'O04 · Retrieve slanted file box' },
         { env: 'Retail', score: '22.5% SR · 29.7 PS', video: 'assets/videos/r08.mp4', poster: 'assets/tasks/r08.jpg', task: 'R08 · Open cooler & retrieve drink' },
         { env: 'Industry', score: '28.5% SR · 47.2 PS', video: 'assets/videos/i07.mp4', poster: 'assets/tasks/i07.jpg', task: 'I07 · Move palletized box' }
       ]
@@ -591,10 +597,10 @@ window.HUMANOIDDOJO_DATA = {
       summary: 'Balanced generalist VLA (21.5% SR / 36.0 PS), leading all policies on Coupled Loco-Manipulation (CLM) tasks in Apartment (20.0% SR) and Industry (12.5% SR).',
       blm: '32.9% / 40.8', elm: '20.0% / 37.1', clm: '8.1% / 25.9',
       rollouts: [
-        { env: 'Apartment', score: '29.0% SR · 39.8 PS', video: 'assets/videos/h07.mp4', poster: 'assets/tasks/h07.jpg', task: 'H07 · Transfer cup to side table' },
-        { env: 'Office', score: '17.5% SR · 31.7 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
+        { env: 'Apartment', score: '29.0% SR · 39.8 PS', video: 'assets/videos/h05.mp4', poster: 'assets/tasks/h05.jpg', task: 'H05 · Set soap bottle upright' },
+        { env: 'Office', score: '17.5% SR · 31.7 PS', video: 'assets/videos/o07.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
         { env: 'Retail', score: '19.5% SR · 31.7 PS', video: 'assets/videos/r09.mp4', poster: 'assets/tasks/r09.jpg', task: 'R09 · Bottom shelf item to basket' },
-        { env: 'Industry', score: '20.0% SR · 40.6 PS', video: 'assets/videos/i06.mp4', poster: 'assets/tasks/i06.jpg', task: 'I06 · Conveyor box to shelf' }
+        { env: 'Industry', score: '20.0% SR · 40.6 PS', video: 'assets/videos/i04.mp4', poster: 'assets/tasks/i04.jpg', task: 'I04 · Open door & enter warehouse' }
       ]
     },
     'xr1': {
@@ -602,9 +608,9 @@ window.HUMANOIDDOJO_DATA = {
       summary: 'Strong dexterous generalization: 18.5% SR / 28.5 PS on Main and #1 on HumanoidDojo-Dex (31.3% SR / 45.6 PS with 20-DoF Wuji Hand v1).',
       blm: '34.6% / 40.4', elm: '15.3% / 26.7', clm: '2.5% / 15.3',
       rollouts: [
-        { env: 'Apartment', score: '21.5% SR · 33.1 PS', video: 'assets/videos/h04.mp4', poster: 'assets/tasks/h06.jpg', task: 'H04 · Open washing machine' },
-        { env: 'Office', score: '16.0% SR · 26.6 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o08.jpg', task: 'O04 · Retrieve file box' },
-        { env: 'Retail', score: '18.0% SR · 26.8 PS', video: 'assets/videos/r04.mp4', poster: 'assets/tasks/r10.jpg', task: 'R05 · Shelf box to counter' },
+        { env: 'Apartment', score: '21.5% SR · 33.1 PS', video: 'assets/videos/h04.mp4', poster: 'assets/tasks/h04.jpg', task: 'H04 · Open washing machine' },
+        { env: 'Office', score: '16.0% SR · 26.6 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o04.jpg', task: 'O04 · Retrieve file box' },
+        { env: 'Retail', score: '18.0% SR · 26.8 PS', video: 'assets/videos/r05.mp4', poster: 'assets/tasks/r05.jpg', task: 'R05 · Transfer shelf item to counter' },
         { env: 'Industry', score: '18.5% SR · 27.6 PS', video: 'assets/videos/i09.mp4', poster: 'assets/tasks/i09.jpg', task: 'I09 · Pack parts & push cart' }
       ]
     },
@@ -613,10 +619,10 @@ window.HUMANOIDDOJO_DATA = {
       summary: 'Humanoid-focused VLA evaluated across all 4 settings (12.0% SR / 23.0 PS on Main, #1 on Dex3-1 Tac at 20.0% SR / 34.8 PS, and the only policy to solve RW4 on physical Unitree G1).',
       blm: '19.2% / 23.6', elm: '12.0% / 26.2', clm: '1.3% / 14.1',
       rollouts: [
-        { env: 'Apartment', score: '17.0% SR · 24.9 PS', video: 'assets/videos/h10.mp4', poster: 'assets/tasks/h10.jpg', task: 'H10 · Pack toy & transport bin' },
-        { env: 'Office', score: '8.0% SR · 20.1 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
-        { env: 'Retail', score: '14.0% SR · 22.2 PS', video: 'assets/videos/r07.mp4', poster: 'assets/tasks/r07.jpg', task: 'R07 · Lift floor basket' },
-        { env: 'Industry', score: '9.0% SR · 24.7 PS', video: 'assets/videos/i06.mp4', poster: 'assets/tasks/i06.jpg', task: 'I06 · Conveyor box to shelf' }
+        { env: 'Apartment', score: '17.0% SR · 24.9 PS', video: 'assets/videos/h09.mp4', poster: 'assets/tasks/h09.jpg', task: 'H09 · Discard bottle using foot pedal' },
+        { env: 'Office', score: '8.0% SR · 20.1 PS', video: 'assets/videos/o07.mp4', poster: 'assets/tasks/o07.jpg', task: 'O07 · Push office chair' },
+        { env: 'Retail', score: '14.0% SR · 22.2 PS', video: 'assets/videos/r08.mp4', poster: 'assets/tasks/r08.jpg', task: 'R08 · Open cooler & retrieve drink' },
+        { env: 'Industry', score: '9.0% SR · 24.7 PS', video: 'assets/videos/i04.mp4', poster: 'assets/tasks/i04.jpg', task: 'I04 · Open door & enter warehouse' }
       ]
     },
     'gpt6-astra': {
@@ -624,8 +630,8 @@ window.HUMANOIDDOJO_DATA = {
       summary: 'Agentic policy using IK + unified decoupled GR00T WBC with Isaac Sim RTX real-time rendering (640×360) and conditional experience graphs extracted from 2 expert trajectories per task over 20 episodes/task (4.8% SR / 15.0 PS overall), with standout wins on O07 (60.0% SR / 71.4 PS) and I04 (20.0% / 80.0).',
       blm: 'Agentic (2-Demo Exp.)', elm: 'IK + GR00T WBC', clm: 'Table 11 Per-Task',
       rollouts: [
-        { env: 'Apartment', score: '11.0% SR · 23.9 PS', video: 'assets/videos/h07.mp4', poster: 'assets/tasks/h07.jpg', task: 'H07 · Transfer cup to side table' },
-        { env: 'Office', score: '6.0% SR · 17.0 PS', video: 'assets/videos/o06.mp4', poster: 'assets/tasks/o06.jpg', task: 'O06 · Open drawer & stapler' },
+        { env: 'Apartment', score: '11.0% SR · 23.9 PS', video: 'assets/videos/h05.mp4', poster: 'assets/tasks/h05.jpg', task: 'H05 · Set soap bottle upright' },
+        { env: 'Office', score: '6.0% SR · 17.0 PS', video: 'assets/videos/o03.mp4', poster: 'assets/tasks/o03.jpg', task: 'O03 · Pick up a marker' },
         { env: 'Retail', score: '0.0% SR · 3.1 PS', video: 'assets/videos/r08.mp4', poster: 'assets/tasks/r08.jpg', task: 'R08 · Open cooler' },
         { env: 'Industry', score: '2.0% SR · 15.9 PS', video: 'assets/videos/i07.mp4', poster: 'assets/tasks/i07.jpg', task: 'I07 · Palletized box to shelf' }
       ]
@@ -637,8 +643,8 @@ window.HUMANOIDDOJO_DATA = {
       rollouts: [
         { env: 'Apartment', score: '0.5% SR · 1.8 PS', video: 'assets/videos/h04.mp4', poster: 'assets/tasks/h04.jpg', task: 'H04 · Open washing machine' },
         { env: 'Office', score: '3.0% SR · 11.8 PS', video: 'assets/videos/o04.mp4', poster: 'assets/tasks/o04.jpg', task: 'O04 · Retrieve file box' },
-        { env: 'Retail', score: '0.5% SR · 6.2 PS', video: 'assets/videos/r04.mp4', poster: 'assets/tasks/r04.jpg', task: 'R04 · Bottled drink in basket' },
-        { env: 'Industry', score: '3.5% SR · 10.7 PS', video: 'assets/videos/i06.mp4', poster: 'assets/tasks/i06.jpg', task: 'I06 · Conveyor box to shelf' }
+        { env: 'Retail', score: '0.5% SR · 6.2 PS', video: 'assets/videos/r01.mp4', poster: 'assets/tasks/r01.jpg', task: 'R01 · Scan package barcode' },
+        { env: 'Industry', score: '3.5% SR · 10.7 PS', video: 'assets/videos/i04.mp4', poster: 'assets/tasks/i04.jpg', task: 'I04 · Open door & enter warehouse' }
       ]
     }
   },

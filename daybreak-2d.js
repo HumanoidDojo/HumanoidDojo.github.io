@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    - 5-stage strictly monotonic 16:9 obsidian-gold mountain plates
      (0 pure black -> 22 deep indigo -> 44 first light -> 72 twilight -> 100 dawn)
-   - Screen-masked rotating fractal Milky Way + 460 orbiting stars (星河天明)
+   - Screen-masked rotating fractal Milky Way + 900 orbiting stars (星河天明)
    - 4 distinct geological rock-hugging ascent ridges sharing 100 · FIRST LIGHT:
        * sim  (Main): West Arête          (outer-left sunlit skyline ridge)
        * dex  (Dex):  SW Central Buttress (inner-left golden spine)
@@ -321,17 +321,17 @@
       return (sd - 1) / 2147483646;
     };
     const gauss = () => (rnd() + rnd() + rnd() - 1.5) * 0.85;
-    const MW_ANG = 0.40;
+    const MW_ANG = -0.38;
     const cosM = Math.cos(MW_ANG);
     const sinM = Math.sin(MW_ANG);
 
-    // 360 depth-stratified stars across 3 distinct cosmic planes (avoids flat confetti look):
-    //   Plane 0 (250 far-field deep cosmos micro-stars): ultra-fine, faint, steady -> infinite distance
-    //   Plane 1 (92 mid-field stars): crisp astronomical structure
-    //   Plane 2 (18 foreground landmark stars): subtle optical halo + micro-glint on top 7 -> 3D parallax depth
-    for (let i = 0; i < 360; i++) {
-      const plane = i < 18 ? 2 : i < 110 ? 1 : 0;
-      const inBand = plane === 0 && i >= 190;
+    // 900 depth-stratified stars across 3 distinct cosmic planes (avoids flat confetti look):
+    //   Plane 0 (670 far-field deep cosmos micro-stars): ultra-fine, faint, steady -> infinite distance
+    //   Plane 1 (194 mid-field stars): crisp astronomical structure
+    //   Plane 2 (36 foreground landmark stars): subtle optical halo + micro-glint on top 7 -> 3D parallax depth
+    for (let i = 0; i < 900; i++) {
+      const plane = i < 36 ? 2 : i < 230 ? 1 : 0;
+      const inBand = plane === 0 && i >= 836;
       let x, y;
       if (inBand) {
         const along = (rnd() - 0.5) * 1850;
@@ -339,10 +339,9 @@
         x = 770 + along * cosM - perp * sinM;
         y = 260 + along * sinM + perp * cosM;
       } else {
-        const rad0 = Math.sqrt(65 * 65 + rnd() * (1420 * 1420 - 65 * 65));
-        const ang0 = rnd() * Math.PI * 2;
-        x = 800 + Math.cos(ang0) * rad0;
-        y = -180 + Math.sin(ang0) * rad0;
+        // Keep a margin for the slow arc of the starfield.
+        x = rnd() * 1950 - 175;
+        y = rnd() * 1040 - 195;
       }
       const dx = x - 800;
       const dy = y - (-180);
@@ -355,12 +354,12 @@
         ? 0.90 + rnd() * 0.42
         : plane === 1
           ? 0.46 + Math.pow(rnd(), 2.2) * 0.36
-          : 0.22 + Math.pow(rnd(), 2.8) * 0.24;
+          : 0.38 + Math.pow(rnd(), 2.8) * 0.19;
       const baseA = plane === 2
         ? 0.72 + rnd() * 0.22
         : plane === 1
           ? 0.30 + Math.pow(rnd(), 1.8) * 0.34
-          : 0.10 + Math.pow(rnd(), 2.1) * 0.20;
+          : 0.23 + Math.pow(rnd(), 2.1) * 0.30;
       const fadeOut = 44 + baseA * 30;
       const spd = plane === 2 ? 0.55 + rnd() * 1.15 : 0.45 + rnd() * 1.3;
       const ph = rnd() * Math.PI * 2;
@@ -481,7 +480,7 @@
       this._loadAssets();
       this._startLoop();
 
-      // Re-measure & reflow labels whenever stage resizes or webfonts finish loading
+      // Re-measure & reflow labels whenever stage or clipping frame resizes or webfonts finish loading
       if (this.stageEl && typeof ResizeObserver !== 'undefined') {
         this._resizeRaf = 0;
         this._ro = new ResizeObserver(() => {
@@ -489,6 +488,10 @@
           this._resizeRaf = requestAnimationFrame(() => this._solveAndPlaceOverlay());
         });
         this._ro.observe(this.stageEl);
+        const clipFrame = this.stageEl.closest('.lb-hero-frame');
+        if (clipFrame && clipFrame !== this.stageEl) {
+          this._ro.observe(clipFrame);
+        }
       }
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => this._solveAndPlaceOverlay());
@@ -567,17 +570,13 @@
     }
 
     _enterSummit() {
-      const wasPlaying = this.previewState === 'playing';
       this.previewPlaying = true;
       this.previewState = 'summit';
       this.previewScore = 100;
       this.previewProgress = 1;
       this.displayScore = 100;
-      if (wasPlaying) {
-        this.summitFlash = 1.0;
-        this.summitShake = 1.0;
-        try { if (navigator.vibrate) navigator.vibrate([22, 40, 50]); } catch {}
-      }
+      this.summitFlash = 0;
+      this.summitShake = 0;
       this._updateHudText(100);
       if (this.elSlogan) this.elSlogan.classList.add('visible');
       if (this.stageEl) this.stageEl.classList.add('is-summit-slogan');
@@ -615,7 +614,7 @@
     }
 
     _loadAssets() {
-      const ver = '20261210s';
+      const ver = '20261213b';
       const isCompact = (window.innerWidth || 1200) <= 820;
       const platePrefix = isCompact ? 'm_s' : 'full_s';
       const mwFile = isCompact ? 'm_milky_way.jpg' : 'milky_way_fractal_1600.png';
@@ -905,17 +904,42 @@
       const items = this.nodes;
       const n = items.length;
 
-      // Measure actual rendered stage size & mobile camera crop to keep 100% undistorted sub-pixel alignment!
+      // Measure actual rendered stage size & visible crop inside .lb-hero-frame
+      // (e.g. 16:9 cover stage centered inside 1440x900 crops left/right edges; ultrawide crops top/bottom)
       const cam = this._getCamera();
       const { vx, vw, stageW, stageH, isMobileCrop } = cam;
-      const vxMin = vx + 16;
-      const vxMax = vx + vw - 16;
+      const frameEl = this.stageEl ? this.stageEl.closest('.lb-hero-frame') : null;
+      const frameW = (frameEl && frameEl.clientWidth > 0) ? frameEl.clientWidth : stageW;
+      const frameH = (frameEl && frameEl.clientHeight > 0) ? frameEl.clientHeight : stageH;
+      const cropXPx = Math.max(0, (stageW - frameW) * 0.5);
+      const cropYPx = Math.max(0, (stageH - frameH) * 0.5);
       this.svgEl.setAttribute('viewBox', `${vx} 0 ${vw} ${H}`);
 
       const pxToX = vw / Math.max(240, stageW);
       const pxToY = H / Math.max(180, stageH);
+      const safeX = (isMobileCrop ? 14 : 22) * pxToX;
+      const vxMin = vx + cropXPx * pxToX + safeX;
+      const vxMax = vx + vw - cropXPx * pxToX - safeX;
+      const vyMin = cropYPx * pxToY;
+      const vyMax = H - cropYPx * pxToY;
 
       if (n > 0) {
+        const syncLabelSide = it => {
+          const el = it._lblEl;
+          if (!el) return;
+          const isLeft = it.side === 'left';
+          const isTop = it.rank === 1;
+          const wantCls = `db-ridge-lbl ${isLeft ? 'align-right' : 'align-left'}${isTop ? ' is-leader' : ''}`;
+          if (el.className !== wantCls) {
+            el.className = wantCls;
+            el.innerHTML = this._buildLabelInnerHtml(it, isLeft);
+          }
+          const wPx = el.offsetWidth > 10 ? el.offsetWidth : estLabelW(it.row.model, isTop) / pxToX;
+          const hPx = el.offsetHeight > 8 ? el.offsetHeight : (isTop ? 22 : 20);
+          it.lw = wPx * pxToX + 10;
+          it.lh = hPx * pxToY + 5;
+        };
+
         // 1. Measure TRUE rendered width & height of every label in logical camera units
         items.forEach((it, idx) => {
           const el = it._lblEl;
@@ -924,8 +948,8 @@
           it.lw = wPx * pxToX + 10;
           it.lh = hPx * pxToY + 5;
 
-          // Smart side assignment using TRUE measured width inside visible camera window [vxMin, vxMax]
-          const pad = isMobileCrop ? 24 : 38;
+          // Smart side assignment using TRUE measured width inside visible viewport window [vxMin, vxMax]
+          const pad = isMobileCrop ? 26 : 42;
           if (this.track === 'real') {
             it.side = 'left';
           } else if (isMobileCrop && this.track === 'sim') {
@@ -940,23 +964,16 @@
             else it.side = 'left';
           }
 
-          if (el) {
-            const isLeft = it.side === 'left';
-            const isTop = it.rank === 1;
-            const wantCls = `db-ridge-lbl ${isLeft ? 'align-right' : 'align-left'}${isTop ? ' is-leader' : ''}`;
-            if (el.className !== wantCls) {
-              el.className = wantCls;
-              el.innerHTML = this._buildLabelInnerHtml(it, isLeft);
-            }
-          }
+          syncLabelSide(it);
         });
 
         // 2. True-Altitude-Anchored + Hard-Viewport-Safe Rank-Monotonic Y Solver:
         // - Softly anchors #01 near its true score altitude (so 30% never looks like 80%)
-        // - HARD-GUARANTEES #01 >= hardTop (225) AND last model (GR00T) <= botLimit (838)
-        //   so NO model can EVER clip off the top or bottom on ANY screen size!
-        const hardTop = isMobileCrop ? 255 : 225;
-        const botLimit = isMobileCrop ? 842 : 852;
+        // - HARD-GUARANTEES all labels stay cleanly inside visible top/bottom (and above clock pill)
+        const hasClock = Boolean(frameEl && frameEl.querySelector('.lb-hero-clock-corner'));
+        const botReserve = hasClock ? (isMobileCrop ? 72 : 74) * pxToY : (isMobileCrop ? 58 : 48);
+        const hardTop = Math.max(isMobileCrop ? 255 : 225, vyMin + (isMobileCrop ? 120 : 140) * pxToY);
+        const botLimit = Math.min(isMobileCrop ? 842 : 852, vyMax - botReserve);
         const ly = items.map(it => Math.max(hardTop, Math.min(botLimit, it.by)));
 
         const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + (isMobileCrop ? 2 : 3);
@@ -964,38 +981,41 @@
           ? sameGap(a, b)
           : Math.max(15, (items[a].lh + items[b].lh) * 0.34);
 
-        for (let iter = 0; iter < 110; iter++) {
-          for (let i = 0; i < n; i++) {
-            ly[i] = ly[i] * 0.90 + items[i].by * 0.10;
-          }
-          for (let i = 0; i < n - 1; i++) {
-            const mg = globGap(i, i + 1);
-            if (ly[i + 1] - ly[i] < mg) {
-              const mid = 0.5 * (ly[i] + ly[i + 1]);
-              ly[i] = mid - 0.5 * mg;
-              ly[i + 1] = mid + 0.5 * mg;
+        const solveRelaxY = () => {
+          for (let i = 0; i < n; i++) ly[i] = Math.max(hardTop, Math.min(botLimit, items[i].by));
+          for (let iter = 0; iter < 110; iter++) {
+            for (let i = 0; i < n; i++) {
+              ly[i] = ly[i] * 0.90 + items[i].by * 0.10;
             }
-          }
-          for (const sideName of ['left', 'right']) {
-            const idxs = [];
-            for (let i = 0; i < n; i++) if (items[i].side === sideName) idxs.push(i);
-            for (let j = 0; j < idxs.length - 1; j++) {
-              const a = idxs[j];
-              const b = idxs[j + 1];
-              const sg = sameGap(a, b);
-              if (ly[b] - ly[a] < sg) {
-                const mid = 0.5 * (ly[a] + ly[b]);
-                ly[a] = mid - 0.5 * sg;
-                ly[b] = mid + 0.5 * sg;
+            for (let i = 0; i < n - 1; i++) {
+              const mg = globGap(i, i + 1);
+              if (ly[i + 1] - ly[i] < mg) {
+                const mid = 0.5 * (ly[i] + ly[i + 1]);
+                ly[i] = mid - 0.5 * mg;
+                ly[i + 1] = mid + 0.5 * mg;
               }
             }
+            for (const sideName of ['left', 'right']) {
+              const idxs = [];
+              for (let i = 0; i < n; i++) if (items[i].side === sideName) idxs.push(i);
+              for (let j = 0; j < idxs.length - 1; j++) {
+                const a = idxs[j];
+                const b = idxs[j + 1];
+                const sg = sameGap(a, b);
+                if (ly[b] - ly[a] < sg) {
+                  const mid = 0.5 * (ly[a] + ly[b]);
+                  ly[a] = mid - 0.5 * sg;
+                  ly[b] = mid + 0.5 * sg;
+                }
+              }
+            }
+            for (let i = 0; i < n; i++) {
+              ly[i] = Math.max(hardTop, Math.min(botLimit, ly[i]));
+            }
           }
-          for (let i = 0; i < n; i++) {
-            ly[i] = Math.max(hardTop, Math.min(botLimit, ly[i]));
-          }
-        }
+        };
 
-        // Helper: compute slope-hugging X with full-label-height ridge clearance inside camera [vxMin, vxMax]
+        // Helper: compute slope-hugging X with full-label-height ridge clearance inside visible [vxMin, vxMax]
         const xPad = isMobileCrop ? 22 : 36;
         const rPad = isMobileCrop ? 20 : 32;
         const assignX = () => {
@@ -1005,14 +1025,16 @@
             const rxMid = ridgeXAtY(this.track, it.ly);
             const rxTop = ridgeXAtY(this.track, it.ly - halfH);
             const rxBot = ridgeXAtY(this.track, it.ly + halfH);
+            const rxMin = Math.min(rxMid, rxTop, rxBot);
+            const rxMax = Math.max(rxMid, rxTop, rxBot);
+            const leftTarget = Math.min(it.bx - xPad, rxMin - rPad);
+            const rightTarget = Math.max(it.bx + xPad, rxMax + rPad);
+            it._leftFits = (leftTarget - it.lw) >= vxMin;
+            it._rightFits = (rightTarget + it.lw) <= vxMax;
             if (it.side === 'left') {
-              const rxGuard = Math.min(rxMid, rxTop, rxBot);
-              const targetX = Math.min(it.bx - xPad, rxGuard - rPad);
-              it.lx = Math.max(vxMin + it.lw, targetX);
+              it.lx = Math.max(vxMin + it.lw, Math.min(vxMax, leftTarget));
             } else {
-              const rxGuard = Math.max(rxMid, rxTop, rxBot);
-              const targetX = Math.max(it.bx + xPad, rxGuard + rPad);
-              it.lx = Math.min(vxMax - it.lw, targetX);
+              it.lx = Math.min(vxMax - it.lw, Math.max(vxMin, rightTarget));
             }
           });
         };
@@ -1050,8 +1072,32 @@
           }
         };
 
+        solveRelaxY();
         enforceVerticalHard(false);
         assignX();
+
+        // If vertical relaxation shifted a label so it no longer clears its side of the ridge inside [vxMin, vxMax],
+        // flip it cleanly to the opposite side (when that side fits) and re-solve once.
+        let flippedAny = false;
+        if (this.track !== 'real' && !(isMobileCrop && this.track === 'sim')) {
+          items.forEach(it => {
+            if (it.side === 'left' && !it._leftFits && it._rightFits) {
+              it.side = 'right';
+              syncLabelSide(it);
+              flippedAny = true;
+            } else if (it.side === 'right' && !it._rightFits && it._leftFits) {
+              it.side = 'left';
+              syncLabelSide(it);
+              flippedAny = true;
+            }
+          });
+        }
+        if (flippedAny) {
+          solveRelaxY();
+          enforceVerticalHard(false);
+          assignX();
+        }
+
         enforceVerticalHard(true);
         assignX();
 
@@ -1100,13 +1146,20 @@
         const endX = isLeft ? lx + 11 : lx - 11;
         const dy = Math.abs(it.ly - it.by);
         const dx = Math.abs(endX - it.bx);
-        const chamfer = Math.min(dx * 0.55, Math.max(12, dy * 0.65));
-        const ex = isLeft
-          ? Math.max(endX + 4, it.bx - chamfer)
-          : Math.min(endX - 4, it.bx + chamfer);
+        const canChamfer = isLeft ? (endX < it.bx - 6) : (endX > it.bx + 6);
+        let dPath;
+        if (canChamfer) {
+          const chamfer = Math.min(dx * 0.55, Math.max(12, dy * 0.65));
+          const ex = isLeft
+            ? Math.max(endX + 4, it.bx - chamfer)
+            : Math.min(endX - 4, it.bx + chamfer);
+          dPath = `M ${it.bx.toFixed(1)} ${it.by.toFixed(1)} L ${ex.toFixed(1)} ${it.ly.toFixed(1)} L ${endX.toFixed(1)} ${it.ly.toFixed(1)}`;
+        } else {
+          dPath = `M ${it.bx.toFixed(1)} ${it.by.toFixed(1)} L ${endX.toFixed(1)} ${it.ly.toFixed(1)}`;
+        }
         svgHtml += `
           <path class="db-leader-elbow" data-elbow-id="${it.row.id}"
-            d="M ${it.bx.toFixed(1)} ${it.by.toFixed(1)} L ${ex.toFixed(1)} ${it.ly.toFixed(1)} L ${endX.toFixed(1)} ${it.ly.toFixed(1)}"
+            d="${dPath}"
             fill="none" stroke="${col}" stroke-width="${isTop ? 1.15 : 0.78}" stroke-opacity="${(op * 0.78).toFixed(2)}"/>
         `;
       });
@@ -1298,7 +1351,7 @@
       ctx.restore();
     }
 
-    _drawBeacon(x, y, baseR, twinkle, pulsePhase, isGold, intensity) {
+    _drawBeacon(x, y, baseR, twinkle, pulsePhase, isGold, intensity, showPulseRing = true) {
       const ctx = this.ctx;
       const cx = x * SX;
       const cy = y * SY;
@@ -1324,16 +1377,18 @@
       ctx.arc(cx, cy, glowR, 0, Math.PI * 2);
       ctx.fill();
 
-      const ringT = pulsePhase % 1.0;
-      const ringR = r0 * (2.5 + ringT * 5.4);
-      const ringA = (1.0 - ringT) * (isGold ? 0.45 : 0.26) * intensity;
-      ctx.strokeStyle = isGold
-        ? `rgba(252,226,156,${ringA.toFixed(3)})`
-        : `rgba(246,226,178,${ringA.toFixed(3)})`;
-      ctx.lineWidth = (isGold ? 0.95 : 0.7) * SX;
-      ctx.beginPath();
-      ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
-      ctx.stroke();
+      if (showPulseRing) {
+        const ringT = pulsePhase % 1.0;
+        const ringR = r0 * (2.5 + ringT * 5.4);
+        const ringA = (1.0 - ringT) * (isGold ? 0.45 : 0.26) * intensity;
+        ctx.strokeStyle = isGold
+          ? `rgba(252,226,156,${ringA.toFixed(3)})`
+          : `rgba(246,226,178,${ringA.toFixed(3)})`;
+        ctx.lineWidth = (isGold ? 0.95 : 0.7) * SX;
+        ctx.beginPath();
+        ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
       const rayL = r0 * (3.6 + 3.4 * twinkle);
       const rayA = (0.50 + 0.44 * twinkle) * intensity;
@@ -1846,150 +1901,87 @@
         ctx.fillRect(0, 0, CW, CH);
       }
 
-      // 2. Banding-free GPU procedural sky + rotating fractal Milky Way + 460 orbiting stars, masked by sky_mask.png
-      //    Completely replaces JPEG-quantized sky pixels (eliminating all horizontal chroma stripes on OLED/mobile!)
-      if (this.skyMaskImg) {
-        const SKY_STAGES = [
-          { s: 0,   top: [2, 3, 7],     mid: [4, 7, 14],    low: [10, 15, 26],   glowA: 0.03 },
-          { s: 22,  top: [2, 4, 8],     mid: [6, 11, 21],   low: [16, 23, 38],   glowA: 0.12 },
-          { s: 44,  top: [3, 6, 12],    mid: [10, 17, 31],  low: [24, 33, 52],   glowA: 0.24 },
-          { s: 72,  top: [7, 20, 40],   mid: [22, 37, 63],  low: [64, 73, 92],   glowA: 0.62 },
-          { s: 100, top: [8, 27, 56],   mid: [29, 49, 82],  low: [86, 96, 118],  glowA: 0.90 }
-        ];
-        let sk0 = SKY_STAGES[0], sk1 = SKY_STAGES[SKY_STAGES.length - 1];
-        for (let i = 0; i < SKY_STAGES.length - 1; i++) {
-          if (s >= SKY_STAGES[i].s && s <= SKY_STAGES[i + 1].s) {
-            sk0 = SKY_STAGES[i];
-            sk1 = SKY_STAGES[i + 1];
-            break;
-          }
-        }
-        const sf = sk1.s === sk0.s ? 0 : (s - sk0.s) / (sk1.s - sk0.s);
-        const lerpRgb = (a, b, f) =>
-          `rgb(${Math.round(a[0] + (b[0] - a[0]) * f)},${Math.round(a[1] + (b[1] - a[1]) * f)},${Math.round(a[2] + (b[2] - a[2]) * f)})`;
-
+      // The plates share one continuous sky and mountain exposure. Composite
+      // only the astronomical light so the ridges retain their reflected light.
+      if (this.skyMaskImg && this.skyMode === 'stars') {
         const sctx = this.sctx;
         sctx.setTransform(1, 0, 0, 1, 0, 0);
         sctx.clearRect(0, 0, CW, CH);
         sctx.setTransform(SX, 0, 0, SY, 0, 0);
+        sctx.globalAlpha = 1;
         sctx.globalCompositeOperation = 'source-over';
-        sctx.globalAlpha = 1.0;
 
-        // 1. Deep Zenith -> Cool Alpine Horizon Aerial Perspective Gradient (creates true 3D atmospheric depth behind ridges)
-        const skyGrad = sctx.createLinearGradient(0, 0, 0, H * 0.82);
-        skyGrad.addColorStop(0.00, lerpRgb(sk0.top, sk1.top, sf));
-        skyGrad.addColorStop(0.36, lerpRgb(sk0.mid, sk1.mid, sf));
-        skyGrad.addColorStop(0.84, lerpRgb(sk0.low, sk1.low, sf));
-        skyGrad.addColorStop(1.00, lerpRgb(sk0.low, sk1.low, sf));
-        sctx.fillStyle = skyGrad;
-        sctx.fillRect(0, 0, W, H);
-
-        // 2. Cohesive Western Pre-Dawn Atmospheric Scattering (unifies the sunlit golden peak with the sky's light source!)
-        const glowA = sk0.glowA + (sk1.glowA - sk0.glowA) * sf;
-        if (glowA > 0.005) {
-          const sunGrad = sctx.createRadialGradient(-W * 0.04, H * 0.76, 12, W * 0.08, H * 0.68, W * 0.78);
-          sunGrad.addColorStop(0.00, `rgba(218, 162, 108, ${(glowA * 0.72).toFixed(3)})`);
-          sunGrad.addColorStop(0.30, `rgba(164, 122, 104, ${(glowA * 0.34).toFixed(3)})`);
-          sunGrad.addColorStop(0.62, `rgba(64, 82, 118, ${(glowA * 0.14).toFixed(3)})`);
-          sunGrad.addColorStop(1.00, 'rgba(8, 16, 34, 0)');
-          sctx.fillStyle = sunGrad;
-          sctx.fillRect(0, 0, W, H);
+        const rot = 0.14 * Math.sin(tSec * 0.012);
+        const mwVis = 0.13 + 0.87 * (1 - s / 100);
+        if (this.mwImg) {
+          sctx.save();
+          sctx.translate(this.POLE_X, this.POLE_Y);
+          sctx.rotate(rot);
+          sctx.translate(850 - this.POLE_X, 248 - this.POLE_Y);
+          sctx.rotate(-0.11);
+          sctx.scale(-1, 1);
+          sctx.globalAlpha = mwVis * 0.57;
+          sctx.drawImage(this.mwImg, -880, -636, 1760, 1272);
+          sctx.restore();
         }
 
-        // 3. Soft Distant Alpine Air-Glow Veil Behind the Mountain Shoulders (separates foreground granite from infinite space)
-        const mistA = 0.22 + 0.18 * Math.min(1, s / 60);
-        const mistGrad = sctx.createRadialGradient(W * 0.50, H * 0.76, W * 0.08, W * 0.50, H * 0.78, W * 0.64);
-        mistGrad.addColorStop(0.00, `rgba(34, 52, 82, ${(mistA * 0.55).toFixed(3)})`);
-        mistGrad.addColorStop(0.45, `rgba(20, 34, 58, ${(mistA * 0.30).toFixed(3)})`);
-        mistGrad.addColorStop(1.00, 'rgba(6, 10, 22, 0)');
-        sctx.fillStyle = mistGrad;
-        sctx.fillRect(0, 0, W, H);
+        sctx.save();
+        sctx.globalCompositeOperation = 'screen';
+        for (let i = 0; i < this.orbitStars.length; i++) {
+          const st = this.orbitStars[i];
+          const vis = Math.max(0, Math.min(1, (st.fadeOut + 22 - s) / 26));
+          if (vis <= 0.01) continue;
+          const aCur = st.ang + rot * (st.rotMul || 1.0);
+          const sx = this.POLE_X + Math.cos(aCur) * st.rad;
+          const sy = this.POLE_Y + Math.sin(aCur) * st.rad;
+          if (sx < -16 || sx > W + 16 || sy < -16 || sy > H * 0.72) continue;
 
-        // 4. 3-Depth-Plane Astronomical Sky (infinite deep cosmos + mid field + foreground hero stars + strong horizon extinction)
-        if (this.skyMode === 'stars') {
-          const mwVis = s <= 0 ? 1.0 : s >= 68 ? 0.0 : Math.pow(1.0 - s / 68.0, 1.35);
-          if (mwVis > 0.008) {
-            const rot = tSec * 0.0075;
-
-            // Ultra-subtle distant galactic haze (whisper-quiet atmospheric depth, never a pasted band)
-            sctx.save();
-            sctx.globalCompositeOperation = 'screen';
-            sctx.translate(this.POLE_X, this.POLE_Y);
-            sctx.rotate(rot * 0.88);
-            sctx.translate(-this.POLE_X, -this.POLE_Y);
-            sctx.translate(770, 250);
-            sctx.rotate(0.40);
-            sctx.scale(1.0, 0.30);
-            const mwOuter = sctx.createRadialGradient(0, 0, 30, 0, 0, 880);
-            mwOuter.addColorStop(0.0, `rgba(104, 134, 198, ${(mwVis * 0.085).toFixed(3)})`);
-            mwOuter.addColorStop(0.42, `rgba(64, 90, 152, ${(mwVis * 0.048).toFixed(3)})`);
-            mwOuter.addColorStop(0.78, `rgba(30, 48, 92, ${(mwVis * 0.018).toFixed(3)})`);
-            mwOuter.addColorStop(1.0, 'rgba(8, 14, 30, 0)');
-            sctx.fillStyle = mwOuter;
-            sctx.beginPath();
-            sctx.arc(0, 0, 880, 0, Math.PI * 2);
-            sctx.fill();
-            sctx.restore();
-
-            sctx.save();
-            sctx.globalCompositeOperation = 'screen';
-            for (let i = 0; i < this.orbitStars.length; i++) {
-              const st = this.orbitStars[i];
-              const vis = Math.max(0, Math.min(1, (st.fadeOut - s) / 22));
-              if (vis <= 0.01) continue;
-              const aCur = st.ang + rot * (st.rotMul || 1.0);
-              const sx = this.POLE_X + Math.cos(aCur) * st.rad;
-              const sy = this.POLE_Y + Math.sin(aCur) * st.rad;
-              if (sx < -16 || sx > W + 16 || sy < -16 || sy > H * 0.72) continue;
-
-              // Strong realistic alpine horizon mist extinction:
-              // crisp high up in deep dark zenith, smoothly dissolving into the misty lower air behind the ridges!
-              let hFade = 1.0;
-              if (sy > H * 0.34) {
-                const ht = Math.min(1, (sy - H * 0.34) / (H * 0.36));
-                hFade = Math.pow(1.0 - ht, 1.85);
-              }
-              if (hFade <= 0.02) continue;
-
-              const twAmt = st.plane === 2 ? 0.22 : st.plane === 1 ? 0.14 : 0.06;
-              const tw = (1.0 - twAmt) + twAmt * (0.65 * Math.sin(tSec * st.spd + st.ph) + 0.35 * Math.sin(tSec * st.spd * 1.73 + st.ph * 2.1));
-              const alpha = st.baseA * vis * tw * hFade * Math.min(1.0, mwVis * 1.15);
-              if (alpha <= 0.014) continue;
-
-              if (st.isHero) {
-                const haloR = st.size * 5.6;
-                const hg = sctx.createRadialGradient(sx, sy, 0, sx, sy, haloR);
-                hg.addColorStop(0.0, `rgba(${st.col},${(alpha * 0.32).toFixed(3)})`);
-                hg.addColorStop(0.42, `rgba(${st.col},${(alpha * 0.09).toFixed(3)})`);
-                hg.addColorStop(1.0, `rgba(${st.col},0)`);
-                sctx.fillStyle = hg;
-                sctx.beginPath();
-                sctx.arc(sx, sy, haloR, 0, Math.PI * 2);
-                sctx.fill();
-
-                if (st.isSpiked && alpha > 0.32) {
-                  const spLen = st.size * 4.6;
-                  sctx.strokeStyle = `rgba(${st.col},${(alpha * 0.22).toFixed(3)})`;
-                  sctx.lineWidth = 0.42;
-                  sctx.beginPath();
-                  sctx.moveTo(sx - spLen, sy);
-                  sctx.lineTo(sx + spLen, sy);
-                  sctx.moveTo(sx, sy - spLen);
-                  sctx.lineTo(sx, sy + spLen);
-                  sctx.stroke();
-                }
-              }
-
-              sctx.fillStyle = `rgba(${st.col},${Math.min(1, alpha).toFixed(3)})`;
-              sctx.beginPath();
-              sctx.arc(sx, sy, st.size, 0, Math.PI * 2);
-              sctx.fill();
-            }
-            sctx.restore();
+          // Strong realistic alpine horizon mist extinction:
+          // crisp high up in deep dark zenith, smoothly dissolving into the misty lower air behind the ridges!
+          let hFade = 1.0;
+          if (sy > H * 0.38) {
+            const ht = Math.min(1, (sy - H * 0.38) / (H * 0.34));
+            hFade = Math.pow(1.0 - ht, 1.60);
           }
-        }
+          if (hFade <= 0.02) continue;
 
-        // Mask the entire GPU sky + stars at native CW x CH for razor-sharp zero-halo ridge silhouette
+          const twAmt = st.plane === 2 ? 0.22 : st.plane === 1 ? 0.14 : 0.06;
+          const tw = (1.0 - twAmt) + twAmt * (0.65 * Math.sin(tSec * st.spd + st.ph) + 0.35 * Math.sin(tSec * st.spd * 1.73 + st.ph * 2.1));
+          const alpha = st.baseA * vis * tw * hFade * Math.min(1.0, mwVis * 2.0);
+          if (alpha <= 0.014) continue;
+
+          if (st.isHero) {
+            const haloR = st.size * 5.6;
+            const hg = sctx.createRadialGradient(sx, sy, 0, sx, sy, haloR);
+            hg.addColorStop(0.0, `rgba(${st.col},${(alpha * 0.32).toFixed(3)})`);
+            hg.addColorStop(0.42, `rgba(${st.col},${(alpha * 0.09).toFixed(3)})`);
+            hg.addColorStop(1.0, `rgba(${st.col},0)`);
+            sctx.fillStyle = hg;
+            sctx.beginPath();
+            sctx.arc(sx, sy, haloR, 0, Math.PI * 2);
+            sctx.fill();
+
+            if (st.isSpiked && alpha > 0.32) {
+              const spLen = st.size * 4.6;
+              sctx.strokeStyle = `rgba(${st.col},${(alpha * 0.22).toFixed(3)})`;
+              sctx.lineWidth = 0.42;
+              sctx.beginPath();
+              sctx.moveTo(sx - spLen, sy);
+              sctx.lineTo(sx + spLen, sy);
+              sctx.moveTo(sx, sy - spLen);
+              sctx.lineTo(sx, sy + spLen);
+              sctx.stroke();
+            }
+          }
+
+          sctx.fillStyle = `rgba(${st.col},${Math.min(1, alpha).toFixed(3)})`;
+          sctx.beginPath();
+          sctx.arc(sx, sy, st.size, 0, Math.PI * 2);
+          sctx.fill();
+        }
+        sctx.restore();
+
+        // Clip starlight to the sky; keep the original subpixel ridge alignment.
         sctx.save();
         sctx.setTransform(1, 0, 0, 1, 0, 0);
         sctx.globalCompositeOperation = 'destination-in';
@@ -1998,7 +1990,7 @@
         sctx.restore();
 
         ctx.save();
-        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalCompositeOperation = 'screen';
         ctx.drawImage(this.starCanvas, 0, 0, CW, CH);
         ctx.restore();
       }
@@ -2069,14 +2061,11 @@
       }
       this._drawSummitIgnition(dt);
 
-      // 8. Summit beacon (100 · FIRST LIGHT) shared by all 4 ridges!
+      // 8. Summit beacon (100 · FIRST LIGHT) shared by all 4 ridges — clean starlight core without shockwave/ripple rings
       const stw = 0.62 + 0.38 * Math.sin(tSec * 1.9 + 1.2);
       const nearSummit = s > 94;
-      this._drawVerticalPillar(APEX_X, APEX_Y, nearSummit ? 66 : 48, nearSummit ? 2.6 : 1.75, nearSummit ? 1.05 : 0.66);
-      if (s > 92) {
-        this._draw3DHorizontalRings(APEX_X, APEX_Y, 44, tSec, ((s - 92) / 8.0) * 0.95);
-      }
-      this._drawBeacon(APEX_X, APEX_Y, nearSummit ? 3.8 : 2.35, stw, tSec * 0.35 + 0.5, true, nearSummit ? 1.15 : 0.82);
+      this._drawVerticalPillar(APEX_X, APEX_Y, nearSummit ? 60 : 48, nearSummit ? 2.2 : 1.75, nearSummit ? 0.95 : 0.66);
+      this._drawBeacon(APEX_X, APEX_Y, nearSummit ? 3.4 : 2.35, stw, tSec * 0.35 + 0.5, true, nearSummit ? 1.08 : 0.82, false);
 
       if (didShake) {
         ctx.restore();
@@ -2097,14 +2086,45 @@
 
     _startLoop() {
       if (new URLSearchParams(window.location.search).get('static') === '1') return;
+      this._loopVisible = true;
       let lastTs = performance.now();
       const tick = ts => {
+        this._rafId = 0;
+        if (!this._loopVisible || document.hidden) return;
         const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
         lastTs = ts;
         this._drawFrame(ts * 0.001, dt);
         this._rafId = requestAnimationFrame(tick);
       };
-      this._rafId = requestAnimationFrame(tick);
+      const resume = () => {
+        if (!this._loopVisible || document.hidden || this._rafId) return;
+        lastTs = performance.now();
+        this._rafId = requestAnimationFrame(tick);
+      };
+      const pause = () => {
+        if (this._rafId) {
+          cancelAnimationFrame(this._rafId);
+          this._rafId = 0;
+        }
+      };
+
+      // Pause the 2560x1440 60fps canvas loop whenever the mountain stage is off-screen
+      // so the homepage hero video and other sections keep 100% GPU/CPU headroom!
+      if (this.stageEl && typeof IntersectionObserver !== 'undefined') {
+        this._visObs = new IntersectionObserver(entries => {
+          const vis = entries.some(e => e.isIntersecting);
+          this._loopVisible = vis;
+          if (vis) resume();
+          else pause();
+        }, { rootMargin: '240px 0px' });
+        this._visObs.observe(this.stageEl);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause();
+        else resume();
+      });
+
+      resume();
     }
   }
 

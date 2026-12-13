@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261210e" />
+  <link rel="stylesheet" href="../styles.css?v=20261213-bot-align" />
   <style>
     /* ========================================================================
        APPLE ML-HALO / PHANES-STYLE FULL-BLEED BLACK HERO -> SCROLL-SHRINK CARD
@@ -36,87 +36,6 @@
     }
     #lb-cosmos-canvas {
       display: none !important;
-    }
-
-    /* Dual dark/light brand logo toggle inside fixed navbar */
-    .brand-logo-light { display: none !important; }
-    .brand-logo-dark { display: block; }
-    body.lb-scroll-light .site-header .brand-logo-dark { display: none !important; }
-    body.lb-scroll-light .site-header .brand-logo-light { display: block !important; }
-
-    /* Fixed Navbar: matches Home geometry (1660x96 -> 1280x74 pill on scroll),
-       overlays the full-bleed obsidian hero cleanly at y=0 and flips to Home's
-       frosted white floating pill once the black hero starts shrinking */
-    body.lb-daybreak-page .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 120;
-      background: transparent;
-      border-bottom: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      transition: padding 0.25s ease;
-    }
-    body.lb-daybreak-page .site-header:not(.scrolled) .nav-bar {
-      background: transparent;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    }
-    body.lb-daybreak-page .site-header.scrolled .nav-bar {
-      background: rgba(16, 16, 20, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
-      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-    }
-    body.lb-daybreak-page .nav-link {
-      color: rgba(241, 245, 249, 0.76);
-      transition: color 0.22s ease;
-    }
-    body.lb-daybreak-page .nav-link:hover,
-    body.lb-daybreak-page .nav-link.active {
-      color: #ffffff;
-    }
-    body.lb-daybreak-page .mobile-menu-btn {
-      color: #f8fafc;
-    }
-
-    /* Scrolled Light Navbar (exact Home white floating pill) */
-    body.lb-daybreak-page.lb-scroll-light .site-header:not(.scrolled) .nav-bar {
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid #eef2f6;
-    }
-    body.lb-daybreak-page.lb-scroll-light .site-header.scrolled .nav-bar {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-    }
-    body.lb-daybreak-page.lb-scroll-light .nav-link {
-      color: #475569;
-    }
-    body.lb-daybreak-page.lb-scroll-light .nav-link:hover,
-    body.lb-daybreak-page.lb-scroll-light .nav-link.active {
-      color: #0f172a;
-    }
-    body.lb-daybreak-page.lb-scroll-light .nav-link.active::after {
-      background: var(--accent, #2563eb);
-    }
-    body.lb-daybreak-page.lb-scroll-light .mobile-menu-btn {
-      color: #0f172a;
-    }
-    body.lb-daybreak-page .mobile-drawer {
-      position: fixed;
-      top: 76px;
-      left: 0;
-      right: 0;
-      z-index: 115;
-    }
-    body.lb-daybreak-page.lb-scroll-light .mobile-drawer {
-      background: rgba(255, 255, 255, 0.97);
-      border-bottom-color: rgba(15, 23, 42, 0.10);
-    }
-    body.lb-daybreak-page.lb-scroll-light .mobile-drawer a {
-      color: #0f172a;
     }
 
     /* ========================================================================
@@ -139,34 +58,13 @@
       transform-origin: center bottom;
       position: relative;
     }
-    /* Subtle top & bottom cinema vignettes so navbar + bottom HUD stay razor-sharp */
-    .lb-hero-frame::before,
-    .lb-hero-frame::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      pointer-events: none;
-      z-index: 12;
-    }
-    .lb-hero-frame::before {
-      top: 0;
-      height: 150px;
-      background: linear-gradient(180deg, rgba(6, 8, 14, 0.72) 0%, rgba(6, 8, 14, 0.24) 58%, rgba(6, 8, 14, 0) 100%);
-    }
-    .lb-hero-frame::after {
-      bottom: 0;
-      height: 110px;
-      background: linear-gradient(0deg, rgba(6, 8, 14, 0.68) 0%, rgba(6, 8, 14, 0) 100%);
-    }
-
     /* Exact 16:9 cover framing: NEVER stretches or squashes the 2560x1440 canvas (1:1 crisp pixels!) */
     body.lb-daybreak-page .lb-hero-frame #dawn-mountain-card {
       position: absolute;
       left: 50%;
       top: 50%;
       width: max(100%, calc(100svh * 16 / 9));
-      height: max(100svh, calc(100vw * 9 / 16));
+      height: max(100%, calc(100vw * 9 / 16));
       transform: translate(-50%, -50%);
       background: #06080f;
       border: none;
@@ -186,137 +84,31 @@
       border-radius: 0;
     }
 
+    .lb-hero-frame {
+      --lb-control-inset: clamp(12px, 2.6vw, 28px);
+      --lb-hero-controls-top: calc(var(--nav-height) + var(--lb-control-inset));
+      --lb-canvas-crop-top: max(0px, (100vw * 9 / 16 - max(100svh, 620px)) / 2);
+    }
+
+    .lb-hero-frame .lb-hero-track-controls {
+      left: var(--lb-control-inset);
+      max-width: calc(100% - 2 * var(--lb-control-inset));
+    }
+
     /* Re-align daybreak-2d.js built-in HUD to stay pinned cleanly inside the visible viewport */
     body.lb-daybreak-page .lb-hero-frame .db-hud {
       z-index: 22;
     }
-    body.lb-daybreak-page .lb-hero-frame .db-masthead {
-      top: calc(112px + max(0px, (100vw * 9 / 16 - 100svh) / 2));
-      left: calc(3.2vw + max(0px, (100svh * 16 / 9 - 100vw) / 2));
-      z-index: 22;
+    .lb-hero-frame .db-masthead {
+      display: none;
     }
     body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
-      top: calc(112px + max(0px, (100vw * 9 / 16 - 100svh) / 2));
-      right: calc(3.2vw + max(0px, (100svh * 16 / 9 - 100vw) / 2));
+      top: calc(var(--lb-hero-controls-top) + var(--lb-canvas-crop-top));
+      right: calc(var(--lb-control-inset) + max(0px, (100svh * 16 / 9 - 100vw) / 2));
       z-index: 22;
     }
     body.lb-daybreak-page .lb-hero-frame .db-summit-slogan {
       top: 20%;
-    }
-
-    /* Centered Floating Frosted-Glass Control Pill Bar (aligned at top: 112px with MAIN & Live SOTA) */
-    .lb-hero-floating-bar {
-      position: absolute;
-      top: 112px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 24;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 5px 8px;
-      border-radius: 9999px;
-      background: rgba(9, 11, 18, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      max-width: calc(100vw - 320px);
-    }
-    .lb-hero-bar-sep {
-      width: 1px;
-      height: 18px;
-      background: rgba(255, 255, 255, 0.16);
-      flex-shrink: 0;
-    }
-    .lb-hero-floating-bar .track-tabs {
-      display: inline-flex;
-      gap: 4px;
-      margin: 0;
-    }
-    body.lb-daybreak-page .lb-hero-floating-bar .track-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: rgba(226, 232, 240, 0.80);
-      padding: 5px 13px;
-      font-size: 12.5px;
-      backdrop-filter: none;
-    }
-    body.lb-daybreak-page .lb-hero-floating-bar .track-tab:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: transparent;
-    }
-    body.lb-daybreak-page .lb-hero-floating-bar .track-tab.active {
-      background: rgba(246, 206, 128, 0.18);
-      border-color: rgba(246, 206, 128, 0.56);
-      color: #fde6a8;
-    }
-    body.lb-daybreak-page .lb-hero-floating-bar .lb-seg {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.12);
-      backdrop-filter: none;
-    }
-    body.lb-daybreak-page .lb-hero-floating-bar .lb-seg button {
-      color: rgba(226, 232, 240, 0.80);
-      font-size: 12px;
-      padding: 4px 10px;
-    }
-    body.lb-daybreak-page .lb-hero-floating-bar .lb-seg button.active {
-      background: rgba(246, 206, 128, 0.18);
-      border-color: rgba(246, 206, 128, 0.52);
-      color: #fde6a8;
-    }
-
-    /* Bottom-Left Observatory Telemetry Clock (cleanly balanced with Bottom-Center scroll cue) */
-    .lb-hero-clock-corner {
-      position: absolute;
-      left: 3.2%;
-      bottom: 24px;
-      z-index: 22;
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 13px;
-      border-radius: 9999px;
-      background: rgba(9, 11, 18, 0.46);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    .lb-hero-clock-corner .lb-live-clock {
-      color: rgba(226, 232, 240, 0.86);
-      font-size: 11.5px;
-    }
-
-    /* Bottom-Center Scroll Cue */
-    .lb-hero-scroll-cue {
-      position: absolute;
-      left: 50%;
-      bottom: 26px;
-      transform: translateX(-50%);
-      z-index: 22;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(241, 245, 249, 0.72);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .lb-hero-scroll-cue:hover {
-      color: #fde6a8;
-    }
-    .lb-hero-scroll-arrow {
-      display: inline-block;
-      animation: lbCueBob 2.2s ease-in-out infinite;
-    }
-    @keyframes lbCueBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(3px); }
     }
 
     /* ========================================================================
@@ -341,8 +133,41 @@
       z-index: 2;
     }
 
+    /* Match the homepage content width and keep the outline in the left gutter when it fits. */
+    .lb-white-section .lb-page-layout {
+      width: min(82vw, 1080px);
+      margin-inline: auto;
+    }
+    @media (max-width: 900px) {
+      .lb-white-section .lb-wide-container {
+        padding-inline: 14px;
+      }
+      .lb-white-section .lb-page-layout {
+        width: 100%;
+      }
+    }
+    @media (min-width: 1500px) {
+      .lb-white-section .lb-page-layout {
+        width: 100%;
+        grid-template-columns: minmax(164px, 1fr) 1080px minmax(164px, 1fr);
+        column-gap: clamp(16px, 1.4vw, 24px);
+      }
+      .lb-white-section .lb-toc {
+        width: min(100%, 176px);
+        justify-self: end;
+      }
+    }
+
+    @media (min-width: 981px) {
+      .site-footer .lb-wide-container {
+        display: grid;
+        grid-template-columns: minmax(164px, 1fr) minmax(0, 1240px) minmax(164px, 1fr);
+        column-gap: clamp(16px, 1.4vw, 24px);
+      }
+      .site-footer .footer-content { grid-column: 2; }
+    }
+
     /* Light Sticky Left TOC (matches Docs & Home cobalt-blue accent) */
-    body.lb-daybreak-page .lb-toc-title { color: #94a3b8; }
     body.lb-daybreak-page .lb-toc-nav { border-left-color: #e2e8f0; }
     body.lb-daybreak-page .lb-toc-link { color: #64748b; }
     body.lb-daybreak-page .lb-toc-link:hover { color: #0f172a; }
@@ -478,6 +303,24 @@
       color: #0f172a;
       border-color: #cbd5e1;
     }
+    body.lb-daybreak-page #lb-multi-root .lb-select {
+      appearance: none;
+      min-height: 32px;
+      padding: 4px 32px 4px 14px;
+      line-height: 1.25;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5' fill='none' stroke='%23475569' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-position: right 12px center;
+      background-repeat: no-repeat;
+      background-size: 12px 12px;
+    }
+    @media (forced-colors: active) {
+      body.lb-daybreak-page #lb-multi-root .lb-select {
+        appearance: auto;
+        background-image: none;
+        padding-right: 14px;
+      }
+    }
     body.lb-daybreak-page #lb-multi-root .lb-search:focus,
     body.lb-daybreak-page #lb-multi-root .lb-select:focus {
       border-color: #2563eb;
@@ -549,31 +392,6 @@
       background: #f5f3ff; color: #6d28d9; border: 1px solid #ede9fe;
     }
 
-    /* Unified Home Light 3-Column Footer */
-    body.lb-daybreak-page .site-footer {
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      padding: 38px 0 44px;
-      color: #475569;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    body.lb-daybreak-page .site-footer .footer-grid {
-      border-bottom: 1px solid #eef2f6;
-    }
-    body.lb-daybreak-page .site-footer .footer-col h4 {
-      color: #2563eb;
-    }
-    body.lb-daybreak-page .site-footer .footer-col a {
-      color: #475569;
-    }
-    body.lb-daybreak-page .site-footer .footer-col a:hover {
-      color: #0f172a;
-    }
-    body.lb-daybreak-page .site-footer .footer-bottom {
-      color: #64748b;
-    }
-
     /* Back-to-top contrast */
     body.lb-daybreak-page .back-to-top {
       background: #ffffff;
@@ -583,19 +401,6 @@
     }
 
     /* Mobile & tablet responsive fullscreen hero framing */
-    @media (max-width: 1100px) {
-      .lb-hero-floating-bar {
-        top: 102px;
-        max-width: calc(100vw - 24px);
-        flex-wrap: wrap;
-        justify-content: center;
-        border-radius: 18px;
-      }
-      body.lb-daybreak-page .lb-hero-frame .db-masthead,
-      body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
-        top: 162px;
-      }
-    }
     @media (max-width: 980px) {
       .lb-hero-frame {
         height: 82svh;
@@ -609,13 +414,9 @@
         height: 100%;
         transform: none;
       }
-      body.lb-daybreak-page .lb-hero-frame .db-masthead {
-        top: 162px;
-        left: 3.2%;
-      }
       body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
-        top: 162px;
-        right: 3.2%;
+        top: var(--lb-hero-controls-top);
+        right: var(--lb-control-inset);
       }
       body.lb-daybreak-page .lb-toc-link {
         background: #f8fafc;
@@ -628,40 +429,28 @@
         color: #1d4ed8;
       }
     }
+    @media (max-width: 460px) {
+      .lb-hero-frame .lb-hero-track-controls .track-tab {
+        padding-inline: clamp(4px, 5vw - 12px, 6px);
+      }
+      body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
+        flex-direction: column;
+      }
+      .lb-hero-frame .db-dock-btn {
+        padding-inline: 7px;
+      }
+      .lb-hero-frame .db-dock-sep {
+        display: none;
+      }
+    }
     @media (max-width: 700px) {
       .lb-hero-frame {
         height: 86svh;
         min-height: 480px;
       }
-      .lb-hero-floating-bar {
-        top: 84px;
-        padding: 4px 6px;
-        gap: 6px;
-      }
-      .lb-hero-bar-sep { display: none; }
-      body.lb-daybreak-page .lb-hero-frame .db-masthead,
-      body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
-        top: 152px;
-      }
-      .lb-hero-clock-corner {
-        left: 50%;
-        bottom: 52px;
-        transform: translateX(-50%);
-        padding: 4px 10px;
-      }
-      .lb-hero-clock-corner .lb-live-clock {
-        font-size: 10.5px;
-      }
-      .lb-hero-scroll-cue {
-        bottom: 18px;
-        font-size: 10.5px;
-      }
       .lb-white-section {
         padding: 32px 0 56px;
       }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .lb-hero-scroll-arrow { animation: none; }
     }
   </style>
 </head>
@@ -669,43 +458,29 @@
   <canvas id="lb-cosmos-canvas" aria-hidden="true"></canvas>
 
   <!-- Unified Home Navbar (Dark over full-bleed black hero -> Home white pill on scroll) -->
-  <header class="site-header" id="site-header">
+  <header class="site-header site-header--dark site-header--overlay" id="site-header">
     <nav class="nav-bar" aria-label="Site">
       <a class="brand-logo" href="../" aria-label="HumanoidDojo Home">
-        <video class="brand-logo-video brand-logo-dark" autoplay loop muted playsinline poster="../assets/logo-dark.png">
+        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/nav-logo-dark.png">
           <source src="../assets/HumanoidDojo-dark.webm" type="video/webm" />
-          <img src="../assets/logo-dark.png" alt="HumanoidDojo" class="brand-logo-video" />
-        </video>
-        <video class="brand-logo-video brand-logo-light" autoplay loop muted playsinline poster="../assets/logo-light.png">
-          <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-          <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+          <img src="../assets/nav-logo-dark.png" alt="HumanoidDojo" class="brand-logo-video" />
         </video>
       </a>
-
       <div class="nav-center">
         <a class="nav-link" href="../">Home</a>
         <a class="nav-link" href="../docs/">Docs</a>
-        <a class="nav-link active" href="./">Leaderboard</a>
+        <a class="nav-link active" aria-current="page" href="./">Leaderboard</a>
         <a class="nav-link" href="../evaluation/">Evaluation</a>
       </div>
-
-      <div class="nav-right">
-        <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">Code</a>
-        <a class="nav-link" href="../community/">Community</a>
-      </div>
-
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">☰</button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-controls="mobile-drawer" aria-expanded="false" type="button">☰</button>
+    </nav>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile site navigation">
+      <a class="nav-link" href="../">Home</a>
+      <a class="nav-link" href="../docs/">Docs</a>
+      <a class="nav-link active" aria-current="page" href="./">Leaderboard</a>
+      <a class="nav-link" href="../evaluation/">Evaluation</a>
     </nav>
   </header>
-
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a href="../">Home</a>
-    <a href="../docs/">Docs</a>
-    <a href="./">Leaderboard</a>
-    <a href="../evaluation/">Evaluation</a>
-    <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">Code ↗</a>
-    <a href="../community/">Community</a>
-  </div>
 
   <main>
     <!-- 01. Full-Bleed 100% Viewport Mountain Hero -> Shrinks smoothly into rounded card on scroll -->
@@ -720,22 +495,23 @@
           </div>
         </div>
 
-        <!-- Centered Floating Frosted Control Pill Bar -->
-        <div class="lb-hero-floating-bar" aria-label="Frontier track and metric selector">
-          <div class="track-tabs" role="tablist">
+        <!-- Track and hand controls -->
+        <div class="lb-hero-track-controls">
+          <div class="track-tabs lb-hero-control" role="tablist" aria-label="Frontier track">
             <button class="track-tab active" data-track="sim" role="tab" aria-selected="true" type="button">Main</button>
             <button class="track-tab" data-track="dex" role="tab" aria-selected="false" type="button">Dex</button>
             <button class="track-tab" data-track="tac" role="tab" aria-selected="false" type="button">Tac</button>
             <button class="track-tab" data-track="real" role="tab" aria-selected="false" type="button">Real</button>
           </div>
-          <span class="lb-hero-bar-sep" aria-hidden="true"></span>
-          <div class="lb-seg" id="frontier-tac-hand" aria-label="Tac hand embodiment" hidden>
-            <button class="active" data-frontier-hand="dex3" type="button">Dex3-1</button>
-            <button data-frontier-hand="wuji" type="button">Wuji Hand</button>
-          </div>
-          <div class="lb-seg" aria-label="Frontier visualization metric">
-            <button class="active" data-rankby="sr" type="button">SR (%)</button>
-            <button data-rankby="score" type="button">Score (PS)</button>
+          <div class="lb-hero-control-row">
+            <div class="lb-seg lb-hero-control" id="frontier-tac-hand" role="group" aria-label="Tac hand embodiment" hidden>
+              <button class="active" data-frontier-hand="dex3" type="button">Dex3-1</button>
+              <button data-frontier-hand="wuji" type="button">Wuji Hand</button>
+            </div>
+            <div class="lb-seg lb-hero-control" role="group" aria-label="Frontier visualization metric">
+              <button class="active" data-rankby="sr" type="button">SR (%)</button>
+              <button data-rankby="score" type="button">Score (PS)</button>
+            </div>
           </div>
         </div>
 
@@ -761,9 +537,8 @@
         <div class="lb-page-layout" style="margin-top:0;">
           <aside class="lb-toc" aria-label="On this page">
             <div class="lb-toc-inner">
-              <div class="lb-toc-title">ON THIS PAGE</div>
               <nav class="lb-toc-nav" id="lb-toc-nav">
-                <a class="lb-toc-link active" href="#frontier" data-toc-id="frontier"><span class="toc-num">01</span><span>Before Daybreak</span></a>
+                <a class="lb-toc-link active" href="#frontier" data-toc-id="frontier" aria-current="location"><span class="toc-num">01</span><span>Before Daybreak</span></a>
                 <a class="lb-toc-link" href="#protocol" data-toc-id="protocol"><span class="toc-num">02</span><span>Evaluation Protocol</span></a>
                 <a class="lb-toc-link" href="#lb-news" data-toc-id="lb-news"><span class="toc-num">03</span><span>News</span></a>
                 <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">04</span><span>HumanoidDojo-Main</span></a>
@@ -804,47 +579,54 @@
     </section>
   </main>
 
+  <div class="footer-tools">
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
+    <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 4 leaderboards ✨"></dojo-bot>
+  </div>
+
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand-logo" href="../" aria-label="HumanoidDojo">
-            <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
-              <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-              <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-            </video>
-          </a>
+    <div class="container lb-wide-container">
+      <div class="footer-content">
+        <div class="footer-grid">
+          <div>
+            <a class="brand-logo" href="../" aria-label="HumanoidDojo">
+              <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+                <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
+                <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+              </video>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="../">Home</a></li>
+              <li><a href="../docs/">Docs</a></li>
+              <li><a href="../evaluation/">Evaluation</a></li>
+              <li><a href="./protocol/">Protocol</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Leaderboard</h4>
+            <ul>
+              <li><a href="./#main">HumanoidDojo-Main</a></li>
+              <li><a href="./#dex">HumanoidDojo-Dex</a></li>
+              <li><a href="./#tac">HumanoidDojo-Tac</a></li>
+              <li><a href="./#real">HumanoidDojo-Real</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv)</a></li>
+              <li><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Hugging Face</a></li>
+              <li><a href="../#community">Community</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-col">
-          <h4>Pages</h4>
-          <ul>
-            <li><a href="../">Home</a></li>
-            <li><a href="../docs/">Docs</a></li>
-            <li><a href="../evaluation/">Evaluation</a></li>
-            <li><a href="./protocol/">Protocol</a></li>
-          </ul>
+        <div class="footer-bottom">
+          <span>© 2026 HumanoidDojo</span>
         </div>
-        <div class="footer-col">
-          <h4>Leaderboard</h4>
-          <ul>
-            <li><a href="./#main">HumanoidDojo-Main</a></li>
-            <li><a href="./#dex">HumanoidDojo-Dex</a></li>
-            <li><a href="./#tac">HumanoidDojo-Tac</a></li>
-            <li><a href="./#real">HumanoidDojo-Real</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <ul>
-            <li><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv)</a></li>
-            <li><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Hugging Face</a></li>
-            <li><a href="../community/">Community</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 HumanoidDojo</span>
       </div>
     </div>
   </footer>
@@ -868,18 +650,15 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
-  <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 4 leaderboards ✨"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
   <script src="../dojo-bot.js?v=20261209a"></script>
-  <script src="../data.js?v=20261209o"></script>
-  <script src="../daybreak-2d.js?v=20261210t"></script>
-  <script src="../app.js?v=20261210f"></script>
+  <script src="../data.js?v=20261213v2"></script>
+  <script src="../daybreak-2d.js?v=20261213e"></script>
+  <script src="../app.js?v=20261213v3"></script>
   <script src="../scroll-fx.js?v=20261209a"></script>
   <script>
     (function () {
-      const body = document.body;
       const stage = document.getElementById('frontier');
       const frame = document.getElementById('lb-hero-frame');
       const cue = document.getElementById('lb-hero-scroll-cue');
@@ -918,9 +697,6 @@
           cue.style.pointerEvents = p > 0.3 ? 'none' : 'auto';
         }
 
-        // Flip fixed navbar to Home's light white pill once hero shrinks away from the top
-        const heroBottom = stage ? stage.getBoundingClientRect().bottom : (vh - sy);
-        body.classList.toggle('lb-scroll-light', e > 0.32 || heroBottom < 120);
       }
 
       function scheduleUpdate() {
@@ -936,5 +712,6 @@
       updateHeroShrink();
     })();
   </script>
+  <script src="../navigation.js?v=20261212"></script>
 </body>
 </html>

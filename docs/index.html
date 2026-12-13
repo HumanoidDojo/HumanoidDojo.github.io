@@ -21,17 +21,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261210e" />
+  <link rel="stylesheet" href="../styles.css?v=20261213-bot-align" />
   <style>
-    .docs-shell {
+    .docs-shell,
+    .site-footer .container {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 28px 24px 72px;
+      padding-inline: 24px;
       display: grid;
-      grid-template-columns: 232px minmax(0, 1fr) 184px;
+      grid-template-columns: 232px [content] minmax(0, 1fr) 184px;
       gap: 28px;
       align-items: start;
     }
+    .docs-shell { padding-block: 28px 72px; }
+    .site-footer .footer-content { grid-column: content; }
     /* Left Sidebar */
     .docs-sidebar {
       position: sticky;
@@ -227,8 +230,9 @@
       font-size: 12.5px;
       padding: 4px 8px;
     }
-    .docs-shell.is-home {
-      grid-template-columns: 232px minmax(0, 1fr);
+    .docs-shell.is-home,
+    .docs-shell.is-home ~ .site-footer .container {
+      grid-template-columns: 232px [content] minmax(0, 1fr);
     }
     .docs-shell.is-home .docs-otp,
     .docs-shell.is-home .docs-mobile-otp {
@@ -833,8 +837,9 @@
       color: var(--soft);
     }
     @media (max-width: 1140px) {
-      .docs-shell {
-        grid-template-columns: 252px minmax(0, 1fr);
+      .docs-shell,
+      .site-footer .container {
+        grid-template-columns: 252px [content] minmax(0, 1fr);
       }
       .docs-otp {
         display: none;
@@ -845,11 +850,13 @@
     }
     @media (max-width: 860px) {
       .docs-shell,
-      .docs-shell.is-home {
-        grid-template-columns: 1fr;
+      .docs-shell.is-home,
+      .site-footer .container,
+      .docs-shell.is-home ~ .site-footer .container {
+        grid-template-columns: [content] minmax(0, 1fr);
         gap: 18px;
-        padding-top: 18px;
       }
+      .docs-shell { padding-top: 18px; }
       .docs-sidebar {
         position: static;
         max-height: none;
@@ -864,10 +871,6 @@
         grid-column: auto;
         text-align: left;
       }
-    }
-
-    .site-footer {
-      padding: 38px 0 44px;
     }
 
     /* Clean inline code: softer pill, never breaks mid-token across lines */
@@ -1359,36 +1362,26 @@
   <header class="site-header" id="site-header">
     <nav class="nav-bar" aria-label="Site">
       <a class="brand-logo" href="../#hero" aria-label="HumanoidDojo Home">
-        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/nav-logo-light.png">
           <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-          <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+          <img src="../assets/nav-logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
         </video>
       </a>
-
       <div class="nav-center">
         <a class="nav-link" href="../#hero">Home</a>
-        <a class="nav-link active" href="./">Docs</a>
+        <a class="nav-link active" aria-current="page" href="./">Docs</a>
         <a class="nav-link" href="../leaderboard/">Leaderboard</a>
         <a class="nav-link" href="../evaluation/">Evaluation</a>
       </div>
-
-      <div class="nav-right">
-        <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">Code</a>
-        <a class="nav-link" href="../community/">Community</a>
-      </div>
-
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">☰</button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-controls="mobile-drawer" aria-expanded="false" type="button">☰</button>
+    </nav>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile site navigation">
+      <a class="nav-link" href="../#hero">Home</a>
+      <a class="nav-link active" aria-current="page" href="./">Docs</a>
+      <a class="nav-link" href="../leaderboard/">Leaderboard</a>
+      <a class="nav-link" href="../evaluation/">Evaluation</a>
     </nav>
   </header>
-
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a class="nav-link" href="../#hero">Home</a>
-    <a class="nav-link active" href="./">Docs</a>
-    <a class="nav-link" href="../leaderboard/">Leaderboard</a>
-    <a class="nav-link" href="../evaluation/">Evaluation</a>
-    <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">Code ↗</a>
-    <a class="nav-link" href="../community/">Community</a>
-  </div>
 
   <main class="docs-shell">
     <!-- ==================== LEFT SIDEBAR ==================== -->
@@ -2664,63 +2657,52 @@ python3 tools/score.py --suite main \
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand-logo" href="../" aria-label="HumanoidDojo">
-            <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
-              <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-              <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-            </video>
-          </a>
+      <div class="footer-content">
+        <div class="footer-grid">
+          <div>
+            <a class="brand-logo" href="../" aria-label="HumanoidDojo">
+              <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+                <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
+                <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+              </video>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="../">Home</a></li>
+              <li><a href="./">Docs</a></li>
+              <li><a href="../evaluation/">Evaluation</a></li>
+              <li><a href="../leaderboard/protocol/">Protocol</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Leaderboard</h4>
+            <ul>
+              <li><a href="../leaderboard/#main">HumanoidDojo-Main</a></li>
+              <li><a href="../leaderboard/#dex">HumanoidDojo-Dex</a></li>
+              <li><a href="../leaderboard/#tac">HumanoidDojo-Tac</a></li>
+              <li><a href="../leaderboard/#real">HumanoidDojo-Real</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv)</a></li>
+              <li><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Hugging Face</a></li>
+              <li><a href="../#community">Community</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-col">
-          <h4>Pages</h4>
-          <ul>
-            <li><a href="../">Home</a></li>
-            <li><a href="./">Docs</a></li>
-            <li><a href="../evaluation/">Evaluation</a></li>
-            <li><a href="../leaderboard/protocol/">Protocol</a></li>
-          </ul>
+        <div class="footer-bottom">
+          <span>© 2026 HumanoidDojo</span>
         </div>
-        <div class="footer-col">
-          <h4>Leaderboard</h4>
-          <ul>
-            <li><a href="../leaderboard/#main">HumanoidDojo-Main</a></li>
-            <li><a href="../leaderboard/#dex">HumanoidDojo-Dex</a></li>
-            <li><a href="../leaderboard/#tac">HumanoidDojo-Tac</a></li>
-            <li><a href="../leaderboard/#real">HumanoidDojo-Real</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <ul>
-            <li><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv)</a></li>
-            <li><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Hugging Face</a></li>
-            <li><a href="../community/">Community</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 HumanoidDojo</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // Header scroll pill state + mobile menu toggle
-    const siteHeader = document.getElementById('site-header');
-    window.addEventListener('scroll', () => {
-      if (siteHeader) siteHeader.classList.toggle('scrolled', window.scrollY > 12);
-    }, { passive: true });
-
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const drawer = document.getElementById('mobile-drawer');
-    if (menuBtn && drawer) {
-      menuBtn.addEventListener('click', () => drawer.classList.toggle('open'));
-      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
-    }
-
     // Collapsible sidebar groups
     document.querySelectorAll('.docs-nav-group-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3156,5 +3138,6 @@ python3 tools/score.py --suite main \
       });
     })();
   </script>
+  <script src="../navigation.js?v=20261212"></script>
 </body>
 </html>

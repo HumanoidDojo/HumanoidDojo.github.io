@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261210e" />
+  <link rel="stylesheet" href="../styles.css?v=20261213-bot-align" />
   <style>
     /* Sticky footer so 2K/4K monitors NEVER show a white void below the footer */
     body.eval-page {
@@ -35,11 +35,6 @@
       display: flex;
       align-items: center;
     }
-    body.eval-page .site-footer {
-      flex-shrink: 0;
-      padding: 38px 0 44px;
-    }
-
     .eval-editorial {
       width: 100%;
       padding: 64px 0 76px;
@@ -196,36 +191,26 @@
   <header class="site-header" id="site-header">
     <nav class="nav-bar" aria-label="Site">
       <a class="brand-logo" href="../" aria-label="HumanoidDojo Home">
-        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/nav-logo-light.png">
           <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-          <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+          <img src="../assets/nav-logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
         </video>
       </a>
-
       <div class="nav-center">
         <a class="nav-link" href="../">Home</a>
         <a class="nav-link" href="../docs/">Docs</a>
         <a class="nav-link" href="../leaderboard/">Leaderboard</a>
-        <a class="nav-link active" href="./">Evaluation</a>
+        <a class="nav-link active" aria-current="page" href="./">Evaluation</a>
       </div>
-
-      <div class="nav-right">
-        <a class="nav-link" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">Code</a>
-        <a class="nav-link" href="../community/">Community</a>
-      </div>
-
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" type="button">☰</button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-controls="mobile-drawer" aria-expanded="false" type="button">☰</button>
+    </nav>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile site navigation">
+      <a class="nav-link" href="../">Home</a>
+      <a class="nav-link" href="../docs/">Docs</a>
+      <a class="nav-link" href="../leaderboard/">Leaderboard</a>
+      <a class="nav-link active" aria-current="page" href="./">Evaluation</a>
     </nav>
   </header>
-
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a href="../">Home</a>
-    <a href="../docs/">Docs</a>
-    <a href="../leaderboard/">Leaderboard</a>
-    <a href="./">Evaluation</a>
-    <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">Code ↗</a>
-    <a href="../community/">Community</a>
-  </div>
 
   <main>
     <section class="eval-editorial" id="apply-eval" style="scroll-margin-top:88px;">
@@ -288,58 +273,64 @@
     </section>
   </main>
 
+  <div class="footer-tools">
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
+    <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Ready to submit your policy? ✨"></dojo-bot>
+  </div>
+
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand-logo" href="../" aria-label="HumanoidDojo">
-            <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
-              <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-              <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-            </video>
-          </a>
+      <div class="footer-content">
+        <div class="footer-grid">
+          <div>
+            <a class="brand-logo" href="../" aria-label="HumanoidDojo">
+              <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
+                <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
+                <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
+              </video>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="../">Home</a></li>
+              <li><a href="../docs/">Docs</a></li>
+              <li><a href="./">Evaluation</a></li>
+              <li><a href="../leaderboard/protocol/">Protocol</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Leaderboard</h4>
+            <ul>
+              <li><a href="../leaderboard/#main">HumanoidDojo-Main</a></li>
+              <li><a href="../leaderboard/#dex">HumanoidDojo-Dex</a></li>
+              <li><a href="../leaderboard/#tac">HumanoidDojo-Tac</a></li>
+              <li><a href="../leaderboard/#real">HumanoidDojo-Real</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv)</a></li>
+              <li><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Hugging Face</a></li>
+              <li><a href="../#community">Community</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="footer-col">
-          <h4>Pages</h4>
-          <ul>
-            <li><a href="../">Home</a></li>
-            <li><a href="../docs/">Docs</a></li>
-            <li><a href="./">Evaluation</a></li>
-            <li><a href="../leaderboard/protocol/">Protocol</a></li>
-          </ul>
+        <div class="footer-bottom">
+          <span>© 2026 HumanoidDojo</span>
         </div>
-        <div class="footer-col">
-          <h4>Leaderboard</h4>
-          <ul>
-            <li><a href="../leaderboard/#main">HumanoidDojo-Main</a></li>
-            <li><a href="../leaderboard/#dex">HumanoidDojo-Dex</a></li>
-            <li><a href="../leaderboard/#tac">HumanoidDojo-Tac</a></li>
-            <li><a href="../leaderboard/#real">HumanoidDojo-Real</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <ul>
-            <li><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">Paper (arXiv)</a></li>
-            <li><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Hugging Face</a></li>
-            <li><a href="../community/">Community</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 HumanoidDojo</span>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
-  <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Ready to submit your policy? ✨"></dojo-bot>
 
   <script>window.ASSET_BASE = '../';</script>
   <script src="../dojo-bot.js?v=20261209e"></script>
-  <script src="../data.js?v=20261209o"></script>
-  <script src="../app.js?v=20261210e"></script>
+  <script src="../data.js?v=20261213v2"></script>
+  <script src="../app.js?v=20261213v3"></script>
+  <script src="../navigation.js?v=20261212"></script>
 </body>
 </html>
