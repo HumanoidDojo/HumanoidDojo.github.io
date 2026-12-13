@@ -661,6 +661,7 @@
     (function () {
       const stage = document.getElementById('frontier');
       const frame = document.getElementById('lb-hero-frame');
+      const mainCol = document.querySelector('.lb-main-col');
       const cue = document.getElementById('lb-hero-scroll-cue');
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let rafPending = false;
@@ -670,7 +671,7 @@
         const sy = window.scrollY || window.pageYOffset || 0;
         const vh = window.innerHeight || 800;
         const stageH = stage ? stage.offsetHeight : vh;
-        const range = Math.max(260, Math.min(stageH * 0.62, 620));
+        const range = Math.max(260, Math.min(stageH * 0.62, 680));
         const p = Math.max(0, Math.min(1, sy / range));
         // Smoothstep easing for silky Apple-style shrink-to-card motion
         const e = p * p * (3 - 2 * p);
@@ -682,11 +683,22 @@
             frame.style.boxShadow = 'none';
           } else {
             const isMobile = window.innerWidth <= 700;
-            const shrinkAmt = isMobile ? 0.065 : 0.11;
-            const maxRadius = isMobile ? 22 : 32;
-            const scale = 1 - shrinkAmt * e;
-            const radius = maxRadius * e;
-            frame.style.transform = `scale(${scale.toFixed(4)})`;
+            const stageRect = stage ? stage.getBoundingClientRect() : null;
+            const colRect = mainCol ? mainCol.getBoundingClientRect() : null;
+            const stageW = (stageRect && stageRect.width > 0) ? stageRect.width : (window.innerWidth || 1);
+            let targetScale = isMobile ? 0.935 : 0.89;
+            let targetDx = 0;
+            if (colRect && colRect.width > 0 && stageRect && stageRect.width > 0) {
+              targetScale = Math.max(0.25, Math.min(1, colRect.width / stageW));
+              targetDx = (colRect.left + colRect.width / 2) - (stageRect.left + stageRect.width / 2);
+            }
+            const scale = 1 - (1 - targetScale) * e;
+            const dx = targetDx * e;
+            const visualRadius = isMobile ? 20 : 24;
+            const radius = (visualRadius / Math.max(0.25, scale)) * e;
+            frame.style.transform = Math.abs(dx) > 0.1
+              ? `translateX(${dx.toFixed(2)}px) scale(${scale.toFixed(5)})`
+              : `scale(${scale.toFixed(5)})`;
             frame.style.borderRadius = `${radius.toFixed(1)}px`;
             frame.style.boxShadow = `0 ${Math.round(28 * e)}px ${Math.round(72 * e)}px rgba(15, 23, 42, ${(0.18 * e).toFixed(3)})`;
           }
@@ -707,6 +719,11 @@
 
       window.addEventListener('scroll', scheduleUpdate, { passive: true });
       window.addEventListener('resize', scheduleUpdate, { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(scheduleUpdate);
+        if (stage) ro.observe(stage);
+        if (mainCol) ro.observe(mainCol);
+      }
       window.addEventListener('hashchange', scheduleUpdate);
       window.addEventListener('load', updateHeroShrink);
       updateHeroShrink();
