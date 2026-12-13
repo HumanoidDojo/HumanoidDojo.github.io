@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261214scale" />
+  <link rel="stylesheet" href="../styles.css?v=20261213-bot-align" />
   <style>
     /* ========================================================================
        APPLE ML-HALO / PHANES-STYLE FULL-BLEED BLACK HERO -> SCROLL-SHRINK CARD
@@ -50,8 +50,7 @@
     .lb-hero-frame {
       width: 100%;
       height: 100svh;
-      height: 100dvh;
-      min-height: 480px;
+      min-height: 620px;
       background: #06080f;
       padding: 0;
       display: block;
@@ -88,7 +87,7 @@
     .lb-hero-frame {
       --lb-control-inset: clamp(12px, 2.6vw, 28px);
       --lb-hero-controls-top: calc(var(--nav-height) + var(--lb-control-inset));
-      --lb-canvas-crop-top: max(0px, (100vw * 9 / 16 - max(100svh, 480px)) / 2);
+      --lb-canvas-crop-top: max(0px, (100vw * 9 / 16 - max(100svh, 620px)) / 2);
     }
 
     .lb-hero-frame .lb-hero-track-controls {
@@ -156,30 +155,6 @@
       .lb-white-section .lb-toc {
         width: min(100%, 176px);
         justify-self: end;
-      }
-    }
-    @media (min-width: 1560px) {
-      .lb-white-section .lb-page-layout {
-        grid-template-columns: minmax(190px, 1fr) min(68vw, 1260px) minmax(190px, 1fr);
-      }
-      .lb-white-section .lb-toc { width: min(100%, 210px); }
-      body.lb-daybreak-page .lb-toc-link { font-size: 15px; padding: 8px 12px; }
-      body.lb-daybreak-page #protocol .lb-protocol-title { font-size: 20px !important; }
-      body.lb-daybreak-page #protocol .ink-lum-pill { font-size: 12px !important; padding: 3px 11px !important; }
-      .site-footer .lb-wide-container {
-        grid-template-columns: minmax(190px, 1fr) min(68vw, 1260px) minmax(190px, 1fr);
-      }
-    }
-    @media (min-width: 1840px) {
-      .lb-white-section .lb-page-layout {
-        grid-template-columns: minmax(216px, 1fr) min(70vw, 1440px) minmax(216px, 1fr);
-      }
-      .lb-white-section .lb-toc { width: min(100%, 234px); }
-      body.lb-daybreak-page .lb-toc-link { font-size: 17px; padding: 9px 14px; }
-      body.lb-daybreak-page #protocol .lb-protocol-title { font-size: 23px !important; }
-      body.lb-daybreak-page #protocol .ink-lum-pill { font-size: 13.5px !important; padding: 4px 13px !important; }
-      .site-footer .lb-wide-container {
-        grid-template-columns: minmax(216px, 1fr) min(70vw, 1440px) minmax(216px, 1fr);
       }
     }
 
