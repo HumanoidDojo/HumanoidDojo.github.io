@@ -81,12 +81,19 @@
 }
 .studio-copy { text-shadow: 0 1px 15px #0002; }
 .studio-copy h1 {
-  margin: 0 0 16px -.05em; color: #fff; font-size: clamp(54px, 5.9vw, 94px);
-  font-weight: 580; letter-spacing: -.059em; line-height: 1.02;
+  margin: 0 0 18px; color: #fff; line-height: 1;
+}
+.studio-copy .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.studio-copy .hero-wordmark {
+  display: block; width: clamp(290px, 38vw, 560px); max-width: 100%; height: auto;
+  overflow: visible; filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.28));
 }
 .studio-copy p {
   margin: 0; font-size: clamp(17px,1.5vw,24px); line-height: 1.38; letter-spacing: -.017em;
-  color: #fffffff0; max-width: 30.5em; text-wrap: balance;
+  color: #fffffff0; max-width: 29.2em; text-wrap: balance;
 }
 .studio-actions, .studio-resources, .studio-resources a, .studio-watch, .hero-utility, .bgm-dock, .bgm-dock button, .equalizer, .paper-actions {
   display: flex; align-items: center; gap: 12px;

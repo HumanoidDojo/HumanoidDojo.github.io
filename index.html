@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="styles.css?v=2.0.3" />
   <link rel="preload" as="image" href="assets/hero-slices/hero_reel.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="v2.css?v=2.2.10" />
-  <link rel="stylesheet" href="v2-home.css?v=2.2.11" />
+  <link rel="stylesheet" href="v2-home.css?v=2.2.13" />
   <link rel="stylesheet" href="v2-tasks.css?v=2.2.3" />
   <link rel="stylesheet" href="v2-mountain.css?v=2.2.8" />
 </head>
@@ -64,7 +64,20 @@
         aria-label="HumanoidDojo research highlights"></video>
       <div class="studio-shell">
         <div class="studio-copy">
-          <h1 id="hero-title">HumanoidDojo</h1>
+          <h1 id="hero-title"><span class="sr-only">HumanoidDojo</span><svg class="v2-wordmark hero-wordmark" width="1804" height="248" viewBox="9 7 1804 248" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="visor-hero" x="0" y="0" width="1822" height="262" maskUnits="userSpaceOnUse">
+                <rect width="1822" height="262" fill="white"/>
+                <rect x="881" y="100" width="108" height="59" rx="29.5" fill="black"/>
+              </mask>
+              <filter id="hero-mono-white" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/>
+              </filter>
+            </defs>
+            <rect x="881" y="100" width="108" height="59" rx="29.5" fill="#0b0c10" fill-opacity="0.92"/>
+            <image href="assets/logo-light.png" width="1822" height="262" mask="url(#visor-hero)" filter="url(#hero-mono-white)"/>
+            <g class="v2-eyes" fill="#ffffff"><rect x="904" y="113" width="14" height="32" rx="7"/><rect x="951" y="113" width="14" height="32" rx="7"/></g>
+          </svg></h1>
           <p>Whole-body coordination, long-horizon tasks, and dexterous &amp; tactile manipulation, from simulation to reality.</p>
         </div>
         <div class="studio-actions">
