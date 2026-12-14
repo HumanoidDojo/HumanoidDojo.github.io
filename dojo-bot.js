@@ -28,6 +28,12 @@
 
   let instanceCounter = 0;
 
+  // 0 → 1 → 0 with separately timed closing, hold and release.
+  function pulse(age, close, hold, release) {
+    const t = Math.max(0, Math.min(1, age / close, 1 - (age - close - hold) / release));
+    return t * t * (3 - 2 * t);
+  }
+
   function buildSoftOrbPath(cx, cy, rx, ry, t, squashX, squashY) {
     const n = 8;
     const pts = [];
@@ -88,16 +94,26 @@
       this._time = Math.random() * 10;
       this._mouseX = 0;
       this._mouseY = 0;
+      this._gazeX = 0;
+      this._gazeY = 0;
+      this._tilt = 0;
       this._lookX = 0;
       this._lookY = 0;
       this._bounce = 0;
       this._bounceVel = 0;
       this._squash = 0;
       this._squashVel = 0;
-      this._blinkProgress = 0;
-      this._nextBlinkTime = 2.0 + Math.random() * 2.4;
-      this._dotMorphTimer = 0;
-      this._nextDotMorph = 3.8 + Math.random() * 3.0;
+      this._blinkAt = this._time + 1.2 + Math.random() * 1.8;
+      this._blinkStart = -10;
+      this._blinkSpeed = 1;
+      this._secondBlink = false;
+      this._winkStart = -10;
+      this._glanceAt = this._time + 2.6 + Math.random() * 2;
+      this._glanceStart = -10;
+      this._glanceX = 0;
+      this._glanceY = 0;
+      this._motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this._onMotionChange = this._syncMotion.bind(this);
       this._isHovered = false;
       this._bubbleTimeout = null;
       this._autoRevertTimeout = null;
@@ -110,18 +126,22 @@
       this._syncAttributes();
       this._render();
       this._bindEvents();
-      this._startLoop();
+      this._motion.addEventListener('change', this._onMotionChange);
+      this._syncMotion();
 
       const greeting = this.getAttribute('greeting');
       if (greeting && this._showBubble) {
-        setTimeout(() => this.say(greeting, 3400), 450);
+        this._greetingTimeout = setTimeout(() => this.say(greeting, 3400), 450);
       }
     }
 
     disconnectedCallback() {
       if (this._rafId) cancelAnimationFrame(this._rafId);
-      window.removeEventListener('pointermove', this._onPointerMove);
-      document.removeEventListener('mouseleave', this._onPointerLeave);
+      this._motion.removeEventListener('change', this._onMotionChange);
+      this._events.abort();
+      this._handlePointerLeave();
+      clearTimeout(this._greetingTimeout);
+      if (this._autoRevertTimeout) this._expression = 'idle';
       clearTimeout(this._bubbleTimeout);
       clearTimeout(this._autoRevertTimeout);
     }
@@ -129,12 +149,17 @@
     attributeChangedCallback(name, oldVal, newVal) {
       if (oldVal === newVal) return;
       this._syncAttributes();
-      if (this.shadowRoot && this.shadowRoot.firstChild) {
-        if (name === 'size' || name === 'floating') {
+      if (this.isConnected && this.shadowRoot.firstChild) {
+        if (name === 'size' || name === 'floating' || name === 'interactive') {
+          this._handlePointerLeave();
           this._render();
           this._bindEvents();
         } else if (name === 'expression') {
+          clearTimeout(this._autoRevertTimeout);
+          if (!newVal) this._expression = 'idle';
           this._applyExpressionDOM();
+        } else if (name === 'track-mouse' && !this._trackMouse) {
+          this._handlePointerLeave();
         }
       }
     }
@@ -157,7 +182,7 @@
       clearTimeout(this._autoRevertTimeout);
       this._applyExpressionDOM();
       if (expr === 'happy' || expr === 'excited' || expr === 'surprised') {
-        this.hop(1);
+        this.hop(expr === 'excited' ? 1.18 : 1);
       }
       if (durationMs > 0) {
         this._autoRevertTimeout = setTimeout(() => {
@@ -168,8 +193,9 @@
     }
 
     hop(strength = 1) {
-      this._bounceVel = -11.5 * strength;
-      this._squashVel = 2.8 * strength;
+      if (this._motion.matches) return;
+      this._bounceVel = -180 * strength;
+      this._squashVel = 6 * strength;
     }
 
     say(text, durationMs = 3200) {
@@ -192,50 +218,57 @@
     }
 
     _handlePointerMove(e) {
-      if (!this._trackMouse) return;
+      if (!this._trackMouse || this._motion.matches || e.pointerType === 'touch') return;
       const rect = this.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / Math.max(240, window.innerWidth * 0.34);
-      const dy = (e.clientY - cy) / Math.max(200, window.innerHeight * 0.34);
-      this._mouseX = Math.max(-1, Math.min(1, dx));
-      this._mouseY = Math.max(-1, Math.min(1, dy));
+      const dx = e.clientX - rect.left - rect.width / 2;
+      const dy = e.clientY - rect.top - rect.height * 0.44;
+      this._mouseX = dx / (Math.abs(dx) + 120);
+      this._mouseY = dy / (Math.abs(dy) + 95);
+      this._glanceStart = -10;
+      this._glanceAt = Math.max(this._glanceAt, this._time + 1.6);
     }
 
     _handlePointerLeave() {
+      this._isHovered = false;
       this._mouseX = 0;
       this._mouseY = 0;
+      this._glanceStart = -10;
+      this._winkStart = -10;
     }
 
     _bindEvents() {
-      window.removeEventListener('pointermove', this._onPointerMove);
-      document.removeEventListener('mouseleave', this._onPointerLeave);
-      window.addEventListener('pointermove', this._onPointerMove, { passive: true });
-      document.addEventListener('mouseleave', this._onPointerLeave);
+      this._events?.abort();
+      this._events = new AbortController();
+      const { signal } = this._events;
+      window.addEventListener('pointermove', this._onPointerMove, { passive: true, signal });
+      document.addEventListener('mouseleave', this._onPointerLeave, { signal });
+      window.addEventListener('blur', this._onPointerLeave, { signal });
 
       const stage = this.shadowRoot.querySelector('.db-stage');
-      if (!stage) return;
-
-      stage.addEventListener('pointerenter', () => {
+      stage.addEventListener('pointerenter', event => {
+        if (!this._interactive || this._motion.matches || event.pointerType === 'touch') return;
         this._isHovered = true;
-        if (this._interactive) {
-          this._squashVel += 1.4;
-        }
+        if (this._expression !== 'idle' || this._time - this._winkStart < 1.3) return;
+        this._winkStart = this._time + 0.12;
+        this._secondBlink = false;
+        this._blinkAt = this._time + 2 + Math.random() * 1.5;
       });
-
       stage.addEventListener('pointerleave', () => {
         this._isHovered = false;
+        // A quick pass over the transparent margin shouldn't trigger a wink.
+        if (this._time < this._winkStart) this._winkStart = -10;
       });
+      stage.addEventListener('pointercancel', this._onPointerLeave);
 
       stage.addEventListener('click', () => {
         if (!this._interactive) return;
         const clickReactions = ['happy', 'excited', 'curious', 'surprised'];
         const next = clickReactions[this._msgIndex % clickReactions.length];
-        this.setExpression(next, 2400);
-        this.hop(1.1);
+        this.setExpression(next, 1800);
+        if (next === 'curious') this.hop(0.7);
         if (this._showBubble) {
-          this.say(this._messages[this._msgIndex % this._messages.length], 2800);
+          this.say(this._messages[this._msgIndex % this._messages.length], 2200);
         }
         this._msgIndex++;
         this.dispatchEvent(
@@ -283,8 +316,9 @@
 
           .db-bubble {
             position: absolute;
-            bottom: calc(100% - 8px);
-            ${isFloating ? 'right: 0; left: auto; transform: translateY(8px) scale(0.94);' : 'left: 50%; transform: translateX(-50%) translateY(8px) scale(0.94);'}
+            ${isFloating
+              ? 'top: 44%; right: 94%; transform: translate(6px,-50%) scale(.96);'
+              : 'bottom: calc(100% - 8px); left: 50%; transform: translate(-50%,8px) scale(.96);'}
             background: rgba(255, 255, 255, 0.96);
             color: #0F172A;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -292,10 +326,13 @@
             font-weight: 500;
             line-height: 1.4;
             padding: 8px 14px;
-            border-radius: 999px;
+            border-radius: 16px;
             border: 1px solid rgba(15, 23, 42, 0.08);
             box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
-            white-space: nowrap;
+            width: max-content;
+            max-width: min(270px, calc(100vw - 145px));
+            text-wrap: balance;
+            overflow-wrap: anywhere;
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -307,21 +344,39 @@
           .db-bubble::after {
             content: '';
             position: absolute;
-            top: 100%;
-            ${isFloating ? 'right: 38px; left: auto;' : 'left: 50%; transform: translateX(-50%);'}
-            border: 6px solid transparent;
+            ${isFloating
+              ? 'top: 50%; left: 100%; transform: translateY(-50%) rotate(-90deg);'
+              : 'top: 100%; left: 50%; transform: translateX(-50%);'}
+            border: 5px solid transparent;
             border-top-color: rgba(255, 255, 255, 0.96);
           }
 
           .db-bubble.visible {
             opacity: 1;
-            ${isFloating ? 'transform: translateY(0) scale(1);' : 'transform: translateX(-50%) translateY(0) scale(1);'}
+            ${isFloating ? 'transform: translate(0,-50%);' : 'transform: translateX(-50%) translateY(0) scale(1);'}
           }
 
           .db-stage {
+            appearance: none;
+            display: block;
+            padding: 0;
+            border: 0;
+            background: none;
+            position: relative;
+            touch-action: manipulation;
             width: ${size}px;
             height: ${size}px;
             cursor: ${this._interactive ? 'pointer' : 'default'};
+          }
+
+          .db-stage:focus-visible { outline: none; }
+          .db-stage:focus-visible::after {
+            content: '';
+            position: absolute;
+            inset: 14% 20% 26%;
+            border-radius: 50%;
+            outline: 2px solid #262626;
+            box-shadow: inset 0 0 0 2px white;
           }
 
           svg {
@@ -374,15 +429,18 @@
             100% { transform: translateX(-14px); opacity: 0.4; }
           }
 
-          .db-think-dot {
+          .db-expr-thinking.active .db-think-dot {
             animation: thinkingSweep 1.3s ease-in-out infinite;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
           }
         </style>
 
         <div class="db-wrap">
           <div class="db-bubble" role="status" aria-live="polite"></div>
-          <div class="db-stage">
-            <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <button type="button" class="db-stage" aria-label="Change Dojo Bot expression" ${this._interactive ? '' : 'disabled'}>
+            <svg aria-hidden="true" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="${uid}-dojo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#42E0A6" />
@@ -456,6 +514,7 @@
                       <g class="db-expr db-expr-idle active">
                         <rect class="db-eye-l" x="88.5" y="85.5" width="12" height="23" rx="6" ry="6" fill="#12151C" />
                         <rect class="db-eye-r" x="119.5" y="85.5" width="12" height="23" rx="6" ry="6" fill="#12151C" />
+                        <path class="db-wink" d="M 117 101 Q 125.5 87 134 101" fill="none" stroke="#12151C" stroke-width="5.6" stroke-linecap="round" opacity="0" />
                       </g>
 
                       <g class="db-expr db-expr-happy">
@@ -507,7 +566,7 @@
                 </g>
               </g>
             </svg>
-          </div>
+          </button>
         </div>
       `;
 
@@ -526,6 +585,7 @@
       this._elEyesGroup = sr.querySelector('.db-eyes-group');
       this._elEyeL = sr.querySelector('.db-eye-l');
       this._elEyeR = sr.querySelector('.db-eye-r');
+      this._elWink = sr.querySelector('.db-wink');
       this._elZzz = sr.querySelector('.db-zzz');
       this._elSparkle = sr.querySelector('.db-sparkle');
     }
@@ -533,6 +593,10 @@
     _applyExpressionDOM() {
       const sr = this.shadowRoot;
       if (!sr) return;
+      this._winkStart = this._blinkStart = this._glanceStart = -10;
+      this._secondBlink = false;
+      this._blinkAt = this._time + 1.4 + Math.random() * 2;
+      if (this._elEyeL) this._drawEyes(0, 0, 0);
       sr.querySelectorAll('.db-expr').forEach((el) => el.classList.remove('active'));
       const active = sr.querySelector(`.db-expr-${this._expression}`);
       if (active) active.classList.add('active');
@@ -548,10 +612,20 @@
       }
     }
 
-    _startLoop() {
+    _syncMotion() {
+      cancelAnimationFrame(this._rafId);
+      if (this._motion.matches) {
+        this._handlePointerLeave();
+        this._bounce = this._bounceVel = this._squash = this._squashVel = 0;
+        this._gazeX = this._gazeY = this._lookX = this._lookY = this._tilt = 0;
+        this._blinkStart = -10;
+        this._drawEyes(0, 0, 0);
+        this._loop(0);
+        return;
+      }
       this._lastTs = performance.now();
-      const step = (ts) => {
-        const dt = Math.min(0.05, (ts - this._lastTs) / 1000);
+      const step = ts => {
+        const dt = Math.max(0, Math.min(0.05, (ts - this._lastTs) / 1000));
         this._lastTs = ts;
         this._loop(dt);
         this._rafId = requestAnimationFrame(step);
@@ -559,14 +633,58 @@
       this._rafId = requestAnimationFrame(step);
     }
 
+    _drawEyes(left, right, wink) {
+      // The upper lid travels farther than the lower lid.
+      const setLid = (eye, closed) => {
+        const h = 23 - 19 * closed;
+        eye.setAttribute('height', h.toFixed(2));
+        eye.setAttribute('y', (97 + 3 * closed - h / 2).toFixed(2));
+      };
+      setLid(this._elEyeL, left);
+      setLid(this._elEyeR, Math.max(right, wink));
+      const arc = Math.max(0, 2 * wink - 1);
+      this._elEyeR.setAttribute('opacity', (1 - arc).toFixed(2));
+      this._elWink.setAttribute('opacity', arc.toFixed(2));
+    }
+
+    _blink() {
+      const t = this._time;
+      if (t >= this._blinkAt) {
+        this._blinkStart = t;
+        this._blinkSpeed = this._secondBlink ? 1.2 : 0.9 + Math.random() * 0.2;
+        this._secondBlink = !this._secondBlink && Math.random() < 0.18;
+        this._blinkAt = t + (this._secondBlink ? 0.33 + Math.random() * 0.09 : 2.5 + Math.random() * 3.1);
+      }
+      const age = (t - this._blinkStart) * this._blinkSpeed;
+      const wink = pulse(t - this._winkStart, 0.09, 0.25, 0.18);
+      if (age > 0.3 && !wink && !this._lidsMoving) return;
+      this._lidsMoving = age <= 0.3 || wink > 0;
+      this._drawEyes(pulse(age, 0.069, 0.027, 0.147), pulse(age - 0.009, 0.068, 0.024, 0.151), wink);
+    }
+
     _loop(dt) {
       this._time += dt;
-
-      const targetX = this._expression === 'sleepy' ? 0 : this._mouseX;
-      const targetY = this._expression === 'sleepy' ? 0.25 : this._mouseY;
-      const lerpFactor = 1 - Math.exp(-8.5 * dt);
-      this._lookX += (targetX - this._lookX) * lerpFactor;
-      this._lookY += (targetY - this._lookY) * lerpFactor;
+      const idle = this._expression === 'idle';
+      const sleepy = this._expression === 'sleepy';
+      const hover = this._isHovered && idle;
+      if (idle && !hover && this._time >= this._glanceAt) {
+        this._glanceStart = this._time;
+        this._glanceAt = this._time + 4 + Math.random() * 4;
+        this._glanceX = this._mouseX < -0.4 ? 0.1 : (Math.random() < 0.6 ? -0.8 : 0.65);
+        this._glanceY = Math.random() * 0.9 - 0.7;
+      }
+      const glance = idle && this._time - this._glanceStart < 0.55;
+      const x = sleepy ? 0 : glance ? this._glanceX : this._mouseX;
+      const y = sleepy ? 0.25 : glance ? this._glanceY : this._mouseY;
+      // Eyes acquire a target first. The head follows with a gentler lag.
+      const eyes = 1 - Math.exp(-26 * dt);
+      const head = 1 - Math.exp(-7.5 * dt);
+      this._gazeX += (x - this._gazeX) * eyes;
+      this._gazeY += (y - this._gazeY) * eyes;
+      this._lookX += (this._gazeX - this._lookX) * head;
+      this._lookY += (this._gazeY - this._lookY) * head;
+      const tilt = this._expression === 'curious' ? -11 : hover ? 10 : 0;
+      this._tilt += (tilt - this._tilt) * head;
 
       const force = -170 * this._bounce - 12.5 * this._bounceVel;
       this._bounceVel += force * dt;
@@ -576,8 +694,8 @@
       this._squashVel += sqForce * dt;
       this._squash += this._squashVel * dt;
 
-      const floatSpeed = this._expression === 'sleepy' ? 1.25 : 2.05;
-      const floatAmp = this._expression === 'sleepy' ? 3.5 : 6.0;
+      const floatSpeed = sleepy ? 1.25 : 2.05;
+      const floatAmp = this._motion.matches ? 0 : sleepy ? 3 : 5;
       const floatY = Math.sin(this._time * floatSpeed) * floatAmp + this._bounce;
 
       if (this._elFloatRoot) {
@@ -605,9 +723,8 @@
         this._elOrbAura.setAttribute('opacity', auraOp.toFixed(2));
       }
 
-      const curiousTilt = this._expression === 'curious' ? -9 : 0;
-      const headRot = this._lookX * 6.5 + curiousTilt + Math.sin(this._time * 1.0) * 1.4;
-      const headTx = this._lookX * 4.5;
+      const headRot = this._lookX * 5 + this._tilt + Math.sin(this._time) * 1.3;
+      const headTx = this._lookX * 2;
       const headTy = this._lookY * 3.0;
 
       if (this._elHeadGroup) {
@@ -627,40 +744,11 @@
       if (this._elEyesGroup) {
         this._elEyesGroup.setAttribute(
           'transform',
-          `translate(${(this._lookX * 5.4).toFixed(2)}, ${(this._lookY * 4.0).toFixed(2)})`
+          `translate(${(this._gazeX * 7).toFixed(2)}, ${(this._gazeY * 4.5).toFixed(2)})`
         );
       }
 
-      if (this._expression === 'idle' && this._elEyeL && this._elEyeR) {
-        this._nextBlinkTime -= dt;
-        if (this._nextBlinkTime <= 0) {
-          this._blinkProgress = 1;
-          this._nextBlinkTime = 2.6 + Math.random() * 3.2;
-        }
-        if (this._blinkProgress > 0) {
-          this._blinkProgress = Math.max(0, this._blinkProgress - dt * 7.5);
-        }
-
-        this._nextDotMorph -= dt;
-        if (this._nextDotMorph <= 0) {
-          this._dotMorphTimer = 1.15;
-          this._nextDotMorph = 4.2 + Math.random() * 3.5;
-        }
-        if (this._dotMorphTimer > 0) {
-          this._dotMorphTimer = Math.max(0, this._dotMorphTimer - dt);
-        }
-
-        const isDot = this._dotMorphTimer > 0;
-        const baseH = isDot ? 12 : 23;
-        const blinkCurve = Math.sin(this._blinkProgress * Math.PI);
-        const eyeH = Math.max(2.6, baseH * (1 - blinkCurve * 0.9));
-        const eyeY = 97 - eyeH / 2;
-
-        this._elEyeL.setAttribute('height', eyeH.toFixed(2));
-        this._elEyeL.setAttribute('y', eyeY.toFixed(2));
-        this._elEyeR.setAttribute('height', eyeH.toFixed(2));
-        this._elEyeR.setAttribute('y', eyeY.toFixed(2));
-      }
+      if (idle && !this._motion.matches) this._blink();
     }
   }
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .shell { fill: #f7f7f8; }
+      .visor { fill: #111216; }
+    }
+  </style>
+  <g class="shell" fill="#111216">
+    <path d="M16 1C7.16 1 0 7.81 0 16.5 0 22.1 2.97 26.95 7.65 29.72Q9.7 31 12.1 31h7.8q2.4 0 4.45-1.28C29.03 26.95 32 22.1 32 16.5 32 7.81 24.84 1 16 1Z"/>
+    <rect class="visor" fill="#fff" x="4" y="10" width="24" height="14" rx="7"/>
+    <rect x="10" y="13" width="4" height="8" rx="2"/>
+    <rect x="18" y="13" width="4" height="8" rx="2"/>
+  </g>
+</svg>

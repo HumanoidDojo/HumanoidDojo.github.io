@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Evaluation — HumanoidDojo</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="../favicon.ico?v=2.2.4" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/dojo-icon.svg?v=2.2.4" />
   <meta name="description" content="Apply for official HumanoidDojo policy evaluation across Main, Dex, Tac, and Real via a policy integration Pull Request and private application." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HumanoidDojo" />
@@ -18,10 +19,7 @@
   <meta name="twitter:title" content="Apply for Evaluation — HumanoidDojo" />
   <meta name="twitter:description" content="Submit your humanoid policy for official HumanoidDojo Leaderboard verification." />
   <meta name="twitter:image" content="https://humanoiddojo.github.io/assets/og-home.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261213-bot-align" />
+  <link rel="stylesheet" href="../styles.css?v=2.0.3" />
   <style>
     /* Sticky footer so 2K/4K monitors NEVER show a white void below the footer */
     body.eval-page {
@@ -184,31 +182,39 @@
       .eval-sheet-row { grid-template-columns: 1fr; gap: 12px; padding: 24px 22px; }
     }
   </style>
+  <link rel="stylesheet" href="../v2.css?v=2.2.10" />
+  <link rel="stylesheet" href="../v2-pages.css?v=2.0.3" />
 </head>
 <body class="eval-page">
 
   <!-- Shared Navbar -->
   <header class="site-header" id="site-header">
     <nav class="nav-bar" aria-label="Site">
-      <a class="brand-logo" href="../" aria-label="HumanoidDojo Home">
-        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/nav-logo-light.png">
-          <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-          <img src="../assets/nav-logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-        </video>
-      </a>
+      <a class="brand-logo" href="../#hero" aria-label="HumanoidDojo Home"><svg class="v2-wordmark" width="1804" height="248" viewBox="9 7 1804 248" aria-hidden="true" focusable="false">
+            <defs><mask id="visor-top" x="0" y="0" width="1822" height="262" maskUnits="userSpaceOnUse">
+              <rect width="1822" height="262" fill="white"/>
+              <rect x="881" y="100" width="108" height="59" rx="29.5" fill="black"/>
+            </mask></defs>
+            <image href="../assets/logo-light.png" width="1822" height="262" mask="url(#visor-top)"/>
+            <g class="v2-eyes" fill="#060607"><rect x="904" y="113" width="14" height="32" rx="7"/><rect x="951" y="113" width="14" height="32" rx="7"/></g>
+          </svg></a>
       <div class="nav-center">
-        <a class="nav-link" href="../">Home</a>
-        <a class="nav-link" href="../docs/">Docs</a>
-        <a class="nav-link" href="../leaderboard/">Leaderboard</a>
-        <a class="nav-link active" aria-current="page" href="./">Evaluation</a>
+          <a class="nav-link" href="../#hero">Overview</a>
+          <a class="nav-link" href="../leaderboard/">Leaderboard</a>
+          <a class="nav-link" href="../docs/">Docs</a>
+          <a class="nav-link active" aria-current="page" href="../evaluation/">Evaluation</a>
       </div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-controls="mobile-drawer" aria-expanded="false" type="button">☰</button>
+      <div class="v2-nav-end">
+        <a class="v2-github" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener noreferrer"><img src="../assets/paper/github.svg" width="19" height="19" alt=""/> GitHub <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.5 18.5l13-13M6.5 5.5h12v12"/></svg></a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-controls="mobile-drawer" aria-expanded="false" type="button"><span></span><span></span></button>
+      </div>
     </nav>
     <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile site navigation">
-      <a class="nav-link" href="../">Home</a>
-      <a class="nav-link" href="../docs/">Docs</a>
-      <a class="nav-link" href="../leaderboard/">Leaderboard</a>
-      <a class="nav-link active" aria-current="page" href="./">Evaluation</a>
+          <a class="nav-link" href="../#hero">Overview</a>
+          <a class="nav-link" href="../leaderboard/">Leaderboard</a>
+          <a class="nav-link" href="../docs/">Docs</a>
+          <a class="nav-link active" aria-current="page" href="../evaluation/">Evaluation</a>
+          <a class="v2-github" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener noreferrer"><img src="../assets/paper/github.svg" width="19" height="19" alt=""/> GitHub <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.5 18.5l13-13M6.5 5.5h12v12"/></svg></a>
     </nav>
   </header>
 
@@ -218,24 +224,24 @@
         <div class="eval-split-grid" id="eval-apply-portal">
           <!-- Left Editorial Column -->
           <div class="eval-intro">
-            <h1>Apply for Evaluation</h1>
+            <h1>Apply for evaluation</h1>
             <p class="eval-intro-lead">
-              Submit your policy for verified leaderboard evaluation across <strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, and <strong>Real</strong> (20 episodes/task).
+              Submit your policy for verified evaluation on <strong>Main</strong>, <strong>Dex</strong>, <strong>Tac</strong>, or <strong>Real</strong>. Each task runs for 20 episodes.
             </p>
 
             <div class="eval-meta-rule"></div>
 
             <div>
               <a class="eval-proto-row" href="../leaderboard/protocol/">
-                <span>Evaluation Protocol</span>
+                <span>Evaluation protocol</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <p class="eval-proto-sub">Integrity rules, anti-gaming policy, and verification lifecycle.</p>
+              <p class="eval-proto-sub">Review the integrity rules and verification process.</p>
             </div>
 
             <div class="eval-blind-note">
               <strong>Double-blind or closed-source API?</strong>
-              Skip Step 01 and submit Step 02 directly with private repository or API details.
+              Go straight to step 02 and provide your private repository or API details.
             </div>
           </div>
 
@@ -244,12 +250,12 @@
             <article class="eval-sheet-row">
               <div class="eval-sheet-idx">01</div>
               <div class="eval-sheet-body">
-                <h2>Open a Policy Pull Request</h2>
+                <h2>Open a policy pull request</h2>
                 <p>
                   Submit your policy adapter, deployment instructions, checkpoint download script or API setup, and test evidence using the policy PR template.
                 </p>
                 <div class="eval-sheet-actions">
-                  <a class="outline-cta" href="../docs/#submission">Policy PR Guide →</a>
+                  <a class="outline-cta" href="../docs/#submission">Policy PR guide →</a>
                   <a class="eval-text-link" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark/pulls" target="_blank" rel="noopener">Open PR on GitHub ↗</a>
                 </div>
               </div>
@@ -258,12 +264,12 @@
             <article class="eval-sheet-row is-final">
               <div class="eval-sheet-idx">02</div>
               <div class="eval-sheet-body">
-                <h2>Submit Application</h2>
+                <h2>Submit your application</h2>
                 <p>
-                  Register your PR link, checkpoints, and contact handle privately with the committee—no login required.
+                  Share your PR link, checkpoints, and contact details privately with the committee. No login is required.
                 </p>
                 <div class="eval-sheet-actions">
-                  <a class="primary-cta" href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Fill Application Form ↗</a>
+                  <a class="primary-cta" href="https://rcnu7jvcjt7l.feishu.cn/share/base/form/shrcn28KNGIn94qGhPkyEyAPKte" target="_blank" rel="noopener">Open application form ↗</a>
                 </div>
               </div>
             </article>
@@ -275,7 +281,7 @@
 
   <div class="footer-tools">
     <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
-    <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Ready to submit your policy? ✨"></dojo-bot>
+    <dojo-bot id="floating-dojo-bot" size="88" floating></dojo-bot>
   </div>
 
   <footer class="site-footer">
@@ -284,10 +290,14 @@
         <div class="footer-grid">
           <div>
             <a class="brand-logo" href="../" aria-label="HumanoidDojo">
-              <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
-                <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-                <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-              </video>
+              <svg class="v2-wordmark" width="1804" height="248" viewBox="9 7 1804 248" aria-hidden="true" focusable="false">
+            <defs><mask id="visor-bottom" x="0" y="0" width="1822" height="262" maskUnits="userSpaceOnUse">
+              <rect width="1822" height="262" fill="white"/>
+              <rect x="881" y="100" width="108" height="59" rx="29.5" fill="black"/>
+            </mask></defs>
+            <image href="../assets/logo-light.png" width="1822" height="262" mask="url(#visor-bottom)"/>
+            <g class="v2-eyes" fill="#060607"><rect x="904" y="113" width="14" height="32" rx="7"/><rect x="951" y="113" width="14" height="32" rx="7"/></g>
+          </svg>
             </a>
           </div>
           <div class="footer-col">
@@ -328,9 +338,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261209e"></script>
-  <script src="../data.js?v=20261213v2"></script>
-  <script src="../app.js?v=20261213v3"></script>
-  <script src="../navigation.js?v=20261212"></script>
+  <script src="../dojo-bot.js?v=2.2.1"></script>
+  <script src="../data.js?v=2.0.3"></script>
+  <script src="../app.js?v=2.2.9"></script>
+  <script src="../navigation.js?v=2.2.6"></script>
 </body>
 </html>

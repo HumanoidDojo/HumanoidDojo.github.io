@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leaderboard — HumanoidDojo Benchmark</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="../favicon.ico?v=2.2.4" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/dojo-icon.svg?v=2.2.4" />
   <meta name="description" content="Official HumanoidDojo Leaderboard across Main, Dex, Tac, and Real with interactive Before Daybreak visualization." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HumanoidDojo" />
@@ -18,475 +19,48 @@
   <meta name="twitter:title" content="Leaderboard — HumanoidDojo Benchmark" />
   <meta name="twitter:description" content="Official benchmark leaderboard across Main, Dex, Tac, and physical Unitree G1." />
   <meta name="twitter:image" content="https://humanoiddojo.github.io/assets/og-leaderboard.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261213-bot-align" />
-  <style>
-    /* ========================================================================
-       APPLE ML-HALO / PHANES-STYLE FULL-BLEED BLACK HERO -> SCROLL-SHRINK CARD
-       Base canvas is ALWAYS pure white (#ffffff); the top obsidian hero frame
-       fills 100% viewport on entrance and shrinks smoothly into a rounded card
-       on scroll, revealing the pure white page & academic leaderboards below.
-       ======================================================================== */
-    body.lb-daybreak-page {
-      background: #ffffff !important;
-      color: #0f172a;
-      overflow-x: clip;
-    }
-    #lb-cosmos-canvas {
-      display: none !important;
-    }
-
-    /* ========================================================================
-       01. FULL-BLEED 100% VIEWPORT MOUNTAIN HERO THAT SHRINKS ON SCROLL
-       ======================================================================== */
-    .lb-hero-stage {
-      width: 100%;
-      background: #ffffff;
-      position: relative;
-      z-index: 2;
-    }
-    .lb-hero-frame {
-      width: 100%;
-      height: 100svh;
-      min-height: 620px;
-      background: #06080f;
-      padding: 0;
-      display: block;
-      overflow: hidden;
-      transform-origin: center bottom;
-      position: relative;
-    }
-    /* Exact 16:9 cover framing: NEVER stretches or squashes the 2560x1440 canvas (1:1 crisp pixels!) */
-    body.lb-daybreak-page .lb-hero-frame #dawn-mountain-card {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: max(100%, calc(100svh * 16 / 9));
-      height: max(100%, calc(100vw * 9 / 16));
-      transform: translate(-50%, -50%);
-      background: #06080f;
-      border: none;
-      border-radius: 0;
-      padding: 0;
-      margin: 0;
-      box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    body.lb-daybreak-page .lb-hero-frame .solar-stage,
-    body.lb-daybreak-page .lb-hero-frame .solar-3d-canvas {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      aspect-ratio: auto;
-      border-radius: 0;
-    }
-
-    .lb-hero-frame {
-      --lb-control-inset: clamp(12px, 2.6vw, 28px);
-      --lb-hero-controls-top: calc(var(--nav-height) + var(--lb-control-inset));
-      --lb-canvas-crop-top: max(0px, (100vw * 9 / 16 - max(100svh, 620px)) / 2);
-    }
-
-    .lb-hero-frame .lb-hero-track-controls {
-      left: var(--lb-control-inset);
-      max-width: calc(100% - 2 * var(--lb-control-inset));
-    }
-
-    /* Re-align daybreak-2d.js built-in HUD to stay pinned cleanly inside the visible viewport */
-    body.lb-daybreak-page .lb-hero-frame .db-hud {
-      z-index: 22;
-    }
-    .lb-hero-frame .db-masthead {
-      display: none;
-    }
-    body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
-      top: calc(var(--lb-hero-controls-top) + var(--lb-canvas-crop-top));
-      right: calc(var(--lb-control-inset) + max(0px, (100svh * 16 / 9 - 100vw) / 2));
-      z-index: 22;
-    }
-    body.lb-daybreak-page .lb-hero-frame .db-summit-slogan {
-      top: 20%;
-    }
-
-    /* ========================================================================
-       02. CRISP PURE-WHITE ACADEMIC CONTENT ZONE BELOW THE SHRINKING HERO
-       Re-declare light-mode CSS tokens here so ZERO dark tokens leak into
-       toolbars, controls, cards, or tables (matches Home / Docs / Evaluation).
-       ======================================================================== */
-    .lb-white-section {
-      --text: #0f172a;
-      --muted: #475569;
-      --soft: #64748b;
-      --line: #e2e8f0;
-      --line-soft: #eef2f6;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      background: #ffffff;
-      color: #0f172a;
-      padding: 48px 0 72px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Match the homepage content width and keep the outline in the left gutter when it fits. */
-    .lb-white-section .lb-page-layout {
-      width: min(82vw, 1080px);
-      margin-inline: auto;
-    }
-    @media (max-width: 900px) {
-      .lb-white-section .lb-wide-container {
-        padding-inline: 14px;
-      }
-      .lb-white-section .lb-page-layout {
-        width: 100%;
-      }
-    }
-    @media (min-width: 1500px) {
-      .lb-white-section .lb-page-layout {
-        width: 100%;
-        grid-template-columns: minmax(164px, 1fr) 1080px minmax(164px, 1fr);
-        column-gap: clamp(16px, 1.4vw, 24px);
-      }
-      .lb-white-section .lb-toc {
-        width: min(100%, 176px);
-        justify-self: end;
-      }
-    }
-
-    @media (min-width: 981px) {
-      .site-footer .lb-wide-container {
-        display: grid;
-        grid-template-columns: minmax(164px, 1fr) minmax(0, 1240px) minmax(164px, 1fr);
-        column-gap: clamp(16px, 1.4vw, 24px);
-      }
-      .site-footer .footer-content { grid-column: 2; }
-    }
-
-    /* Light Sticky Left TOC (matches Docs & Home cobalt-blue accent) */
-    body.lb-daybreak-page .lb-toc-nav { border-left-color: #e2e8f0; }
-    body.lb-daybreak-page .lb-toc-link { color: #64748b; }
-    body.lb-daybreak-page .lb-toc-link:hover { color: #0f172a; }
-    body.lb-daybreak-page .lb-toc-link.active {
-      color: #2563eb;
-      border-left-color: #2563eb;
-      font-weight: 600;
-    }
-    body.lb-daybreak-page .lb-toc-link.active .toc-num {
-      color: #2563eb;
-    }
-
-    /* Light Protocol Banner Card */
-    body.lb-daybreak-page #protocol .leaderboard-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-left: 3px solid #2563eb !important;
-      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    body.lb-daybreak-page #protocol .ink-lum-pill {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #dbeafe;
-    }
-    body.lb-daybreak-page #protocol .lb-protocol-title {
-      color: #0f172a;
-    }
-    body.lb-daybreak-page #protocol .outline-cta {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #cbd5e1;
-      backdrop-filter: none;
-    }
-    body.lb-daybreak-page #protocol .outline-cta:hover {
-      background: #eff6ff;
-      border-color: #2563eb;
-      color: #1d4ed8;
-    }
-
-    /* Light News Card */
-    body.lb-daybreak-page #lb-news .lb-news-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    body.lb-daybreak-page #lb-news .lb-news-head {
-      border-bottom-color: #eef2f6;
-    }
-    body.lb-daybreak-page #lb-news .lb-news-title {
-      color: #0f172a;
-    }
-    body.lb-daybreak-page #lb-news .lb-news-row {
-      color: #334155;
-    }
-    body.lb-daybreak-page #lb-news .lb-news-date {
-      color: #64748b;
-    }
-    body.lb-daybreak-page #lb-news .lb-news-row.is-latest .lb-news-date {
-      color: #2563eb;
-    }
-    body.lb-daybreak-page #lb-news .lb-news-dot {
-      background: #cbd5e1;
-      box-shadow: none;
-    }
-    body.lb-daybreak-page #lb-news .lb-news-row.is-latest .lb-news-dot {
-      background: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
-    }
-    body.lb-daybreak-page #lb-news .lb-news-text strong,
-    body.lb-daybreak-page #lb-news .lb-news-text a {
-      color: #0f172a;
-    }
-    body.lb-daybreak-page #lb-news .lb-news-text a:hover {
-      color: #2563eb;
-    }
-
-    /* Light Academic Leaderboard Tables (#lb-multi-root) — crisp Home/Stripe palette */
-    body.lb-daybreak-page #lb-multi-root .lb-board-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.025);
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-board-head {
-      background: #ffffff;
-      border-bottom-color: #eef2f6;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-toolbar {
-      background: #f8fafc !important;
-      border-bottom: 1px solid #eef2f6 !important;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-board-title { color: #0f172a; }
-    body.lb-daybreak-page #lb-multi-root .lb-board-sub { color: #475569; }
-    body.lb-daybreak-page #lb-multi-root .lb-board-badge {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border-color: #dbeafe;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-controls > span {
-      color: #64748b !important;
-    }
-    body.lb-daybreak-page #lb-multi-root .outline-cta {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #cbd5e1;
-      backdrop-filter: none;
-    }
-    body.lb-daybreak-page #lb-multi-root .outline-cta:hover {
-      background: #eff6ff;
-      border-color: #2563eb;
-      color: #1d4ed8;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-seg {
-      background: #eef2f6;
-      border-color: #e2e8f0;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-seg button {
-      color: #475569;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-seg button.active {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), inset 0 0 0 1px rgba(15, 23, 42, 0.08);
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-search,
-    body.lb-daybreak-page #lb-multi-root .lb-select {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #cbd5e1;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-select {
-      appearance: none;
-      min-height: 32px;
-      padding: 4px 32px 4px 14px;
-      line-height: 1.25;
-      cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5' fill='none' stroke='%23475569' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-position: right 12px center;
-      background-repeat: no-repeat;
-      background-size: 12px 12px;
-    }
-    @media (forced-colors: active) {
-      body.lb-daybreak-page #lb-multi-root .lb-select {
-        appearance: auto;
-        background-image: none;
-        padding-right: 14px;
-      }
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-search:focus,
-    body.lb-daybreak-page #lb-multi-root .lb-select:focus {
-      border-color: #2563eb;
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-search::placeholder { color: #94a3b8; }
-    body.lb-daybreak-page #lb-multi-root .lb-table th {
-      color: #64748b;
-      background: #ffffff;
-      border-bottom-color: #e2e8f0;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-table th.sorted { color: #2563eb; }
-    body.lb-daybreak-page #lb-multi-root .lb-table td {
-      border-bottom-color: #f1f5f9;
-      color: #0f172a;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-table tbody tr:hover,
-    body.lb-daybreak-page #lb-multi-root .lb-table tbody tr.row-stage-hover {
-      background: #f8fafc;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-table tbody tr.is-locked {
-      background: #eff6ff;
-      box-shadow: inset 3px 0 0 #2563eb;
-    }
-    body.lb-daybreak-page #lb-multi-root .rank-cell { color: #64748b; }
-    body.lb-daybreak-page #lb-multi-root .model-cell,
-    body.lb-daybreak-page #lb-multi-root .model-ext-link {
-      color: #0f172a !important;
-    }
-    body.lb-daybreak-page #lb-multi-root .model-ext-link:hover {
-      color: #2563eb !important;
-    }
-    body.lb-daybreak-page #lb-multi-root .model-ext-link .ext-arrow {
-      color: #94a3b8;
-    }
-    body.lb-daybreak-page #lb-multi-root .score-cell {
-      color: #0f172a;
-      font-weight: 700;
-    }
-    body.lb-daybreak-page #lb-multi-root .lb-table tbody tr:first-child .score-cell {
-      color: #2563eb;
-    }
-    body.lb-daybreak-page #lb-multi-root .metric-cell {
-      color: #1e293b;
-    }
-    body.lb-daybreak-page #lb-multi-root .metric-cell .ps-val {
-      color: #0f172a;
-      font-weight: 600;
-    }
-    body.lb-daybreak-page #lb-multi-root .metric-cell .sr-val {
-      color: #64748b;
-    }
-    body.lb-daybreak-page #lb-multi-root .metric-cell .sr-ps-sep {
-      color: #cbd5e1;
-    }
-    body.lb-daybreak-page #lb-multi-root .table-model-logo {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      padding: 1.5px;
-    }
-    body.lb-daybreak-page #lb-multi-root .type-VLA {
-      background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe;
-    }
-    body.lb-daybreak-page #lb-multi-root .type-WAM {
-      background: #f0fdfa; color: #0f766e; border: 1px solid #ccfbf1;
-    }
-    body.lb-daybreak-page #lb-multi-root .type-Agent {
-      background: #f5f3ff; color: #6d28d9; border: 1px solid #ede9fe;
-    }
-
-    /* Back-to-top contrast */
-    body.lb-daybreak-page .back-to-top {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #e2e8f0;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
-    }
-
-    /* Mobile & tablet responsive fullscreen hero framing */
-    @media (max-width: 980px) {
-      .lb-hero-frame {
-        height: 82svh;
-        min-height: 520px;
-      }
-      body.lb-daybreak-page .lb-hero-frame #dawn-mountain-card {
-        inset: 0;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        transform: none;
-      }
-      body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
-        top: var(--lb-hero-controls-top);
-        right: var(--lb-control-inset);
-      }
-      body.lb-daybreak-page .lb-toc-link {
-        background: #f8fafc;
-        border-color: #e2e8f0;
-        color: #475569;
-      }
-      body.lb-daybreak-page .lb-toc-link.active {
-        background: #eff6ff;
-        border-color: #2563eb;
-        color: #1d4ed8;
-      }
-    }
-    @media (max-width: 460px) {
-      .lb-hero-frame .lb-hero-track-controls .track-tab {
-        padding-inline: clamp(4px, 5vw - 12px, 6px);
-      }
-      body.lb-daybreak-page .lb-hero-frame .db-mini-dock {
-        flex-direction: column;
-      }
-      .lb-hero-frame .db-dock-btn {
-        padding-inline: 7px;
-      }
-      .lb-hero-frame .db-dock-sep {
-        display: none;
-      }
-    }
-    @media (max-width: 700px) {
-      .lb-hero-frame {
-        height: 86svh;
-        min-height: 480px;
-      }
-      .lb-white-section {
-        padding: 32px 0 56px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="../styles.css?v=2.0.3" />
+  <link rel="stylesheet" href="../v2.css?v=2.2.10" />
+  <link rel="stylesheet" href="../v2-mountain.css?v=2.2.8" />
 </head>
 <body class="lb-daybreak-page" data-lb-theme="night">
-  <canvas id="lb-cosmos-canvas" aria-hidden="true"></canvas>
 
-  <!-- Unified Home Navbar (Dark over full-bleed black hero -> Home white pill on scroll) -->
-  <header class="site-header site-header--dark site-header--overlay" id="site-header">
+  <header class="site-header over-hero" id="site-header">
     <nav class="nav-bar" aria-label="Site">
-      <a class="brand-logo" href="../" aria-label="HumanoidDojo Home">
-        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/nav-logo-dark.png">
-          <source src="../assets/HumanoidDojo-dark.webm" type="video/webm" />
-          <img src="../assets/nav-logo-dark.png" alt="HumanoidDojo" class="brand-logo-video" />
-        </video>
-      </a>
+      <a class="brand-logo" href="../#hero" aria-label="HumanoidDojo Home"><svg class="v2-wordmark" width="1804" height="248" viewBox="9 7 1804 248" aria-hidden="true" focusable="false">
+            <defs><mask id="visor-top" x="0" y="0" width="1822" height="262" maskUnits="userSpaceOnUse">
+              <rect width="1822" height="262" fill="white"/>
+              <rect x="881" y="100" width="108" height="59" rx="29.5" fill="black"/>
+            </mask></defs>
+            <image class="logo-on-light" href="../assets/logo-light.png" width="1822" height="262" mask="url(#visor-top)"/>
+            <image class="logo-on-dark" href="../assets/logo-dark.png" width="1822" height="262" mask="url(#visor-top)"/>
+            <g class="v2-eyes" fill="#060607"><rect x="904" y="113" width="14" height="32" rx="7"/><rect x="951" y="113" width="14" height="32" rx="7"/></g>
+          </svg></a>
       <div class="nav-center">
-        <a class="nav-link" href="../">Home</a>
-        <a class="nav-link" href="../docs/">Docs</a>
-        <a class="nav-link active" aria-current="page" href="./">Leaderboard</a>
-        <a class="nav-link" href="../evaluation/">Evaluation</a>
+          <a class="nav-link" href="../#hero">Overview</a>
+          <a class="nav-link active" aria-current="page" href="../leaderboard/">Leaderboard</a>
+          <a class="nav-link" href="../docs/">Docs</a>
+          <a class="nav-link" href="../evaluation/">Evaluation</a>
       </div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-controls="mobile-drawer" aria-expanded="false" type="button">☰</button>
+      <div class="v2-nav-end">
+        <a class="v2-github" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener noreferrer"><img src="../assets/paper/github.svg" width="19" height="19" alt=""/> GitHub <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.5 18.5l13-13M6.5 5.5h12v12"/></svg></a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-controls="mobile-drawer" aria-expanded="false" type="button"><span></span><span></span></button>
+      </div>
     </nav>
     <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile site navigation">
-      <a class="nav-link" href="../">Home</a>
-      <a class="nav-link" href="../docs/">Docs</a>
-      <a class="nav-link active" aria-current="page" href="./">Leaderboard</a>
-      <a class="nav-link" href="../evaluation/">Evaluation</a>
+          <a class="nav-link" href="../#hero">Overview</a>
+          <a class="nav-link active" aria-current="page" href="../leaderboard/">Leaderboard</a>
+          <a class="nav-link" href="../docs/">Docs</a>
+          <a class="nav-link" href="../evaluation/">Evaluation</a>
+          <a class="v2-github" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener noreferrer"><img src="../assets/paper/github.svg" width="19" height="19" alt=""/> GitHub <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.5 18.5l13-13M6.5 5.5h12v12"/></svg></a>
     </nav>
   </header>
 
   <main>
-    <!-- 01. Full-Bleed 100% Viewport Mountain Hero -> Shrinks smoothly into rounded card on scroll -->
+    <!-- The summit represents a perfect score on the selected track. -->
     <section id="frontier" class="lb-hero-stage" aria-label="Before Daybreak Frontier">
       <div class="lb-hero-frame" id="lb-hero-frame">
-        <!-- Fullscreen Mountain Canvas (edge-to-edge 100vw x 100svh) -->
+        <h1 class="frontier-heading">Leaderboard</h1>
         <div class="mountain-card solar-theme-interstellar" id="dawn-mountain-card">
           <div class="solar-stage solar-3d-stage" id="view-mountain">
             <canvas class="solar-3d-canvas" id="solar-3d-canvas"></canvas>
@@ -515,7 +89,7 @@
           </div>
         </div>
 
-        <!-- Bottom-Left Live UTC+8 Clock Telemetry Pill -->
+        <!-- UTC+8 clock -->
         <div class="lb-hero-clock-corner">
           <div class="lb-live-clock" id="lb-live-clock" aria-live="off">
             <span class="lb-live-dot" aria-hidden="true"></span>
@@ -523,45 +97,42 @@
           </div>
         </div>
 
-        <!-- Bottom-Center Scroll Cue -->
+        <!-- Jump to the selected track -->
         <a class="lb-hero-scroll-cue" id="lb-hero-scroll-cue" href="#main">
-          <span>Leaderboards &amp; Protocol</span>
+          <span>View results</span>
           <span class="lb-hero-scroll-arrow" aria-hidden="true">↓</span>
         </a>
       </div>
     </section>
 
-    <!-- 02–07. Pure White Academic Content Zone: Sticky TOC + Protocol, News & 4 Stacked Leaderboards -->
+    <!-- Results and evaluation resources -->
     <section class="lb-white-section">
       <div class="container lb-wide-container">
-        <div class="lb-page-layout" style="margin-top:0;">
+        <div class="lb-page-layout">
           <aside class="lb-toc" aria-label="On this page">
             <div class="lb-toc-inner">
               <nav class="lb-toc-nav" id="lb-toc-nav">
                 <a class="lb-toc-link active" href="#frontier" data-toc-id="frontier" aria-current="location"><span class="toc-num">01</span><span>Before Daybreak</span></a>
-                <a class="lb-toc-link" href="#protocol" data-toc-id="protocol"><span class="toc-num">02</span><span>Evaluation Protocol</span></a>
+                <a class="lb-toc-link" href="#protocol" data-toc-id="protocol"><span class="toc-num">02</span><span>Protocol</span></a>
                 <a class="lb-toc-link" href="#lb-news" data-toc-id="lb-news"><span class="toc-num">03</span><span>News</span></a>
-                <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">04</span><span>HumanoidDojo-Main</span></a>
-                <a class="lb-toc-link" href="#dex" data-toc-id="dex"><span class="toc-num">05</span><span>HumanoidDojo-Dex</span></a>
-                <a class="lb-toc-link" href="#tac" data-toc-id="tac"><span class="toc-num">06</span><span>HumanoidDojo-Tac</span></a>
-                <a class="lb-toc-link" href="#real" data-toc-id="real"><span class="toc-num">07</span><span>HumanoidDojo-Real</span></a>
+                <a class="lb-toc-link" href="#main" data-toc-id="main"><span class="toc-num">04</span><span>Main</span></a>
+                <a class="lb-toc-link" href="#dex" data-toc-id="dex"><span class="toc-num">05</span><span>Dex</span></a>
+                <a class="lb-toc-link" href="#tac" data-toc-id="tac"><span class="toc-num">06</span><span>Tac</span></a>
+                <a class="lb-toc-link" href="#real" data-toc-id="real"><span class="toc-num">07</span><span>Real</span></a>
               </nav>
             </div>
           </aside>
 
           <div class="lb-main-col">
-            <!-- 02. Evaluation Integrity & Anti-Gaming Protocol Entry Card -->
             <div id="protocol" class="lb-anchor-block">
-              <div class="leaderboard-card lb-submit-banner" style="padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
-                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                  <span class="ink-lum-pill" style="padding:2px 9px;font-size:10.5px;font-family:var(--font-mono);font-weight:700;text-transform:uppercase;">Protocol</span>
-                  <a class="lb-protocol-title" href="./protocol/" style="font-size:17px;font-weight:700;letter-spacing:-0.01em;text-decoration:none;">Evaluation Integrity and Anti-Gaming Protocols</a>
-                </div>
-                <a class="outline-cta" href="./protocol/" style="white-space:nowrap;font-weight:600;">Read the protocol →</a>
+              <div class="frontier-intro">
+                <h2>Results by track</h2>
+                <a class="protocol-link" href="./protocol/">Evaluation protocol <span aria-hidden="true">↗</span></a>
               </div>
+              <p class="metric-key"><strong>SR</strong> is the success rate. <strong>PS</strong> is the stage-weighted progress score.</p>
             </div>
 
-            <!-- 03. Recent Evaluation & Submission News Timeline -->
+
             <div id="lb-news" class="lb-anchor-block">
               <section class="lb-news-card" aria-label="Leaderboard News">
                 <div class="lb-news-head">
@@ -571,7 +142,7 @@
               </section>
             </div>
 
-            <!-- 04–07. Four Separate Stacked Leaderboard Cards (rendered by app.js) -->
+
             <div id="lb-multi-root" class="lb-multi-stack"></div>
           </div>
         </div>
@@ -581,7 +152,7 @@
 
   <div class="footer-tools">
     <button class="back-to-top" id="back-to-top" aria-label="Back to top" type="button">↑</button>
-    <dojo-bot id="floating-dojo-bot" size="88" floating greeting="Explore all 4 leaderboards ✨"></dojo-bot>
+    <dojo-bot id="floating-dojo-bot" size="88" floating></dojo-bot>
   </div>
 
   <footer class="site-footer">
@@ -590,10 +161,14 @@
         <div class="footer-grid">
           <div>
             <a class="brand-logo" href="../" aria-label="HumanoidDojo">
-              <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
-                <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-                <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-              </video>
+              <svg class="v2-wordmark" width="1804" height="248" viewBox="9 7 1804 248" aria-hidden="true" focusable="false">
+            <defs><mask id="visor-bottom" x="0" y="0" width="1822" height="262" maskUnits="userSpaceOnUse">
+              <rect width="1822" height="262" fill="white"/>
+              <rect x="881" y="100" width="108" height="59" rx="29.5" fill="black"/>
+            </mask></defs>
+            <image href="../assets/logo-light.png" width="1822" height="262" mask="url(#visor-bottom)"/>
+            <g class="v2-eyes" fill="#060607"><rect x="904" y="113" width="14" height="32" rx="7"/><rect x="951" y="113" width="14" height="32" rx="7"/></g>
+          </svg>
             </a>
           </div>
           <div class="footer-col">
@@ -652,28 +227,27 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>window.ASSET_BASE = '../';</script>
-  <script src="../dojo-bot.js?v=20261209a"></script>
-  <script src="../data.js?v=20261213v2"></script>
-  <script src="../daybreak-2d.js?v=20261213e"></script>
-  <script src="../app.js?v=20261213v3"></script>
+  <script src="../dojo-bot.js?v=2.2.1"></script>
+  <script src="../data.js?v=2.0.3"></script>
+  <script src="../daybreak-2d.js?v=2.2.7"></script>
+  <script src="../app.js?v=2.2.9"></script>
   <script src="../scroll-fx.js?v=20261209a"></script>
   <script>
     (function () {
       const stage = document.getElementById('frontier');
       const frame = document.getElementById('lb-hero-frame');
-      const mainCol = document.querySelector('.lb-main-col');
       const cue = document.getElementById('lb-hero-scroll-cue');
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let rafPending = false;
 
       function updateHeroShrink() {
         rafPending = false;
-        const sy = window.scrollY || window.pageYOffset || 0;
+        const sy = window.scrollY || 0;
         const vh = window.innerHeight || 800;
         const stageH = stage ? stage.offsetHeight : vh;
         const range = Math.max(260, Math.min(stageH * 0.62, 680));
         const p = Math.max(0, Math.min(1, sy / range));
-        // Smoothstep easing for silky Apple-style shrink-to-card motion
+        // Ease the mountain into the page as the tables come into view.
         const e = p * p * (3 - 2 * p);
 
         if (frame && !reducedMotion) {
@@ -682,31 +256,15 @@
             frame.style.borderRadius = '0px';
             frame.style.boxShadow = 'none';
           } else {
-            const isMobile = window.innerWidth <= 700;
-            const stageRect = stage ? stage.getBoundingClientRect() : null;
-            const colRect = mainCol ? mainCol.getBoundingClientRect() : null;
-            const stageW = (stageRect && stageRect.width > 0) ? stageRect.width : (window.innerWidth || 1);
-            let targetScale = isMobile ? 0.935 : 0.89;
-            let targetDx = 0;
-            if (colRect && colRect.width > 0 && stageRect && stageRect.width > 0) {
-              targetScale = Math.max(0.25, Math.min(1, colRect.width / stageW));
-              targetDx = (colRect.left + colRect.width / 2) - (stageRect.left + stageRect.width / 2);
-            }
-            const scale = 1 - (1 - targetScale) * e;
-            const dx = targetDx * e;
-            const visualRadius = isMobile ? 20 : 24;
-            const radius = (visualRadius / Math.max(0.25, scale)) * e;
-            frame.style.transform = Math.abs(dx) > 0.1
-              ? `translateX(${dx.toFixed(2)}px) scale(${scale.toFixed(5)})`
-              : `scale(${scale.toFixed(5)})`;
-            frame.style.borderRadius = `${radius.toFixed(1)}px`;
-            frame.style.boxShadow = `0 ${Math.round(28 * e)}px ${Math.round(72 * e)}px rgba(15, 23, 42, ${(0.18 * e).toFixed(3)})`;
+            const inset = Math.min(32, window.innerWidth * 0.025);
+            const scale = 1 - 2 * inset * e / frame.clientWidth;
+            frame.style.transform = `scale(${scale})`;
+            frame.style.borderRadius = `${22 * e}px`;
           }
         }
 
         if (cue) {
-          cue.style.opacity = String(Math.max(0, 1 - p * 3.2).toFixed(3));
-          cue.style.pointerEvents = p > 0.3 ? 'none' : 'auto';
+          cue.style.opacity = String(Math.max(.7, 1 - p * .3));
         }
 
       }
@@ -722,13 +280,13 @@
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(scheduleUpdate);
         if (stage) ro.observe(stage);
-        if (mainCol) ro.observe(mainCol);
       }
       window.addEventListener('hashchange', scheduleUpdate);
       window.addEventListener('load', updateHeroShrink);
       updateHeroShrink();
     })();
   </script>
-  <script src="../navigation.js?v=20261212"></script>
+  <script src="../navigation.js?v=2.2.6"></script>
+  <script src="../v2-mountain.js?v=2.1.1"></script>
 </body>
 </html>

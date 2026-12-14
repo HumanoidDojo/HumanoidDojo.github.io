@@ -1,0 +1,156 @@
+/* Shared V2 interface. The original wordmark and mountain retain their own palettes. */
+:root {
+  --header-height: 68px;
+  --nav-height: var(--header-height);
+  --nav-inset: clamp(22px, 3vw, 48px);
+  --v2-max: 1200px;
+  --page-width: min(88vw, var(--v2-max));
+}
+:root, body, .site-footer {
+  --font-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --text: #19191b;
+  --muted: #636368;
+  --soft: #727277;
+  --line: #dedee2;
+  --line-soft: #e9e9eb;
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #f6f6f7;
+  --surface-code: #f2f2f4;
+  --accent: #19191b;
+  --accent-hover: #000;
+  --accent-soft: #eeeef0;
+  --accent-mint: #454548;
+  --brand-grad: linear-gradient(100deg,#171717,#666);
+  --shadow-soft: 0 4px 20px #1111140b;
+  --shadow-nav: 0 12px 36px #18181b10;
+}
+body { padding-top: var(--header-height); color: var(--text); font-family: var(--font-ui); }
+body.home-page, body.lb-daybreak-page { padding-top: 0; overflow-x: clip; }
+button, input, select { font-family: inherit; }
+a,button,input,video { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline-offset: 4px; outline: 2px solid #5d5d60; }
+::selection { color: #fff; background: #313135; }
+body #site-header.site-header {
+  --nav-text: #101012;
+  --nav-muted: #5c5c61;
+  --nav-gap: clamp(22px,2.55vw,42px);
+  --nav-background: #fff;
+  --nav-border: #e7e7e8;
+  --nav-button: transparent;
+  position: fixed; z-index: 120; inset: 0 0 auto;
+  padding: 0; margin: 0; height: var(--header-height);
+  background: rgb(255 255 255 / .965); border: 0; box-shadow: inset 0 -1px #1111130c;
+  -webkit-backdrop-filter: saturate(150%) blur(18px); backdrop-filter: saturate(150%) blur(18px);
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+#site-header .nav-bar {
+  display: flex; height: 100%; padding: 0 var(--nav-inset); gap: var(--nav-gap);
+  background: none; align-items: center;
+}
+#site-header .brand-logo { width: clamp(178px,15.5vw,214px); margin-right: auto; }
+.brand-logo .v2-wordmark { display: block; width: 100%; height: auto; overflow: visible; }
+#site-header .logo-on-dark { display: none; }
+#site-header .v2-eyes { fill: var(--nav-text); }
+/* The open mobile menu always uses the light surface. */
+body #site-header.over-hero {
+  --nav-text: #fff;
+  --nav-muted: rgb(255 255 255 / .88);
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#site-header.over-hero .nav-bar {
+  text-shadow: 0 1px 6px #0006;
+}
+#site-header.over-hero .logo-on-dark { display: inline; }
+#site-header.over-hero .logo-on-light { display: none; }
+#site-header.over-hero .v2-github img { filter: brightness(0) invert(1); }
+#site-header.over-hero :focus-visible { outline-color: #fff; }
+/* Only the full-width opening scenes scroll behind the transparent header. */
+#hero > .studio-shell, .lb-hero-stage > .lb-hero-frame {
+  --nav-fade: linear-gradient(transparent calc(var(--nav-cover, -16px) - 8px), #000 calc(var(--nav-cover, -16px) + 10px));
+  -webkit-mask-image: var(--nav-fade);
+  mask-image: var(--nav-fade);
+}
+/* Move the pair together. Each lid closes a little below its own centre. */
+.v2-eyes { transition: transform .19s cubic-bezier(.2,.65,.32,1); }
+.v2-eyes rect { transform-box: fill-box; transform-origin: 50% 65%; }
+#site-header .nav-center { gap: var(--nav-gap); }
+#site-header .nav-link, #site-header .v2-github {
+  padding: 8px 0; font-size: 16px; font-weight: 500; letter-spacing: -.014em;
+  color: var(--nav-muted); background: none; line-height: 1.4; transition: color .18s;
+}
+#site-header .nav-link::after { display: none; }
+#site-header .nav-link:hover, #site-header .nav-link.active, #site-header .v2-github { color: var(--nav-text); }
+#site-header .nav-link.active { font-weight: 620; }
+#site-header .nav-center .active::after {
+  content: ""; position: absolute; display: block; width: 100%; bottom: 1px; height: 1.5px;
+  background-color: currentColor;
+}
+.v2-nav-end, #site-header .v2-github { display: flex; align-items: center; gap: 8px; }
+#site-header .v2-github svg { width: 14px; height: 14px; margin-left: -3px; }
+#site-header .v2-github img { width: 19px; height: 19px; }
+#site-header .v2-github:hover { color: var(--nav-muted); }
+#site-header .mobile-menu-btn { padding: 0; flex-direction: column; gap: 5px; margin-right: -8px; background: none; }
+#site-header .mobile-menu-btn span { width: 20px; height: 1.6px; border-radius: 1px; background: currentColor; transition: transform .22s; }
+#site-header .mobile-menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.3px) rotate(45deg); }
+#site-header .mobile-menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.3px) rotate(-45deg); }
+#site-header .mobile-drawer { left: 0; right: 0; top: 100%; border: none; border-radius: 0; padding: 12px var(--nav-inset) 26px; max-height: calc(100svh - var(--header-height)); overflow-y: auto; gap: 1px; }
+#site-header .mobile-drawer a { display: flex; align-items: center; width: 100%; padding: 13px 0; font-weight: 550; font-size: 20px; }
+#site-header .mobile-drawer .v2-github { padding-top: 19px; border-top: 1px solid var(--line-soft); margin-top: 6px; }
+.site-footer { background: #f6f6f7; border: 0; padding: 60px 0 32px; }
+.site-footer .brand-logo { width: min(100%,185px); }
+.site-footer .footer-col h4 { color: #1d1d1f; font-weight: 600; font-size: 14px; letter-spacing: -.02em; }
+.site-footer .footer-col a { color: #616166; line-height: 1.4; }
+.site-footer .footer-col a:hover { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .footer-col ul { gap: 6px; }
+.site-footer .footer-bottom { color: #717176; }
+.site-footer .footer-grid { padding-bottom: 44px; border-bottom-color: #dddde0; }
+.primary-cta, .outline-cta { box-shadow: none; font-weight: 500; }
+.primary-cta { background: #19191b; border-color: #19191b; color: #fff; }
+.primary-cta:hover { background: #333336; border-color: #333336; }
+.outline-cta { color: #19191b; border-color: #c8c8cd; }
+body .footer-tools > .back-to-top { border: 1px solid #1112; background: #ffffffed; color: #18181a; font-size: 18px; box-shadow: 0 3px 13px #0001; }
+body .footer-tools > .back-to-top:hover { background: #151516; color: white; border-color: #151516; }
+body .footer-tools > #floating-dojo-bot { filter: grayscale(1); }
+body:has(.modal-backdrop.open), body:has(.film-modal[open]) { overflow: hidden; }
+.modal-backdrop.open { background-color: #1414147d; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.modal-backdrop .modal-card, .modal-backdrop .rollout-modal-card { border-radius: 22px; box-shadow: 0 28px 90px #0002; }
+@media(max-width:960px) {
+  #site-header .nav-bar { gap: 12px; }
+  #site-header .v2-nav-end > .v2-github { display: none; }
+  #site-header .nav-center { display: none; }
+}
+@media(max-width:700px) {
+  :root { --header-height: 60px; --nav-inset: 20px; --page-width: calc(100% - 40px); }
+  #site-header .brand-logo { width: 172px; }
+  .site-footer { padding-block: 40px 26px; }
+  .site-footer .footer-grid { padding-bottom: 29px; }
+  .footer-tools > .back-to-top, .footer-tools > #floating-dojo-bot { right: 39px; }
+  .footer-tools > #floating-dojo-bot { bottom: 8px; scale: .82; transform-origin: center bottom; }
+  .footer-tools > .back-to-top { width: 38px; height: 38px; bottom: 95px; }
+  .modal-backdrop { padding: 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  body #site-header.site-header, #site-header .nav-link, #site-header .v2-github, .v2-eyes { transition: none; }
+}
+@media(min-width:1181px) {
+  body.lb-daybreak-page .site-footer .container { width:min(var(--v2-max), calc(100% - 340px)); max-width: none; padding-inline:0; }
+}
+
+@media(max-width:1180px) {
+  body.lb-daybreak-page .site-footer .container { width: var(--page-width); max-width: none; padding-inline: 0; }
+}
+@media(min-width:701px) and (max-width:1400px) {
+  .footer-tools > .back-to-top, .footer-tools > #floating-dojo-bot { right: max(34px, 3.05vw); }
+}
+.footer-tools { overflow-x: clip; overflow-y: visible; }
+.footer-tools > .over-content:not(:focus-visible) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

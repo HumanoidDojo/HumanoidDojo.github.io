@@ -66,7 +66,7 @@ window.HUMANOIDDOJO_DATA = {
     {
       date: '2026-12-11',
       latest: true,
-      en: 'Released the official <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">benchmark codebase</a> and <a href="https://huggingface.co/datasets/HumanoidLab/" target="_blank" rel="noopener">Hugging Face</a> repository — including simulation environments, evaluation pipelines, and <strong>2,800 whole-body demonstrations</strong> across Main, Dex, Tac, and Real.'
+      en: 'Released the official <a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">benchmark codebase</a> and <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Hugging Face</a> repository — including simulation environments, evaluation pipelines, and <strong>2,800 whole-body demonstrations</strong> across Main, Dex, Tac, and Real.'
     },
     {
       date: '2026-12-09',

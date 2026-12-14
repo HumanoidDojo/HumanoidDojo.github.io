@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — HumanoidDojo</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="../favicon.ico?v=2.2.4" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/dojo-icon.svg?v=2.2.4" />
   <meta name="description" content="Official HumanoidDojo Documentation: overview, hardware & LeRobot dataset install, Policy Hub & custom policy adapters, configurations, quick evaluation, GPT-6-Astra Codex guide, leaderboard submission schemas, troubleshooting runbooks, and all 4 benchmarks (Main, Dex, Tac, Real)." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HumanoidDojo" />
@@ -18,10 +19,7 @@
   <meta name="twitter:title" content="Documentation — HumanoidDojo" />
   <meta name="twitter:description" content="Official HumanoidDojo Documentation: installation, evaluation, submission guide, and all 56 benchmark tasks." />
   <meta name="twitter:image" content="https://humanoiddojo.github.io/assets/og-home.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261213-bot-align" />
+  <link rel="stylesheet" href="../styles.css?v=2.0.3" />
   <style>
     .docs-shell,
     .site-footer .container {
@@ -1357,29 +1355,37 @@
     }
 
   </style>
+  <link rel="stylesheet" href="../v2.css?v=2.2.10" />
+  <link rel="stylesheet" href="../v2-pages.css?v=2.0.3" />
 </head>
 <body>
   <header class="site-header" id="site-header">
     <nav class="nav-bar" aria-label="Site">
-      <a class="brand-logo" href="../#hero" aria-label="HumanoidDojo Home">
-        <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/nav-logo-light.png">
-          <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-          <img src="../assets/nav-logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-        </video>
-      </a>
+      <a class="brand-logo" href="../#hero" aria-label="HumanoidDojo Home"><svg class="v2-wordmark" width="1804" height="248" viewBox="9 7 1804 248" aria-hidden="true" focusable="false">
+            <defs><mask id="visor-top" x="0" y="0" width="1822" height="262" maskUnits="userSpaceOnUse">
+              <rect width="1822" height="262" fill="white"/>
+              <rect x="881" y="100" width="108" height="59" rx="29.5" fill="black"/>
+            </mask></defs>
+            <image href="../assets/logo-light.png" width="1822" height="262" mask="url(#visor-top)"/>
+            <g class="v2-eyes" fill="#060607"><rect x="904" y="113" width="14" height="32" rx="7"/><rect x="951" y="113" width="14" height="32" rx="7"/></g>
+          </svg></a>
       <div class="nav-center">
-        <a class="nav-link" href="../#hero">Home</a>
-        <a class="nav-link active" aria-current="page" href="./">Docs</a>
-        <a class="nav-link" href="../leaderboard/">Leaderboard</a>
-        <a class="nav-link" href="../evaluation/">Evaluation</a>
+          <a class="nav-link" href="../#hero">Overview</a>
+          <a class="nav-link" href="../leaderboard/">Leaderboard</a>
+          <a class="nav-link active" aria-current="page" href="../docs/">Docs</a>
+          <a class="nav-link" href="../evaluation/">Evaluation</a>
       </div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-controls="mobile-drawer" aria-expanded="false" type="button">☰</button>
+      <div class="v2-nav-end">
+        <a class="v2-github" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener noreferrer"><img src="../assets/paper/github.svg" width="19" height="19" alt=""/> GitHub <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.5 18.5l13-13M6.5 5.5h12v12"/></svg></a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-controls="mobile-drawer" aria-expanded="false" type="button"><span></span><span></span></button>
+      </div>
     </nav>
     <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile site navigation">
-      <a class="nav-link" href="../#hero">Home</a>
-      <a class="nav-link active" aria-current="page" href="./">Docs</a>
-      <a class="nav-link" href="../leaderboard/">Leaderboard</a>
-      <a class="nav-link" href="../evaluation/">Evaluation</a>
+          <a class="nav-link" href="../#hero">Overview</a>
+          <a class="nav-link" href="../leaderboard/">Leaderboard</a>
+          <a class="nav-link active" aria-current="page" href="../docs/">Docs</a>
+          <a class="nav-link" href="../evaluation/">Evaluation</a>
+          <a class="v2-github" href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener noreferrer"><img src="../assets/paper/github.svg" width="19" height="19" alt=""/> GitHub <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M5.5 18.5l13-13M6.5 5.5h12v12"/></svg></a>
     </nav>
   </header>
 
@@ -1388,11 +1394,14 @@
     <aside class="docs-sidebar" aria-label="Documentation navigation" id="docs-toc">
       <div class="docs-ver-badge">HumanoidDojo v1.0</div>
       <div class="docs-search-wrap">
-        <span class="docs-search-icon" aria-hidden="true">🔍</span>
+        <svg class="docs-search-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75"/><path d="m13 13 4.25 4.25"/></svg>
         <input class="docs-search-input" id="docs-search-input" type="search" placeholder="Search docs..." autocomplete="off" aria-label="Search documentation" />
-        <span class="docs-search-kbd">Ctrl K</span>
+        <kbd class="docs-search-kbd" aria-hidden="true">/</kbd>
         <div class="docs-search-results" id="docs-search-results"></div>
       </div>
+      <input type="checkbox" class="index-switch" id="toggle-topics" aria-controls="docs-topics" />
+      <label class="index-label" for="toggle-topics">Browse documentation</label>
+      <div id="docs-topics">
 
       <div class="docs-nav-group">
         <button class="docs-nav-group-btn" type="button" aria-expanded="true">
@@ -1456,6 +1465,7 @@
           <li><a href="#community" data-page="community">Community &amp; Changelog</a></li>
         </ul>
       </div>
+      </div>
     </aside>
 
     <!-- ==================== CENTER PAGE CONTAINER ==================== -->
@@ -1470,10 +1480,10 @@
            ================================================================= -->
             <!-- ==================== 0. HOME: HUMANOIDDOJO ==================== -->
       <article class="docs-page active" id="page-home" data-page-id="home" data-title="HumanoidDojo" data-group="Home">
-        <div class="docs-breadcrumb">Home · Benchmark Wiki</div>
+        <div class="docs-breadcrumb">Documentation</div>
         <h1>HumanoidDojo</h1>
         <p class="wiki-home-sub">
-          HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks
+          A humanoid loco-manipulation benchmark for whole-body coordination and long-horizon tasks.
         </p>
 
         <details class="wiki-affil-box">
@@ -1513,10 +1523,10 @@
         <div class="wiki-meta-grid">
           <div class="wiki-meta-item"><span class="wiki-meta-k">Published</span><span class="wiki-meta-v">Dec 9, 2026</span></div>
           <div class="wiki-meta-item"><span class="wiki-meta-k">Report</span><span class="wiki-meta-v"><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">arXiv:2612.11989 ↗</a></span></div>
-          <div class="wiki-meta-item"><span class="wiki-meta-k">Repository</span><span class="wiki-meta-v"><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">HumanoidDojo/HumanoidDojo-Benchmark ↗</a></span></div>
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Repository</span><span class="wiki-meta-v"><a href="https://github.com/HumanoidDojo/HumanoidDojo-Benchmark" target="_blank" rel="noopener">HumanoidDojo-Benchmark ↗</a></span></div>
           <div class="wiki-meta-item"><span class="wiki-meta-k">Datasets</span><span class="wiki-meta-v"><a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo" target="_blank" rel="noopener">Demonstrations ↗</a> · <a href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo-Scenes" target="_blank" rel="noopener">Scenes v1.0 ↗</a></span></div>
-          <div class="wiki-meta-item"><span class="wiki-meta-k">Leaderboard</span><span class="wiki-meta-v"><a href="../leaderboard/">View official leaderboard →</a></span></div>
-          <div class="wiki-meta-item"><span class="wiki-meta-k">Community</span><span class="wiki-meta-v"><a href="../community/">Join WeChat Group →</a></span></div>
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Leaderboard</span><span class="wiki-meta-v"><a href="../leaderboard/">View rankings →</a></span></div>
+          <div class="wiki-meta-item"><span class="wiki-meta-k">Community</span><span class="wiki-meta-v"><a href="../community/">Join the WeChat group →</a></span></div>
         </div>
 
         <p>
@@ -2377,7 +2387,7 @@ python3 tools/score.py --suite main \
         <ul>
           <li><strong>Binary Success Rate (SR) &amp; Hold Thresholds</strong>: Observer samples at <code>20 Hz</code>. Grasp confirmation requires <code>&gt;= 0.15 s</code> hold (<code>contact_force &gt;= 0.05 N</code>). Terminal success requires <strong><code>&gt;= 1.0 s</code></strong> stable hold (linear speed <code>&lt;= 0.08 m/s</code>, angular speed <code>&lt;= 0.25 rad/s</code>, upright cosine <code>&gt;= 0.92</code>; <code>&gt;= 0.5 s</code> on <code>O03</code>/<code>S03</code>; instant latched event on optical scan <code>R01</code>, whiteboard wipe <code>O09</code>, and cavity drops <code>S01/S02/S04</code>).</li>
           <li><strong>Stage-Weighted Progress Score (PS, 0–100)</strong>: Stage <em>i</em> carries difficulty <em>dᵢ</em> and criticality <em>kᵢ</em>, yielding weight <code>wᵢ = dᵢkᵢ / Σ dⱼkⱼ</code> and <code>PS = 100 · Σ wᵢ cᵢ</code>. Recoverable slips are not penalized, whereas physical falls (pelvis <code>&lt; 0.35 m</code> or tilt cosine <code>&lt; 0.65</code>), floor drops (<code>&lt; -0.15 m</code>), or forbidden neighbor topples trigger an irreversible safety stop.</li>
-          <li><strong>5 Formal Episode Statuses</strong>: Every rollout resolves to <code>SUCCESS</code> (latched on first valid goal window), <code>FAILURE</code>, <code>REVIEW</code> (ambiguous/missing sensor evidence — never silently coerced to 0), <code>INVALID</code> (init violation), or <code>RUNNING</code>. Interactive videos are also available on the <a href="../evaluation/#task-browser">Interactive Task Rubric Explorer →</a>.</li>
+          <li><strong>5 Formal Episode Statuses</strong>: Every rollout resolves to <code>SUCCESS</code> (latched on first valid goal window), <code>FAILURE</code>, <code>REVIEW</code> (ambiguous/missing sensor evidence — never silently coerced to 0), <code>INVALID</code> (init violation), or <code>RUNNING</code>. <a href="../#benchmark">Browse Main tasks and videos →</a></li>
         </ul>
         <div class="docs-pager" data-pager></div>
       </article>
@@ -2661,10 +2671,14 @@ python3 tools/score.py --suite main \
         <div class="footer-grid">
           <div>
             <a class="brand-logo" href="../" aria-label="HumanoidDojo">
-              <video class="brand-logo-video" autoplay loop muted playsinline poster="../assets/logo-light.png">
-                <source src="../assets/HumanoidDojo-light.webm" type="video/webm" />
-                <img src="../assets/logo-light.png" alt="HumanoidDojo" class="brand-logo-video" />
-              </video>
+              <svg class="v2-wordmark" width="1804" height="248" viewBox="9 7 1804 248" aria-hidden="true" focusable="false">
+            <defs><mask id="visor-bottom" x="0" y="0" width="1822" height="262" maskUnits="userSpaceOnUse">
+              <rect width="1822" height="262" fill="white"/>
+              <rect x="881" y="100" width="108" height="59" rx="29.5" fill="black"/>
+            </mask></defs>
+            <image href="../assets/logo-light.png" width="1822" height="262" mask="url(#visor-bottom)"/>
+            <g class="v2-eyes" fill="#060607"><rect x="904" y="113" width="14" height="32" rx="7"/><rect x="951" y="113" width="14" height="32" rx="7"/></g>
+          </svg>
             </a>
           </div>
           <div class="footer-col">
@@ -3138,6 +3152,6 @@ python3 tools/score.py --suite main \
       });
     })();
   </script>
-  <script src="../navigation.js?v=20261212"></script>
+  <script src="../navigation.js?v=2.2.6"></script>
 </body>
 </html>

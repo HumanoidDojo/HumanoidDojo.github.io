@@ -8,10 +8,6 @@
   const asset = p => (p && !/^https?:|^\//.test(p) ? BASE + p : p);
 
   const state = {
-    heroIndex: 0,
-    heroTimer: null,
-    heroPaused: false,
-    domainFilter: 'ALL',
     track: 'sim',
     rankBy: 'sr',
     sortKey: 'sr',
@@ -334,172 +330,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. RoboDojo Peek Hero Carousel (Pause-on-hover + Keyboard + Swipe)
-     ------------------------------------------------------------------------ */
-  function renderHero() {
-    if (!$('#hero-slides')) return;
-    const slides = DATA.hero;
-    $('#hero-slides').innerHTML = slides
-      .map((s, idx) => `
-        <div class="hero-slide ${idx === state.heroIndex ? 'active' : ''}">
-          <img src="${asset(s.image)}" alt="${s.alt}" />
-          <div class="hero-scrim"></div>
-          <div class="hero-overlay-copy">
-            <h1 class="hero-title">${s.title}</h1>
-            <p class="hero-subtitle">${s.subtitle}</p>
-            <p class="hero-kicker">${s.badge}</p>
-            <a class="hero-learn-btn" href="#home-paper">Learn more →</a>
-          </div>
-        </div>`)
-      .join('');
-
-    $('#hero-dots').innerHTML = slides
-      .map((_, idx) => `<button class="carousel-dot ${idx === state.heroIndex ? 'active' : ''}" data-dot="${idx}" aria-label="Slide ${idx + 1}" type="button"></button>`)
-      .join('');
-
-    $$('[data-dot]').forEach(dot => {
-      dot.addEventListener('click', () => {
-        const index = Number(dot.dataset.dot);
-        const nextIndex = (state.heroIndex + 1) % slides.length;
-        goToHero(index, index === nextIndex ? 1 : -1);
-      });
-    });
-
-    updateHeroActive();
-  }
-
-  function updateHeroActive() {
-    if (!$('#peek-left-img')) return;
-    const slides = DATA.hero;
-    const len = slides.length;
-    $$('.hero-slide').forEach((el, idx) => el.classList.toggle('active', idx === state.heroIndex));
-    $$('.carousel-dot').forEach((el, idx) => el.classList.toggle('active', idx === state.heroIndex));
-
-    const prevIdx = (state.heroIndex - 1 + len) % len;
-    const nextIdx = (state.heroIndex + 1) % len;
-    $('#peek-left-img').src = asset(slides[prevIdx].image);
-    $('#peek-right-img').src = asset(slides[nextIdx].image);
-  }
-
-  function goToHero(index, direction) {
-    resetHeroTimer();
-    const card = $('.hero-main-card');
-    const wrapper = card.parentElement;
-    if (index === state.heroIndex || wrapper.classList.contains('hero-is-moving')) return;
-
-    const entrySide = $(direction > 0 ? '#hero-peek-right' : '#hero-peek-left');
-    if (!entrySide.offsetWidth || !wrapper.animate ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      state.heroIndex = index;
-      updateHeroActive();
-      return;
-    }
-
-    const exitSide = $(direction > 0 ? '#hero-peek-left' : '#hero-peek-right');
-    const origin = wrapper.getBoundingClientRect();
-    const slot = element => {
-      const rect = element.getBoundingClientRect();
-      const style = getComputedStyle(element);
-      return {
-        transform: `translate(${rect.left - origin.left}px, ${rect.top - origin.top}px)`,
-        width: `${rect.width}px`,
-        height: `${rect.height}px`,
-        borderRadius: style.borderRadius,
-        boxShadow: style.boxShadow,
-        opacity: Number(style.opacity)
-      };
-    };
-    const center = slot(card);
-    const entry = slot(entrySide);
-    const exit = slot(exitSide);
-    const outside = (position, side) => {
-      const rect = side.getBoundingClientRect();
-      const offset = Math.sign(rect.left - card.getBoundingClientRect().left);
-      const gap = parseFloat(getComputedStyle(wrapper).columnGap) || 0;
-      const x = rect.left - origin.left + offset * (rect.width + gap);
-      return {
-        ...position,
-        transform: `translate(${x}px, ${rect.top - origin.top}px)`,
-        opacity: 0
-      };
-    };
-
-    const slides = $$('.hero-slide', card);
-    const previousPreview = (state.heroIndex - direction + slides.length) % slides.length;
-    const nextPreview = (index + direction + slides.length) % slides.length;
-    const timing = { duration: 680, easing: 'cubic-bezier(0.22, 0.72, 0.26, 1)', fill: 'both' };
-    const movingCards = [];
-
-    function moveSlide(slide, from, to, role) {
-      const movingCard = document.createElement('div');
-      movingCard.className = 'hero-moving-card';
-      movingCard.dataset.motionRole = role;
-      movingCard.inert = true;
-      const image = $('img', slide).cloneNode();
-      movingCard.append(image, $('.hero-scrim', slide).cloneNode());
-
-      const fromCenter = from === center;
-      const toCenter = to === center;
-      const shade = main => ({ filter: main ? 'brightness(0.76)' : 'brightness(0.8)' });
-      const scrim = main => ({ opacity: main ? 1 : 0 });
-      wrapper.append(movingCard);
-      movingCards.push(movingCard);
-      image.animate([shade(fromCenter), shade(toCenter)], timing);
-      $('.hero-scrim', movingCard).animate([scrim(fromCenter), scrim(toCenter)], timing);
-      return movingCard.animate([from, to], timing);
-    }
-
-    wrapper.classList.add('hero-is-moving');
-    moveSlide(slides[previousPreview], exit, outside(exit, exitSide), 'leaving');
-    moveSlide(slides[nextPreview], outside(entry, entrySide), entry, 'arriving');
-    moveSlide(slides[state.heroIndex], center, exit, 'shrinking');
-    const motion = moveSlide(slides[index], entry, center, 'expanding');
-
-    const copyLayer = document.createElement('div');
-    copyLayer.className = 'hero-moving-card hero-stationary-copy';
-    copyLayer.inert = true;
-    Object.assign(copyLayer.style, {
-      transform: center.transform,
-      width: center.width,
-      height: center.height,
-      borderRadius: center.borderRadius
-    });
-    wrapper.append(copyLayer);
-    const outgoingCopy = $('.hero-overlay-copy', slides[state.heroIndex]).cloneNode(true);
-    const incomingCopy = $('.hero-overlay-copy', slides[index]).cloneNode(true);
-    copyLayer.append(outgoingCopy, incomingCopy);
-    outgoingCopy.animate([{ opacity: 1 }, { opacity: 0, offset: 0.28 }, { opacity: 0 }], timing);
-    incomingCopy.animate([{ opacity: 0 }, { opacity: 0, offset: 0.42 }, { opacity: 1 }], timing);
-
-    const finishOnResize = () => motion.finish();
-    window.addEventListener('resize', finishOnResize);
-    const finish = () => {
-      window.removeEventListener('resize', finishOnResize);
-      state.heroIndex = index;
-      updateHeroActive();
-      movingCards.forEach(element => element.remove());
-      copyLayer.remove();
-      // Apply the new active slide with its crossfade disabled before revealing the cards.
-      void card.offsetWidth;
-      wrapper.classList.remove('hero-is-moving');
-    };
-    motion.finished.then(finish, finish);
-  }
-
-  function stepHero(delta) {
-    const len = DATA.hero.length;
-    goToHero((state.heroIndex + delta + len) % len, delta);
-  }
-
-  function resetHeroTimer() {
-    if (!$('#hero-slides')) return;
-    clearInterval(state.heroTimer);
-    if (!state.heroPaused) {
-      state.heroTimer = setInterval(() => stepHero(1), 6500);
-    }
-  }
-
-  /* ------------------------------------------------------------------------
      3. Paper Metadata, 15 Affiliations, News, Real-Eval & Key Findings
      ------------------------------------------------------------------------ */
   function renderStaticSections() {
@@ -587,118 +417,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. 3-Row Video Task Marquee + Domain Filter + Safe Modal Video Lifecycle
+     4. Task catalog and details
      ------------------------------------------------------------------------ */
-  let taskVideoObserver = null;
-  let benchmarkSectionVisible = false;
-  let benchmarkSectionObserver = null;
-
-  function ensureBenchmarkObserver() {
-    const sec = $('#benchmark');
-    if (!sec || benchmarkSectionObserver || typeof IntersectionObserver === 'undefined') return;
-    benchmarkSectionObserver = new IntersectionObserver(entries => {
-      benchmarkSectionVisible = entries.some(e => e.isIntersecting);
-      $$('.marquee-track, .task-filtered-track', sec).forEach(tr => {
-        tr.style.animationPlayState = benchmarkSectionVisible ? '' : 'paused';
-      });
-      if (!benchmarkSectionVisible) {
-        $$('video.task-card-img', sec).forEach(v => {
-          if (!v.paused) v.pause();
-        });
-      }
-    }, { rootMargin: '220px 0px' });
-    benchmarkSectionObserver.observe(sec);
-  }
-
-  function observeTaskVideos(root) {
-    if (!root) return;
-    ensureBenchmarkObserver();
-    const vids = $$('video.task-card-img', root);
-    if (!vids.length) return;
-    const activateVideo = v => {
-      if (!v.getAttribute('src') && v.dataset.src) {
-        v.src = v.dataset.src;
-        v.load();
-      }
-      if (v.paused) v.play().catch(() => {});
-    };
-    if (typeof IntersectionObserver === 'undefined') {
-      vids.forEach(activateVideo);
-      return;
-    }
-    if (!taskVideoObserver) {
-      taskVideoObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const v = entry.target;
-          if (entry.isIntersecting) {
-            activateVideo(v);
-          } else {
-            if (!v.paused) v.pause();
-          }
-        });
-      }, { rootMargin: '140px 180px' });
-    }
-    vids.forEach(v => taskVideoObserver.observe(v));
-  }
-
-  function cardHTML(item) {
-    const diffShort = item.diff ? item.diff.split(' ')[0] : '';
-    return `
-      <button class="task-card" data-task-id="${item.id}" type="button">
-        ${
-          item.video
-            ? `<video class="task-card-img" loop muted playsinline preload="none" poster="${asset(item.img)}" data-src="${asset(item.video)}?v=20261213v2"></video>`
-            : `<img class="task-card-img" src="${asset(item.img)}" alt="${item.id}" loading="lazy" />`
-        }
-        <div class="task-card-overlay">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;">
-            <span class="task-cat">${item.cat}</span>
-            ${diffShort ? `<span class="task-cat" style="background:rgba(15,23,42,0.68);color:#fff;font-family:var(--font-mono);">${diffShort}</span>` : ''}
-          </div>
-          <div class="task-name">${item.id}</div>
-        </div>
-      </button>`;
-  }
-
-  function bindTaskClicks(root) {
-    const allTasks = [...(DATA.allTasks || []), ...DATA.tasksRow1, ...DATA.tasksRow2, ...DATA.tasksRow3];
-    $$('.task-card', root).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const task = allTasks.find(x => x.id === btn.dataset.taskId);
-        if (task) openTaskModal(task);
-      });
-    });
-    observeTaskVideos(root);
-  }
-
-  function renderTasks() {
-    if (!$('#marquee-row-1')) return;
-    const loop = arr => [...arr, ...arr, ...arr, ...arr].map(cardHTML).join('');
-    $('#marquee-row-1').innerHTML = loop(DATA.tasksRow1);
-    $('#marquee-row-2').innerHTML = loop(DATA.tasksRow2);
-    $('#marquee-row-3').innerHTML = loop(DATA.tasksRow3);
-    bindTaskClicks($('#marquee-wrapper'));
-  }
-
-  function applyDomainFilter(domain) {
-    state.domainFilter = domain;
-    $$('.domain-pill').forEach(p => p.classList.toggle('active', p.dataset.domain === domain));
-    const marquee = $('#marquee-wrapper');
-    const grid = $('#task-filtered-grid');
-
-    if (domain === 'ALL') {
-      marquee.hidden = false;
-      grid.hidden = true;
-      grid.innerHTML = '';
-    } else {
-      const pool = DATA.allTasks && DATA.allTasks.length ? DATA.allTasks : [...DATA.tasksRow1, ...DATA.tasksRow2, ...DATA.tasksRow3];
-      const filtered = pool.filter(t => t.cat === domain);
-      marquee.hidden = true;
-      grid.hidden = false;
-      grid.innerHTML = `<div class="task-filtered-track">${[...filtered, ...filtered].map(cardHTML).join('')}</div>`;
-      bindTaskClicks(grid);
-    }
-  }
+  let taskOpener;
 
   function openTaskModal(task) {
     $('#modal-title').textContent = task.id;
@@ -713,14 +434,23 @@
       <div class="spec-tile"><div class="spec-tile-label">Completion Condition</div><div class="spec-tile-val" style="font-size:12.5px">${task.metrics}</div></div>
     `;
     $('#task-modal').classList.add('open');
-    reactBot('curious', `Inspecting ${task.id.split(' · ')[0]} 🔍`);
+    taskOpener = document.activeElement;
+    $('main').inert = true;
+    $('#site-header').inert = true;
+    $('footer').inert = true;
+    $('#modal-close-btn').focus({preventScroll: true});
   }
 
   function closeTaskModal() {
+    if (!$('#task-modal').classList.contains('open')) return;
     const vid = $('#modal-video');
     if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
     $('#modal-img-wrap').innerHTML = '';
     $('#task-modal').classList.remove('open');
+    $('main').inert = false;
+    $('#site-header').inert = false;
+    $('footer').inert = false;
+    taskOpener?.focus({preventScroll: true});
   }
 
   /* ------------------------------------------------------------------------
@@ -738,9 +468,8 @@
         return true;
       })
       .sort((a, b) => {
-        const av = a[state.sortKey] ?? -1;
-        const bv = b[state.sortKey] ?? -1;
-        return state.sortDir === 'desc' ? bv - av : av - bv;
+        const order = compareRowsDesc(a, b, state.sortKey, state.track === 'real');
+        return state.sortDir === 'desc' ? order : -order;
       });
   }
 
@@ -1189,7 +918,7 @@
                 <button class="${hand === 'wuji' ? 'active' : ''}" data-tac-hand="wuji" type="button">Wuji Hand</button>
               </div>` : ''}
           </div>
-          <input class="lb-search" data-b-search="${t}" type="search" value="${st.search}" placeholder="Search ${meta.anchor} model..." />
+          <input class="lb-search" data-b-search="${t}" type="search" value="${st.search.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}" placeholder="Search ${meta.anchor} model..." />
         </div>
 
         <div class="table-scroll">
@@ -1613,19 +1342,18 @@
   }
 
   function renderTable(rows) {
-    const schema = DATA.trackSchemas[state.track];
+    const schema = getActiveSchema(state.track);
     const isReal = state.track === 'real';
-    const hasPair = !isReal;
-    const suf = hasPair ? ' (SR/PS)' : ' (SR)';
+    const emphasizeSr = !isReal && (state.sortKey === 'sr' || (state.sortKey !== 'score' && state.rankBy === 'sr'));
     const cols = [
       { key: null, label: 'Rank' },
       { key: null, label: 'Model' },
-      { key: null, label: 'Type' },
-      { key: 'score', label: schema.scoreLabel }
+      { key: null, label: 'Type' }
     ];
     if (!isReal) cols.push({ key: 'sr', label: schema.srLabel });
+    cols.push({ key: 'score', label: schema.scoreLabel });
     ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'].forEach(k => {
-      if (schema[k]) cols.push({ key: k, label: schema[k] + suf });
+      if (schema[k]) cols.push({ key: k, label: schema[k], sub: isReal ? 'SR' : 'SR / PS' });
     });
 
     const tableEl = $('.lb-table');
@@ -1636,7 +1364,7 @@
         if (!c.key) return `<th>${c.label}</th>`;
         const isSorted = state.sortKey === c.key;
         const arrow = isSorted ? (state.sortDir === 'desc' ? ' ↓' : ' ↑') : '';
-        return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-sort="${c.key}">${c.label}${arrow}</th>`;
+        return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-sort="${c.key}">${c.label}${arrow}${c.sub ? `<div class="th-sub">${c.sub}</div>` : ''}</th>`;
       })
       .join('')}</tr>`;
 
@@ -1650,7 +1378,7 @@
     });
 
     const medals = ['🥇', '🥈', '🥉'];
-    const fullTrackRows = DATA.leaderboard[state.track] || rows;
+    const fullTrackRows = state.track === 'tac' ? getTacRowsForHand(multiBoardStates.tac.hand) : (DATA.leaderboard[state.track] || rows);
     const singleRankKey = isReal ? 'score' : (state.sortKey || 'score');
     const singleRankMap = buildTrueRankMap(fullTrackRows, singleRankKey, isReal);
 
@@ -1664,8 +1392,8 @@
               <td class="rank-cell">${trueRank <= 3 ? medals[trueRank - 1] : trueRank}</td>
               <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
-              <td class="score-cell">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
-              ${!isReal ? `<td class="metric-cell">${r.sr.toFixed(1)}%</td>` : ''}
+              ${!isReal ? `<td class="${emphasizeSr ? 'score-cell' : 'metric-cell'}">${r.sr.toFixed(1)}%</td>` : ''}
+              <td class="${emphasizeSr ? 'metric-cell' : 'score-cell'}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
               ${['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']
                 .filter(k => schema[k])
                 .map(k => `<td class="metric-cell">${fmtSceneCell(r[k], r[k + 'sr'])}</td>`)
@@ -1691,44 +1419,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Scroll Spy + Keyboard
+     6. Back to top
      ------------------------------------------------------------------------ */
   function setupScroll() {
     const backBtn = $('#back-to-top');
-    const isHomePage = Boolean($('#hero'));
-    const navLinks = $$('.nav-center .nav-link');
-    const sections = ['hero', 'home-paper', 'benchmark', 'eval', 'leaderboard', 'cite'];
-
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (backBtn) backBtn.classList.toggle('visible', y > 420);
-
-      if (!isHomePage) return;
-      const anchorLinks = navLinks.filter(a => {
-        const href = a.getAttribute('href');
-        return href && href.startsWith('#');
-      });
-      if (anchorLinks.length <= 1) {
-        anchorLinks.forEach(a => a.classList.add('active'));
-        return;
-      }
-      let activeId = 'hero';
-      const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
-      if (atBottom) {
-        activeId = 'cite';
-      } else {
-        for (const id of sections) {
-          const el = document.getElementById(id);
-          if (el && el.offsetTop - 160 <= y) activeId = id;
-        }
-      }
-      anchorLinks.forEach(a => {
-        const href = a.getAttribute('href');
-        a.classList.toggle('active', href === `#${activeId}`);
-      });
-    }, { passive: true });
-
-    if (backBtn) backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    if (!backBtn) return;
+    const update = () => backBtn.classList.toggle('visible', window.scrollY > 420);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    backBtn.addEventListener('click', () => window.scrollTo({top: 0}));
   }
 
   function selectTrack(track, pushHash = false) {
@@ -1736,9 +1435,13 @@
     const mapHash = { main: 'sim', robodojo: 'sim', sim: 'sim', dex: 'dex', tac: 'tac', real: 'real' };
     const resolved = mapHash[track] || (valid.includes(track) ? track : 'sim');
     state.track = resolved;
+    if ($('#lb-multi-root') && resolved !== 'real') {
+      state.rankBy = multiBoardStates[resolved].rankBy;
+      $$('[data-rankby]').forEach(x => x.classList.toggle('active', x.dataset.rankby === state.rankBy));
+    }
     state.highlightedModelId = null;
     state.lockedModel = null;
-    state.sortKey = state.rankBy;
+    state.sortKey = resolved === 'real' ? 'score' : state.rankBy;
     state.sortDir = 'desc';
     state.typeFilter = 'ALL';
     const sel = $('#lb-type-select');
@@ -1760,9 +1463,8 @@
      Init
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
-    renderHero();
     renderStaticSections();
-    renderTasks();
+    if (window.setupTaskGallery) window.setupTaskGallery({tasks: DATA.allTasks, openTaskModal, asset});
     renderHomeLeaderboardPreview();
 
     if ($('#lb-multi-root') || $('#lb-tbody')) {
@@ -1788,21 +1490,6 @@
     }
 
     setupScroll();
-    resetHeroTimer();
-
-    // Hero controls & pause-on-hover
-    if ($('#hero-prev')) $('#hero-prev').addEventListener('click', () => stepHero(-1));
-    if ($('#hero-next')) $('#hero-next').addEventListener('click', () => stepHero(1));
-    if ($('#hero-peek-left')) $('#hero-peek-left').addEventListener('click', () => stepHero(-1));
-    if ($('#hero-peek-right')) $('#hero-peek-right').addEventListener('click', () => stepHero(1));
-    const heroEl = $('#hero');
-    if (heroEl) {
-      heroEl.addEventListener('mouseenter', () => { state.heroPaused = true; clearInterval(state.heroTimer); });
-      heroEl.addEventListener('mouseleave', () => { state.heroPaused = false; resetHeroTimer(); });
-    }
-
-    // Domain filter pills
-    $$('.domain-pill').forEach(p => p.addEventListener('click', () => applyDomainFilter(p.dataset.domain)));
 
     const resetBtn = $('#solar-reset-btn');
     if (resetBtn) resetBtn.addEventListener('click', () => { if (solar3D) solar3D.resetView(); });
@@ -1852,7 +1539,19 @@
 
     if ($('#copy-bibtex-btn')) {
       $('#copy-bibtex-btn').addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(DATA.bibtex); } catch {}
+        try {
+          await navigator.clipboard.writeText(DATA.bibtex);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents($('#bibtex-code'));
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch {}
+          if (!copied) return showToast('BibTeX selected. Use your copy shortcut.');
+          selection.removeAllRanges();
+        }
         showToast('Copied BibTeX to clipboard!');
         reactBot('happy', 'BibTeX copied! Thanks for citing ✨', true);
       });

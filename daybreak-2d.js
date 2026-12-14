@@ -398,6 +398,168 @@
     }
   }
 
+  // Copy the displayed frame and the live DOM labels in the same tick, even
+  // during dawn or a track switch. No screen-capture permission is needed.
+  async function captureMountain(stage, frame) {
+    const bounds = frame.getBoundingClientRect();
+    const header = frame.closest('.lb-hero-stage') ? document.getElementById('site-header').offsetHeight : 0;
+    const phone = matchMedia('(max-width: 760px)').matches;
+    const width = bounds.width;
+    const height = (phone ? frame.querySelector('.lb-hero-scroll-cue').getBoundingClientRect().top - bounds.top : bounds.height) - header;
+    const scale = Math.min(phone ? 3 : 2, 3200 / width);
+    const output = document.createElement('canvas');
+    output.width = Math.round(width * scale);
+    output.height = Math.round(height * scale);
+    const ctx = output.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.fillStyle = '#070a10';
+    ctx.fillRect(0, 0, width, height);
+
+    function box(el) {
+      const r = el.getBoundingClientRect();
+      return [r.left - bounds.left, r.top - bounds.top - header, r.width, r.height];
+    }
+    function pill(el, border) {
+      const [x, y, w, h] = box(el);
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, Math.min(h / 2, parseFloat(getComputedStyle(el).borderRadius)));
+      ctx.fillStyle = getComputedStyle(el).backgroundColor;
+      ctx.fill();
+      if (border) {
+        ctx.strokeStyle = border;
+        ctx.stroke();
+      }
+    }
+    function text(el, context = ctx) {
+      const [x, y, w, h] = box(el);
+      if (!w || !h) return;
+      const css = getComputedStyle(el);
+      context.font = css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily;
+      context.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+      context.fillStyle = css.color;
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillText(el.textContent.trim(), x + w / 2, y + h / 2, w);
+    }
+
+    const [x, y, w, h] = box(stage.canvasEl);
+    ctx.drawImage(stage.canvasEl, x, y, w, h);
+    const shade = ctx.createLinearGradient(0, phone ? y : 0, 0, phone ? y + h : height);
+    if (phone) {
+      shade.addColorStop(0, '#070a10');
+      shade.addColorStop(.13, 'transparent');
+      shade.addColorStop(.90, 'transparent');
+      shade.addColorStop(1, '#070a10');
+    } else {
+      shade.addColorStop(0, header ? '#06080e55' : '#06080eb8');
+      shade.addColorStop((150 - header) / height, 'transparent');
+      shade.addColorStop(1 - 88 / height, 'transparent');
+      shade.addColorStop(1, '#05070df0');
+    }
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, width, height);
+
+    // The two lines at sunrise use the very same sky mask and mobile crop.
+    const opacity = Number(getComputedStyle(stage.elSlogan).opacity);
+    if (opacity && stage.skyMaskImg) {
+      const sky = document.createElement('canvas');
+      sky.width = output.width;
+      sky.height = output.height;
+      const layer = sky.getContext('2d');
+      layer.scale(scale, scale);
+      for (const line of stage.elSlogan.children) {
+        layer.globalAlpha = opacity * Number(getComputedStyle(line).opacity);
+        text(line, layer);
+      }
+      const { vx, vw } = stage._getCamera();
+      layer.globalAlpha = 1;
+      layer.globalCompositeOperation = 'destination-in';
+      layer.drawImage(stage.skyMaskImg, x - w * vx / vw, y, w * W / vw, h);
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.drawImage(sky, 0, 0, width, height);
+      ctx.restore();
+    }
+
+    // Retain exact ranks, model marks, score units and the current selection.
+    for (const label of stage.pinsEl.querySelectorAll('.db-ridge-lbl')) {
+      if (label.getAttribute('aria-pressed') === 'true') pill(label, '#fff8');
+      ctx.save();
+      ctx.shadowColor = '#000';
+      ctx.shadowBlur = 4 * scale;
+      for (const part of label.querySelectorAll('.db-lbl-row > span')) {
+        const logo = part.querySelector('img');
+        if (logo) {
+          pill(part);
+          if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, ...box(logo));
+        } else {
+          text(part);
+        }
+      }
+      ctx.restore();
+    }
+    for (const group of frame.querySelectorAll('.lb-hero-control')) {
+      if (!group.offsetWidth) continue;
+      pill(group, getComputedStyle(group).borderColor);
+      for (const button of group.querySelectorAll('button')) {
+        if (button.classList.contains('active')) pill(button);
+        text(button);
+      }
+    }
+    frame.querySelectorAll('#lb-live-clock-text, .db-mh-sub').forEach(el => text(el));
+
+    // The route connectors and altitude marks are an independent SVG layer.
+    const svg = stage.svgEl.cloneNode(true);
+    svg.setAttribute('width', Math.round(w * scale));
+    svg.setAttribute('height', Math.round(h * scale));
+    svg.querySelectorAll('text').forEach(el => el.setAttribute('font-family', 'Consolas, Menlo, monospace'));
+    const summitOpacity = getComputedStyle(stage.svgEl.querySelector('.db-summit-label')).opacity;
+    svg.querySelectorAll('.db-summit-label').forEach(el => el.setAttribute('opacity', summitOpacity));
+    const lines = new Image();
+    lines.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    await lines.decode();
+    ctx.drawImage(lines, x, y, w, h);
+    return new Promise((resolve, reject) => output.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error('Unable to encode leaderboard'));
+    }, 'image/png'));
+  }
+
+  function wireCamera(stage, frame) {
+    const camera = frame.querySelector('.db-camera');
+    let reset;
+    camera.addEventListener('click', async () => {
+      if (camera.disabled) return;
+      camera.disabled = true;
+      clearTimeout(reset);
+      camera.classList.remove('saved');
+      const track = ROUTES[stage.track].short;
+      const hand = stage.track === 'tac' ? '-' + stage.tacHand : '';
+      const metric = stage.track === 'real' || stage.metric === 'sr' ? 'SR' : 'PS';
+      try {
+        if (!stage.assetsReady) throw new Error('Mountain still loading');
+        const blob = await captureMountain(stage, frame);
+        const link = document.createElement('a');
+        link.download = 'HumanoidDojo-' + track + hand + '-' + metric + '.png';
+        link.href = URL.createObjectURL(blob);
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+        camera.classList.add('saved');
+        reset = setTimeout(() => camera.classList.remove('saved'), 1600);
+      } catch (error) {
+        console.error('Leaderboard screenshot failed', error);
+        const toast = document.getElementById('toast');
+        toast.textContent = 'Could not save the leaderboard. Please try again.';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      } finally {
+        camera.disabled = false;
+      }
+    });
+  }
+
   class ObsidianDaybreakStage {
     constructor(stageEl, canvasEl, pinsEl, opts = {}) {
       this.stageEl = stageEl;
@@ -429,7 +591,6 @@
       this.snowRipples = [];
       this._lastRippleScore = -10;
       this.summitFlash = 0;
-      this.summitShake = 0;
       this._lastHapticScore = -10;
       this.trailStyle = 'c'; // 3D tapered ribbon only
       this.skyMode = 'stars';
@@ -508,13 +669,22 @@
       hud.innerHTML = `
         <div class="db-masthead">
           <div class="db-mh-title" id="db-mh-title">MAIN</div>
-          <div class="db-mh-sub" id="db-mh-sub">69.2% TO FIRST LIGHT</div>
+          <div class="db-mh-sub" id="db-mh-sub"></div>
         </div>
-        <div class="db-summit-slogan" id="db-summit-slogan" aria-live="polite">Seek the summit, at first light.</div>
+        <div class="db-summit-sky">
+          <div class="db-summit-slogan" id="db-summit-slogan" aria-live="polite"><span>Seek the summit,</span> <span>at first light.</span></div>
+        </div>
         <div class="db-mini-dock" aria-label="Visualization controls">
-          <button type="button" class="db-dock-btn" id="db-preview-btn">▶ Dawn 0→100</button>
+          <button type="button" class="db-dock-btn" id="db-preview-btn">Play dawn</button>
           <span class="db-dock-sep" id="db-dock-sep" hidden></span>
-          <button type="button" class="db-dock-btn db-dock-btn-ghost" id="db-live-btn" hidden>Live SOTA</button>
+          <button type="button" class="db-dock-btn db-dock-btn-ghost" id="db-live-btn" hidden>Live</button>
+          <span class="db-dock-sep" aria-hidden="true"></span>
+          <button type="button" class="db-camera" aria-label="Download leaderboard screenshot (PNG)" title="Download leaderboard screenshot (PNG)">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <g><path d="M3 8.75A2.25 2.25 0 0 1 5.25 6.5H7.5L9 4h6l1.5 2.5h2.25A2.25 2.25 0 0 1 21 8.75v9A2.25 2.25 0 0 1 18.75 20H5.25A2.25 2.25 0 0 1 3 17.75Z"/><circle cx="12" cy="13" r="3.8"/></g>
+              <path class="db-check" d="m5 12 4.5 4.5L19 7"/>
+            </svg>
+          </button>
         </div>
       `;
       this.stageEl.appendChild(hud);
@@ -525,10 +695,41 @@
       this.elScoreNum = null;
       this.elScoreUnit = null;
       this.elPhaseTxt = null;
+      this.summitSky = hud.querySelector('.db-summit-sky');
       this.elSlogan = hud.querySelector('#db-summit-slogan');
       this.elPreviewBtn = hud.querySelector('#db-preview-btn');
       this.elDockSep = hud.querySelector('#db-dock-sep');
       this.elLiveBtn = hud.querySelector('#db-live-btn');
+
+      // Pin the heading and preview to the actual frame, outside the cropped canvas.
+      const frame = this.stageEl.closest('.lb-hero-frame');
+      if (frame) {
+        const mast = hud.querySelector('.db-masthead');
+        let heading = frame.querySelector('.frontier-heading');
+        if (!heading) {
+          heading = document.createElement('h3');
+          heading.className = 'frontier-heading';
+          heading.textContent = 'Before Daybreak';
+        }
+        mast.prepend(heading);
+        this.elTitle.hidden = true;
+        frame.querySelectorAll(':scope > .db-masthead, :scope > .db-mini-dock').forEach(el => el.remove());
+        frame.prepend(mast, hud.querySelector('.db-mini-dock'));
+        wireCamera(this, frame);
+
+        // Let the type drift behind the ridge. Neither the mask nor the camera moves.
+        const rest = () => this.elSlogan.style.removeProperty('--summit-offset');
+        frame.addEventListener('pointermove', event => {
+          if (this.previewState !== 'summit' || event.pointerType === 'touch') return;
+          const bounds = frame.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          this.elSlogan.style.setProperty('--summit-offset', `${x * 0.39}em ${y * 0.15}em`);
+        }, { passive: true });
+        frame.addEventListener('pointerleave', rest);
+        frame.addEventListener('pointercancel', rest);
+        window.addEventListener('blur', rest);
+      }
 
       if (this.elPreviewBtn) {
         this.elPreviewBtn.addEventListener('click', () => {
@@ -556,7 +757,6 @@
       this.snowRipples = [];
       this._lastRippleScore = -10;
       this.summitFlash = 0;
-      this.summitShake = 0;
       this._lastHapticScore = 0;
       try { if (navigator.vibrate) navigator.vibrate(14); } catch {}
       if (this.elSlogan) this.elSlogan.classList.remove('visible');
@@ -565,7 +765,8 @@
       if (this.elLiveBtn) this.elLiveBtn.hidden = true;
       if (this.elPreviewBtn) {
         this.elPreviewBtn.classList.add('active');
-        this.elPreviewBtn.textContent = '⏸ Live SOTA';
+        this.elPreviewBtn.dataset.action = 'stop';
+        this.elPreviewBtn.textContent = 'End preview';
       }
     }
 
@@ -576,13 +777,16 @@
       this.previewProgress = 1;
       this.displayScore = 100;
       this.summitFlash = 0;
-      this.summitShake = 0;
       this._updateHudText(100);
-      if (this.elSlogan) this.elSlogan.classList.add('visible');
+      if (this.elSlogan) {
+        this.elSlogan.style.removeProperty('--summit-offset');
+        this.elSlogan.classList.add('visible');
+      }
       if (this.stageEl) this.stageEl.classList.add('is-summit-slogan');
       if (this.elPreviewBtn) {
         this.elPreviewBtn.classList.add('active');
-        this.elPreviewBtn.textContent = '↺ Replay';
+        this.elPreviewBtn.dataset.action = 'play';
+        this.elPreviewBtn.textContent = 'Replay';
       }
       if (this.elDockSep) this.elDockSep.hidden = false;
       if (this.elLiveBtn) this.elLiveBtn.hidden = false;
@@ -599,7 +803,8 @@
       if (this.elLiveBtn) this.elLiveBtn.hidden = true;
       if (this.elPreviewBtn) {
         this.elPreviewBtn.classList.remove('active');
-        this.elPreviewBtn.textContent = '▶ Dawn 0→100';
+        this.elPreviewBtn.dataset.action = 'play';
+        this.elPreviewBtn.textContent = 'Play dawn';
       }
       if (syncHud) {
         const rest = this.getRestingScore();
@@ -635,6 +840,8 @@
         loadImg(assetUrl(`assets/daybreak/sky_mask.png?v=${ver}`), 3)
           .then(im => {
             this.skyMaskImg = im;
+            // Use the exact same alpha edge as the stars, including the phone crop.
+            if (this.summitSky) this.summitSky.style.setProperty('--sky-mask', `url("${im.src}")`);
             this._drawFrame(this._nowSec(), 0.016);
           })
           .catch(() => {})
@@ -698,9 +905,9 @@
       if (this.elTitle) this.elTitle.textContent = routeMeta.short;
       if (this.elSub) {
         const rem = Math.max(0, 100 - val).toFixed(1);
-        this.elSub.textContent = val >= 99.5
-          ? '100.0% SUMMIT REACHED'
-          : `${rem}% TO FIRST LIGHT`;
+        this.elSub.textContent = Number(rem) === 0
+          ? 'First light reached'
+          : `${rem} points to first light`;
       }
       if (this.elScoreNum) this.elScoreNum.textContent = Number(val).toFixed(1);
       if (this.elScoreUnit) this.elScoreUnit.textContent = this._unitText();
@@ -853,6 +1060,7 @@
 
         const hit = document.createElement('button');
         hit.type = 'button';
+        hit.tabIndex = -1; // Its text label provides the keyboard target.
         hit.className = `db-beacon-hit${isTop ? ' is-leader' : ''}`;
         hit.dataset.modelId = it.row.id;
         hit.style.left = `${(it.bx / W) * 100}%`;
@@ -864,6 +1072,7 @@
 
         const lbl = document.createElement('button');
         lbl.type = 'button';
+        lbl.setAttribute('aria-pressed', String(this.lockedId === it.row.id));
         lbl.className = `db-ridge-lbl ${isLeft ? 'align-right' : 'align-left'}${isTop ? ' is-leader' : ''}`;
         lbl.dataset.modelId = it.row.id;
         lbl.style.setProperty('--col', col);
@@ -880,7 +1089,9 @@
     _getCamera() {
       const stageW = (this.stageEl && this.stageEl.clientWidth) || 1000;
       const stageH = (this.stageEl && this.stageEl.clientHeight) || 562;
-      if (stageW >= 680) {
+      // Keep one complete, fixed 16:9 world on desktop for every track.
+      // Only the small-screen layout follows the active flank.
+      if ((window.innerWidth || stageW) > 760 || stageW / stageH >= W / H - 0.002) {
         return { vx: 0, vw: W, stageW, stageH, isMobileCrop: false };
       }
       // Mobile compact/portrait: preserve TRUE undistorted 1:1 mountain aspect while ALWAYS keeping the 794.6 summit peak fully inside frame!
@@ -904,16 +1115,20 @@
       const items = this.nodes;
       const n = items.length;
 
-      // Measure actual rendered stage size & visible crop inside .lb-hero-frame
-      // (e.g. 16:9 cover stage centered inside 1440x900 crops left/right edges; ultrawide crops top/bottom)
+      // The canvas, route and labels share the same camera and crop.
       const cam = this._getCamera();
       const { vx, vw, stageW, stageH, isMobileCrop } = cam;
       const frameEl = this.stageEl ? this.stageEl.closest('.lb-hero-frame') : null;
       const frameW = (frameEl && frameEl.clientWidth > 0) ? frameEl.clientWidth : stageW;
       const frameH = (frameEl && frameEl.clientHeight > 0) ? frameEl.clientHeight : stageH;
       const cropXPx = Math.max(0, (stageW - frameW) * 0.5);
-      const cropYPx = Math.max(0, (stageH - frameH) * 0.5);
+      const cropYPx = Math.max(0, -this.stageEl.offsetTop);
       this.svgEl.setAttribute('viewBox', `${vx} 0 ${vw} ${H}`);
+      if (this.summitSky) {
+        this.summitSky.style.setProperty('--sky-width', `${100 * W / vw}%`);
+        this.summitSky.style.setProperty('--sky-position', `${vw < W ? 100 * vx / (W - vw) : 0}%`);
+        this.summitSky.style.setProperty('--peak-y', `${100 * APEX_Y / H}%`);
+      }
 
       const pxToX = vw / Math.max(240, stageW);
       const pxToY = H / Math.max(180, stageH);
@@ -921,7 +1136,7 @@
       const vxMin = vx + cropXPx * pxToX + safeX;
       const vxMax = vx + vw - cropXPx * pxToX - safeX;
       const vyMin = cropYPx * pxToY;
-      const vyMax = H - cropYPx * pxToY;
+      const vyMax = (frameH + cropYPx) * pxToY;
 
       if (n > 0) {
         const syncLabelSide = it => {
@@ -967,13 +1182,11 @@
           syncLabelSide(it);
         });
 
-        // 2. True-Altitude-Anchored + Hard-Viewport-Safe Rank-Monotonic Y Solver:
-        // - Softly anchors #01 near its true score altitude (so 30% never looks like 80%)
-        // - HARD-GUARANTEES all labels stay cleanly inside visible top/bottom (and above clock pill)
-        const hasClock = Boolean(frameEl && frameEl.querySelector('.lb-hero-clock-corner'));
-        const botReserve = hasClock ? (isMobileCrop ? 72 : 74) * pxToY : (isMobileCrop ? 58 : 48);
-        const hardTop = Math.max(isMobileCrop ? 255 : 225, vyMin + (isMobileCrop ? 120 : 140) * pxToY);
-        const botLimit = Math.min(isMobileCrop ? 842 : 852, vyMax - botReserve);
+        // Reserve the same band for every track, including when the hand
+        // selector is present. On phones the controls sit outside the image.
+        const compact = (window.innerWidth || stageW) <= 760;
+        const hardTop = Math.max(238, vyMin + (compact ? 16 : 140) * pxToY);
+        const botLimit = Math.min(compact ? 842 : 852, vyMax - (compact ? 18 : 71) * pxToY);
         const ly = items.map(it => Math.max(hardTop, Math.min(botLimit, it.by)));
 
         const sameGap = (a, b) => (items[a].lh + items[b].lh) * 0.5 + (isMobileCrop ? 2 : 3);
@@ -1115,12 +1328,14 @@
       }
 
       // 3. Render SVG Summit marker + altitude ticks + crisp chamfered leader elbows
-      const summitLabelX = Math.max(vx + 96, Math.min(vx + vw - 96, APEX_X));
+      const summitFont = Math.max(9 * pxToX, 11.5);
+      const labelHalf = 7.5 * summitFont;
+      const summitLabelX = Math.max(vxMin + labelHalf, Math.min(vxMax - labelHalf, APEX_X));
       let svgHtml = `
         <style>.db-summit-label{transition:opacity .35s ease}.is-summit-slogan .db-summit-label{opacity:0}</style>
-        <polygon points="${(APEX_X - 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${(APEX_X + 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${APEX_X.toFixed(1)},${(APEX_Y - 51).toFixed(1)}"
+        <polygon class="db-summit-label" points="${(APEX_X - 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${(APEX_X + 6).toFixed(1)},${(APEX_Y - 62).toFixed(1)} ${APEX_X.toFixed(1)},${(APEX_Y - 51).toFixed(1)}"
           fill="rgba(255,224,142,0.94)" stroke="rgba(255,248,220,0.96)" stroke-width="0.9"/>
-        <text class="db-summit-label" x="${summitLabelX.toFixed(1)}" y="${(APEX_Y - 74).toFixed(1)}" fill="rgba(255,244,210,0.98)" font-family="Consolas,var(--font-mono),monospace" font-size="11.5" font-weight="600" letter-spacing="0.28em" text-anchor="middle">100 · FIRST LIGHT</text>
+        <text class="db-summit-label" x="${summitLabelX.toFixed(1)}" y="${(APEX_Y - 74).toFixed(1)}" fill="rgba(255,244,210,0.98)" font-family="Consolas,var(--font-mono),monospace" font-size="${summitFont.toFixed(1)}" font-weight="600" letter-spacing="0.17em" text-anchor="middle">100 · FIRST LIGHT</text>
       `;
 
       [60, 80].forEach(pct => {
@@ -1192,20 +1407,25 @@
     }
 
     _wireModelInteractive(el, node) {
-      el.addEventListener('mouseenter', () => {
+      const enter = () => {
         // Hover ONLY highlights the hovered model's icon/label + opens adjacent tooltip;
         // 3D radar highlight & mountain luminance stay rock-steady on currently selected model until clicked!
         this._setHoverState(node.row.id, true);
         if (this.opts.onHover) {
           this.opts.onHover(node.row, node.rank, (node.bx / W) * 100, (node.by / H) * 100, this._tooltipDock(node));
         }
-      });
-      el.addEventListener('mouseleave', () => {
+      };
+      const leave = () => {
         this._setHoverState(null, true);
         if (this.opts.onLeave) {
           this.opts.onLeave(this.getRestingScore());
         }
-      });
+      };
+      el.addEventListener('mouseenter', enter);
+      el.addEventListener('mouseleave', leave);
+      el.addEventListener('focus', () => { if (el.matches(':focus-visible')) enter(); });
+      el.addEventListener('blur', leave);
+      el.addEventListener('keydown', event => { if (event.key === 'Escape') leave(); });
       el.addEventListener('click', () => {
         if (this.opts.onClick) this.opts.onClick(node.row);
       });
@@ -1219,6 +1439,7 @@
           const mid = el.dataset.modelId;
           const isHov = Boolean(this.hoveredId && mid === this.hoveredId);
           const isSel = Boolean(selectedId && mid === selectedId);
+          el.setAttribute('aria-pressed', String(this.lockedId === mid));
           el.classList.toggle('is-hovered', isHov);
           el.classList.toggle('is-selected', isSel);
           el.classList.toggle('is-dimmed', false);
@@ -1855,18 +2076,6 @@
       }
       const ctx = this.ctx;
 
-      // Subtle damped micro-shake on summit ignition (0.35s) for tactile impact
-      let didShake = false;
-      if (this.summitShake > 0.008) {
-        this.summitShake = Math.max(0, this.summitShake - dt * 2.6);
-        const amp = this.summitShake * this.summitShake * 4.5 * SX;
-        const shX = Math.sin(tSec * 72.0) * amp;
-        const shY = Math.cos(tSec * 86.0) * amp * 0.85;
-        ctx.save();
-        ctx.translate(shX, shY);
-        didShake = true;
-      }
-
       // 1. 5-stage strictly monotonic obsidian-gold plate crossfade
       let k0 = 0;
       let k1 = KEY_SCORES.length - 1;
@@ -2066,10 +2275,6 @@
       const nearSummit = s > 94;
       this._drawVerticalPillar(APEX_X, APEX_Y, nearSummit ? 60 : 48, nearSummit ? 2.2 : 1.75, nearSummit ? 0.95 : 0.66);
       this._drawBeacon(APEX_X, APEX_Y, nearSummit ? 3.4 : 2.35, stw, tSec * 0.35 + 0.5, true, nearSummit ? 1.08 : 0.82, false);
-
-      if (didShake) {
-        ctx.restore();
-      }
 
       // Blit undistorted cropped mobile camera region to visible canvas
       if (cam.isMobileCrop && this.sceneCanvas) {
