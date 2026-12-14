@@ -67,7 +67,7 @@
         media.defaultMuted = media.muted = media.loop = media.playsInline = true;
         media.preload = 'none';
         media.poster = asset(task.img);
-        media.dataset.src = asset(task.video);
+        media.dataset.src = asset(task.video) + '?v=20261214';
         videoObserver.observe(media);
       } else {
         media.alt = '';
@@ -222,7 +222,7 @@
       const groups = [[], [], []];
       if (all) {
         // Lead with the original three rows, then distribute all remaining tasks.
-        const lead = [['H07','H04','O04','H10','H08'], ['R09','R04','O06','R07','R08'], ['I06','I04','R01','I09','I07']];
+        const lead = [['H07','H04','O04','H06','H08'], ['R09','R04','O06','R07','R08'], ['I06','I04','R01','I09','I07']];
         const remaining = new Map(tasks.map(task => [task.id.split(' ')[0], task]));
         lead.forEach((codes, row) => codes.forEach(code => {
           if (remaining.has(code)) groups[row].push(remaining.get(code));

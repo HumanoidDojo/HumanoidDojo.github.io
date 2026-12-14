@@ -140,7 +140,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/h01.jpg",
       "en": "Lift a cardboard box from the table.",
-      "metrics": "S3: Hold the box steadily in the air."
+      "metrics": "S3: Hold the box steadily in the air.",
+      "video": "assets/videos/h01.mp4"
     },
     {
       "id": "H02 · Place bowl in sink",
@@ -149,7 +150,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/h02.jpg",
       "en": "Place a bowl from the table in the kitchen sink.",
-      "metrics": "S3: Release it inside the sink and let it settle."
+      "metrics": "S3: Release it inside the sink and let it settle.",
+      "video": "assets/videos/h02.mp4"
     },
     {
       "id": "H03 · Transfer a frying pan",
@@ -158,7 +160,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/h03.jpg",
       "en": "Transfer a frying pan from the stove to the dining table behind the robot.",
-      "metrics": "S3: Set it down, release it, and verify that it remains stable for at least 1 s."
+      "metrics": "S3: Set it down, release it, and verify that it remains stable for at least 1 s.",
+      "video": "assets/videos/h03.mp4"
     },
     {
       "id": "H04 · Open washing machine",
@@ -187,7 +190,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/h06.jpg",
       "en": "Move the upright teddy bear from the bed to the adjacent table.",
-      "metrics": "S3: Place and release it stably."
+      "metrics": "S3: Place and release it stably.",
+      "video": "assets/videos/h06.mp4"
     },
     {
       "id": "H07 · Transfer cup to side table",
@@ -196,7 +200,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/h07.jpg",
       "en": "Carry the cup from the dining table to the sofa side table.",
-      "metrics": "S3: Place and release it on the side table and verify stability for at least 1 s."
+      "metrics": "S3: Place and release it on the side table and verify stability for at least 1 s.",
+      "video": "assets/videos/h07.mp4"
     },
     {
       "id": "H08 · Open fridge and retrieve apple",
@@ -243,7 +248,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/o02.jpg",
       "en": "Place the tabletop tape roll in the storage basket.",
-      "metrics": "S3: Release it inside the basket and let it settle."
+      "metrics": "S3: Release it inside the basket and let it settle.",
+      "video": "assets/videos/o02.mp4"
     },
     {
       "id": "O03 · Pick up a marker",
@@ -272,7 +278,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/o05.jpg",
       "en": "Carry a storage basket from the drawer cabinet to the meeting table.",
-      "metrics": "S3: Release it with the tabletop supporting the basket and verify stability for at least 1 s."
+      "metrics": "S3: Release it with the tabletop supporting the basket and verify stability for at least 1 s.",
+      "video": "assets/videos/o05.mp4"
     },
     {
       "id": "O06 · Open drawer and retrieve stapler",
@@ -281,7 +288,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/o06.jpg",
       "en": "Open the right drawer of the printer cabinet and retrieve the large stapler.",
-      "metrics": "S3: Hold it steadily outside the drawer for at least 1 s without environmental support."
+      "metrics": "S3: Hold it steadily outside the drawer for at least 1 s without environmental support.",
+      "video": "assets/videos/o06.mp4"
     },
     {
       "id": "O07 · Push office chair",
@@ -300,7 +308,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/o08.jpg",
       "en": "Open the filing cabinet and remove a file box with one hand.",
-      "metrics": "S3: Hold it fully outside the cabinet with the same hand for at least 1 s without environmental support."
+      "metrics": "S3: Hold it fully outside the cabinet with the same hand for at least 1 s without environmental support.",
+      "video": "assets/videos/o08.mp4"
     },
     {
       "id": "O09 · Erase whiteboard text",
@@ -309,7 +318,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/o09.jpg",
       "en": "Erase the word “Robot” from the whiteboard.",
-      "metrics": "S3: Erase the word and verify that the remaining marks are below the specified threshold."
+      "metrics": "S3: Erase the word and verify that the remaining marks are below the specified threshold.",
+      "video": "assets/videos/o09.mp4"
     },
     {
       "id": "O10 · Place floor cushion on chair",
@@ -318,7 +328,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/o10.jpg",
       "en": "Place the lightweight floor cushion on the meeting chair.",
-      "metrics": "S3: Place and release it stably on the seat."
+      "metrics": "S3: Place and release it stably on the seat.",
+      "video": "assets/videos/o10.mp4"
     },
     {
       "id": "R01 · Scan package barcode",
@@ -337,7 +348,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/r02.jpg",
       "en": "Lift and hold the shopping basket.",
-      "metrics": "S3: Hold the basket steadily in the air."
+      "metrics": "S3: Hold the basket steadily in the air.",
+      "video": "assets/videos/r02.mp4"
     },
     {
       "id": "R03 · Place packaged goods in basket",
@@ -346,7 +358,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/r03.jpg",
       "en": "Place a boxed product from the counter in the adjacent shopping basket.",
-      "metrics": "S3: Release it inside the basket and let it settle."
+      "metrics": "S3: Release it inside the basket and let it settle.",
+      "video": "assets/videos/r03.mp4"
     },
     {
       "id": "R04 · Place bottled drink in basket",
@@ -355,7 +368,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/r04.jpg",
       "en": "Place a bottled drink from the shelf in the adjacent shopping basket.",
-      "metrics": "S3: Release it inside the basket and let it settle."
+      "metrics": "S3: Release it inside the basket and let it settle.",
+      "video": "assets/videos/r04.mp4"
     },
     {
       "id": "R05 · Transfer shelf item to counter",
@@ -374,7 +388,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "4 Stages",
       "img": "assets/tasks/r06.jpg",
       "en": "Return a drink from the counter to a reserved shelf slot behind the robot.",
-      "metrics": "S4: Place and release it stably without knocking adjacent products off the shelf."
+      "metrics": "S4: Place and release it stably without knocking adjacent products off the shelf.",
+      "video": "assets/videos/r06.mp4"
     },
     {
       "id": "R07 · Lift floor basket onto counter",
@@ -383,7 +398,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "4 Stages",
       "img": "assets/tasks/r07.jpg",
       "en": "Bend down to lift a shopping basket from the floor and place it on the checkout counter.",
-      "metrics": "S4: Raise it to counter height, release it with the countertop supporting its base, and verify stability for at least 1 s."
+      "metrics": "S4: Raise it to counter height, release it with the countertop supporting its base, and verify stability for at least 1 s.",
+      "video": "assets/videos/r07.mp4"
     },
     {
       "id": "R08 · Open cooler and retrieve drink",
@@ -412,7 +428,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "6 Stages",
       "img": "assets/tasks/r10.jpg",
       "en": "Push the shopping cart to the checkout and unload two boxed products onto the counter.",
-      "metrics": "S6: Release box B on the designated countertop and verify stability for at least 1 s."
+      "metrics": "S6: Release box B on the designated countertop and verify stability for at least 1 s.",
+      "video": "assets/videos/r10.mp4"
     },
     {
       "id": "I01 · Sort a hubbed sprocket",
@@ -421,7 +438,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/i01.jpg",
       "en": "Transfer a hubbed sprocket to the receiving bin on the adjacent cart.",
-      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s."
+      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s.",
+      "video": "assets/videos/i01.mp4"
     },
     {
       "id": "I02 · Sort a pneumatic manifold",
@@ -430,7 +448,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/i02.jpg",
       "en": "Transfer a pneumatic manifold to the receiving bin on the adjacent cart.",
-      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s."
+      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s.",
+      "video": "assets/videos/i02.mp4"
     },
     {
       "id": "I03 · Sort a bridge bracket",
@@ -439,7 +458,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/i03.jpg",
       "en": "Transfer a bridge bracket to the receiving bin on the adjacent cart.",
-      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s."
+      "metrics": "S3: Release it inside the bin and verify stability for at least 1 s.",
+      "video": "assets/videos/i03.mp4"
     },
     {
       "id": "I04 · Open door and enter warehouse",
@@ -458,7 +478,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/i05.jpg",
       "en": "Carry a cardboard box from the shelf to the conveyor.",
-      "metrics": "S3: Release it on the belt and verify support."
+      "metrics": "S3: Release it on the belt and verify support.",
+      "video": "assets/videos/i05.mp4"
     },
     {
       "id": "I06 · Move box from conveyor to shelf",
@@ -467,7 +488,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "4 Stages",
       "img": "assets/tasks/i06.jpg",
       "en": "Move a medium cardboard box from the right side of the conveyor to a reserved shelf slot.",
-      "metrics": "S4: Release it and verify support by the shelf."
+      "metrics": "S4: Release it and verify support by the shelf.",
+      "video": "assets/videos/i06.mp4"
     },
     {
       "id": "I07 · Move palletized box to shelf",
@@ -486,7 +508,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/i08.jpg",
       "en": "Push a four-wheeled cart to the area beside the conveyor.",
-      "metrics": "S3: Bring it to a stable stop in the target area."
+      "metrics": "S3: Bring it to a stable stop in the target area.",
+      "video": "assets/videos/i08.mp4"
     },
     {
       "id": "I09 · Pack parts and transport cart",
@@ -505,7 +528,8 @@ window.HUMANOIDDOJO_DATA = {
       "horizon": "3 Stages",
       "img": "assets/tasks/i10.jpg",
       "en": "Move a medium cardboard box from the left end of the conveyor to the designated top-tier pallet slot.",
-      "metrics": "S3: Release it with support from the underlying box and verify stability for at least 1 s."
+      "metrics": "S3: Release it with support from the underlying box and verify stability for at least 1 s.",
+      "video": "assets/videos/i10.mp4"
     }
   ],
 

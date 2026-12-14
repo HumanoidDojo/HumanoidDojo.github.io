@@ -424,7 +424,7 @@
   function openTaskModal(task) {
     $('#modal-title').textContent = task.id;
     $('#modal-img-wrap').innerHTML = task.video
-      ? `<video id="modal-video" autoplay loop muted playsinline controls poster="${asset(task.img)}" style="width:100%;display:block;background:#0f172a;"><source src="${asset(task.video)}?v=20261213v2" type="video/mp4" /></video>`
+      ? `<video id="modal-video" autoplay loop muted playsinline controls poster="${asset(task.img)}" style="width:100%;display:block;background:#0f172a;"><source src="${asset(task.video)}?v=20261214" type="video/mp4" /></video>`
       : `<img src="${asset(task.img)}" alt="${task.id}" style="width:100%;display:block;" />`;
     $('#modal-desc').textContent = task.en;
     $('#modal-meta').innerHTML = `
