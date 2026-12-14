@@ -67,7 +67,7 @@
         media.defaultMuted = media.muted = media.loop = media.playsInline = true;
         media.preload = 'none';
         media.poster = asset(task.img);
-        media.dataset.src = asset(task.video) + '?v=20261214';
+        media.dataset.src = asset(task.video) + '?v=20261214b';
         videoObserver.observe(media);
       } else {
         media.alt = '';
