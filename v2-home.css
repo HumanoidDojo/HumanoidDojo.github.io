@@ -86,7 +86,7 @@
 }
 .studio-copy p {
   margin: 0; font-size: clamp(17px,1.5vw,24px); line-height: 1.38; letter-spacing: -.017em;
-  color: #fffffff0; max-width: 26.5em; text-wrap: balance;
+  color: #fffffff0; max-width: 30.5em; text-wrap: balance;
 }
 .studio-actions, .studio-resources, .studio-resources a, .studio-watch, .hero-utility, .bgm-dock, .bgm-dock button, .equalizer, .paper-actions {
   display: flex; align-items: center; gap: 12px;
