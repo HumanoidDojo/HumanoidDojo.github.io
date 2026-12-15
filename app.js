@@ -813,6 +813,16 @@
     }
   ];
 
+  function renderContributorCell(row) {
+    const raw = (row.contributor || 'HumanoidDojo').trim();
+    const esc = raw.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    const isBaseline = raw === 'HumanoidDojo' && row.contributorSource !== 'external';
+    const tip = isBaseline
+      ? 'Fine-tuned and evaluated by the HumanoidDojo team'
+      : `Fine-tuned and submitted by ${esc}`;
+    return `<td class="contributor-cell"><span class="contributor-badge ${isBaseline ? 'is-baseline' : 'is-external'}" title="${tip}">${esc}</span></td>`;
+  }
+
   function renderSingleBoardCard(meta) {
     const t = meta.track;
     const st = multiBoardStates[t];
@@ -829,7 +839,7 @@
       if (st.typeFilter !== 'ALL' && r.type !== st.typeFilter) return false;
       if (st.search.trim()) {
         const q = st.search.trim().toLowerCase();
-        if (!`${r.model} ${r.type}`.toLowerCase().includes(q)) return false;
+        if (!`${r.model} ${r.type} ${r.contributor || ''}`.toLowerCase().includes(q)) return false;
       }
       return true;
     }).sort((a, b) => {
@@ -840,7 +850,8 @@
     const cols = [
       { key: null, label: 'Rank' },
       { key: null, label: 'Model' },
-      { key: null, label: 'Type' }
+      { key: null, label: 'Type' },
+      { key: null, label: 'Contributor', cls: 'contributor-col' }
     ];
     if (isReal) {
       cols.push({ key: 'score', label: schema.scoreLabel });
@@ -866,6 +877,7 @@
             <td class="rank-cell">${trueRank <= 3 ? medals[trueRank - 1] : trueRank}</td>
             <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
             <td><span class="type-badge type-${r.type}">${r.type}</span></td>
+            ${renderContributorCell(r)}
             ${!isReal ? `<td class="${srClass}">${r.sr.toFixed(1)}%</td>` : ''}
             <td class="${psClass}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
             ${['c1', 'c2', 'c3', 'c4']
@@ -925,7 +937,7 @@
           <table class="lb-table">
             <thead>
               <tr>${cols.map(c => {
-                if (!c.key) return `<th>${c.label}</th>`;
+                if (!c.key) return `<th${c.cls ? ` class="${c.cls}"` : ''}>${c.label}</th>`;
                 const isSorted = st.sortKey === c.key;
                 const arrow = isSorted ? (st.sortDir === 'desc' ? ' ↓' : ' ↑') : '';
                 return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-b-sort="${c.key}" data-b-track="${t}"><span>${c.label}${arrow}</span>${c.sub ? `<span class="th-sub">${c.sub}</span>` : ''}</th>`;
@@ -1268,11 +1280,11 @@
       activeRolloutCtx.evalKey = evalKey;
     }
 
-    $('#rollout-eyebrow').textContent = `${row.type} · ${row.contributor} · ${schema.title}`;
+    $('#rollout-eyebrow').textContent = `${row.type} · Contributor: ${row.contributor || 'HumanoidDojo'}${row.setup ? ` · ${row.setup}` : ''} · ${schema.title}`;
     $('#rollout-title').textContent = `${row.model}  —  ${row.score.toFixed(1)} ${schema.scoreLabel} / ${row.sr.toFixed(1)}% ${schema.srLabel}`;
     $('#rollout-summary').textContent = detail
       ? `${detail.citation} — ${detail.summary}`
-      : `Evaluated on ${schema.title} with ${row.contributor}.`;
+      : `Evaluated on ${schema.title} (Contributor: ${row.contributor || 'HumanoidDojo'}${row.setup ? ` · ${row.setup}` : ''}).`;
 
     // Quick Model Comparison Switcher inside modal (keeps the same task selected!)
     const trackRows = DATA.leaderboard[state.track] || [];
@@ -1348,7 +1360,8 @@
     const cols = [
       { key: null, label: 'Rank' },
       { key: null, label: 'Model' },
-      { key: null, label: 'Type' }
+      { key: null, label: 'Type' },
+      { key: null, label: 'Contributor', cls: 'contributor-col' }
     ];
     if (!isReal) cols.push({ key: 'sr', label: schema.srLabel });
     cols.push({ key: 'score', label: schema.scoreLabel });
@@ -1361,7 +1374,7 @@
 
     $('#lb-thead').innerHTML = `<tr>${cols
       .map(c => {
-        if (!c.key) return `<th>${c.label}</th>`;
+        if (!c.key) return `<th${c.cls ? ` class="${c.cls}"` : ''}>${c.label}</th>`;
         const isSorted = state.sortKey === c.key;
         const arrow = isSorted ? (state.sortDir === 'desc' ? ' ↓' : ' ↑') : '';
         return `<th class="sortable ${isSorted ? 'sorted' : ''}" data-sort="${c.key}">${c.label}${arrow}${c.sub ? `<div class="th-sub">${c.sub}</div>` : ''}</th>`;
@@ -1392,6 +1405,7 @@
               <td class="rank-cell">${trueRank <= 3 ? medals[trueRank - 1] : trueRank}</td>
               <td class="model-cell">${getModelLogo(r.id) ? `<img class="table-model-logo" src="${getModelLogo(r.id)}" alt="" />` : ''}${extUrl ? `<a class="model-ext-link" href="${extUrl}" target="_blank" rel="noopener noreferrer">${r.model}<span class="ext-arrow" aria-hidden="true">↗</span></a>` : r.model}</td>
               <td><span class="type-badge type-${r.type}">${r.type}</span></td>
+              ${renderContributorCell(r)}
               ${!isReal ? `<td class="${emphasizeSr ? 'score-cell' : 'metric-cell'}">${r.sr.toFixed(1)}%</td>` : ''}
               <td class="${emphasizeSr ? 'metric-cell' : 'score-cell'}">${isReal ? r.score.toFixed(1) + '%' : r.score.toFixed(1)}</td>
               ${['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8']

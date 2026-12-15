@@ -785,6 +785,30 @@ body.lb-daybreak-page {
   font-weight: 500;
   letter-spacing: .01em;
 }
+:is(#home-leaderboard-table, #lb-multi-root) .lb-table :is(th.contributor-col, td.contributor-cell) {
+  text-align: left;
+}
+:is(#home-leaderboard-table, #lb-multi-root) .lb-table .contributor-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3.5px 8px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+}
+:is(#home-leaderboard-table, #lb-multi-root) .lb-table .contributor-badge.is-baseline {
+  color: #515156;
+  background: #f2f2f4;
+}
+:is(#home-leaderboard-table, #lb-multi-root) .lb-table .contributor-badge.is-external {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
 :is(#home-leaderboard-table, #lb-multi-root) .metric-cell :is(.sr-val, .ps-val) { color: inherit; }
 :is(#home-leaderboard-table, #lb-multi-root) .metric-cell .sr-ps-sep { color: #919197; opacity: 1; }
 :is(#home-leaderboard-table, #lb-multi-root) tbody tr:is(:hover, .highlighted, .row-stage-hover) { background: #f7f7f8; }
